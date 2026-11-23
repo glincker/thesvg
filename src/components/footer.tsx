@@ -250,14 +250,14 @@ export function Footer() {
                   className="inline-flex items-center opacity-80 transition-opacity hover:opacity-100"
                 >
                   <img
-                    src="/icons/glinr/wordmark-light.svg"
+                    src="/icons/glinr-legacy/wordmark-light.svg"
                     alt="GLINR Studios"
                     width={130}
                     height={20}
                     className="h-5 w-auto dark:hidden"
                   />
                   <img
-                    src="/icons/glinr/wordmark-dark.svg"
+                    src="/icons/glinr-legacy/wordmark-dark.svg"
                     alt="GLINR Studios"
                     width={130}
                     height={20}

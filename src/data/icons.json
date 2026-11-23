@@ -84585,8 +84585,7 @@
     "license": "MIT",
     "url": "https://glincker.com/",
     "dateAdded": "2026-03-09",
-    "collection": "brands",
-    "supersededBy": "glinr"
+    "collection": "brands"
   },
   {
     "slug": "glinr",
@@ -84595,7 +84594,7 @@
       "glincker",
       "glinr studios"
     ],
-    "hex": "FF5A1F",
+    "hex": "000000",
     "categories": [
       "Agency",
       "DevTool"
@@ -84604,16 +84603,39 @@
       "default": "/icons/glinr/default.svg",
       "mono": "/icons/glinr/mono.svg",
       "light": "/icons/glinr/light.svg",
-      "dark": "/icons/glinr/dark.svg",
-      "wordmark": "/icons/glinr/wordmark.svg",
-      "wordmarkLight": "/icons/glinr/wordmark-light.svg",
-      "wordmarkDark": "/icons/glinr/wordmark-dark.svg"
+      "dark": "/icons/glinr/dark.svg"
+    },
+    "license": "MIT",
+    "url": "https://glinr.com/",
+    "dateAdded": "2026-11-22",
+    "collection": "brands",
+    "supersedes": "glinr-legacy"
+  },
+  {
+    "slug": "glinr-legacy",
+    "title": "GLINR Studios (legacy)",
+    "aliases": [
+      "glinr studios legacy"
+    ],
+    "hex": "FF5A1F",
+    "categories": [
+      "Agency",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/glinr-legacy/default.svg",
+      "mono": "/icons/glinr-legacy/mono.svg",
+      "light": "/icons/glinr-legacy/light.svg",
+      "dark": "/icons/glinr-legacy/dark.svg",
+      "wordmark": "/icons/glinr-legacy/wordmark.svg",
+      "wordmarkLight": "/icons/glinr-legacy/wordmark-light.svg",
+      "wordmarkDark": "/icons/glinr-legacy/wordmark-dark.svg"
     },
     "license": "MIT",
     "url": "https://glinr.com/",
     "dateAdded": "2026-11-14",
     "collection": "brands",
-    "supersedes": "glincker-legacy"
+    "supersededBy": "glinr"
   },
   {
     "slug": "glitch",
