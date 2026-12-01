@@ -1,5 +1,11 @@
 # @thesvg/icons
 
+## 4.0.22
+
+### Patch Changes
+
+- feat: sign the registry, add canaries, update whatsapp assets and guideline links ([#1641](https://github.com/glincker/thesvg/issues/1641))
+
 ## 4.0.21
 
 ### Patch Changes
