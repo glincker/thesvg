@@ -122,6 +122,25 @@
     "collection": "brands"
   },
   {
+    "slug": "1c",
+    "title": "1C",
+    "aliases": [],
+    "hex": "D71920",
+    "categories": [
+      "Business",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/1c/default.svg",
+      "mono": "/icons/1c/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15173; trademark of its owner",
+    "url": "https://1c.ru",
+    "guidelines": "https://1c.ru/rus/partners/guideline.jsp",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "1dot1dot1dot1",
     "title": "1.1.1.1",
     "aliases": [],
@@ -38794,6 +38813,24 @@
     "dateAdded": "2026-05-16"
   },
   {
+    "slug": "bayerischerrundfunk",
+    "title": "Bayerischer Rundfunk",
+    "aliases": [],
+    "hex": "006AFF",
+    "categories": [
+      "Media",
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/bayerischerrundfunk/default.svg",
+      "mono": "/icons/bayerischerrundfunk/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #12194; trademark of its owner",
+    "url": "https://www.br.de",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "bayzat",
     "title": "Bayzat",
     "aliases": [],
@@ -43409,6 +43446,25 @@
     "url": "https://camunda.com/brand",
     "guidelines": "https://camunda.com/brand",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "canadapost",
+    "title": "Canada Post",
+    "aliases": [],
+    "hex": "E4002B",
+    "categories": [
+      "Business",
+      "Services"
+    ],
+    "variants": {
+      "default": "/icons/canadapost/default.svg",
+      "mono": "/icons/canadapost/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15046; trademark of its owner",
+    "url": "https://www.canadapost-postescanada.ca",
+    "guidelines": "https://www.canadapost-postescanada.ca/cpc/en/our-company/media-centre/canada-post-logos.page",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -48677,6 +48733,23 @@
     "collection": "brands"
   },
   {
+    "slug": "confidentai",
+    "title": "Confident AI",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/confidentai/default.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15008; trademark of its owner",
+    "url": "https://www.confident-ai.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "confluence",
     "title": "Confluence",
     "aliases": [],
@@ -52071,6 +52144,24 @@
     "collection": "brands"
   },
   {
+    "slug": "dbdiagramdotio",
+    "title": "dbdiagram.io",
+    "aliases": [],
+    "hex": "3075E0",
+    "categories": [
+      "Database",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/dbdiagramdotio/default.svg",
+      "mono": "/icons/dbdiagramdotio/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #14993; trademark of its owner",
+    "url": "https://dbdiagram.io",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "dbeaver",
     "title": "DBeaver",
     "aliases": [],
@@ -53491,6 +53582,25 @@
     "license": "CC0-1.0",
     "url": "https://www.dictionary.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "diesel",
+    "title": "Diesel",
+    "aliases": [],
+    "hex": "FF2727",
+    "categories": [
+      "Library",
+      "Database"
+    ],
+    "variants": {
+      "default": "/icons/diesel/default.svg",
+      "mono": "/icons/diesel/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15147 (upstream MIT); trademark of its owner",
+    "url": "https://diesel.rs",
+    "guidelines": "https://discourse.diesel.rs/tos",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -56163,6 +56273,22 @@
     "collection": "brands"
   },
   {
+    "slug": "earendil",
+    "title": "Earendil",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/earendil/default.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15023; trademark of its owner",
+    "url": "https://earendil.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "earmark",
     "title": "Earmark",
     "aliases": [
@@ -56335,6 +56461,24 @@
     "license": "CC0-1.0",
     "url": "https://www.ebox.ca",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "echo",
+    "title": "Echo",
+    "aliases": [],
+    "hex": "00AFD1",
+    "categories": [
+      "Framework",
+      "Library"
+    ],
+    "variants": {
+      "default": "/icons/echo/default.svg",
+      "mono": "/icons/echo/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15132 (upstream MIT); trademark of its owner",
+    "url": "https://echo.labstack.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -56801,6 +56945,23 @@
     "license": "CC0-1.0",
     "url": "https://www.egnyte.com/presskit.html",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "egui",
+    "title": "egui",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Library",
+      "Framework"
+    ],
+    "variants": {
+      "default": "/icons/egui/default.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15146 (upstream MIT); trademark of its owner",
+    "url": "https://github.com/emilk/egui",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -78707,6 +78868,24 @@
     "collection": "brands"
   },
   {
+    "slug": "fyne",
+    "title": "fyne",
+    "aliases": [],
+    "hex": "00A6F4",
+    "categories": [
+      "Framework",
+      "Library"
+    ],
+    "variants": {
+      "default": "/icons/fyne/default.svg",
+      "mono": "/icons/fyne/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15149 (upstream BSD-3-Clause); trademark of its owner",
+    "url": "https://fyne.io",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "g2",
     "title": "G2",
     "aliases": [],
@@ -84174,6 +84353,24 @@
     "license": "CC0-1.0",
     "url": "https://www.gitbook.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "gitcliff",
+    "title": "git-cliff",
+    "aliases": [],
+    "hex": "243840",
+    "categories": [
+      "DevTool",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/gitcliff/default.svg",
+      "mono": "/icons/gitcliff/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #14985; trademark of its owner",
+    "url": "https://git-cliff.org",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -93550,6 +93747,24 @@
     "collection": "brands"
   },
   {
+    "slug": "imhex",
+    "title": "ImHex",
+    "aliases": [],
+    "hex": "3A6BE0",
+    "categories": [
+      "DevTool",
+      "Security"
+    ],
+    "variants": {
+      "default": "/icons/imhex/default.svg",
+      "mono": "/icons/imhex/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15144 (upstream GPL-2.0-only); trademark of its owner",
+    "url": "https://imhex.werwolv.net",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "immer",
     "title": "Immer",
     "aliases": [],
@@ -95726,6 +95941,25 @@
     "url": "https://ivy.app",
     "collection": "brands",
     "dateAdded": "2026-09-07"
+  },
+  {
+    "slug": "izzyondroid",
+    "title": "IzzyOnDroid",
+    "aliases": [],
+    "hex": "00D3FF",
+    "categories": [
+      "Mobile",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/izzyondroid/default.svg",
+      "mono": "/icons/izzyondroid/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15154 (upstream GPL-2.0-only); trademark of its owner",
+    "url": "https://apt.izzysoft.de/fdroid",
+    "guidelines": "https://codeberg.org/IzzyOnDroid/assets#usage-terms-aka-the-legalese",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "jabber",
@@ -108742,6 +108976,25 @@
     "url": "https://meshery.io"
   },
   {
+    "slug": "meson",
+    "title": "Meson",
+    "aliases": [],
+    "hex": "39207C",
+    "categories": [
+      "DevTool",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/meson/default.svg",
+      "mono": "/icons/meson/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15145 (upstream Apache-2.0); trademark of its owner",
+    "url": "https://mesonbuild.com",
+    "guidelines": "https://mesonbuild.com/legal.html",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "mesos",
     "title": "Apache Mesos",
     "aliases": [],
@@ -111346,6 +111599,24 @@
     "collection": "brands"
   },
   {
+    "slug": "miseenplace",
+    "title": "mise-en-place",
+    "aliases": [],
+    "hex": "8B2252",
+    "categories": [
+      "DevTool",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/miseenplace/default.svg",
+      "mono": "/icons/miseenplace/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15060; trademark of its owner",
+    "url": "https://mise.jdx.dev",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "misskey",
     "title": "Misskey",
     "aliases": [],
@@ -112453,6 +112724,24 @@
     "license": "MIT",
     "url": "https://moonjs.org/",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "moonlight",
+    "title": "Moonlight",
+    "aliases": [],
+    "hex": "565C64",
+    "categories": [
+      "Gaming",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/moonlight/default.svg",
+      "mono": "/icons/moonlight/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15110; trademark of its owner",
+    "url": "https://moonlight-stream.org",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -116113,6 +116402,25 @@
     "collection": "auth-badges"
   },
   {
+    "slug": "nmap",
+    "title": "Nmap",
+    "aliases": [],
+    "hex": "B2DFF1",
+    "categories": [
+      "Security",
+      "Networking"
+    ],
+    "variants": {
+      "default": "/icons/nmap/default.svg",
+      "mono": "/icons/nmap/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15150 (upstream custom); trademark of its owner",
+    "url": "https://nmap.org",
+    "guidelines": "https://nmap.org/book/man-legal.html",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "no-ip-badge",
     "title": "No-IP",
     "aliases": [],
@@ -117926,6 +118234,25 @@
     "collection": "brands"
   },
   {
+    "slug": "ocado",
+    "title": "Ocado",
+    "aliases": [],
+    "hex": "4D216D",
+    "categories": [
+      "Shopping",
+      "E-commerce"
+    ],
+    "variants": {
+      "default": "/icons/ocado/default.svg",
+      "mono": "/icons/ocado/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15005; trademark of its owner",
+    "url": "https://www.ocadogroup.com",
+    "guidelines": "https://ocadoretail.com/media-centre/multimedia-library/",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "ocaml",
     "title": "OCaml",
     "aliases": [],
@@ -118290,6 +118617,24 @@
     "guidelines": "https://commons.wikimedia.org/wiki/File%3AOffice_Depot_Office_Max_Logo.svg",
     "collection": "brands",
     "dateAdded": "2026-05-16"
+  },
+  {
+    "slug": "offsec",
+    "title": "OffSec",
+    "aliases": [],
+    "hex": "A76BF9",
+    "categories": [
+      "Security",
+      "Education"
+    ],
+    "variants": {
+      "default": "/icons/offsec/default.svg",
+      "mono": "/icons/offsec/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #14887; trademark of its owner",
+    "url": "https://www.offsec.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "oh-dear",
@@ -122738,6 +123083,24 @@
     "url": "https://paypal.com",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "paypay",
+    "title": "PayPay",
+    "aliases": [],
+    "hex": "FF0033",
+    "categories": [
+      "Finance",
+      "Payment"
+    ],
+    "variants": {
+      "default": "/icons/paypay/default.svg",
+      "mono": "/icons/paypay/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15078; trademark of its owner",
+    "url": "https://paypay.ne.jp",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "paysafe",
@@ -129518,6 +129881,24 @@
     "dateAdded": "2026-03-07",
     "collection": "brands",
     "family": "tencent"
+  },
+  {
+    "slug": "qris",
+    "title": "QRIS",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Payment",
+      "Finance"
+    ],
+    "variants": {
+      "default": "/icons/qris/default.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15017; trademark of its owner",
+    "url": "https://www.bi.go.id/qris",
+    "guidelines": "https://www.bi.go.id/id/edukasi/Documents/Bahan-Sosialisasi-QRIS.pdf",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "qt",
@@ -137114,6 +137495,24 @@
     "collection": "brands"
   },
   {
+    "slug": "serpapi",
+    "title": "SerpApi",
+    "aliases": [],
+    "hex": "377FEA",
+    "categories": [
+      "Software",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/serpapi/default.svg",
+      "mono": "/icons/serpapi/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15019; trademark of its owner",
+    "url": "https://serpapi.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "servbay",
     "title": "ServBay",
     "aliases": [],
@@ -139947,6 +140346,24 @@
     "collection": "brands"
   },
   {
+    "slug": "sonatypenexus",
+    "title": "Sonatype Nexus",
+    "aliases": [],
+    "hex": "29B573",
+    "categories": [
+      "DevTool",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/sonatypenexus/default.svg",
+      "mono": "/icons/sonatypenexus/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15026; trademark of its owner",
+    "url": "https://www.sonatype.com/products/sonatype-nexus-repository",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "songkick",
     "title": "Songkick",
     "aliases": [],
@@ -139982,6 +140399,25 @@
     "url": "https://songoda.com/branding",
     "guidelines": "https://songoda.com/branding",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "songsterr",
+    "title": "Songsterr",
+    "aliases": [],
+    "hex": "4693F7",
+    "categories": [
+      "Music",
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/songsterr/default.svg",
+      "mono": "/icons/songsterr/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15047; trademark of its owner",
+    "url": "https://www.songsterr.com",
+    "guidelines": "https://www.songsterr.com/terms",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -141756,6 +142192,25 @@
     "license": "CC0-1.0",
     "url": "https://stadia.google.com/home",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "stadler",
+    "title": "Stadler",
+    "aliases": [],
+    "hex": "1E5A9A",
+    "categories": [
+      "Business",
+      "Hardware"
+    ],
+    "variants": {
+      "default": "/icons/stadler/default.svg",
+      "mono": "/icons/stadler/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15042; trademark of its owner",
+    "url": "https://www.stadlerrail.com",
+    "guidelines": "https://www.stadlerrail.com/en/downloads",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -143886,6 +144341,24 @@
     "url": "https://surfshark.com/press/assets",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "suricata",
+    "title": "Suricata",
+    "aliases": [],
+    "hex": "DD692B",
+    "categories": [
+      "Security",
+      "Networking"
+    ],
+    "variants": {
+      "default": "/icons/suricata/default.svg",
+      "mono": "/icons/suricata/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15082; trademark of its owner",
+    "url": "https://suricata.io",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "surrealdb",
@@ -153203,6 +153676,24 @@
     "collection": "brands"
   },
   {
+    "slug": "vegaaltair",
+    "title": "Vega-Altair",
+    "aliases": [],
+    "hex": "03A9F4",
+    "categories": [
+      "Library",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/vegaaltair/default.svg",
+      "mono": "/icons/vegaaltair/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15181 (upstream BSD-3-Clause); trademark of its owner",
+    "url": "https://altair-viz.github.io",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "vegas",
     "title": "VEGAS",
     "aliases": [],
@@ -153609,6 +154100,25 @@
     "url": "",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "vgen",
+    "title": "VGen",
+    "aliases": [],
+    "hex": "B8FF26",
+    "categories": [
+      "Community",
+      "Design"
+    ],
+    "variants": {
+      "default": "/icons/vgen/default.svg",
+      "mono": "/icons/vgen/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15143; trademark of its owner",
+    "url": "https://vgen.co",
+    "guidelines": "https://help.vgen.co/hc/en-us/articles/12884824880663-VGen-Brand-Assets",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "viadeo",
@@ -155053,6 +155563,24 @@
     "url": "https://hello.vrchat.com/press",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "vrr",
+    "title": "VRR",
+    "aliases": [],
+    "hex": "008339",
+    "categories": [
+      "Services"
+    ],
+    "variants": {
+      "default": "/icons/vrr/default.svg",
+      "mono": "/icons/vrr/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #12562; trademark of its owner",
+    "url": "https://www.vrr.de",
+    "guidelines": "https://www.vrr.de/de/aktuelles/newsroom/media-portal",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "vrs",
@@ -158477,6 +159005,25 @@
     "collection": "brands"
   },
   {
+    "slug": "writeupcafe",
+    "title": "WriteUpCafe",
+    "aliases": [],
+    "hex": "C05A18",
+    "categories": [
+      "Community",
+      "Social"
+    ],
+    "variants": {
+      "default": "/icons/writeupcafe/default.svg",
+      "mono": "/icons/writeupcafe/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15157; trademark of its owner",
+    "url": "https://writeupcafe.com",
+    "guidelines": "https://writeupcafe.com/terms-of-use",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "wuxiaworld-badge",
     "title": "Wuxiaworld",
     "aliases": [],
@@ -159636,6 +160183,24 @@
     "license": "Unknown",
     "url": "https://www.yapikredi.com.tr/en/",
     "dateAdded": "2026-07-20",
+    "collection": "brands"
+  },
+  {
+    "slug": "yara",
+    "title": "YARA",
+    "aliases": [],
+    "hex": "C42A2B",
+    "categories": [
+      "Security",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/yara/default.svg",
+      "mono": "/icons/yara/mono.svg"
+    },
+    "license": "Custom: unmerged simple-icons PR #15081; trademark of its owner",
+    "url": "https://virustotal.github.io/yara",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
