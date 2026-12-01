@@ -495,6 +495,7 @@ Base URL: `https://thesvg.org`
 | Endpoint | Description |
 |----------|-------------|
 | `GET /api/registry.json` | Full icon manifest (slug, title, aliases, categories, hex, url, variant keys) |
+| `GET /api/variant-meta.json` | Per-variant viewBox sizes as `[width, height]`, keyed by slug then variant |
 | `GET /api/categories.json` | Category list with counts |
 | `GET /icons/{slug}/{variant}.svg` | Raw SVG file (e.g. `/icons/openai/default.svg`) |
 
@@ -505,6 +506,15 @@ curl "https://thesvg.org/api/registry.json" | jq '.icons[] | select(.slug | cont
 # Then pull the SVG you want
 curl "https://thesvg.org/icons/openai/default.svg"
 ```
+
+**Variant dimensions.** Each variant's viewBox size is published so you can skip wide art without fetching the SVG. `/api/icons-full.json` rows carry `variantMeta` (`width`, `height`, `viewBox`, `aspectRatio`), and the compact `/api/variant-meta.json` holds `[width, height]` tuples:
+
+```bash
+curl "https://thesvg.org/api/variant-meta.json" | jq '.icons.vercel'
+# { "default": [256, 222], "mono": [24, 24], "wordmark": [262, 52], ... }
+```
+
+Sizes are viewBox units, not pixels, and differ per variant. Artwork type (symbol, wordmark, combination) will follow after curation.
 
 ### Mirrors
 

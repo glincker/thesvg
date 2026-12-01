@@ -166,6 +166,11 @@ export const FRAMEWORK_GUIDES: FrameworkGuide[] = [
       { label: "Categories with counts", format: "cli", code: `curl "https://thesvg.org/api/categories.json"` },
       { label: "Direct SVG", format: "cli", code: `curl "https://thesvg.org/icons/openai/default.svg"` },
       {
+        label: "Variant viewBox sizes as [width, height] (artwork type will follow after curation)",
+        format: "cli",
+        code: `curl -s "https://thesvg.org/api/variant-meta.json" | jq '.icons.vercel'\n# { "default": [256, 222], "mono": [24, 24], "wordmark": [262, 52], ... }`,
+      },
+      {
         label: "jsDelivr mirror (recommended for high traffic)",
         format: "cli",
         code: `curl "https://cdn.jsdelivr.net/gh/glincker/thesvg@${JSDELIVR_PINNED_REF}/src/data/icons.json"`,
