@@ -406,9 +406,9 @@ export default async function IconPage({ params }: PageProps) {
           lineageIcon={lineageIcon}
           badgeCounterpart={badgeCounterpart}
           headerExtra={icon.collection === "flags" && getFlagBySlug(slug) ? <FlagPalette colors={getFlagBySlug(slug)!.colors} name={icon.title} /> : undefined}
+          footer={<ProvenancePanel icon={icon} />}
         />
         {icon.collection === "flags" && getFlagBySlug(slug) ? <FlagFacts flag={getFlagBySlug(slug)!} /> : null}
-        <ProvenancePanel icon={icon} />
       </Suspense>
     </>
   );
