@@ -1,5 +1,12 @@
 # thesvg
 
+## 4.0.22
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.22
+
 ## 4.0.21
 
 ### Patch Changes
