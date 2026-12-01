@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ExternalLink, ShieldCheck, Users } from "@/components/own-icons";
 import { getProvenance } from "@/lib/provenance";
@@ -69,6 +70,16 @@ export function ProvenancePanel({ icon, className }: ProvenancePanelProps) {
             </span>
           )}
         </div>
+        {p.status && (
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {official
+              ? "Official means the brand publishes guidelines. It does not prove this exact file came from them."
+              : "Community contributed means we have no brand guidelines on file for this logo."}{" "}
+            <Link href="/brand#verify" className="text-foreground underline underline-offset-2">
+              Check you are on thesvg.org
+            </Link>
+          </p>
+        )}
         {hasRows && (
           <dl className="mt-3 flex flex-col gap-2.5">
             {p.sourceUrl && <Row label="Source"><ExtLink href={p.sourceUrl} /></Row>}
