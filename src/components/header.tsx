@@ -403,7 +403,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
               links home to the all-brands view. Lower-traffic collections
               (community, auth-badges) move into the "More" dropdown instead
               of their own pills, so the row doesn't get crowded. */}
-          <nav className={cn("hidden items-center gap-0.5", isUi ? "" : "md:flex")} aria-label="Icon collections">
+          <nav className={cn("hidden shrink-0 items-center gap-0.5", isUi ? "" : "md:flex")} aria-label="Icon collections">
             {COLLECTIONS_LIST.filter(
               (meta) => !["brands", "community", "auth-badges"].includes(meta.id)
             ).map((meta) => {
@@ -774,7 +774,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                 rel="noopener noreferrer"
                 aria-label="View on Raycast"
                 title="Raycast extension"
-                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#FF6363]/30 hover:bg-[#FF6363]/5 hover:text-[#FF6363] min-[1350px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#FF6363]/30"
+                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#FF6363]/30 hover:bg-[#FF6363]/5 hover:text-[#FF6363] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#FF6363]/30"
               >
                 <img
                   src="/icons/raycast/default.svg"
@@ -790,7 +790,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                 rel="noopener noreferrer"
                 aria-label={showFigmaBadge ? "Open the Figma plugin (new)" : "Open the Figma plugin"}
                 title={showFigmaBadge ? "Figma plugin - new" : "Figma plugin"}
-                className="relative hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#F24E1E]/40 hover:bg-[#F24E1E]/5 hover:text-[#F24E1E] min-[1350px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#F24E1E]/40"
+                className="relative hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#F24E1E]/40 hover:bg-[#F24E1E]/5 hover:text-[#F24E1E] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#F24E1E]/40"
               >
                 <img
                   src="/icons/figma/default.svg"
@@ -815,7 +815,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                 rel="noopener noreferrer"
                 aria-label="Install the VS Code extension"
                 title="VS Code extension"
-                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#007ACC]/30 hover:bg-[#007ACC]/5 hover:text-[#007ACC] min-[1350px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#007ACC]/30"
+                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#007ACC]/30 hover:bg-[#007ACC]/5 hover:text-[#007ACC] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#007ACC]/30"
               >
                 <img
                   src="/icons/visual-studio-code/default.svg"
