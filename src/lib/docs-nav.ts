@@ -1,4 +1,4 @@
-import { Rocket, Server, Bot, Wrench, Lightbulb, Sparkles, ArrowLeftRight, HelpCircle, type OwnIcon } from "@/components/own-icons";
+import { Rocket, Server, Bot, Wrench, Lightbulb, Sparkles, ArrowLeftRight, HelpCircle, Layers, type OwnIcon } from "@/components/own-icons";
 
 /**
  * Central docs navigation registry, used by the left sidebar and the
@@ -47,6 +47,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { href: "/docs/flags", label: "Flags", icon: { kind: "brand", slug: "flag-un" } },
       { href: "/docs/tricks", label: "Tricks", icon: { kind: "own", Icon: Sparkles } },
       { href: "/docs/migration", label: "Migrating", icon: { kind: "own", Icon: ArrowLeftRight } },
+      { href: "/stack", label: "Stack finder", icon: { kind: "own", Icon: Layers } },
     ],
   },
   {
@@ -66,7 +67,7 @@ export function slugifyHeading(label: string): string {
 
 /** Locale key helpers: URLs and anchor ids stay English, only labels are looked up. */
 export function docsNavItemKey(href: string): string {
-  const seg = href.replace(/^\/docs\/?/, "");
+  const seg = href.replace(/^\/(docs\/?)?/, "");
   return `docs.nav.items.${seg || "overview"}`;
 }
 
