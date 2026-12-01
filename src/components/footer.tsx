@@ -62,6 +62,7 @@ const COMMUNITY_LINKS: FooterLink[] = [
 const LEGAL_LINKS: FooterLink[] = [
   { label: "Legal", i18n: "footer.links.legal", href: "/legal", glyph: "scale" },
   { label: "Privacy", i18n: "footer.links.privacy", href: "/privacy", glyph: "lock" },
+  { label: "Brand", i18n: "footer.links.brand", href: "/brand", glyph: "shield-check" },
   { label: "Trademark Policy", i18n: "footer.links.trademarkPolicy", href: TRADEMARK_POLICY_URL, external: true, glyph: "badge-check" },
   { label: "Contact", i18n: "footer.links.contact", href: "/contact", glyph: "mail" },
 ];
