@@ -125,8 +125,8 @@ theSVG는 풀 리퀘스트 하나에서 시작됐습니다. 우리 제품인 [As
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />아이콘</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />변형: 컬러, 모노, 라이트, 다크, 워드마크, 국기 모양</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />아이콘</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />변형: 컬러, 모노, 라이트, 다크, 워드마크, 국기 모양</td>
     <td align="center" width="25%"><strong>150+</strong><br />카테고리</td>
     <td align="center" width="25%"><strong>21</strong><br />브랜드 패밀리</td>
   </tr>
@@ -186,7 +186,7 @@ theSVG는 아이콘을 컬렉션으로 정리합니다.
 
 ### 주요 특징
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons -->개 아이콘**, 여러 컬렉션에 걸쳐 제공
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons -->개 아이콘**, 여러 컬렉션에 걸쳐 제공
 - **4,800개 이상의 브랜드 아이콘**, 150개 이상 카테고리
 - **21개 브랜드 패밀리**: Amazon, Google, Microsoft 등의 모든 제품을 소유자별로 묶음
 - **858개 인증 배지 아이콘**: 2FA/인증 앱용 원형 아이콘 배지
@@ -195,7 +195,7 @@ theSVG는 아이콘을 컬렉션으로 정리합니다.
 - **256개 커뮤니티 엄선 아이콘**: 개발 도구, 데이터베이스, 프레임워크
 - **214개 Google Cloud 아이콘** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count -->개 국가 및 지역 국기**: ISO 3166-1에 더해 잉글랜드, 스코틀랜드, 웨일스, 카탈루냐 등. 4x3, 정사각형, 원형
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants -->개 SVG 변형**: 컬러, 모노, 라이트, 다크, 워드마크, 국기 모양
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants -->개 SVG 변형**: 컬러, 모노, 라이트, 다크, 워드마크, 국기 모양
 - **트리 셰이킹 지원**: 아이콘 하나만 import하면 그 아이콘만 배포됩니다
 - **TypeScript 우선**: 완전한 타입 지원, ESM/CJS 이중 지원
 - **프레임워크 독립**: React, Vue, Svelte, 순수 HTML, CDN 모두 가능

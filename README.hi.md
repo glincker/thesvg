@@ -125,8 +125,8 @@ theSVG की शुरुआत एक पुल रिक्वेस्ट �
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />आइकन</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />वेरिएंट: रंगीन, मोनो, लाइट, डार्क, वर्डमार्क, झंडे के आकार</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />आइकन</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />वेरिएंट: रंगीन, मोनो, लाइट, डार्क, वर्डमार्क, झंडे के आकार</td>
     <td align="center" width="25%"><strong>150+</strong><br />श्रेणियाँ</td>
     <td align="center" width="25%"><strong>21</strong><br />ब्रांड परिवार</td>
   </tr>
@@ -186,7 +186,7 @@ theSVG आइकन को संग्रहों में व्यवस्
 
 ### मुख्य विशेषताएँ
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> आइकन**, कई संग्रहों में
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> आइकन**, कई संग्रहों में
 - **4,800+ ब्रांड आइकन**, 150+ श्रेणियों में
 - **21 ब्रांड परिवार** - Amazon, Google, Microsoft और अन्य के हर उत्पाद, मालिक के अनुसार समूहित
 - **858 ऑथ बैज आइकन** - 2FA/ऑथेंटिकेटर ऐप के लिए गोल आइकन बैज
@@ -195,7 +195,7 @@ theSVG आइकन को संग्रहों में व्यवस्
 - **256 समुदाय द्वारा चुने गए आइकन** - डेव टूल, डेटाबेस, फ़्रेमवर्क
 - **214 Google Cloud आइकन** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count --> देशों और क्षेत्रों के झंडे** - ISO 3166-1 के साथ इंग्लैंड, स्कॉटलैंड, वेल्स, कैटालोनिया और अन्य, 4x3, चौकोर और गोल आकार में
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> SVG वेरिएंट** - रंगीन, मोनो, लाइट, डार्क, वर्डमार्क, झंडे के आकार
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> SVG वेरिएंट** - रंगीन, मोनो, लाइट, डार्क, वर्डमार्क, झंडे के आकार
 - **Tree-shakeable** - एक आइकन इम्पोर्ट करें, सिर्फ़ वही शिप करें
 - **TypeScript-first** - पूरी तरह टाइप किया हुआ, दोहरा ESM/CJS
 - **फ़्रेमवर्क से स्वतंत्र** - React, Vue, Svelte, सादा HTML या CDN

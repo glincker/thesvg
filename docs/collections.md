@@ -8,7 +8,7 @@ Back to the [README](../README.md).
 
 Most icon libraries focus on UI icons. Brand logos are scattered across press kits, Figma files, and random GitHub repos. **theSVG** is the single source for SVG icons - brand logos, cloud architecture diagrams, and more. Searchable, versioned, and available as npm packages, CDN, CLI, API, and MCP server.
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> icons** across multiple collections
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> icons** across multiple collections
 - **<!-- flags:count -->263<!-- /flags:count --> country and region flags** (see [Flags](./flags.md))
 - **4,800+ brand icons** across 150+ categories
 - **21 brand families** - every product from Amazon, Google, Microsoft and more, grouped by owner
