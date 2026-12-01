@@ -8,6 +8,7 @@
  *   public/api/registry.json      - all icons (slug, title, aliases, categories, hex, url, variant keys)
  *   public/api/categories.json    - category list with counts
  *   public/api/icons-full.json    - slim, minified browse index for client-side lazy loading
+ *   public/api/variant-meta.json  - per-variant viewBox size (width, height, viewBox, aspectRatio)
  *
  * Note: Individual per-icon detail files are NOT generated to stay within
  * Cloudflare Pages' 20,000 file deployment limit. Extensions should fetch
@@ -25,6 +26,7 @@ import {
   parsePrivateKey,
   signBytes,
 } from "../lib/registry-provenance";
+import { buildVariantMeta, type VariantMeta } from "../lib/variant-meta";
 import versionInfo from "../data/thesvg-version.json";
 
 const ROOT = join(__dirname, "../..");
@@ -157,6 +159,34 @@ function main() {
   writeFileSync(join(PUBLIC_API, "icons-full.json"), JSON.stringify(browseIndex));
   signFile(join(PUBLIC_API, "icons-full.json"));
   console.log(`  icons-full.json: ${icons.length} icons (slim browse index)`);
+
+  // --- variant-meta.json (its own file so page loads of the browse index never pay for it) ---
+  // Sizes come from each SVG's own viewBox; reads are cached per path.
+  const svgCache = new Map<string, string | null>();
+  const readSvg = (path: string): string | null => {
+    if (!svgCache.has(path)) {
+      const file = join(ROOT, "public", path);
+      svgCache.set(path, existsSync(file) ? readFileSync(file, "utf-8") : null);
+    }
+    return svgCache.get(path) ?? null;
+  };
+  const skippedVariants: string[] = [];
+  const variantMeta: Record<string, Record<string, VariantMeta>> = {};
+  for (const icon of icons) {
+    const { meta, skipped } = buildVariantMeta(icon.variants, readSvg);
+    skippedVariants.push(...skipped);
+    if (Object.keys(meta).length > 0) variantMeta[icon.slug] = meta;
+  }
+  const metaCount = Object.keys(variantMeta).length;
+  writeFileSync(
+    join(PUBLIC_API, "variant-meta.json"),
+    JSON.stringify({ total: metaCount, icons: variantMeta }),
+  );
+  signFile(join(PUBLIC_API, "variant-meta.json"));
+  console.log(
+    `  variant-meta.json: ${metaCount} icons` +
+      (skippedVariants.length ? `, ${skippedVariants.length} variants skipped (first: ${skippedVariants[0]})` : ""),
+  );
 
   // --- ui-icons.json (UI icon manifest, a separate file so the brand index never grows with it) ---
   const uiManifest = join(ROOT, "src/data/ui-icons.json");

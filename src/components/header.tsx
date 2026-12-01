@@ -13,10 +13,13 @@ import { LogoMorph, ModeSwitch } from "@/components/ui-icons/mode-switch";
 import { PackagesMenu } from "@/components/packages-menu";
 import { SearchGroups } from "@/components/search/search-groups";
 import { NavFlagsPill } from "@/components/nav-flags-pill";
+import { SHOW } from "@/components/header-collapse";
+import { HeaderOverflowMenu } from "@/components/header-overflow-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Glyph } from "@/lib/ui-icons/glyphs";
 import { rankTiered } from "@/lib/ui-icons/search";
 import { searchableOf } from "@/lib/ui-icons/searchable";
-import { formatStarCount } from "@/lib/github-stars";
+import { formatStarCount, formatStarCountExact } from "@/lib/github-stars";
 import { useGithubStars } from "@/lib/hooks/use-github-stars";
 import { trackStarCta } from "@/lib/track-star-cta";
 import { useTheme } from "next-themes";
@@ -50,11 +53,11 @@ function SubmitButton() {
   const { t } = useT();
   return (
     <Link href="/submit" className="group/submit relative" aria-label={t("header.submitAria")}>
-      <span className="relative inline-flex h-9 items-center gap-1.5 overflow-hidden rounded-lg bg-gradient-to-b from-orange-400 to-orange-600 px-3 text-xs font-semibold text-white shadow-[0_1px_3px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:from-orange-400 hover:to-orange-500 hover:shadow-[0_3px_12px_rgba(249,115,22,0.4),inset_0_1px_0_rgba(255,255,255,0.25)] active:scale-[0.97] active:shadow-[0_0px_1px_rgba(0,0,0,0.3),inset_0_2px_4px_rgba(0,0,0,0.1)] sm:h-8 sm:px-3.5">
+      <span className="relative inline-flex h-9 items-center gap-1.5 overflow-hidden rounded-lg bg-gradient-to-b from-orange-400 to-orange-600 px-3 text-xs font-semibold text-white shadow-[0_1px_3px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:from-orange-400 hover:to-orange-500 hover:shadow-[0_3px_12px_rgba(249,115,22,0.4),inset_0_1px_0_rgba(255,255,255,0.25)] active:scale-[0.97] active:shadow-[0_0px_1px_rgba(0,0,0,0.3),inset_0_2px_4px_rgba(0,0,0,0.1)] sm:h-8 sm:px-2.5 min-[1055px]:px-3.5">
         {/* Shimmer */}
         <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover/submit:translate-x-full" />
         <UiGlyph name="plus" className="relative h-5 w-5 transition-transform duration-200 group-hover/submit:rotate-90 sm:h-4 sm:w-4" />
-        <span className="relative hidden sm:inline">{t("nav.submitIcon")}</span>
+        <span className="relative hidden min-[1055px]:inline">{t("nav.submitIcon")}</span>
       </span>
     </Link>
   );
@@ -390,23 +393,24 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
               homeLabel={t("header.home")}
               utmSource="header"
               textClassName="hidden sm:flex"
+              bylineClassName={SHOW.byline}
               mark={<LogoMorph mode={isUi ? "ui" : "brand"} className="h-9 w-9 rounded-lg transition-transform duration-200 group-hover/logo:scale-105" />}
             />
-            <ModeSwitch mode={isUi ? "ui" : "brand"} className="ml-1 hidden sm:grid" onChange={(m) => router.push(m === "ui" ? "/ui" : "/")} />
+            <ModeSwitch mode={isUi ? "ui" : "brand"} labelClassName={SHOW.labels} className="ml-1 hidden sm:grid" onChange={(m) => router.push(m === "ui" ? "/ui" : "/")} />
           </div>
 
           {/* Collection switcher. "brands" is excluded - the logo already
               links home to the all-brands view. Lower-traffic collections
               (community, auth-badges) move into the "More" dropdown instead
               of their own pills, so the row doesn't get crowded. */}
-          <nav className={cn("hidden items-center gap-0.5", isUi ? "" : "md:flex")} aria-label="Icon collections">
+          <nav className={cn("hidden shrink-0 items-center gap-0.5", isUi ? "" : "md:flex")} aria-label="Icon collections">
             {COLLECTIONS_LIST.filter(
               (meta) => !["brands", "community", "auth-badges"].includes(meta.id)
             ).map((meta) => {
               const href = `/collection/${meta.id}`;
               const isActive = activeCollection === meta.id;
               const Icon = meta.icon;
-              if (meta.id === "flags") return <NavFlagsPill key={meta.id} active={isActive} label={meta.shortLabel} />;
+              if (meta.id === "flags") return <NavFlagsPill key={meta.id} active={isActive} label={meta.shortLabel} labelClassName={SHOW.labels} />;
               return (
                 <Link
                   key={meta.id}
@@ -457,7 +461,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
               with the historical `max-w-xl` centering. */}
           <form
             onSubmit={handleSearchSubmit}
-            className="relative order-last w-full basis-full sm:order-none sm:w-auto sm:flex-1 sm:basis-auto lg:min-w-[260px]"
+            className="relative order-last w-full basis-full sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:basis-auto md:min-w-[160px] xl:min-w-[260px]"
           >
             <div className="relative w-full sm:mx-auto sm:max-w-2xl">
               <UiGlyph name="search" className="absolute top-1/2 left-3 h-4.5 w-4.5 -translate-y-1/2 text-muted-foreground" />
@@ -750,17 +754,19 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
             <Link
               href="/docs"
               className={cn(
-                "hidden h-8 items-center gap-1.5 rounded-lg border border-border/50 px-2.5 text-xs font-medium text-muted-foreground transition-all duration-200 hover:border-foreground/20 hover:bg-accent hover:text-foreground md:inline-flex dark:border-white/[0.08] dark:hover:border-white/20 dark:hover:bg-white/[0.06]",
-                pathname.startsWith("/docs") && "border-foreground/20 bg-accent text-foreground dark:border-white/20 dark:bg-white/[0.06]"
+                "h-8 items-center gap-1.5 rounded-lg border border-border/50 px-2.5 text-xs font-medium text-muted-foreground transition-all duration-200 hover:border-foreground/20 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/[0.08] dark:hover:border-white/20 dark:hover:bg-white/[0.06]",
+                pathname.startsWith("/docs") && "border-foreground/20 bg-accent text-foreground dark:border-white/20 dark:bg-white/[0.06]",
+                SHOW.docs,
               )}
             >
               <UiGlyph name="book-open" className="h-4 w-4" />
-              Docs
+              {t("header.docs", { defaultValue: "Docs" })}
             </Link>
 
             <SubmitButton />
 
             <div className="ml-1 flex items-center gap-0.5 border-l border-border/60 pl-2 sm:gap-1">
+              <HeaderOverflowMenu stars={stars} showFigmaBadge={showFigmaBadge} />
               <PackagesMenu lead={isUi ? "ui" : isFlags ? "flags" : "brand"} />
               <a
                 href={withUtm("https://www.raycast.com/thegdsks/thesvg", "header")}
@@ -768,7 +774,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                 rel="noopener noreferrer"
                 aria-label="View on Raycast"
                 title="Raycast extension"
-                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#FF6363]/30 hover:bg-[#FF6363]/5 hover:text-[#FF6363] min-[1600px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#FF6363]/30"
+                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#FF6363]/30 hover:bg-[#FF6363]/5 hover:text-[#FF6363] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#FF6363]/30"
               >
                 <img
                   src="/icons/raycast/default.svg"
@@ -784,7 +790,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                 rel="noopener noreferrer"
                 aria-label={showFigmaBadge ? "Open the Figma plugin (new)" : "Open the Figma plugin"}
                 title={showFigmaBadge ? "Figma plugin - new" : "Figma plugin"}
-                className="relative hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#F24E1E]/40 hover:bg-[#F24E1E]/5 hover:text-[#F24E1E] min-[1600px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#F24E1E]/40"
+                className="relative hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#F24E1E]/40 hover:bg-[#F24E1E]/5 hover:text-[#F24E1E] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#F24E1E]/40"
               >
                 <img
                   src="/icons/figma/default.svg"
@@ -809,7 +815,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                 rel="noopener noreferrer"
                 aria-label="Install the VS Code extension"
                 title="VS Code extension"
-                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#007ACC]/30 hover:bg-[#007ACC]/5 hover:text-[#007ACC] min-[1600px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#007ACC]/30"
+                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#007ACC]/30 hover:bg-[#007ACC]/5 hover:text-[#007ACC] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#007ACC]/30"
               >
                 <img
                   src="/icons/visual-studio-code/default.svg"
@@ -819,32 +825,45 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                   className="h-4 w-4"
                 />
               </a>
-              <a
-                href={withUtm("https://github.com/GLINCKER/thesvg", "header")}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackStarCta("header", "clicked", stars)}
-                aria-label={stars !== null ? `Star thesvg on GitHub, ${stars} stars` : "Star thesvg on GitHub"}
-                title="Star thesvg on GitHub"
-                className="inline-flex h-9 items-center overflow-hidden rounded-lg border border-amber-500/40 bg-amber-500/[0.07] text-xs font-semibold text-foreground shadow-sm shadow-amber-500/10 transition-all hover:border-amber-500/70 hover:bg-amber-500/[0.14] sm:h-8 dark:border-amber-400/35 dark:bg-amber-400/[0.08] dark:hover:border-amber-400/60 dark:hover:bg-amber-400/[0.14]"
-              >
-                <span className="inline-flex h-full items-center gap-1.5 px-2.5">
-                  <img
-                    src="/icons/github/default.svg"
-                    alt=""
-                    width={16}
-                    height={16}
-                    className="h-4 w-4 dark:invert"
-                  />
-                  <span className="hidden lg:inline">{t("header.star")}</span>
-                </span>
-                {stars !== null && (
-                  <span className="hidden h-full items-center gap-1 border-l border-amber-500/30 bg-amber-500/[0.14] px-2 tabular-nums text-amber-700 sm:inline-flex dark:border-amber-400/25 dark:bg-amber-400/[0.12] dark:text-amber-300">
-                    <UiGlyph name="star" className="h-3.5 w-3.5 fill-current text-amber-500" aria-hidden="true" />
-                    {formatStarCount(stars)}
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <a
+                      href={withUtm("https://github.com/GLINCKER/thesvg", "header")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackStarCta("header", "clicked", stars)}
+                      aria-label={stars !== null ? `Star thesvg on GitHub, ${stars} stars` : "Star thesvg on GitHub"}
+                      className={cn(
+                        "group/star h-9 items-center overflow-hidden rounded-lg border border-amber-500/40 bg-amber-500/[0.07] text-xs font-semibold text-foreground shadow-sm shadow-amber-500/10 transition-[transform,opacity,border-color,background-color] duration-200 hover:-translate-y-px hover:border-amber-500/80 hover:bg-amber-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-amber-400/35 dark:bg-amber-400/[0.08] dark:hover:border-amber-400/70 dark:hover:bg-amber-400/[0.14]",
+                        SHOW.star,
+                      )}
+                    />
+                  }
+                >
+                  <span className="inline-flex h-full items-center gap-1.5 px-2.5">
+                    <img
+                      src="/icons/github/default.svg"
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="h-4 w-4 dark:invert"
+                    />
+                    {t("header.star", { defaultValue: "Star" })}
                   </span>
-                )}
-              </a>
+                  {stars !== null && (
+                    <span className={cn("h-full items-center gap-1 border-l border-amber-500/30 bg-amber-500/[0.14] px-2 tabular-nums text-amber-700 dark:border-amber-400/25 dark:bg-amber-400/[0.12] dark:text-amber-300", SHOW.starCount)}>
+                      <UiGlyph name="star" className="h-3.5 w-3.5 fill-current text-amber-500 transition-transform duration-200 group-hover/star:scale-125 group-focus-visible/star:scale-125 motion-reduce:transition-none motion-reduce:group-hover/star:scale-100" aria-hidden="true" />
+                      {formatStarCount(stars)}
+                    </span>
+                  )}
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  {stars !== null
+                    ? t("header.starsTooltip", { value: formatStarCountExact(stars), defaultValue: "{{value}} stars on GitHub" })
+                    : "Star thesvg on GitHub"}
+                </TooltipContent>
+              </Tooltip>
               <DisplayMenu />
               <LanguageSwitcher />
               <Button

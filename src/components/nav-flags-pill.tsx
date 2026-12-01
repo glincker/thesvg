@@ -6,10 +6,11 @@ import { cn } from "@/lib/utils";
 const SAMPLE = ["us", "br", "jp"] as const;
 
 /** The Flags tab: a button with three overlapping round flags. */
-export function NavFlagsPill({ active, label }: Readonly<{ active: boolean; label: string }>) {
+export function NavFlagsPill({ active, label, labelClassName }: Readonly<{ active: boolean; label: string; labelClassName?: string }>) {
   return (
     <Link
       href="/collection/flags"
+      aria-label={label}
       aria-current={active ? "page" : undefined}
       className={cn(
         "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97]",
@@ -29,7 +30,7 @@ export function NavFlagsPill({ active, label }: Readonly<{ active: boolean; labe
           />
         ))}
       </span>
-      {label}
+      <span className={labelClassName}>{label}</span>
     </Link>
   );
 }
