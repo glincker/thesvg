@@ -156856,9 +156856,13 @@
     "variants": {
       "default": "/icons/whatsapp/default.svg",
       "mono": "/icons/whatsapp/mono.svg",
-      "wordmark": "/icons/whatsapp/wordmark.svg"
+      "light": "/icons/whatsapp/light.svg",
+      "dark": "/icons/whatsapp/dark.svg",
+      "wordmark": "/icons/whatsapp/wordmark.svg",
+      "wordmarkLight": "/icons/whatsapp/wordmark-light.svg",
+      "wordmarkDark": "/icons/whatsapp/wordmark-dark.svg"
     },
-    "license": "CC0-1.0",
+    "license": "brand-use",
     "url": "https://web.whatsapp.com",
     "guidelines": "https://www.meta.com/brand/resources/whatsapp/whatsapp-brand/",
     "dateAdded": "2026-03-07",
