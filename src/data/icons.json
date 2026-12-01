@@ -3544,6 +3544,22 @@
     "collection": "brands"
   },
   {
+    "slug": "alphabet",
+    "title": "Alphabet",
+    "aliases": [],
+    "hex": "ED1C24",
+    "categories": [
+      "Business"
+    ],
+    "variants": {
+      "default": "/icons/alphabet/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Alphabet.",
+    "url": "https://www.abc.xyz",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "alphaxiv",
     "title": "alphaXiv",
     "aliases": [],
@@ -7192,6 +7208,22 @@
     "license": "CC0-1.0",
     "url": "https://www.astonmartin.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "aston-martin-lagonda",
+    "title": "Aston Martin Lagonda",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Automotive"
+    ],
+    "variants": {
+      "default": "/icons/aston-martin-lagonda/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Aston Martin Lagonda.",
+    "url": "https://www.astonmartinlagonda.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -38781,6 +38813,22 @@
     "collection": "brands"
   },
   {
+    "slug": "baskin-robbins",
+    "title": "Baskin-Robbins",
+    "aliases": [],
+    "hex": "402021",
+    "categories": [
+      "Food"
+    ],
+    "variants": {
+      "default": "/icons/baskin-robbins/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Baskin-Robbins.",
+    "url": "https://www.baskinrobbins.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "bastyon",
     "title": "Bastyon",
     "aliases": [
@@ -40793,6 +40841,22 @@
     "license": "MIT",
     "url": "https://blitzjs.com/",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "blizzard-entertainment",
+    "title": "Blizzard Entertainment",
+    "aliases": [],
+    "hex": "00B4FF",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/blizzard-entertainment/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Blizzard Entertainment.",
+    "url": "https://www.blizzard.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -89165,6 +89229,22 @@
     "collection": "brands"
   },
   {
+    "slug": "grupo-televisa",
+    "title": "Grupo Televisa",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/grupo-televisa/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Grupo Televisa.",
+    "url": "https://www.televisa.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "gsap",
     "title": "GSAP",
     "aliases": [
@@ -107307,6 +107387,22 @@
     "collection": "brands"
   },
   {
+    "slug": "major-league-soccer",
+    "title": "Major League Soccer",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Business"
+    ],
+    "variants": {
+      "default": "/icons/major-league-soccer/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Major League Soccer.",
+    "url": "https://www.mlssoccer.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "make",
     "title": "Make",
     "aliases": [],
@@ -109954,6 +110050,22 @@
     "url": "https://www.ratp.fr/se-deplacer/metro",
     "collection": "brands",
     "dateAdded": "2026-05-05"
+  },
+  {
+    "slug": "metro-goldwyn-mayer",
+    "title": "Metro-Goldwyn-Mayer",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/metro-goldwyn-mayer/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Metro-Goldwyn-Mayer.",
+    "url": "https://www.mgm.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "metube",
@@ -124631,6 +124743,22 @@
     "collection": "brands"
   },
   {
+    "slug": "philips",
+    "title": "Philips",
+    "aliases": [],
+    "hex": "0B5ED8",
+    "categories": [
+      "Business"
+    ],
+    "variants": {
+      "default": "/icons/philips/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Philips.",
+    "url": "https://www.philips.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "philips-badge",
     "title": "Philips",
     "aliases": [],
@@ -127923,6 +128051,22 @@
     "license": "MIT",
     "url": "https://ppinfra.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "prada",
+    "title": "Prada",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Fashion"
+    ],
+    "variants": {
+      "default": "/icons/prada/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Prada.",
+    "url": "https://www.prada.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -134885,6 +135029,22 @@
     "collection": "brands"
   },
   {
+    "slug": "rolling-stone",
+    "title": "Rolling Stone",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Media"
+    ],
+    "variants": {
+      "default": "/icons/rolling-stone/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Rolling Stone.",
+    "url": "https://www.rollingstone.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "rolls-royce",
     "title": "Rolls-Royce",
     "aliases": [],
@@ -134900,6 +135060,22 @@
     "license": "CC0-1.0",
     "url": "https://www.rolls-royce.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "rolls-royce-motor-cars",
+    "title": "Rolls-Royce Motor Cars",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Automotive"
+    ],
+    "variants": {
+      "default": "/icons/rolls-royce-motor-cars/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Rolls-Royce Motor Cars.",
+    "url": "https://www.rolls-roycemotorcars.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -137048,6 +137224,22 @@
     "license": "CC0-1.0",
     "url": "https://www.scan.co.uk",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "scandinavian-airlines",
+    "title": "Scandinavian Airlines",
+    "aliases": [],
+    "hex": "0002BE",
+    "categories": [
+      "Aviation"
+    ],
+    "variants": {
+      "default": "/icons/scandinavian-airlines/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Scandinavian Airlines.",
+    "url": "https://www.flysas.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -141299,6 +141491,22 @@
     "guidelines": "https://commons.wikimedia.org/wiki/File%3ASony_Group_logo.svg",
     "collection": "brands",
     "dateAdded": "2026-05-16"
+  },
+  {
+    "slug": "sony-music",
+    "title": "Sony Music",
+    "aliases": [],
+    "hex": "F90000",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/sony-music/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Sony Music.",
+    "url": "https://www.sonymusic.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "sophnet",
@@ -149540,6 +149748,22 @@
     "collection": "brands"
   },
   {
+    "slug": "togg",
+    "title": "Togg",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Automotive"
+    ],
+    "variants": {
+      "default": "/icons/togg/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Togg.",
+    "url": "https://togg.com.tr",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "toggl",
     "title": "Toggl",
     "aliases": [],
@@ -151775,6 +151999,22 @@
     "collection": "brands"
   },
   {
+    "slug": "tv-azteca",
+    "title": "TV Azteca",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/tv-azteca/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of TV Azteca.",
+    "url": "https://www.tvazteca.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "tv-time",
     "title": "TV Time",
     "aliases": [],
@@ -153098,6 +153338,22 @@
     "url": "https://unity.com/",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "universal-music-group",
+    "title": "Universal Music Group",
+    "aliases": [],
+    "hex": "010101",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/universal-music-group/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Universal Music Group.",
+    "url": "https://www.universalmusic.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "unix",
