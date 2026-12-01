@@ -11,7 +11,7 @@ export type Mode = "brand" | "ui";
  * Brand icons | UI icons. A pill slides between the two, the marks scale, and navigation waits for the pill to
  * land so the move is seen. Without a handler it only animates, which is how the proposal preview uses it.
  */
-export function ModeSwitch({ mode, onChange, className }: { mode: Mode; onChange?: (m: Mode) => void; className?: string }) {
+export function ModeSwitch({ mode, onChange, className, labelClassName }: { mode: Mode; onChange?: (m: Mode) => void; className?: string; labelClassName?: string }) {
   const [busy, setBusy] = useState(false);
   const { t } = useT();
   const pick = (m: Mode) => {
@@ -27,6 +27,8 @@ export function ModeSwitch({ mode, onChange, className }: { mode: Mode; onChange
       type="button"
       role="tab"
       aria-selected={mode === m}
+      aria-label={label}
+      title={label}
       onClick={() => pick(m)}
       className={cn(
         "relative z-10 flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors duration-300",
@@ -34,7 +36,7 @@ export function ModeSwitch({ mode, onChange, className }: { mode: Mode; onChange
       )}
     >
       <span className={cn("transition-transform duration-300", mode === m ? "scale-110" : "scale-100")}>{mark}</span>
-      {label}
+      <span className={labelClassName}>{label}</span>
     </button>
   );
   return (

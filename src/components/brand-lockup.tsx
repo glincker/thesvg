@@ -21,10 +21,12 @@ interface BrandLockupProps {
   /** Hide the text block below this breakpoint (the header shows the mark alone on phones). */
   textClassName?: string;
   className?: string;
+  /** Visibility classes for the "by GLINR Studios" line, so the navbar can drop it when space is tight. */
+  bylineClassName?: string;
 }
 
 /** theSVG mark, name and a "by GLINR Studios" wordmark byline, shared by the navbar, mobile bar and footer. */
-export function BrandLockup({ mark, homeLabel, utmSource, size = "md", textClassName, className }: Readonly<BrandLockupProps>) {
+export function BrandLockup({ mark, homeLabel, utmSource, size = "md", textClassName, className, bylineClassName }: Readonly<BrandLockupProps>) {
   const s = SIZES[size];
   return (
     <div className={cn("group/logo flex items-center gap-2", className)}>
@@ -43,6 +45,7 @@ export function BrandLockup({ mark, homeLabel, utmSource, size = "md", textClass
             "flex w-fit items-center gap-1.5 rounded-sm leading-none text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
             s.by,
             s.pull,
+            bylineClassName,
           )}
         >
           by
