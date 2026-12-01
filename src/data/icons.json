@@ -2617,6 +2617,24 @@
     "collection": "auth-badges"
   },
   {
+    "slug": "aisdk",
+    "title": "AI SDK",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "AI",
+      "Library"
+    ],
+    "variants": {
+      "default": "/icons/aisdk/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://ai-sdk.dev",
+    "guidelines": "https://vercel.com/legal/terms",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "aizome",
     "title": "aizome",
     "aliases": [],
@@ -3451,6 +3469,24 @@
     "url": "https://www.alphavantage.co",
     "guidelines": "https://www.alphavantage.co/media_kit/",
     "dateAdded": "2026-07-06",
+    "collection": "brands"
+  },
+  {
+    "slug": "alphaxiv",
+    "title": "alphaXiv",
+    "aliases": [],
+    "hex": "9A2036",
+    "categories": [
+      "AI",
+      "Education"
+    ],
+    "variants": {
+      "default": "/icons/alphaxiv/default.svg",
+      "mono": "/icons/alphaxiv/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://alphaxiv.org",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -6942,6 +6978,25 @@
     "license": "MIT",
     "url": "https://askverdict.ai",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "aspire",
+    "title": "Aspire",
+    "aliases": [],
+    "hex": "7455DD",
+    "categories": [
+      "DevTool",
+      "Microsoft"
+    ],
+    "variants": {
+      "default": "/icons/aspire/default.svg",
+      "mono": "/icons/aspire/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://aspire.dev",
+    "guidelines": "https://github.com/microsoft/aspire-brand/tree/main/logo/developer-tools#developer-icon-usage-permission",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -42037,6 +42092,24 @@
     }
   },
   {
+    "slug": "browserslist",
+    "title": "Browserslist",
+    "aliases": [],
+    "hex": "FFD539",
+    "categories": [
+      "DevTool",
+      "Library"
+    ],
+    "variants": {
+      "default": "/icons/browserslist/default.svg",
+      "mono": "/icons/browserslist/mono.svg"
+    },
+    "license": "MIT",
+    "url": "https://browsersl.ist",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "browserstack",
     "title": "Browserstack",
     "aliases": [],
@@ -58454,6 +58527,24 @@
     "license": "CC0-1.0",
     "url": "https://europa.eu",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "eve",
+    "title": "eve",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Software",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/eve/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://vercel.com",
+    "guidelines": "https://vercel.com/legal/terms",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -85415,6 +85506,24 @@
     "collection": "brands"
   },
   {
+    "slug": "godox",
+    "title": "Godox",
+    "aliases": [],
+    "hex": "FF6600",
+    "categories": [
+      "Hardware",
+      "Media"
+    ],
+    "variants": {
+      "default": "/icons/godox/default.svg",
+      "mono": "/icons/godox/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://www.godox.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "gofundme",
     "title": "GoFundMe",
     "aliases": [],
@@ -89408,6 +89517,24 @@
     "collection": "brands"
   },
   {
+    "slug": "haproxy",
+    "title": "HAProxy",
+    "aliases": [],
+    "hex": "169BD6",
+    "categories": [
+      "Networking",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/haproxy/default.svg",
+      "mono": "/icons/haproxy/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://www.haproxy.org",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "harbor",
     "title": "Harbor",
     "aliases": [],
@@ -92419,6 +92546,24 @@
     "license": "CC0-1.0",
     "url": "https://ca.hyperx.com/cdn/shop/files/image_placeholder.svg",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "hypit",
+    "title": "Hypit",
+    "aliases": [],
+    "hex": "DF3C68",
+    "categories": [
+      "AI",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/hypit/default.svg",
+      "mono": "/icons/hypit/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://github.com/hypit-ai/hypit",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -99847,6 +99992,23 @@
     "license": "CC0-1.0",
     "url": "https://kitsu.io",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "kitty",
+    "title": "kitty",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "DevTool",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/kitty/default.svg"
+    },
+    "license": "GPL-3.0-only",
+    "url": "https://sw.kovidgoyal.net/kitty",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -118768,6 +118930,25 @@
     "collection": "brands"
   },
   {
+    "slug": "oomol",
+    "title": "OOMOL",
+    "aliases": [],
+    "hex": "0D1117",
+    "categories": [
+      "AI",
+      "Automation"
+    ],
+    "variants": {
+      "default": "/icons/oomol/default.svg",
+      "mono": "/icons/oomol/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://oomol.com",
+    "guidelines": "https://oomol.com/en/brand-assets/",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "opalstack-badge",
     "title": "Opalstack",
     "aliases": [],
@@ -120214,6 +120395,24 @@
     "url": "https://openvpn.net",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "openvsx",
+    "title": "OpenVSX",
+    "aliases": [],
+    "hex": "8B1FD6",
+    "categories": [
+      "DevTool",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/openvsx/default.svg",
+      "mono": "/icons/openvsx/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://open-vsx.org",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "openwebui",
@@ -143361,6 +143560,25 @@
     "collection": "auth-badges"
   },
   {
+    "slug": "sumup",
+    "title": "SumUp",
+    "aliases": [],
+    "hex": "1E1C1C",
+    "categories": [
+      "Finance",
+      "Payment"
+    ],
+    "variants": {
+      "default": "/icons/sumup/default.svg",
+      "mono": "/icons/sumup/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://www.sumup.com",
+    "guidelines": "https://github.com/sumup-oss/circuit-ui/tree/main/docs",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "sun-hung-kai",
     "title": "Sun Hung Kai Properties",
     "aliases": [],
@@ -148851,6 +149069,25 @@
     "license": "CC0-1.0",
     "url": "https://traefik.io/traefik",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "trafficdotcv",
+    "title": "Traffic.cv",
+    "aliases": [],
+    "hex": "635BFF",
+    "categories": [
+      "Software",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/trafficdotcv/default.svg",
+      "mono": "/icons/trafficdotcv/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://traffic.cv",
+    "guidelines": "https://traffic.cv/terms-of-service",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -160597,6 +160834,24 @@
     "collection": "brands"
   },
   {
+    "slug": "zensical",
+    "title": "Zensical",
+    "aliases": [],
+    "hex": "FFA656",
+    "categories": [
+      "DevTool",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/zensical/default.svg",
+      "mono": "/icons/zensical/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://zensical.org",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "zephyr",
     "title": "Zephyr Project",
     "aliases": [],
@@ -160865,6 +161120,25 @@
     "license": "CC0-1.0",
     "url": "https://www.zilch.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "zilliz",
+    "title": "Zilliz",
+    "aliases": [],
+    "hex": "2858FF",
+    "categories": [
+      "Database",
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/zilliz/default.svg",
+      "mono": "/icons/zilliz/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://zilliz.com",
+    "guidelines": "https://zilliz.com/legal/terms-of-service",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
