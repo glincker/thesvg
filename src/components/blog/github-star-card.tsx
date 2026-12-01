@@ -29,7 +29,7 @@ export async function GithubStarCard() {
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold text-foreground">Star theSVG on GitHub</span>
         <span className="block text-xs text-muted-foreground">
-          7,600+ brand icons, open source under the MIT license. A star helps other developers find it.
+          7,800+ brand icons, open source under the MIT license. A star helps other developers find it.
         </span>
       </span>
       <span className="shrink-0 rounded-lg bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-orange-400">

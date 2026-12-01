@@ -10,7 +10,7 @@
 
 <h3 align="center">开放的 SVG 品牌图标库</h3>
 
-<p align="center">7,900 多个标志、图标和国旗，支持 SVG、React、Vue、Svelte、CDN、CLI 和 MCP。免费开源。</p>
+<p align="center">8,000 多个标志、图标和国旗，支持 SVG、React、Vue、Svelte、CDN、CLI 和 MCP。免费开源。</p>
 
 <p align="center">
   <a href="https://trendshift.io/repositories/24396?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-24396" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/24396/daily?language=TypeScript" alt="glincker/thesvg | Trendshift" width="200" /></a>
@@ -25,7 +25,7 @@
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/dm/thesvg?style=flat-square&color=C2410C&label=downloads" alt="downloads" /></a>
   <a href="https://github.com/glincker/thesvg/stargazers"><img src="https://img.shields.io/github/stars/glincker/thesvg?style=flat-square&label=stars" alt="stars" /></a>
   <a href="https://discord.gg/Ar5pcaZB99"><img src="https://img.shields.io/discord/829168897080557579?style=flat-square&logo=discord&logoColor=white&label=discord&color=5865F2" alt="Discord" /></a>
-  <a href="https://github.com/glincker/thesvg"><img src="https://img.shields.io/badge/icons-7%2C900%2B-C2410C?style=flat-square" alt="7,900+ icons" /></a>
+  <a href="https://github.com/glincker/thesvg"><img src="https://img.shields.io/badge/icons-8%2C000%2B-C2410C?style=flat-square" alt="8,000+ icons" /></a>
   <a href="https://github.com/glincker/thesvg/blob/main/LICENSE"><img src="https://img.shields.io/github/license/glincker/thesvg?style=flat-square" alt="license" /></a>
 </p>
 
@@ -104,7 +104,7 @@ theSVG 就是这样做的。这是一个开放的目录，每个 Logo 都**官�
 
 ### 我们为什么做它
 
-theSVG 始于一个 pull request。我们想把自家产品 [AskVerdict](https://www.askverdict.ai) 的 Logo 添加到一个现有的开源 Logo 库，结果因为超出该项目的范围被拒绝了，对于精选合集来说这很合理。这让我们想做一个目录：任何真实的品牌，无论大小，都能通过简单的审核加入。如今 theSVG 已收录 7,900 多个图标，全部来自官方品牌素材，并在合并前逐一检查。
+theSVG 始于一个 pull request。我们想把自家产品 [AskVerdict](https://www.askverdict.ai) 的 Logo 添加到一个现有的开源 Logo 库，结果因为超出该项目的范围被拒绝了，对于精选合集来说这很合理。这让我们想做一个目录：任何真实的品牌，无论大小，都能通过简单的审核加入。如今 theSVG 已收录 8,000 多个图标，全部来自官方品牌素材，并在合并前逐一检查。
 
 **每个品牌都有一席之地。**
 
@@ -355,8 +355,8 @@ npm install @thesvg/icons
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 扩展 | 状态 | 功能 |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma 插件](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 浏览 7,600 多个品牌 SVG，支持变体选择、最近使用行和键盘快捷键。以可编辑矢量形式插入。 |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 在命令面板中搜索 7,600 多个图标。可复制 SVG、JSX、CDN 链接，或直接插入到光标处。 |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma 插件](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 浏览 7,800 多个品牌 SVG，支持变体选择、最近使用行和键盘快捷键。以可编辑矢量形式插入。 |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 在命令面板中搜索 7,800 多个图标。可复制 SVG、JSX、CDN 链接，或直接插入到光标处。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/raycast/default.svg" width="28" height="28" alt="" /> | [Raycast](https://www.raycast.com/thegdsks/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 一键搜索、预览并复制任何品牌 SVG。可按分类筛选，预览各变体。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [MCP 服务器](https://www.npmjs.com/package/@thesvg/mcp-server) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 为 Claude、Cursor、Windsurf 提供 AI 工具调用。按名称或分类获取图标。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [Agent Skill](https://skills.sh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 可直接使用的 AI 智能体技能。通过 `npx skills add glincker/thesvg` 安装。让智能体了解图标 CDN 和注册表。 |
@@ -364,7 +364,7 @@ npm install @thesvg/icons
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/homebrew/default.svg" width="28" height="28" alt="" /> | [Homebrew](https://github.com/glincker/homebrew-thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | `brew tap glincker/thesvg && brew install thesvg` |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jsdelivr/default.svg" width="28" height="28" alt="" /> | [通过 jsDelivr 使用 CDN](https://www.jsdelivr.com/package/gh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 通过全球 CDN 提供任何图标。可用于 HTML、CSS、Markdown、Notion、Webflow、Framer。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/iconify/default.svg" width="28" height="28" alt="" /> | [Iconify](https://icon-sets.iconify.design/thesvg-color/) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 品牌图标以 [`thesvg`](https://icon-sets.iconify.design/thesvg/) （单色）和 [`thesvg-color`](https://icon-sets.iconify.design/thesvg-color/) 图标集提供。适用于任何使用 Iconify 的工具：Mermaid 架构图、Iconify 的 VS Code 和 Figma 插件、`@iconify/react` 等。 |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [浏览器扩展](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | Chrome、Firefox、Edge 弹窗，内含 7,600 多个品牌 SVG。MV3，无遥测。 |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [浏览器扩展](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | Chrome、Firefox、Edge 弹窗，内含 7,800 多个品牌 SVG。MV3，无遥测。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jetbrains/default.svg" width="28" height="28" alt="" /> | [JetBrains](https://github.com/glincker/thesvg/issues?q=label%3Aextension) | ![Help wanted](https://img.shields.io/badge/-Help%20wanted-6e7681?style=flat-square) | IntelliJ、WebStorm、PyCharm、Rider 工具窗口。欢迎协助。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/neovim/default.svg" width="28" height="28" alt="" /> | [Neovim](https://github.com/glincker/thesvg/tree/main/extensions/neovim) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 带 Telescope 选择器的 Lua 插件。可在光标处插入 SVG 地址或内联内容。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/alfred/default.svg" width="28" height="28" alt="" /> | [Alfred 工作流](https://github.com/glincker/thesvg/tree/main/extensions/alfred) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | macOS 快捷访问。随处搜索，复制 SVG、CDN 地址或 Markdown。 |

@@ -1,6 +1,6 @@
 # @thesvg/solid
 
-Typed Solid SVG components for all 7,600+ brand icons from [thesvg.org](https://thesvg.org).
+Typed Solid SVG components for all 7,800+ brand icons from [thesvg.org](https://thesvg.org).
 
 - Zero runtime dependencies (`solid-js` is a peer dependency)
 - Works with client rendering, SSR and hydration, no JSX compile step needed

@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
-      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 7,900+ Brand SVG Icons" width="700" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
     </picture>
   </a>
 </p>
@@ -11,7 +11,7 @@
 <h3 align="center">theSVG</h3>
 
 <p align="center">
-  7,600+ brand SVG icons for developers. Tree-shakeable, typed, open source.
+  7,800+ brand SVG icons for developers. Tree-shakeable, typed, open source.
   <br />
   <a href="https://thesvg.org"><strong>Browse all icons &rarr;</strong></a>
 </p>
@@ -30,7 +30,7 @@
 
 ---
 
-This is the convenience package for [`@thesvg/icons`](https://www.npmjs.com/package/@thesvg/icons). Both packages contain the same 7,600+ icons.
+This is the convenience package for [`@thesvg/icons`](https://www.npmjs.com/package/@thesvg/icons). Both packages contain the same 7,800+ icons.
 
 ## Install
 

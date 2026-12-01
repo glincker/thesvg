@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
-      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 7,900+ Brand SVG Icons" width="700" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
     </picture>
   </a>
 </p>
@@ -11,7 +11,7 @@
 <h3 align="center">@thesvg/icons</h3>
 
 <p align="center">
-  7,600+ brand SVG icons for developers. Tree-shakeable, typed, open source.
+  7,800+ brand SVG icons for developers. Tree-shakeable, typed, open source.
   <br />
   <a href="https://thesvg.org"><strong>Browse all icons &rarr;</strong></a>
 </p>
@@ -115,7 +115,7 @@ interface IconModule {
 The package is marked `"sideEffects": false`. Bundlers (webpack, Vite, Rollup, esbuild) will only include icons you import.
 
 ```ts
-// Your bundle only includes the GitHub icon (~3KB), not all 7,600+
+// Your bundle only includes the GitHub icon (~3KB), not all 7,800+
 import github from "@thesvg/icons/github";
 ```
 
