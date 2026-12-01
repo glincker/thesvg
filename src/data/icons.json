@@ -3413,6 +3413,23 @@
     "collection": "auth-badges"
   },
   {
+    "slug": "allianz",
+    "title": "Allianz",
+    "aliases": [],
+    "hex": "003781",
+    "categories": [
+      "Insurance",
+      "Finance"
+    ],
+    "variants": {
+      "default": "/icons/allianz/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Allianz.",
+    "url": "https://www.allianz.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "alliedmodders",
     "title": "AlliedModders",
     "aliases": [],
@@ -6994,6 +7011,23 @@
     "dateAdded": "2026-05-16"
   },
   {
+    "slug": "asics",
+    "title": "ASICS",
+    "aliases": [],
+    "hex": "000066",
+    "categories": [
+      "Fashion",
+      "Sports"
+    ],
+    "variants": {
+      "default": "/icons/asics/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of ASICS.",
+    "url": "https://www.asics.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "asklepios-badge",
     "title": "Asklepios",
     "aliases": [],
@@ -7033,6 +7067,23 @@
     "license": "MIT",
     "url": "https://askverdict.ai",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "asml",
+    "title": "ASML",
+    "aliases": [],
+    "hex": "0F238C",
+    "categories": [
+      "Electronics",
+      "Hardware"
+    ],
+    "variants": {
+      "default": "/icons/asml/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of ASML.",
+    "url": "https://www.asml.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -40602,6 +40653,23 @@
     "collection": "brands"
   },
   {
+    "slug": "blackrock",
+    "title": "BlackRock",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Investment",
+      "Finance"
+    ],
+    "variants": {
+      "default": "/icons/blackrock/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of BlackRock.",
+    "url": "https://www.blackrock.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "blazemeter",
     "title": "Blazemeter",
     "aliases": [],
@@ -42066,6 +42134,22 @@
     "url": "https://www.adobe.com/products/bridge",
     "collection": "brands",
     "dateAdded": "2026-05-05"
+  },
+  {
+    "slug": "bridgestone",
+    "title": "Bridgestone",
+    "aliases": [],
+    "hex": "231815",
+    "categories": [
+      "Automotive"
+    ],
+    "variants": {
+      "default": "/icons/bridgestone/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Bridgestone.",
+    "url": "https://www.bridgestone.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "british-airways",
@@ -43537,6 +43621,23 @@
     "collection": "auth-badges"
   },
   {
+    "slug": "canon",
+    "title": "Canon",
+    "aliases": [],
+    "hex": "BF1920",
+    "categories": [
+      "Photography",
+      "Electronics"
+    ],
+    "variants": {
+      "default": "/icons/canon/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Canon.",
+    "url": "https://global.canon",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "canonical",
     "title": "Canonical",
     "aliases": [],
@@ -44124,6 +44225,22 @@
     "collection": "auth-badges"
   },
   {
+    "slug": "casio",
+    "title": "Casio",
+    "aliases": [],
+    "hex": "003296",
+    "categories": [
+      "Electronics"
+    ],
+    "variants": {
+      "default": "/icons/casio/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Casio.",
+    "url": "https://www.casio.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "cassandra",
     "title": "Apache Cassandra",
     "aliases": [],
@@ -44674,6 +44791,22 @@
     "collection": "brands"
   },
   {
+    "slug": "chanel",
+    "title": "Chanel",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Fashion"
+    ],
+    "variants": {
+      "default": "/icons/chanel/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Chanel.",
+    "url": "https://www.chanel.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "change-detection",
     "title": "Change Detection",
     "aliases": [],
@@ -45204,6 +45337,23 @@
     "license": "CC0-1.0",
     "url": "https://www.chevrolet.com/content/dam/chevrolet/na/us/english/index/shopping-tools/download-catalog/02-pdf/2019-chevrolet-corvette-catalog.pdf",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "chevron",
+    "title": "Chevron",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Oil & Gas",
+      "Energy"
+    ],
+    "variants": {
+      "default": "/icons/chevron/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Chevron.",
+    "url": "https://www.chevron.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -57320,6 +57470,22 @@
     "collection": "brands"
   },
   {
+    "slug": "electrolux",
+    "title": "Electrolux",
+    "aliases": [],
+    "hex": "041E41",
+    "categories": [
+      "Electronics"
+    ],
+    "variants": {
+      "default": "/icons/electrolux/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Electrolux.",
+    "url": "https://www.electroluxgroup.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "electron",
     "title": "Electron",
     "aliases": [],
@@ -57748,6 +57914,22 @@
     "url": "https://emberjs.com/logos/",
     "guidelines": "https://emberjs.com/logos/",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "embraer",
+    "title": "Embraer",
+    "aliases": [],
+    "hex": "100690",
+    "categories": [
+      "Aviation"
+    ],
+    "variants": {
+      "default": "/icons/embraer/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Embraer.",
+    "url": "https://www.embraer.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -77615,6 +77797,23 @@
     "collection": "brands"
   },
   {
+    "slug": "forbes",
+    "title": "Forbes",
+    "aliases": [],
+    "hex": "33629A",
+    "categories": [
+      "Media",
+      "News"
+    ],
+    "variants": {
+      "default": "/icons/forbes/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Forbes.",
+    "url": "https://www.forbes.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "ford",
     "title": "Ford",
     "aliases": [],
@@ -87952,6 +88151,23 @@
     "collection": "community"
   },
   {
+    "slug": "gopro",
+    "title": "GoPro",
+    "aliases": [],
+    "hex": "00ADEF",
+    "categories": [
+      "Photography",
+      "Electronics"
+    ],
+    "variants": {
+      "default": "/icons/gopro/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of GoPro.",
+    "url": "https://gopro.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "gosuslugi-badge",
     "title": "Gosuslugi",
     "aliases": [],
@@ -89144,6 +89360,22 @@
     "url": "https://www.guilded.gg/brand",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "guinness-world-records",
+    "title": "Guinness World Records",
+    "aliases": [],
+    "hex": "D9B102",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/guinness-world-records/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Guinness World Records.",
+    "url": "https://www.guinnessworldrecords.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "guitar-pro",
@@ -93871,6 +94103,22 @@
     "license": "CC0-1.0",
     "url": "https://github.com/imagej/imagej/blob/0667395bcac20e5d7a371ac9f468522c74367d59/logo/inkscape_image_logo_src.svg",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "imax",
+    "title": "IMAX",
+    "aliases": [],
+    "hex": "0072CE",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/imax/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of IMAX.",
+    "url": "https://www.imax.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -105690,6 +105938,23 @@
     "collection": "brands"
   },
   {
+    "slug": "los-angeles-times",
+    "title": "Los Angeles Times",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "News",
+      "Media"
+    ],
+    "variants": {
+      "default": "/icons/los-angeles-times/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Los Angeles Times.",
+    "url": "https://www.latimes.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "lospec",
     "title": "Lospec",
     "aliases": [],
@@ -106508,6 +106773,23 @@
     "license": "CC0-1.0",
     "url": "https://www.macysinc.com/news-media/media-assets",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "maersk",
+    "title": "Maersk",
+    "aliases": [],
+    "hex": "0A0B09",
+    "categories": [
+      "Logistics",
+      "Transportation"
+    ],
+    "variants": {
+      "default": "/icons/maersk/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Maersk.",
+    "url": "https://www.maersk.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -109763,6 +110045,22 @@
     "url": "https://www.mg.co.uk/themes/custom/mg/assets/images/svg/mg-logo-desktop.svg",
     "guidelines": "https://www.mg.co.uk/terms-and-conditions",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "michelin",
+    "title": "Michelin",
+    "aliases": [],
+    "hex": "27509B",
+    "categories": [
+      "Automotive"
+    ],
+    "variants": {
+      "default": "/icons/michelin/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Michelin.",
+    "url": "https://www.michelin.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -115205,6 +115503,22 @@
     "collection": "brands"
   },
   {
+    "slug": "nestle",
+    "title": "Nestlé",
+    "aliases": [],
+    "hex": "939CA1",
+    "categories": [
+      "Food"
+    ],
+    "variants": {
+      "default": "/icons/nestle/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Nestlé.",
+    "url": "https://www.nestle.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "net",
     "title": ".NET (Mono)",
     "aliases": [],
@@ -119218,6 +119532,22 @@
     "license": "MIT",
     "url": "https://omarchy.org",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "omega",
+    "title": "Omega",
+    "aliases": [],
+    "hex": "C50124",
+    "categories": [
+      "Fashion"
+    ],
+    "variants": {
+      "default": "/icons/omega/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Omega.",
+    "url": "https://www.omegawatches.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -125472,6 +125802,22 @@
     "collection": "brands"
   },
   {
+    "slug": "pixar",
+    "title": "Pixar",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/pixar/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Pixar.",
+    "url": "https://www.pixar.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "pixelfed",
     "title": "Pixelfed",
     "aliases": [],
@@ -128493,6 +128839,23 @@
     "collection": "brands"
   },
   {
+    "slug": "project-gutenberg",
+    "title": "Project Gutenberg",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Education",
+      "Non-profit"
+    ],
+    "variants": {
+      "default": "/icons/project-gutenberg/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Project Gutenberg.",
+    "url": "https://www.gutenberg.org",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "prolog",
     "title": "Prolog",
     "aliases": [
@@ -129415,6 +129778,23 @@
     "url": "https://github.com/webmaxru/progressive-web-apps-logo/blob/77744cd5c0a4d484bb3d082c6ac458c44202da03/pwalogo-white.svg",
     "guidelines": "https://github.com/webmaxru/progressive-web-apps-logo#readme",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "pwc",
+    "title": "PwC",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Business",
+      "Finance"
+    ],
+    "variants": {
+      "default": "/icons/pwc/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of PwC.",
+    "url": "https://www.pwc.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -135738,6 +136118,22 @@
     "url": "https://www.s7.ru/en/info/s7-airlines/brand/",
     "guidelines": "https://www.s7.ru/en/info/s7-airlines/brand/",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "saab",
+    "title": "Saab",
+    "aliases": [],
+    "hex": "0D254D",
+    "categories": [
+      "Aviation"
+    ],
+    "variants": {
+      "default": "/icons/saab/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Saab.",
+    "url": "https://www.saab.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -147349,6 +147745,23 @@
     "dateAdded": "2026-05-05"
   },
   {
+    "slug": "texas-instruments",
+    "title": "Texas Instruments",
+    "aliases": [],
+    "hex": "0F0E0C",
+    "categories": [
+      "Electronics",
+      "Hardware"
+    ],
+    "variants": {
+      "default": "/icons/texas-instruments/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Texas Instruments.",
+    "url": "https://www.ti.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "textpattern",
     "title": "Textpattern",
     "aliases": [],
@@ -147674,6 +148087,23 @@
     "collection": "brands"
   },
   {
+    "slug": "the-new-yorker",
+    "title": "The New Yorker",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "News",
+      "Media"
+    ],
+    "variants": {
+      "default": "/icons/the-new-yorker/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of The New Yorker.",
+    "url": "https://www.newyorker.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "the-north-face",
     "title": "The North Face",
     "aliases": [],
@@ -147814,6 +148244,23 @@
     "url": "",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "the-wall-street-journal",
+    "title": "The Wall Street Journal",
+    "aliases": [],
+    "hex": "1E1917",
+    "categories": [
+      "News",
+      "Finance"
+    ],
+    "variants": {
+      "default": "/icons/the-wall-street-journal/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of The Wall Street Journal.",
+    "url": "https://www.wsj.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "the-washington-post",
@@ -148647,6 +149094,23 @@
     "license": "CC0-1.0",
     "url": "https://www.thetileapp.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "time",
+    "title": "TIME",
+    "aliases": [],
+    "hex": "E90606",
+    "categories": [
+      "News",
+      "Media"
+    ],
+    "variants": {
+      "default": "/icons/time/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of TIME.",
+    "url": "https://time.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -153780,6 +154244,22 @@
     "collection": "brands"
   },
   {
+    "slug": "vans",
+    "title": "Vans",
+    "aliases": [],
+    "hex": "D51920",
+    "categories": [
+      "Fashion"
+    ],
+    "variants": {
+      "default": "/icons/vans/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Vans.",
+    "url": "https://www.vans.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "vapi",
     "title": "Vapi",
     "aliases": [
@@ -155650,6 +156130,23 @@
     "license": "CC0-1.0",
     "url": "https://www.voelkner.de",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "vogue",
+    "title": "Vogue",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Fashion",
+      "Media"
+    ],
+    "variants": {
+      "default": "/icons/vogue/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Vogue.",
+    "url": "https://www.vogue.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
