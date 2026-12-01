@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { capture } from "@/lib/analytics";
 import { usePathname, useRouter } from "next/navigation";
 import { UiGlyph } from "@/components/ui-glyph";
+import { LayoutGrid } from "@/components/own-icons";
 import { BrandLockup } from "@/components/brand-lockup";
 import { LogoMorph, ModeSwitch } from "@/components/ui-icons/mode-switch";
 import { PackagesMenu } from "@/components/packages-menu";
@@ -39,6 +40,9 @@ import { useIconSearch } from "@/lib/hooks/use-icon-search";
 import { searchDocs } from "@/lib/docs-search-index";
 import { cn } from "@/lib/utils";
 import { withUtm } from "@/lib/external-link";
+
+// Collections whose chip icon is the real brand logo, so it keeps its own colors.
+const LOGO_SCOPES: ReadonlySet<string> = new Set(["aws", "azure", "gcp", "k8s", "flags"]);
 
 const PLACEHOLDER_BRANDS = ["GitHub", "Stripe", "Figma", "Docker", "AWS Lambda", "Azure Functions", "BigQuery", "Vercel", "React", "Tailwind CSS"];
 
@@ -531,7 +535,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                   onMouseDown={(e) => e.preventDefault()}
                 >
                   <span className="mr-1 text-[11px] font-medium text-muted-foreground">{t("header.searchIn")}</span>
-                  {[{ id: null, label: t("header.all") }, ...COLLECTIONS_LIST.map((m) => ({ id: m.id as string, label: m.heroLabel }))].map((chip) => {
+                  {[{ id: null, label: t("header.all"), Icon: LayoutGrid, color: "text-orange-500", logo: false }, ...COLLECTIONS_LIST.map((m) => ({ id: m.id as string, label: m.heroLabel, Icon: m.icon, color: m.color, logo: LOGO_SCOPES.has(m.id) }))].map((chip) => {
                     const on = (scope ?? null) === chip.id;
                     return (
                       <button
@@ -540,12 +544,13 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                         aria-pressed={on}
                         onClick={() => changeScope(chip.id)}
                         className={cn(
-                          "inline-flex h-7 items-center rounded-lg px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           on
-                            ? "bg-orange-500/15 text-foreground ring-1 ring-orange-500/40"
-                            : "text-muted-foreground hover:bg-accent hover:text-foreground dark:hover:bg-white/[0.06]",
+                            ? "border-orange-500/40 bg-orange-500/15 text-foreground"
+                            : "border-transparent text-muted-foreground hover:bg-accent hover:text-foreground dark:hover:bg-white/[0.06]",
                         )}
                       >
+                        <chip.Icon className={cn("h-4 w-4 shrink-0", !chip.logo && (on ? chip.color : "text-muted-foreground"))} />
                         {chip.label}
                       </button>
                     );
