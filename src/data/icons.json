@@ -52929,6 +52929,29 @@
     "collection": "brands"
   },
   {
+    "slug": "depot",
+    "title": "Depot",
+    "aliases": [],
+    "hex": "080808",
+    "categories": [
+      "DevTool",
+      "Software",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/depot/default.svg",
+      "light": "/icons/depot/light.svg",
+      "dark": "/icons/depot/dark.svg",
+      "wordmarkLight": "/icons/depot/wordmark-light.svg",
+      "wordmarkDark": "/icons/depot/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://depot.dev/",
+    "guidelines": "https://depot.dev/about/brand-assets",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "deque-systems-badge",
     "title": "Deque Systems",
     "aliases": [],
@@ -53292,6 +53315,23 @@
     "url": "",
     "collection": "brands",
     "dateAdded": "2026-05-05"
+  },
+  {
+    "slug": "devin",
+    "title": "Devin",
+    "aliases": [],
+    "hex": "3969CA",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/devin/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://devin.ai/",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "devpost",
@@ -54534,6 +54574,27 @@
     "url": "https://www.docker.com/",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "docker-new",
+    "title": "Docker (New)",
+    "aliases": [],
+    "hex": "101010",
+    "categories": [
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/docker-new/default.svg",
+      "light": "/icons/docker-new/light.svg",
+      "dark": "/icons/docker-new/dark.svg",
+      "wordmarkLight": "/icons/docker-new/wordmark-light.svg",
+      "wordmarkDark": "/icons/docker-new/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.docker.com/",
+    "guidelines": "https://www.docker.com/company/newsroom/media-resources/",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "docmost",
@@ -78850,6 +78911,25 @@
     "collection": "brands"
   },
   {
+    "slug": "fx",
+    "title": "fx",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/fx/default.svg",
+      "wordmarkLight": "/icons/fx/wordmark-light.svg",
+      "wordmarkDark": "/icons/fx/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://fx.sh/",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "fyle",
     "title": "Fyle",
     "aliases": [],
@@ -96269,6 +96349,25 @@
     "collection": "brands"
   },
   {
+    "slug": "jcode",
+    "title": "jcode",
+    "aliases": [],
+    "hex": "111111",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/jcode/default.svg",
+      "light": "/icons/jcode/light.svg",
+      "dark": "/icons/jcode/dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://jcode.sh/",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "jdoodle",
     "title": "JDoodle",
     "aliases": [],
@@ -105022,6 +105121,25 @@
     "collection": "brands"
   },
   {
+    "slug": "logbrew",
+    "title": "LogBrew",
+    "aliases": [],
+    "hex": "201E1F",
+    "categories": [
+      "DevTool",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/logbrew/default.svg",
+      "wordmarkLight": "/icons/logbrew/wordmark-light.svg",
+      "wordmarkDark": "/icons/logbrew/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://logbrew.co/",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "logentries",
     "title": "Logentries",
     "aliases": [],
@@ -113473,6 +113591,23 @@
     "url": "",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "muse",
+    "title": "Muse",
+    "aliases": [],
+    "hex": "0082FB",
+    "categories": [
+      "AI",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/muse/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://ai.meta.com/muse/",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
   },
   {
     "slug": "musescore-studio",
@@ -130644,6 +130779,27 @@
     "collection": "brands"
   },
   {
+    "slug": "radius",
+    "title": "Radius",
+    "aliases": [],
+    "hex": "F1BE58",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/radius/default.svg",
+      "light": "/icons/radius/light.svg",
+      "dark": "/icons/radius/dark.svg",
+      "wordmarkLight": "/icons/radius/wordmark-light.svg",
+      "wordmarkDark": "/icons/radius/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://radius.earendil.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "radix-ui",
     "title": "Radix UI",
     "aliases": [],
@@ -132998,6 +133154,27 @@
     "license": "CC0-1.0",
     "url": "https://avatars.githubusercontent.com/u/4931972",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "retain",
+    "title": "Retain",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Analytics",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/retain/default.svg",
+      "light": "/icons/retain/light.svg",
+      "dark": "/icons/retain/dark.svg",
+      "wordmarkLight": "/icons/retain/wordmark-light.svg",
+      "wordmarkDark": "/icons/retain/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://retain.so/",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -151230,6 +151407,27 @@
     "license": "CC0-1.0",
     "url": "https://typer.tiangolo.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "typesafe-ai",
+    "title": "TypeSafe AI",
+    "aliases": [],
+    "hex": "1E1E1E",
+    "categories": [
+      "AI",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/typesafe-ai/default.svg",
+      "light": "/icons/typesafe-ai/light.svg",
+      "dark": "/icons/typesafe-ai/dark.svg",
+      "wordmarkLight": "/icons/typesafe-ai/wordmark-light.svg",
+      "wordmarkDark": "/icons/typesafe-ai/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://typesafe.ai/",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
