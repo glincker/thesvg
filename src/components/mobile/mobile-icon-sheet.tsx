@@ -92,7 +92,7 @@ export function MobileIconSheet() {
         }
         const res = await fetch(icon.variants.default);
         const svg = await res.text();
-        const out = formatSvg(svg, key, icon.slug, "default");
+        const out = formatSvg(svg, key, icon.slug, "default", icon.variants);
         await navigator.clipboard.writeText(out);
         recordCopy(icon.slug, key);
         capture("icon_copied", {

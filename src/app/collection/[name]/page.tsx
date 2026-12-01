@@ -15,7 +15,7 @@ import { HomeContent } from "@/components/home-content";
 import { FlagsBrowser } from "@/components/flags/flags-browser";
 import { getFlagTiles } from "@/lib/flags-tiles";
 import Link from "next/link";
-import { getJsDelivrUrl } from "@/components/icons/shared/icon-constants";
+import { variantCdnUrl } from "@/lib/variant-url";
 
 // Cap the JSON-LD ItemList so collections with hundreds of icons don't
 // bloat the structured data payload; the grid itself still renders every icon.
@@ -114,7 +114,7 @@ export default async function CollectionPage({ params }: PageProps) {
           position: index + 1,
           name: icon.title,
           url: `https://thesvg.org/icon/${icon.slug}`,
-          image: getJsDelivrUrl(icon.slug, "default"),
+          image: variantCdnUrl(icon, "default"),
         })),
     },
   };

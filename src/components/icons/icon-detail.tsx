@@ -91,7 +91,7 @@ export function IconDetail({ icon, onClose }: IconDetailProps) {
   const handleCopy = useCallback(
     async (format: CopyFormat) => {
       if (!icon || !svgContent) return;
-      const text = formatSvg(svgContent, format, icon.slug, activeVariant);
+      const text = formatSvg(svgContent, format, icon.slug, activeVariant, icon.variants);
       await navigator.clipboard.writeText(text);
       recordCopy(icon.slug, format);
       setCopiedFormat(format);

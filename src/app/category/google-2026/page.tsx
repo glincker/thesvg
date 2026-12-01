@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { variantCdnUrl } from "@/lib/variant-url";
 import { JsonLd } from "@/components/json-ld";
 import { getCategoryCounts, getIconsByCategory } from "@/lib/icons";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { Google2026Landing } from "@/components/landing/google-2026-landing";
 import { BrowseSuspense } from "@/components/skeletons";
 
-const CDN_BASE = "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons";
 const CATEGORY = "Google 2026";
 const SLUG = "google-2026";
 const CANONICAL = `https://thesvg.org/category/${SLUG}`;
@@ -102,8 +102,8 @@ export default function Google2026CategoryPage() {
           item: {
             "@type": "ImageObject",
             name: `${icon.title} SVG Icon`,
-            contentUrl: `${CDN_BASE}/${icon.slug}/default.svg`,
-            thumbnailUrl: `${CDN_BASE}/${icon.slug}/default.svg`,
+            contentUrl: variantCdnUrl(icon, "default"),
+            thumbnailUrl: variantCdnUrl(icon, "default"),
             encodingFormat: "image/svg+xml",
             url: `https://thesvg.org/icon/${icon.slug}`,
           },

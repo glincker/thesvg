@@ -255,7 +255,7 @@ ${svgPreview}
 
 ## Variants (${variantKeys.length})
 
-${variantKeys.map((v) => `- \`${escapeMarkdown(v)}\` - [Preview](${getIconUrl(encodeURIComponent(slug), encodeURIComponent(v))})`).join("\n")}
+${variantKeys.map((v) => `- \`${escapeMarkdown(v)}\` - [Preview](${getIconUrl(slug, v)})`).join("\n")}
 
 ## SVG Source
 

@@ -165,7 +165,7 @@ export function CommandPalette() {
         const res = await fetch(icon.variants.default);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const svg = await res.text();
-        await navigator.clipboard.writeText(formatSvg(svg, action.format, icon.slug, "default"));
+        await navigator.clipboard.writeText(formatSvg(svg, action.format, icon.slug, "default", icon.variants));
         recordCopy(icon.slug, action.format);
         setNotice(t("chrome.palette.copied", { title: icon.title, format: action.format.toUpperCase() }));
       } catch {

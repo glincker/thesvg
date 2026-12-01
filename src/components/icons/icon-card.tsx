@@ -63,7 +63,7 @@ export const IconCard = memo(function IconCard({
       try {
         const res = await fetch(icon.variants.default);
         const svg = await res.text();
-        const formatted = formatSvg(svg, defaultCopyFormat, icon.slug, "default");
+        const formatted = formatSvg(svg, defaultCopyFormat, icon.slug, "default", icon.variants);
         await navigator.clipboard.writeText(formatted);
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);

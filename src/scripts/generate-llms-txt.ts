@@ -397,6 +397,8 @@ https://thesvg.org/icons/{slug}/{variant}.svg
 https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.svg
 \`\`\`
 
+The file name is not always the variant key. Read the real path from the \`variants\` map in https://thesvg.org/api/icons-full.json (for example wordmarkDark is /icons/glinr/wordmark-dark.svg, and a color-only icon's default can be color.svg).
+
 ## Categories
 
 ${categories.length} categories including: ${categoryList}

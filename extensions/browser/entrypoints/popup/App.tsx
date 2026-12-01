@@ -126,8 +126,11 @@ function variantKeys(entry: IconEntry): string[] {
   return Object.keys(entry.variants);
 }
 
-function cdnUrl(slug: string, variant = "default"): string {
-  return `${CDN_BASE}/${slug}/${variant}.svg`;
+// The variants map holds the real file path; a kebab-case guess only covers a pre-map cache.
+function cdnUrl(slug: string, variant = "default", paths?: Record<string, string>): string {
+  const mapped = paths?.[variant];
+  if (mapped) return `${CDN}/public${mapped}`;
+  return `${CDN_BASE}/${slug}/${variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}.svg`;
 }
 
 const ALLOWED_ORIGINS = new Set([new URL(CDN_BASE).origin, new URL(UI_SITE).origin]);
@@ -152,6 +155,7 @@ interface ResultRow {
   title: string;
   meta: string;
   variants: string[];
+  paths?: Record<string, string>;
   isUi: boolean;
 }
 
@@ -249,12 +253,13 @@ export default function App() {
       title: i.title,
       meta: i.slug,
       variants: variantKeys(i),
+      paths: Array.isArray(i.variants) ? undefined : i.variants,
       isUi: false,
     }));
   }, [fuse, uiFuse, icons, uiIndex, query, status, mode]);
 
   function rowUrl(row: ResultRow, variant: string): string {
-    return row.isUi ? uiSvgUrl(row.slug, variant) : cdnUrl(row.slug, variant);
+    return row.isUi ? uiSvgUrl(row.slug, variant) : cdnUrl(row.slug, variant, row.paths);
   }
 
   function switchMode(next: Mode): void {
