@@ -125,8 +125,8 @@ theSVG は1つのプルリクエストから始まりました。自社プロダ
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />アイコン</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />バリアント: カラー、モノ、ライト、ダーク、ワードマーク、国旗の形状</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />アイコン</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />バリアント: カラー、モノ、ライト、ダーク、ワードマーク、国旗の形状</td>
     <td align="center" width="25%"><strong>150+</strong><br />カテゴリ</td>
     <td align="center" width="25%"><strong>21</strong><br />ブランドファミリー</td>
   </tr>
@@ -186,7 +186,7 @@ theSVG はアイコンをコレクションに整理しています。
 
 ### 主な特長
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> 個のアイコン**、複数のコレクションを収録
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> 個のアイコン**、複数のコレクションを収録
 - **4,800以上のブランドアイコン**、150以上のカテゴリ
 - **21のブランドファミリー**: Amazon、Google、Microsoft などのすべての製品を、所有者ごとにグループ化
 - **858個の認証バッジアイコン**: 2FA/認証アプリ向けの円形アイコンバッジ
@@ -195,7 +195,7 @@ theSVG はアイコンをコレクションに整理しています。
 - **256個のコミュニティ厳選アイコン**: 開発ツール、データベース、フレームワーク
 - **214個の Google Cloud アイコン** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count --> 個の国・地域の旗**: ISO 3166-1 に加え、イングランド、スコットランド、ウェールズ、カタルーニャなど。4x3、正方形、円形
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> 個の SVG バリアント**: カラー、モノ、ライト、ダーク、ワードマーク、国旗の形状
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> 個の SVG バリアント**: カラー、モノ、ライト、ダーク、ワードマーク、国旗の形状
 - **ツリーシェイク対応**: 1つのアイコンだけ import すれば、そのアイコンだけが出荷されます
 - **TypeScript ファースト**: 完全な型付け、ESM/CJS の両対応
 - **フレームワーク非依存**: React、Vue、Svelte、素の HTML、CDN のどれでも

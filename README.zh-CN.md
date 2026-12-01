@@ -125,8 +125,8 @@ theSVG 始于一个 pull request。我们想把自家产品 [AskVerdict](https:/
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />图标</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />变体：彩色、单色、浅色、深色、文字标志、旗帜形状</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />图标</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />变体：彩色、单色、浅色、深色、文字标志、旗帜形状</td>
     <td align="center" width="25%"><strong>150+</strong><br />分类</td>
     <td align="center" width="25%"><strong>21</strong><br />品牌家族</td>
   </tr>
@@ -186,7 +186,7 @@ theSVG 将图标整理成多个图标集：
 
 ### 亮点
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> 个图标**，分布在多个图标集中
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> 个图标**，分布在多个图标集中
 - **4,800+ 个品牌图标**，覆盖 150 多个分类
 - **21 个品牌家族**：Amazon、Google、Microsoft 等公司的每个产品，按所属公司归类
 - **858 个验证徽章图标**：用于 2FA/验证器应用的圆形图标徽章
@@ -195,7 +195,7 @@ theSVG 将图标整理成多个图标集：
 - **256 个社区精选图标**：开发工具、数据库、框架
 - **214 个 Google Cloud 图标**（2026-Q1）
 - **<!-- flags:count -->263<!-- /flags:count --> 个国家和地区旗帜**：ISO 3166-1 加上英格兰、苏格兰、威尔士、加泰罗尼亚等，提供 4x3、方形和圆形
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> 个 SVG 变体**：彩色、单色、浅色、深色、文字标志、旗帜形状
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> 个 SVG 变体**：彩色、单色、浅色、深色、文字标志、旗帜形状
 - **支持 Tree-shaking**：只导入一个图标，就只打包这一个图标
 - **TypeScript 优先**：完整类型，同时提供 ESM/CJS
 - **不限框架**：React、Vue、Svelte、纯 HTML 或 CDN

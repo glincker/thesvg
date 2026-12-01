@@ -125,8 +125,8 @@ Se esta é a biblioteca de logos que você sempre quis que existisse, a coisa ma
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />ícones</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />variantes: color, mono, light, dark, wordmark, formatos de bandeira</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />ícones</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />variantes: color, mono, light, dark, wordmark, formatos de bandeira</td>
     <td align="center" width="25%"><strong>150+</strong><br />categorias</td>
     <td align="center" width="25%"><strong>21</strong><br />famílias de marcas</td>
   </tr>
@@ -186,7 +186,7 @@ O detalhamento completo está em [Coleções, famílias e categorias](./docs/col
 
 ### Highlights
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> ícones** em várias coleções
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> ícones** em várias coleções
 - **4,800+ ícones de marcas** em mais de 150 categorias
 - **21 famílias de marcas**: todos os produtos da Amazon, Google, Microsoft e mais, agrupados por dono
 - **858 selos de autenticação**: selos circulares para apps de 2FA e autenticadores
@@ -195,7 +195,7 @@ O detalhamento completo está em [Coleções, famílias e categorias](./docs/col
 - **256 ícones curados pela comunidade**: ferramentas de dev, bancos de dados, frameworks
 - **214 ícones do Google Cloud** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count --> bandeiras de países e regiões**: ISO 3166-1 mais Inglaterra, Escócia, País de Gales, Catalunha e mais, em 4x3, quadrada e circular
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> variantes SVG**: color, mono, light, dark, wordmark, formatos de bandeira
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> variantes SVG**: color, mono, light, dark, wordmark, formatos de bandeira
 - **Tree-shakeable**: importe um ícone e entregue só esse ícone
 - **TypeScript-first**: totalmente tipado, ESM e CJS
 - **Independente de framework**: React, Vue, Svelte, HTML puro ou CDN
