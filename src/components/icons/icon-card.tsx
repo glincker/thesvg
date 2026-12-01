@@ -219,7 +219,7 @@ export const IconCard = memo(function IconCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full min-w-0 flex-col items-center rounded-xl border border-border/40 bg-card/80 shadow-sm shadow-black/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:bg-card hover:shadow-lg hover:shadow-black/5 dark:shadow-black/10 dark:hover:shadow-black/20",
+        "group relative flex h-full min-w-0 flex-col items-center rounded-2xl border border-border/50 bg-card/80 shadow-sm shadow-black/[0.02] transition-all duration-200 hover:-translate-y-1 hover:border-orange-500/30 hover:bg-card hover:shadow-xl hover:shadow-orange-500/[0.07] dark:border-white/[0.08] dark:shadow-black/10 dark:hover:border-orange-500/35 dark:hover:shadow-black/30",
         entranceDelay != null && "animate-in fade-in slide-in-from-bottom-1 duration-300"
       )}
       onMouseEnter={handleHoverPrefetch}
@@ -263,11 +263,11 @@ export const IconCard = memo(function IconCard({
         prefetch={false}
         onMouseEnter={handleHoverPrefetch}
         onTouchStart={handleHoverPrefetch}
-        className="flex w-full flex-1 flex-col items-center rounded-t-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="flex w-full flex-1 flex-col items-center rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         aria-label={t("icon.card.view", { title: icon.title })}
       >
         <div
-          className="icon-preview-bg relative flex w-full flex-1 items-center justify-center rounded-t-xl px-4 py-5 sm:px-5 sm:py-6"
+          className="icon-preview-bg relative mx-1.5 mt-1.5 flex w-[calc(100%-0.75rem)] flex-1 items-center justify-center rounded-xl px-4 py-7 ring-1 ring-black/[0.05] ring-inset sm:px-5 sm:py-8 dark:ring-white/[0.06]"
           data-preview={previewBackground}
           data-tone={tileTone}
         >
@@ -277,14 +277,14 @@ export const IconCard = memo(function IconCard({
               <img
                 src={lightSrc}
                 alt=""
-                className="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-110 dark:hidden sm:h-10 sm:w-10"
+                className="h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-110 dark:hidden sm:h-12 sm:w-12"
                 loading="lazy"
                 decoding="async"
               />
               <img
                 src={darkSrc}
                 alt=""
-                className="hidden h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-110 dark:block sm:h-10 sm:w-10"
+                className="hidden h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-110 dark:block sm:h-12 sm:w-12"
                 loading="lazy"
                 decoding="async"
               />
@@ -293,7 +293,7 @@ export const IconCard = memo(function IconCard({
             <img
               src={forcedVariantSrc ?? icon.variants.default}
               alt=""
-              className="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-110 sm:h-10 sm:w-10"
+              className="h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-110 sm:h-12 sm:w-12"
               loading="lazy"
               decoding="async"
             />
@@ -301,24 +301,24 @@ export const IconCard = memo(function IconCard({
         </div>
 
         {/* Info section */}
-        <div className="flex w-full flex-col items-center gap-0.5 px-2 pt-2 pb-1.5 sm:px-3">
-          <span className="w-full truncate text-center text-[13px] font-medium text-foreground">
+        <div className="flex w-full flex-col items-center gap-1 px-2 pt-2.5 pb-2 sm:px-3">
+          <span className="w-full truncate text-center text-[13px] font-semibold text-foreground">
             {icon.title}
           </span>
-          <span className="text-[10px] text-muted-foreground/70">
+          <span className="max-w-full truncate rounded-full bg-muted/60 px-2 py-0.5 text-[10px] font-medium text-muted-foreground dark:bg-white/[0.05]">
             {primaryCategory || icon.slug}
           </span>
         </div>
       </Link>
 
       {/* Action bar - real buttons, keyboard reachable */}
-      <div className="flex w-full items-center justify-center gap-0.5 border-t border-border/20 px-1.5 py-1 sm:gap-1 sm:px-2 sm:py-1.5 dark:border-white/[0.04]">
+      <div className="flex w-full items-center justify-center gap-0.5 border-t border-border/30 px-1.5 py-1.5 sm:gap-1 sm:px-2 dark:border-white/[0.06]">
         <button
           type="button"
           onClick={handleCopy}
           disabled={isCopying}
           aria-label={copied ? t("icon.card.copiedAria", { title: icon.title, format: formatLabel }) : t("icon.card.copyAria", { title: icon.title, format: formatLabel })}
-          className="flex h-7 flex-1 items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
+          className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg bg-foreground/[0.04] text-muted-foreground transition-colors hover:bg-orange-500/15 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
         >
           {isCopying ? (
             <Busy className="h-3.5 w-3.5" />
