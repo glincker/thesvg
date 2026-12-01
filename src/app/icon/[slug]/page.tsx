@@ -7,6 +7,7 @@ import { categoryUrl } from "@/lib/categories";
 import { getFamilyMembers, getFamilySlugFor, pickFamilySiblings } from "@/lib/families";
 import type { Metadata } from "next";
 import IconLoading from "./loading";
+import { ProvenancePanel } from "@/components/icons/detail/provenance-panel";
 import { FlagFacts } from "@/components/flags/flag-facts";
 import { FlagPalette } from "@/components/flags/flag-palette";
 import { flagSeo, getFlagBySlug } from "@/lib/flag-seo";
@@ -407,6 +408,7 @@ export default async function IconPage({ params }: PageProps) {
           headerExtra={icon.collection === "flags" && getFlagBySlug(slug) ? <FlagPalette colors={getFlagBySlug(slug)!.colors} name={icon.title} /> : undefined}
         />
         {icon.collection === "flags" && getFlagBySlug(slug) ? <FlagFacts flag={getFlagBySlug(slug)!} /> : null}
+        <ProvenancePanel icon={icon} />
       </Suspense>
     </>
   );
