@@ -507,11 +507,11 @@ curl "https://thesvg.org/api/registry.json" | jq '.icons[] | select(.slug | cont
 curl "https://thesvg.org/icons/openai/default.svg"
 ```
 
-**Variant dimensions.** Each variant's viewBox size is published so you can skip wide art without fetching the SVG. `/api/icons-full.json` rows carry `variantMeta` (`width`, `height`, `viewBox`, `aspectRatio`), and the compact `/api/variant-meta.json` holds `[width, height]` tuples:
+**Variant dimensions.** Each variant's viewBox size is published so you can skip wide art without fetching the SVG. `/api/variant-meta.json` is `{ total, icons: { [slug]: { [variant]: { width, height, viewBox, aspectRatio } } } }`:
 
 ```bash
-curl "https://thesvg.org/api/variant-meta.json" | jq '.icons.vercel'
-# { "default": [256, 222], "mono": [24, 24], "wordmark": [262, 52], ... }
+curl -s "https://thesvg.org/api/variant-meta.json" | jq '.icons.vercel.wordmark'
+# { "width": 262, "height": 52, "viewBox": "0 0 262 52", "aspectRatio": 5.038 }
 ```
 
 Sizes are viewBox units, not pixels, and differ per variant. Artwork type (symbol, wordmark, combination) will follow after curation.
