@@ -517,6 +517,15 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.s
 
 `src/data/icons.json` is the source-of-truth manifest (the same data that builds `/api/registry.json`, with full per-icon fields including `license` and `dateAdded`).
 
+**Verifying the registry.** Official builds publish `/api/registry.json.sig` (base64 Ed25519 over the exact served bytes) and `/api/icons-full.json.sig`. The public key is `/.well-known/thesvg-registry.pub`. Verify with `pnpm exec tsx scripts/verify-registry.ts <registry url|path>` (fetches `<registry>.sig`; pass a third argument for a key path), or with openssl 3:
+
+```bash
+base64 -d registry.json.sig > sig.bin
+openssl pkeyutl -verify -pubin -inkey thesvg-registry.pub -rawin -in registry.json -sigfile sig.bin
+```
+
+Maintainers: `scripts/gen-registry-keys.ts` creates the keypair. `THESVG_REGISTRY_SIGNING_KEY` takes a PEM or base64 PKCS8 private key; `THESVG_CANARY_SECRET` enables copy-detection markers (`scripts/check-canary.ts`).
+
 You can also clone the repo (~30 MB) and self-host. The codebase is MIT-licensed; individual brand icons remain trademarks of their respective owners (see [LEGAL.md](./LEGAL.md)).
 
 > A gated, token-based API is on the roadmap at `api.thesvg.org` for advanced features (search relevance, usage analytics, webhooks). Until then, the static manifest above is the supported integration path.
