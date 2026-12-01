@@ -2,7 +2,6 @@ import type { IconLinks } from "@/lib/icon-links";
 import iconsData from "@/data/icons.json";
 import type { CollectionId } from "@/lib/collections-meta";
 import { compareDateDesc } from "@/lib/icon-dates";
-import type { VariantMeta } from "@/lib/variant-meta";
 
 /**
  * The canonical list of collection ids lives in `collections-meta.ts`
@@ -45,8 +44,6 @@ export interface IconEntry {
     lockupDark?: string;
     [key: string]: string | undefined;
   };
-  /** Per-variant viewBox dimensions, keyed like `variants`. Only in /api/icons-full.json. */
-  variantMeta?: Record<string, VariantMeta>;
   license: string;
   url?: string;
   guidelines?: string;

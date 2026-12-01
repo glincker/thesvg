@@ -58,8 +58,6 @@ export async function loadIconsManifest(): Promise<IconEntry[]> {
   if (!fetchPromise) {
     fetchPromise = fetchManifest()
       .then((data) => {
-        // The grid never reads variantMeta; drop it so it is not held in memory.
-        for (const icon of data) delete icon.variantMeta;
         cachedIcons = data;
         iconsBySlugCache = null;
         return data;
