@@ -15,7 +15,7 @@ import {
 } from "@/lib/families";
 import { getCategoryCounts, getCollectionCount, getIconBySlug } from "@/lib/icons";
 import type { Collection, IconEntry } from "@/lib/icons";
-import { getJsDelivrUrl } from "@/components/icons/shared/icon-constants";
+import { variantCdnUrl } from "@/lib/variant-url";
 import { FamilyView } from "@/components/family/family-view";
 import type { FamilySection } from "@/components/family/family-view";
 
@@ -159,7 +159,7 @@ export default async function FamilyPage({ params }: PageProps) {
         position: index + 1,
         name: icon.title,
         url: `https://thesvg.org/icon/${icon.slug}`,
-        image: getJsDelivrUrl(icon.slug, "default"),
+        image: variantCdnUrl(icon, "default"),
       })),
     },
   };

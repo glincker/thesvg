@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { variantCdnUrl } from "@/lib/variant-url";
 import { JsonLd } from "@/components/json-ld";
 import { notFound } from "next/navigation";
 import { getAllIcons, getIconBySlug, getIconsByCategory, getCategoryCounts } from "@/lib/icons";
@@ -23,7 +24,6 @@ export async function generateStaticParams() {
 
 export const dynamicParams = false;
 
-const CDN_BASE = "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons";
 
 // Map our string licenses to canonical URLs so structured data passes
 // Google's "Invalid URL in field 'license'" check.
@@ -272,8 +272,8 @@ export default async function IconPage({ params }: PageProps) {
         "@id": `https://thesvg.org/icon/${slug}#image`,
         name: `${icon.title} SVG Icon`,
         description: `Free ${icon.title} SVG brand icon. ${variantCount} variants available. Download as SVG, JSX, Vue, CDN URL, or Data URI. Export PNG at multiple sizes.`,
-        contentUrl: `${CDN_BASE}/${slug}/default.svg`,
-        thumbnailUrl: `${CDN_BASE}/${slug}/default.svg`,
+        contentUrl: variantCdnUrl(icon, "default"),
+        thumbnailUrl: variantCdnUrl(icon, "default"),
         url: `https://thesvg.org/icon/${slug}`,
         encodingFormat: "image/svg+xml",
         license: licenseUrl,
@@ -297,7 +297,7 @@ export default async function IconPage({ params }: PageProps) {
                 associatedMedia: extraVariants.map((v) => ({
                   "@type": "ImageObject",
                   name: `${icon.title} ${v} SVG icon`,
-                  contentUrl: `${CDN_BASE}/${slug}/${v}.svg`,
+                  contentUrl: variantCdnUrl(icon, v),
                   encodingFormat: "image/svg+xml",
                   license: licenseUrl,
                   isAccessibleForFree: true,

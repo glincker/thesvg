@@ -1,4 +1,5 @@
 import { formatSvg } from "@/lib/copy-formats";
+import type { VariantMap } from "@/lib/variant-url";
 import { slugToPascalCase } from "@/lib/code-snippets";
 import { STACK_EXPORT_IMG_SIZE, STACK_REACT_PACKAGE } from "@/lib/stack-constants";
 
@@ -6,11 +7,12 @@ export interface StackPick {
   slug: string;
   title: string;
   variant: string;
+  variants?: VariantMap;
 }
 
 /** The CDN url comes from the shared copy-format helper so the variant file naming stays in one place. */
 function url(pick: StackPick): string {
-  return formatSvg("", "cdn", pick.slug, pick.variant);
+  return formatSvg("", "cdn", pick.slug, pick.variant, pick.variants);
 }
 
 export function markdownBadges(picks: readonly StackPick[]): string {

@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import { Check } from "@/components/own-icons";
 import { capture } from "@/lib/analytics";
+import type { VariantMap } from "@/lib/variant-url";
 import { getJsDelivrUrl } from "@/components/icons/shared/icon-constants";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/use-t";
@@ -10,14 +11,15 @@ import { useT } from "@/i18n/use-t";
 interface JsDelivrButtonProps {
   slug: string;
   activeVariant: string;
+  variants?: VariantMap;
 }
 
-export function JsDelivrButton({ slug, activeVariant }: JsDelivrButtonProps) {
+export function JsDelivrButton({ slug, activeVariant, variants }: JsDelivrButtonProps) {
   const { t } = useT();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
-    const url = getJsDelivrUrl(slug, activeVariant);
+    const url = getJsDelivrUrl(slug, activeVariant, variants);
     navigator.clipboard.writeText(url);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
@@ -25,7 +27,7 @@ export function JsDelivrButton({ slug, activeVariant }: JsDelivrButtonProps) {
       icon_slug: slug,
       variant: activeVariant,
     });
-  }, [slug, activeVariant]);
+  }, [slug, activeVariant, variants]);
 
   return (
     <button

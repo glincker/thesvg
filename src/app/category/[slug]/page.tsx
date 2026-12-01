@@ -12,7 +12,7 @@ import {
 } from "@/lib/icons";
 import { slugifyCategory } from "@/lib/categories";
 import { HomeContent } from "@/components/home-content";
-import { getJsDelivrUrl } from "@/components/icons/shared/icon-constants";
+import { variantCdnUrl } from "@/lib/variant-url";
 
 // Cap the JSON-LD ItemList so categories with hundreds of icons don't bloat
 // the structured data payload; the grid itself still renders every icon.
@@ -123,7 +123,7 @@ export default async function CategoryPage({ params }: PageProps) {
           position: index + 1,
           name: icon.title,
           url: `https://thesvg.org/icon/${icon.slug}`,
-          image: getJsDelivrUrl(icon.slug, "default"),
+          image: variantCdnUrl(icon, "default"),
         })),
     },
   };

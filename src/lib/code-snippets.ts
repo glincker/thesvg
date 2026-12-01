@@ -1,8 +1,6 @@
 export type SnippetFormat = "react" | "vue" | "html" | "nextjs" | "css" | "cli" | "mcp";
 
-const CDN_BASE =
-  "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons";
-const SITE_BASE = "https://thesvg.org/icons";
+import { CDN_ORIGIN, SITE_ORIGIN, guessVariantPath, type VariantMap } from "@/lib/variant-url";
 
 /**
  * Convert a kebab-case icon slug to PascalCase for use as a component name.
@@ -42,22 +40,12 @@ export function slugToPascalCase(slug: string): string {
   return pascal;
 }
 
-/**
- * Convert a camelCase variant key to kebab-case filename segment.
- * "wordmarkLight" -> "wordmark-light"
- */
-function variantToFilename(variant: string): string {
-  return variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+function getCdnUrl(slug: string, variant: string, variants?: VariantMap): string {
+  return `${CDN_ORIGIN}${variants?.[variant] ?? guessVariantPath(slug, variant)}`;
 }
 
-function getCdnUrl(slug: string, variant: string): string {
-  const filename = variantToFilename(variant);
-  return `${CDN_BASE}/${slug}/${filename}.svg`;
-}
-
-function getSiteUrl(slug: string, variant: string): string {
-  const filename = variantToFilename(variant);
-  return `${SITE_BASE}/${slug}/${filename}.svg`;
+function getSiteUrl(slug: string, variant: string, variants?: VariantMap): string {
+  return `${SITE_ORIGIN}${variants?.[variant] ?? guessVariantPath(slug, variant)}`;
 }
 
 /**
@@ -71,11 +59,12 @@ export function generateSnippet(
   slug: string,
   title: string,
   format: SnippetFormat,
-  variant: string = "default"
+  variant: string = "default",
+  variants?: VariantMap
 ): string {
   const componentName = slugToPascalCase(slug);
-  const cdnUrl = getCdnUrl(slug, variant);
-  const siteUrl = getSiteUrl(slug, variant);
+  const cdnUrl = getCdnUrl(slug, variant, variants);
+  const siteUrl = getSiteUrl(slug, variant, variants);
   const cssClass = `icon-${slugToClassName(slug)}`;
 
   switch (format) {

@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { Check, Copy } from "@/components/own-icons";
 import type { CopyFormat } from "@/lib/copy-formats";
 import { formatSvg } from "@/lib/copy-formats";
+import type { VariantMap } from "@/lib/variant-url";
 import { generateSnippet, type SnippetFormat } from "@/lib/code-snippets";
 import { colorizeSvgCode, colorizeSnippet } from "@/components/icons/shared/syntax-highlight";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ interface CodeBlockProps {
   slug: string;
   title: string;
   activeVariant: string;
+  variants?: VariantMap;
 }
 
 type TabValue = CopyFormat | SnippetFormat;
@@ -47,7 +49,7 @@ function formatSvgCode(raw: string): string {
     .trim();
 }
 
-export function CodeBlock({ svgContent, slug, title, activeVariant }: CodeBlockProps) {
+export function CodeBlock({ svgContent, slug, title, activeVariant, variants }: CodeBlockProps) {
   const { t } = useT();
   const [activeTab, setActiveTab] = useState<TabValue>("svg");
   const [copied, setCopied] = useState(false);
@@ -55,11 +57,11 @@ export function CodeBlock({ svgContent, slug, title, activeVariant }: CodeBlockP
   const output = useMemo(() => {
     if (!svgContent) return "";
     if (SNIPPET_FORMATS.has(activeTab)) {
-      return generateSnippet(slug, title, activeTab as SnippetFormat, activeVariant);
+      return generateSnippet(slug, title, activeTab as SnippetFormat, activeVariant, variants);
     }
-    const raw = formatSvg(svgContent, activeTab as CopyFormat, slug, activeVariant);
+    const raw = formatSvg(svgContent, activeTab as CopyFormat, slug, activeVariant, variants);
     return activeTab === "svg" ? formatSvgCode(raw) : raw;
-  }, [svgContent, activeTab, slug, title, activeVariant]);
+  }, [svgContent, activeTab, slug, title, activeVariant, variants]);
 
   const handleCopy = useCallback(async () => {
     if (!output) return;

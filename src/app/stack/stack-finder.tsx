@@ -63,7 +63,7 @@ export function StackFinder() {
     if (!result) return [];
     return result.matches
       .filter((m) => selected.has(m.icon.slug))
-      .map((m) => ({ slug: m.icon.slug, title: m.icon.title, variant: variants[m.icon.slug] ?? "default" }));
+      .map((m) => ({ slug: m.icon.slug, title: m.icon.title, variant: variants[m.icon.slug] ?? "default", variants: m.icon.variants }));
   }, [result, selected, variants]);
 
   const copy = useCallback(async (label: string, value: string) => {

@@ -632,7 +632,7 @@ export function IconDetailPage({
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-              <JsDelivrButton slug={icon.slug} activeVariant={activeVariant} />
+              <JsDelivrButton slug={icon.slug} activeVariant={activeVariant} variants={icon.variants} />
               <OpenInEditorMenu
                 svg={svgContent}
                 title={icon.title}
@@ -670,7 +670,7 @@ export function IconDetailPage({
           />
 
           {/* Quick Commands - CLI + CDN (variant-aware) */}
-          <QuickCommands slug={icon.slug} activeVariant={activeVariant} />
+          <QuickCommands slug={icon.slug} activeVariant={activeVariant} variants={icon.variants} />
 
           {/* Unified code block: Usage (React/Vue/HTML/Next.js/CSS) + Copy (SVG/JSX/CDN/URI) */}
           <CodeBlock
@@ -678,6 +678,7 @@ export function IconDetailPage({
             slug={icon.slug}
             title={icon.title}
             activeVariant={activeVariant}
+            variants={icon.variants}
           />
 
           {/* Export PNG with visual cards */}

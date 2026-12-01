@@ -115,7 +115,7 @@ What every icon in the catalog is held to, and what we want a brand SVG to mean 
 | Principle | What it means in practice |
 | --- | --- |
 | **Official, unmodified** | Taken from the brand's own kit or site, with a license and a guidelines link on every entry. No redraws. |
-| **Complete variants** | `default`, `mono`, `light`, `dark` and `wordmark` under one predictable naming scheme, so `{slug}/{variant}.svg` always works. |
+| **Complete variants** | `default`, `mono`, `light`, `dark` and `wordmark` under one predictable naming scheme, with the exact file path for each variant listed in the `variants` map of `/api/icons-full.json`. |
 | **Truly clean** | A validator runs in CI on every changed file: no scripts, no embedded rasters, no `null` or `NaN` values, mono files really are single color, `viewBox` always present. |
 | **Rebrands keep history** | When a brand changes its logo, the new mark becomes current and the old one is kept as a `-legacy` entry, linked both ways. Nothing silently disappears. |
 | **Machine readable** | A static manifest, `llms.txt`, an MCP server and stable CDN URLs, so tools and AI assistants can use logos as reliably as people do. |
@@ -481,7 +481,7 @@ Use any icon directly without installing:
 <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/github/default.svg" width="32" height="32" alt="GitHub" />
 ```
 
-**URL pattern:** `https://thesvg.org/icons/{slug}/{variant}.svg`
+**URL pattern:** `https://thesvg.org/icons/{slug}/{file}.svg`. The file name comes from the `variants` map in `/api/icons-full.json` (for example `wordmarkDark` is `/icons/glinr/wordmark-dark.svg`).
 
 ## API
 

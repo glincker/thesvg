@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy } from "@/components/own-icons";
 import { capture } from "@/lib/analytics";
+import type { VariantMap } from "@/lib/variant-url";
 import { getJsDelivrUrl } from "@/components/icons/shared/icon-constants";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/use-t";
@@ -17,6 +18,7 @@ import {
 interface QuickCommandsProps {
   slug: string;
   activeVariant: string;
+  variants?: VariantMap;
 }
 
 const PM_KEY = "thesvg:package-manager";
@@ -86,7 +88,7 @@ function CodeRow({ text, id, copied, onCopy }: CodeRowProps) {
 }
 
 /** How to use this icon: install the package, run the CLI, or link the CDN, all visible at once. */
-export function QuickCommands({ slug, activeVariant }: QuickCommandsProps) {
+export function QuickCommands({ slug, activeVariant, variants }: QuickCommandsProps) {
   const { t } = useT();
   const pkg = packageForSlug(slug);
   const published = isPackagePublished(pkg.name);
@@ -95,7 +97,7 @@ export function QuickCommands({ slug, activeVariant }: QuickCommandsProps) {
 
   // The package name is a code span inside the sentence, so split around it.
   const notOnNpm = t("icon.quick.notOnNpm", { name: pkg.name }).split(pkg.name);
-  const cdnUrl = getJsDelivrUrl(slug, activeVariant);
+  const cdnUrl = getJsDelivrUrl(slug, activeVariant, variants);
   const cliCommand = `npx @thesvg/cli add ${slug}`;
 
   const copy = (text: string, key: string): void => {
