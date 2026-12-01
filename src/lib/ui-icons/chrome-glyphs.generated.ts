@@ -33,6 +33,7 @@ export const CHROME_GLYPHS: Readonly<Record<string, unknown[]>> = {
   "chart-column": [["rect",{"x":"4","y":"12","width":"4","height":"8.5"}],["rect",{"x":"10","y":"5.5","width":"4","height":"15"}],["rect",{"x":"16","y":"9","width":"4","height":"11.5"}],["line",{"x1":"2.5","y1":"21","x2":"21.5","y2":"21"}]],
   "chart-line": [["path",{"d":"M3 3V21H21"}],["polyline",{"points":"6.5 16 10.5 11 14 14 20 6.5"}]],
   "check": [["polyline",{"points":"5 12.5 10 17.5 19 8.5"}]],
+  "checkbox": [["rect",{"x":"3.5","y":"3.5","width":"17","height":"17"}],["polyline",{"points":"7.5 12 10.5 15 16.5 9"}]],
   "chevron-down": [["polyline",{"points":"6 9 12 15 18 9"}]],
   "chevron-right": [["polyline",{"points":"9 6 15 12 9 18"}]],
   "circle": [["circle",{"cx":"12","cy":"12","r":"9.5"}]],
