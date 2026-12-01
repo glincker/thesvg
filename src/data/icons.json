@@ -7544,7 +7544,11 @@
       "Platform"
     ],
     "variants": {
-      "default": "/icons/attio/default.svg"
+      "default": "/icons/attio/default.svg",
+      "light": "/icons/attio/light.svg",
+      "dark": "/icons/attio/dark.svg",
+      "wordmarkLight": "/icons/attio/wordmark-light.svg",
+      "wordmarkDark": "/icons/attio/wordmark-dark.svg"
     },
     "license": "Trademark",
     "url": "https://attio.com",
@@ -100654,7 +100658,9 @@
       "DevTool"
     ],
     "variants": {
-      "default": "/icons/kiro/default.svg"
+      "default": "/icons/kiro/default.svg",
+      "wordmarkLight": "/icons/kiro/wordmark-light.svg",
+      "wordmarkDark": "/icons/kiro/wordmark-dark.svg"
     },
     "license": "Unknown",
     "url": "https://kiro.dev",
@@ -132740,7 +132746,9 @@
     ],
     "variants": {
       "default": "/icons/reddit/default.svg",
-      "mono": "/icons/reddit/mono.svg"
+      "mono": "/icons/reddit/mono.svg",
+      "wordmarkLight": "/icons/reddit/wordmark-light.svg",
+      "wordmarkDark": "/icons/reddit/wordmark-dark.svg"
     },
     "license": "CC0-1.0",
     "url": "https://www.reddit.com/",
