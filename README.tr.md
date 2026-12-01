@@ -125,8 +125,8 @@ Aradığınız logo kütüphanesi buysa, yapabileceğiniz en faydalı şey **[re
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />ikon</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />varyant: renkli, mono, açık, koyu, wordmark, bayrak biçimleri</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />ikon</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />varyant: renkli, mono, açık, koyu, wordmark, bayrak biçimleri</td>
     <td align="center" width="25%"><strong>150+</strong><br />kategori</td>
     <td align="center" width="25%"><strong>21</strong><br />marka ailesi</td>
   </tr>
@@ -186,7 +186,7 @@ Tam döküm [Koleksiyonlar, aileler ve kategoriler](./docs/collections.md) sayfa
 
 ### Öne çıkanlar
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> ikon**, birden fazla koleksiyonda
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> ikon**, birden fazla koleksiyonda
 - **4,800+ marka ikonu**, 150+ kategoride
 - **21 marka ailesi** - Amazon, Google, Microsoft ve daha fazlasının her ürünü, sahibine göre gruplanmış
 - **858 Kimlik Doğrulama Rozeti ikonu** - 2FA/kimlik doğrulayıcı uygulamalar için yuvarlak ikon rozetleri
@@ -195,7 +195,7 @@ Tam döküm [Koleksiyonlar, aileler ve kategoriler](./docs/collections.md) sayfa
 - **256 topluluk küratörlüğünde ikon** - geliştirici araçları, veritabanları, framework'ler
 - **214 Google Cloud ikonu** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count --> ülke ve bölge bayrağı** - ISO 3166-1 artı İngiltere, İskoçya, Galler, Katalonya ve daha fazlası; 4x3, kare ve daire biçiminde
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> SVG varyantı** - renkli, mono, açık, koyu, wordmark, bayrak biçimleri
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> SVG varyantı** - renkli, mono, açık, koyu, wordmark, bayrak biçimleri
 - **Tree-shaking uyumlu** - tek bir ikonu içe aktarın, yalnızca onu gönderin
 - **Önce TypeScript** - tam tipli, çift ESM/CJS
 - **Framework bağımsız** - React, Vue, Svelte, düz HTML veya CDN

@@ -125,8 +125,8 @@ Si esta es la biblioteca de logotipos que siempre quisiste tener, lo más útil 
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />iconos</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />variantes: color, mono, light, dark, wordmark, formas de bandera</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />iconos</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />variantes: color, mono, light, dark, wordmark, formas de bandera</td>
     <td align="center" width="25%"><strong>150+</strong><br />categorías</td>
     <td align="center" width="25%"><strong>21</strong><br />familias de marcas</td>
   </tr>
@@ -186,7 +186,7 @@ El desglose completo está en [Colecciones, familias y categorías](./docs/colle
 
 ### Lo más destacado
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> iconos** en varias colecciones
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> iconos** en varias colecciones
 - **4,800+ iconos de marcas** en más de 150 categorías
 - **21 familias de marcas**: todos los productos de Amazon, Google, Microsoft y más, agrupados por propietario
 - **858 iconos de insignias de autenticación**: insignias circulares para apps de 2FA y autenticación
@@ -195,7 +195,7 @@ El desglose completo está en [Colecciones, familias y categorías](./docs/colle
 - **256 iconos curados por la comunidad**: herramientas de desarrollo, bases de datos, frameworks
 - **214 iconos de Google Cloud** (2026-T1)
 - **<!-- flags:count -->263<!-- /flags:count --> banderas de países y regiones**: ISO 3166-1 más Inglaterra, Escocia, Gales, Cataluña y otras, en 4x3, cuadrada y circular
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> variantes SVG**: color, mono, light, dark, wordmark, formas de bandera
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> variantes SVG**: color, mono, light, dark, wordmark, formas de bandera
 - **Compatible con tree-shaking**: importa un icono y envía solo ese icono
 - **TypeScript primero**: totalmente tipado, ESM/CJS dual
 - **Independiente del framework**: React, Vue, Svelte, HTML plano o CDN

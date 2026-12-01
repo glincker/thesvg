@@ -125,8 +125,8 @@ Si c'est la bibliothèque de logos dont vous rêviez, le geste le plus utile est
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />icônes</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />variantes : color, mono, light, dark, wordmark, formes de drapeaux</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />icônes</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />variantes : color, mono, light, dark, wordmark, formes de drapeaux</td>
     <td align="center" width="25%"><strong>150+</strong><br />catégories</td>
     <td align="center" width="25%"><strong>21</strong><br />familles de marques</td>
   </tr>
@@ -186,7 +186,7 @@ Le détail complet se trouve dans [Collections, familles et catégories](./docs/
 
 ### Points forts
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> icônes** réparties en plusieurs collections
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> icônes** réparties en plusieurs collections
 - **4,800+ icônes de marques** dans plus de 150 catégories
 - **21 familles de marques** : tous les produits d'Amazon, Google, Microsoft et d'autres, regroupés par propriétaire
 - **858 badges d'authentification** : badges circulaires pour la 2FA et les applications d'authentification
@@ -195,7 +195,7 @@ Le détail complet se trouve dans [Collections, familles et catégories](./docs/
 - **256 icônes sélectionnées par la communauté** : outils de développement, bases de données, frameworks
 - **214 icônes Google Cloud** (2026-T1)
 - **<!-- flags:count -->263<!-- /flags:count --> drapeaux de pays et de régions** : ISO 3166-1 plus l'Angleterre, l'Écosse, le pays de Galles, la Catalogne et d'autres, en 4x3, carré et rond
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> variantes SVG** : color, mono, light, dark, wordmark, formes de drapeaux
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> variantes SVG** : color, mono, light, dark, wordmark, formes de drapeaux
 - **Compatible tree-shaking** : importez une icône, ne livrez que cette icône
 - **TypeScript d'abord** : entièrement typé, ESM/CJS
 - **Indépendant du framework** : React, Vue, Svelte, HTML pur ou CDN

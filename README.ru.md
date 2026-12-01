@@ -125,8 +125,8 @@ theSVG начался с pull request. Мы попытались добавит�
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />иконок</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />вариантов: цветной, моно, светлый, тёмный, вордмарк, формы флагов</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />иконок</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />вариантов: цветной, моно, светлый, тёмный, вордмарк, формы флагов</td>
     <td align="center" width="25%"><strong>150+</strong><br />категорий</td>
     <td align="center" width="25%"><strong>21</strong><br />семейств брендов</td>
   </tr>
@@ -186,7 +186,7 @@ theSVG группирует иконки в коллекции:
 
 ### Главное
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> иконок** в нескольких коллекциях
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> иконок** в нескольких коллекциях
 - **4,800+ иконок брендов** в 150+ категориях
 - **21 семейство брендов**: все продукты Amazon, Google, Microsoft и других, сгруппированные по владельцу
 - **858 иконок Auth Badge**: круглые бейджи для приложений 2FA и аутентификаторов
@@ -195,7 +195,7 @@ theSVG группирует иконки в коллекции:
 - **256 иконок от сообщества**: инструменты разработки, базы данных, фреймворки
 - **214 иконок Google Cloud** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count --> флага стран и регионов**: ISO 3166-1 плюс Англия, Шотландия, Уэльс, Каталония и другие, в форматах 4x3, квадрат и круг
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> SVG-вариантов**: цветной, моно, светлый, тёмный, вордмарк, формы флагов
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> SVG-вариантов**: цветной, моно, светлый, тёмный, вордмарк, формы флагов
 - **Tree-shaking**: импортируете одну иконку, в сборку попадает только она
 - **TypeScript прежде всего**: полная типизация, ESM и CJS
 - **Не привязано к фреймворку**: React, Vue, Svelte, обычный HTML или CDN

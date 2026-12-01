@@ -125,8 +125,8 @@ Wenn das die Logobibliothek ist, die du dir immer gewünscht hast, ist das Nütz
 
 <table>
   <tr>
-    <td align="center" width="25%"><strong><!-- flags:total-icons -->7,900+<!-- /flags:total-icons --></strong><br />Icons</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,700+<!-- /flags:total-variants --></strong><br />Varianten: Farbe, Mono, hell, dunkel, Wortmarke, Flaggenformen</td>
+    <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />Icons</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />Varianten: Farbe, Mono, hell, dunkel, Wortmarke, Flaggenformen</td>
     <td align="center" width="25%"><strong>150+</strong><br />Kategorien</td>
     <td align="center" width="25%"><strong>21</strong><br />Markenfamilien</td>
   </tr>
@@ -186,7 +186,7 @@ Die vollständige Aufschlüsselung steht unter [Sammlungen, Familien und Kategor
 
 ### Highlights
 
-- **<!-- flags:total-icons -->7,900+<!-- /flags:total-icons --> Icons** in mehreren Sammlungen
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> Icons** in mehreren Sammlungen
 - **4,800+ Marken-Icons** in 150+ Kategorien
 - **21 Markenfamilien**: alle Produkte von Amazon, Google, Microsoft und mehr, nach Eigentümer gruppiert
 - **858 Auth-Badge-Icons**: runde Icon-Badges für 2FA- und Authenticator-Apps
@@ -195,7 +195,7 @@ Die vollständige Aufschlüsselung steht unter [Sammlungen, Familien und Kategor
 - **256 von der Community kuratierte Icons**: Dev-Tools, Datenbanken, Frameworks
 - **214 Google-Cloud-Icons** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count --> Länder- und Regionsflaggen**: ISO 3166-1 plus England, Schottland, Wales, Katalonien und mehr, in 4x3, quadratisch und rund
-- **<!-- flags:total-variants -->14,700+<!-- /flags:total-variants --> SVG-Varianten**: Farbe, Mono, hell, dunkel, Wortmarke, Flaggenformen
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> SVG-Varianten**: Farbe, Mono, hell, dunkel, Wortmarke, Flaggenformen
 - **Tree-shakeable**: Importiere ein Icon, ausgeliefert wird nur dieses Icon
 - **TypeScript-first**: vollständig typisiert, ESM und CJS
 - **Framework-unabhängig**: React, Vue, Svelte, reines HTML oder CDN

@@ -56453,7 +56453,7 @@
     "aliases": [],
     "hex": "000000",
     "categories": [
-      "Software"
+      "DevTool"
     ],
     "variants": {
       "default": "/icons/earendil/default.svg"
@@ -58863,24 +58863,6 @@
     "license": "CC0-1.0",
     "url": "https://europa.eu",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
-  },
-  {
-    "slug": "eve",
-    "title": "eve",
-    "aliases": [],
-    "hex": "000000",
-    "categories": [
-      "Software",
-      "Platform"
-    ],
-    "variants": {
-      "default": "/icons/eve/default.svg"
-    },
-    "license": "CC0-1.0",
-    "url": "https://vercel.com",
-    "guidelines": "https://vercel.com/legal/terms",
-    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -79100,24 +79082,6 @@
     "license": "CC0-1.0",
     "url": "https://www.fylehq.com",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
-  },
-  {
-    "slug": "fyne",
-    "title": "fyne",
-    "aliases": [],
-    "hex": "00A6F4",
-    "categories": [
-      "Framework",
-      "Library"
-    ],
-    "variants": {
-      "default": "/icons/fyne/default.svg",
-      "mono": "/icons/fyne/mono.svg"
-    },
-    "license": "Custom: unmerged simple-icons PR #15149 (upstream BSD-3-Clause); trademark of its owner",
-    "url": "https://fyne.io",
-    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
@@ -116785,25 +116749,6 @@
     "collection": "auth-badges"
   },
   {
-    "slug": "nmap",
-    "title": "Nmap",
-    "aliases": [],
-    "hex": "B2DFF1",
-    "categories": [
-      "Security",
-      "Networking"
-    ],
-    "variants": {
-      "default": "/icons/nmap/default.svg",
-      "mono": "/icons/nmap/mono.svg"
-    },
-    "license": "Custom: unmerged simple-icons PR #15150 (upstream custom); trademark of its owner",
-    "url": "https://nmap.org",
-    "guidelines": "https://nmap.org/book/man-legal.html",
-    "dateAdded": "2026-12-01",
-    "collection": "brands"
-  },
-  {
     "slug": "no-ip-badge",
     "title": "No-IP",
     "aliases": [],
@@ -137925,8 +137870,8 @@
     "aliases": [],
     "hex": "377FEA",
     "categories": [
-      "Software",
-      "Platform"
+      "DevTool",
+      "Data"
     ],
     "variants": {
       "default": "/icons/serpapi/default.svg",
@@ -144786,24 +144731,6 @@
     "collection": "auth-badges"
   },
   {
-    "slug": "suricata",
-    "title": "Suricata",
-    "aliases": [],
-    "hex": "DD692B",
-    "categories": [
-      "Security",
-      "Networking"
-    ],
-    "variants": {
-      "default": "/icons/suricata/default.svg",
-      "mono": "/icons/suricata/mono.svg"
-    },
-    "license": "Custom: unmerged simple-icons PR #15082; trademark of its owner",
-    "url": "https://suricata.io",
-    "dateAdded": "2026-12-01",
-    "collection": "brands"
-  },
-  {
     "slug": "surrealdb",
     "title": "SurrealDB",
     "aliases": [],
@@ -150013,8 +149940,7 @@
     "aliases": [],
     "hex": "635BFF",
     "categories": [
-      "Software",
-      "Platform"
+      "Analytics"
     ],
     "variants": {
       "default": "/icons/trafficdotcv/default.svg",
@@ -156110,7 +156036,7 @@
     "aliases": [],
     "hex": "008339",
     "categories": [
-      "Services"
+      "Transportation"
     ],
     "variants": {
       "default": "/icons/vrr/default.svg",
@@ -158674,23 +158600,6 @@
     "dateAdded": "2026-03-07",
     "collection": "brands",
     "family": "microsoft"
-  },
-  {
-    "slug": "windows-10",
-    "title": "Windows 10",
-    "aliases": [],
-    "hex": "00ADEF",
-    "categories": [
-      "Microsoft",
-      "Software"
-    ],
-    "variants": {
-      "default": "/icons/windows-10/default.svg"
-    },
-    "license": "Trademark of Windows 10. Used for identification under nominative fair use.",
-    "url": "https://www.microsoft.com/windows",
-    "dateAdded": "2026-12-01",
-    "collection": "brands"
   },
   {
     "slug": "windows11",
