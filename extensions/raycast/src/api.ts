@@ -43,14 +43,43 @@ export interface Category {
   count: number;
 }
 
-let cachedRegistry: RegistryResponse | null = null;
+interface FullRow extends Omit<IconEntry, "variants" | "url"> {
+  url?: string | null;
+  variants: Record<string, string>;
+}
 
+let cachedRegistry: RegistryResponse | null = null;
+// slug -> variant key -> file path (e.g. wordmarkDark -> /icons/x/wordmark-dark.svg)
+const variantPaths = new Map<string, Record<string, string>>();
+
+// icons-full.json carries the real file path per variant key; registry.json only has the keys.
 async function fetchRegistry(): Promise<RegistryResponse> {
   if (cachedRegistry) return cachedRegistry;
-  const res = await fetch(`${BASE_URL}/api/registry.json`);
+  const res = await fetch(`${BASE_URL}/api/icons-full.json`);
   if (!res.ok) throw new Error(`API error: ${res.status}`);
-  cachedRegistry = (await res.json()) as RegistryResponse;
+  const rows = (await res.json()) as FullRow[];
+  for (const row of rows) variantPaths.set(row.slug, row.variants);
+  cachedRegistry = {
+    total: rows.length,
+    icons: rows.map((row) => ({
+      slug: row.slug,
+      title: row.title,
+      aliases: row.aliases,
+      categories: row.categories,
+      hex: row.hex,
+      url: row.url ?? null,
+      variants: Object.keys(row.variants),
+    })),
+  };
   return cachedRegistry;
+}
+
+// Mapped path when the index is loaded, else a kebab-case guess (wrong for a few icons).
+function variantFilePath(slug: string, variant: string): string {
+  const mapped = variantPaths.get(slug)?.[variant];
+  if (mapped) return mapped;
+  const file = variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+  return `/icons/${slug}/${file}.svg`;
 }
 
 export async function searchIcons(
@@ -128,7 +157,7 @@ export async function getCategories(): Promise<Category[]> {
 }
 
 export function getIconUrl(slug: string, variant = "default"): string {
-  return `${BASE_URL}/icons/${slug}/${variant}.svg`;
+  return `${BASE_URL}${variantFilePath(slug, variant)}`;
 }
 
 export function getIconPageUrl(slug: string): string {
@@ -136,7 +165,7 @@ export function getIconPageUrl(slug: string): string {
 }
 
 export function getCdnUrl(slug: string, variant = "default"): string {
-  return `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/${slug}/${variant}.svg`;
+  return `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public${variantFilePath(slug, variant)}`;
 }
 
 // --- Copy format helpers ---

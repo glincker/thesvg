@@ -81,6 +81,8 @@ interface RecentEntry {
   slug: string;
   title: string;
   variant: string;
+  /** Real file path from the variants map; absent on recents saved by older versions. */
+  path?: string;
   at: number;
 }
 
@@ -241,6 +243,7 @@ figma.ui.onmessage = async (msg: PluginMessage) => {
         slug: msg.slug,
         title: msg.name,
         variant,
+        path: (await loadCatalog()).find((i) => i.slug === msg.slug)?.variantPaths[variant],
         at: Date.now(),
       });
 

@@ -5,12 +5,17 @@ local M = {}
 local CDN_BASE =
   "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons"
 
---- Build the CDN URL for a given slug and variant.
----@param slug string
+--- Build the CDN URL for an icon variant. The variants map holds the real
+--- file path (default can be color.svg, wordmarkDark is wordmark-dark.svg).
+---@param icon table
 ---@param variant string
 ---@return string
-local function cdn_url(slug, variant)
-  return CDN_BASE .. "/" .. slug .. "/" .. variant .. ".svg"
+local function cdn_url(icon, variant)
+  local path = icon.variants and icon.variants[variant]
+  if type(path) == "string" and path:match("^/icons/.+%.svg$") then
+    return CDN_BASE:gsub("/icons$", "") .. path
+  end
+  return CDN_BASE .. "/" .. icon.slug .. "/" .. variant .. ".svg"
 end
 
 --- Capture the current insertion target (buffer, window, cursor position)
@@ -85,7 +90,7 @@ local function on_select(icon, config, target)
 
   if config.insert_mode == "inline" then
     local http = require("thesvg.http")
-    local url = cdn_url(icon.slug, variant)
+    local url = cdn_url(icon, variant)
     vim.notify("[thesvg] fetching " .. icon.slug .. "...", vim.log.levels.INFO)
     http.get_async(url, 5000, function(body, err)
       if not body then
@@ -96,7 +101,7 @@ local function on_select(icon, config, target)
     end)
   else
     -- Default: insert CDN URL.
-    local url = cdn_url(icon.slug, variant)
+    local url = cdn_url(icon, variant)
     insert_text(target, url)
   end
 end
