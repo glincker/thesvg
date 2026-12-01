@@ -85768,6 +85768,22 @@
     "family": "google"
   },
   {
+    "slug": "gmm-grammy",
+    "title": "GMM Grammy",
+    "aliases": [],
+    "hex": "17509D",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/gmm-grammy/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of GMM Grammy.",
+    "url": "https://www.gmmgrammy.com",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "gmx",
     "title": "GMX",
     "aliases": [],
@@ -138424,6 +138440,22 @@
     "collection": "brands"
   },
   {
+    "slug": "seoul-broadcasting-system",
+    "title": "Seoul Broadcasting System",
+    "aliases": [],
+    "hex": "005293",
+    "categories": [
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/seoul-broadcasting-system/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Seoul Broadcasting System.",
+    "url": "https://sbs.co.kr",
+    "dateAdded": "2026-12-01",
+    "collection": "brands"
+  },
+  {
     "slug": "sepa",
     "title": "SEPA",
     "aliases": [],
@@ -143901,6 +143933,22 @@
     "license": "CC0-1.0",
     "url": "https://new.steinberg.net/press/",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "stellantis",
+    "title": "Stellantis",
+    "aliases": [],
+    "hex": "243882",
+    "categories": [
+      "Automotive"
+    ],
+    "variants": {
+      "default": "/icons/stellantis/default.svg"
+    },
+    "license": "Public domain (logo not eligible for copyright). Trademark of Stellantis.",
+    "url": "https://www.stellantis.com",
+    "dateAdded": "2026-12-01",
     "collection": "brands"
   },
   {
