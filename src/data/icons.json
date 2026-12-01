@@ -146283,14 +146283,18 @@
     "slug": "tanstack",
     "title": "TanStack",
     "aliases": [],
-    "hex": "000000",
+    "hex": "121212",
     "categories": [
       "Software",
       "Library"
     ],
     "variants": {
       "default": "/icons/tanstack/default.svg",
-      "mono": "/icons/tanstack/mono.svg"
+      "mono": "/icons/tanstack/mono.svg",
+      "light": "/icons/tanstack/light.svg",
+      "dark": "/icons/tanstack/dark.svg",
+      "wordmarkLight": "/icons/tanstack/wordmark-light.svg",
+      "wordmarkDark": "/icons/tanstack/wordmark-dark.svg"
     },
     "license": "CC0-1.0",
     "url": "https://tanstack.com/",
