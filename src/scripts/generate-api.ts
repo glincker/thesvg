@@ -7,8 +7,8 @@
  * Outputs:
  *   public/api/registry.json      - all icons (slug, title, aliases, categories, hex, url, variant keys)
  *   public/api/categories.json    - category list with counts
- *   public/api/icons-full.json    - slim, minified browse index for client-side lazy loading (adds variantMeta)
- *   public/api/variant-meta.json  - compact per-variant [width, height] viewBox sizes
+ *   public/api/icons-full.json    - slim, minified browse index for client-side lazy loading
+ *   public/api/variant-meta.json  - per-variant viewBox size (width, height, viewBox, aspectRatio)
  *
  * Note: Individual per-icon detail files are NOT generated to stay within
  * Cloudflare Pages' 20,000 file deployment limit. Extensions should fetch
@@ -40,7 +40,6 @@ interface IconEntry {
   hex: string;
   categories: string[];
   variants: Record<string, string | undefined>;
-  variantMeta?: Record<string, VariantMeta>;
   license: string;
   url?: string;
   guidelines?: string;
@@ -153,7 +152,16 @@ function main() {
   // any future IconEntry field in the index by default; only the known-unused
   // heavy fields are dropped here. This shrinks the download the browse flow
   // blocks on.
-  // Per-variant viewBox sizes come from the SVG files themselves, cached per path.
+  const browseIndex = icons.map(
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- rest-spread omit
+    ({ collectionVersion, collectionMeta, supersedes, supersededBy, ...browse }) => browse,
+  );
+  writeFileSync(join(PUBLIC_API, "icons-full.json"), JSON.stringify(browseIndex));
+  signFile(join(PUBLIC_API, "icons-full.json"));
+  console.log(`  icons-full.json: ${icons.length} icons (slim browse index)`);
+
+  // --- variant-meta.json (its own file so page loads of the browse index never pay for it) ---
+  // Sizes come from each SVG's own viewBox; reads are cached per path.
   const svgCache = new Map<string, string | null>();
   const readSvg = (path: string): string | null => {
     if (!svgCache.has(path)) {
@@ -163,31 +171,20 @@ function main() {
     return svgCache.get(path) ?? null;
   };
   const skippedVariants: string[] = [];
-  const sidecar: Record<string, Record<string, [number, number]>> = {};
-  const browseIndex = icons.map(
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- rest-spread omit
-    ({ collectionVersion, collectionMeta, supersedes, supersededBy, ...browse }) => {
-      const { meta, skipped } = buildVariantMeta(browse.variants, readSvg);
-      skippedVariants.push(...skipped);
-      if (Object.keys(meta).length === 0) return browse;
-      sidecar[browse.slug] = Object.fromEntries(
-        Object.entries(meta).map(([k, m]) => [k, [m.width, m.height] as [number, number]]),
-      );
-      return { ...browse, variantMeta: meta };
-    },
-  );
-  writeFileSync(join(PUBLIC_API, "icons-full.json"), JSON.stringify(browseIndex));
-  signFile(join(PUBLIC_API, "icons-full.json"));
-  console.log(`  icons-full.json: ${icons.length} icons (slim browse index)`);
-
-  // --- variant-meta.json (compact sidecar so registry.json stays slim) ---
+  const variantMeta: Record<string, Record<string, VariantMeta>> = {};
+  for (const icon of icons) {
+    const { meta, skipped } = buildVariantMeta(icon.variants, readSvg);
+    skippedVariants.push(...skipped);
+    if (Object.keys(meta).length > 0) variantMeta[icon.slug] = meta;
+  }
+  const metaCount = Object.keys(variantMeta).length;
   writeFileSync(
     join(PUBLIC_API, "variant-meta.json"),
-    JSON.stringify({ total: Object.keys(sidecar).length, icons: sidecar }),
+    JSON.stringify({ total: metaCount, icons: variantMeta }),
   );
   signFile(join(PUBLIC_API, "variant-meta.json"));
   console.log(
-    `  variant-meta.json: ${Object.keys(sidecar).length} icons` +
+    `  variant-meta.json: ${metaCount} icons` +
       (skippedVariants.length ? `, ${skippedVariants.length} variants skipped (first: ${skippedVariants[0]})` : ""),
   );
 
