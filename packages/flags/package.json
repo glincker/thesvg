@@ -116,7 +116,7 @@
   "devDependencies": {
     "@resvg/resvg-js": "^2",
     "@types/node": "^22",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "cldr-core": "47",
     "esbuild": "^0.28",
     "i18n-iso-countries": "^7.14.0",

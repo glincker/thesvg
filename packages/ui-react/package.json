@@ -35,7 +35,7 @@
     "test": "node scripts/build.mjs && node ../../scripts/ui/validate-package.mjs ."
   },
   "peerDependencies": { "react": ">=18" },
-  "devDependencies": { "@types/react": "^19.3.0", "typescript": "^6.0.3" },
+  "devDependencies": { "@types/react": "^19.3.3", "typescript": "^6.0.3" },
   "engines": { "node": ">=18" },
   "publishConfig": { "provenance": true, "access": "public" }
 }
