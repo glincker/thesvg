@@ -17,6 +17,15 @@
 import { currentOnly } from "../lib/family-current";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "fs";
 import { join } from "path";
+import {
+  CANARY_SECRET_ENV,
+  SIGNING_KEY_ENV,
+  applyCanaries,
+  canaryCount,
+  parsePrivateKey,
+  signBytes,
+} from "../lib/registry-provenance";
+import versionInfo from "../data/thesvg-version.json";
 
 const ROOT = join(__dirname, "../..");
 const ICONS_JSON = join(ROOT, "src/data/icons.json");
@@ -42,8 +51,19 @@ interface IconEntry {
   supersededBy?: string;
 }
 
+// Detached base64 Ed25519 signature over the exact bytes written; skipped without a key.
+function signFile(path: string) {
+  const raw = process.env[SIGNING_KEY_ENV];
+  if (!raw) return;
+  writeFileSync(`${path}.sig`, signBytes(readFileSync(path), parsePrivateKey(raw)) + "\n");
+}
+
 function main() {
-  const icons: IconEntry[] = JSON.parse(readFileSync(ICONS_JSON, "utf-8"));
+  const sourceIcons: IconEntry[] = JSON.parse(readFileSync(ICONS_JSON, "utf-8"));
+  // Canaries only touch the published registry files, never the source data.
+  const canarySecret = process.env[CANARY_SECRET_ENV];
+  const icons = applyCanaries(sourceIcons, canarySecret, versionInfo.version, canaryCount());
+  if (!process.env[SIGNING_KEY_ENV]) console.log(`  signing skipped (${SIGNING_KEY_ENV} not set)`);
 
   // Clean previous output and ensure directory
   if (existsSync(PUBLIC_API)) {
@@ -68,6 +88,7 @@ function main() {
     })),
   };
   writeFileSync(join(PUBLIC_API, "registry.json"), JSON.stringify(registryList));
+  signFile(join(PUBLIC_API, "registry.json"));
   console.log(`  registry.json: ${icons.length} icons`);
 
   // --- categories.json ---
@@ -134,6 +155,7 @@ function main() {
     ({ collectionVersion, collectionMeta, supersedes, supersededBy, ...browse }) => browse,
   );
   writeFileSync(join(PUBLIC_API, "icons-full.json"), JSON.stringify(browseIndex));
+  signFile(join(PUBLIC_API, "icons-full.json"));
   console.log(`  icons-full.json: ${icons.length} icons (slim browse index)`);
 
   // --- ui-icons.json (UI icon manifest, a separate file so the brand index never grows with it) ---
