@@ -40,6 +40,8 @@ interface IconEntry {
   slug: string;
   name: string;
   variants: string[];
+  /** Variant key to file path, e.g. wordmarkDark to /icons/x/wordmark-dark.svg. */
+  variantPaths: Record<string, string>;
   categories: string[];
   hex: string;
   license: string;
@@ -79,6 +81,7 @@ function loadIndex(): IconEntry[] {
     slug: icon.slug,
     name: icon.title,
     variants: Object.keys(icon.variants),
+    variantPaths: icon.variants,
     categories: icon.categories ?? [],
     hex: icon.hex,
     license: icon.license,
@@ -109,8 +112,12 @@ function getFuse(): Fuse<IconEntry> {
 
 // --- Helpers ---
 
-function buildCdnUrl(slug: string, variant: string): string {
-  return `${CDN_BASE}/${encodeURIComponent(slug)}/${encodeURIComponent(variant)}.svg`;
+// The mapped path is the real file name; kebab-case is only a last-resort guess.
+function buildCdnUrl(icon: IconEntry, variant: string): string {
+  const mapped = icon.variantPaths[variant];
+  if (mapped && mapped.startsWith("/icons/")) return `${CDN_BASE}${mapped.slice("/icons".length)}`;
+  const file = variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+  return `${CDN_BASE}/${encodeURIComponent(icon.slug)}/${encodeURIComponent(file)}.svg`;
 }
 
 function findIcon(slug: string): IconEntry | undefined {
@@ -257,7 +264,7 @@ server.tool(
       }
 
       const resolvedVariant = variant ?? "default";
-      const cdnUrl = buildCdnUrl(slug, resolvedVariant);
+      const cdnUrl = buildCdnUrl(icon, resolvedVariant);
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -346,7 +353,7 @@ server.tool(
         `**${icon.name}** (\`${icon.slug}\`) has ${icon.variants.length} variant${icon.variants.length === 1 ? "" : "s"}:`,
         "",
         ...icon.variants.map(
-          (v) => `- \`${v}\` -- ${buildCdnUrl(slug, v)}`
+          (v) => `- \`${v}\` -- ${buildCdnUrl(icon, v)}`
         ),
       ];
 
@@ -414,7 +421,7 @@ server.tool(
         };
       }
 
-      const url = buildCdnUrl(slug, resolvedVariant);
+      const url = buildCdnUrl(icon, resolvedVariant);
       const name = icon.name;
 
       return {
