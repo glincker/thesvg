@@ -15,7 +15,7 @@
 
 # @thesvg/react-native
 
-Typed React Native SVG components for all 7,800+ brand icons from [thesvg.org](https://thesvg.org).
+Typed React Native SVG components for all 8,000+ brand icons and flags from [thesvg.org](https://thesvg.org).
 
 - Renders via [`react-native-svg`](https://github.com/software-mansion/react-native-svg) (peer dependency)
 - Works in **Expo Go** with no config plugin and no native setup
@@ -167,7 +167,7 @@ a data-driven pattern:
   `Circle`, `G`, `Defs`, `LinearGradient`, ...) and renders it.
 
 This keeps per-icon modules to just data, so bundle size scales with icon
-count instead of with duplicated render logic across 7,800+ files.
+count instead of with duplicated render logic across 8,000+ files.
 
 Supported SVG elements: `path`, `circle`, `rect`, `ellipse`, `line`,
 `polygon`, `polyline`, `g`, `defs`, `linearGradient`, `radialGradient`,
@@ -189,7 +189,7 @@ so visual content is never silently lost.
 
 ## Available icons
 
-Over 7,800 brand icons are available. Browse the full list at
+Over 8,000 brand icons and flags are available. Browse the full list at
 [thesvg.org](https://thesvg.org).
 
 ## Community

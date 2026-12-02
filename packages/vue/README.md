@@ -15,7 +15,7 @@
 
 # @thesvg/vue
 
-Typed Vue 3 SVG components for all 7,800+ brand icons from [thesvg.org](https://thesvg.org).
+Typed Vue 3 SVG components for all 8,000+ brand icons and flags from [thesvg.org](https://thesvg.org).
 
 - Zero runtime dependencies (Vue is a peer dep)
 - TypeScript strict mode - full `SVGAttributes` support
@@ -137,7 +137,7 @@ import Github from "@thesvg/vue/github";
 
 ## Available icons
 
-Over 7,800 brand icons are available. Browse the full list at
+Over 8,000 brand icons and flags are available. Browse the full list at
 [thesvg.org](https://thesvg.org).
 
 ## Community

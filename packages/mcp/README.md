@@ -15,7 +15,7 @@
 
 # @thesvg/mcp-server
 
-MCP (Model Context Protocol) server for [thesvg.org](https://thesvg.org). Gives AI agents in Claude Desktop, Cursor, Claude Code, and any MCP-aware client direct access to 7,800+ brand SVG icons -- no API key required.
+MCP (Model Context Protocol) server for [thesvg.org](https://thesvg.org). Gives AI agents in Claude Desktop, Cursor, Claude Code, and any MCP-aware client direct access to 8,000+ brand SVG icons and flags -- no API key required.
 
 ## What it does
 
@@ -37,7 +37,7 @@ The UI index is a separate file (`https://cdn.jsdelivr.net/gh/glincker/thesvg@ma
 
 ## Data source
 
-Icons are bundled at build time from the thesvg.org open registry (7,800+ entries). SVG content is fetched on demand from the jsDelivr CDN at `https://cdn.jsdelivr.net/gh/glincker/thesvg@v0.6.0/public/icons/{slug}/{variant}.svg`.
+Icons are bundled at build time from the thesvg.org open registry (8,000+ entries). SVG content is fetched on demand from the jsDelivr CDN at `https://cdn.jsdelivr.net/gh/glincker/thesvg@v0.6.0/public/icons/{slug}/{variant}.svg`.
 
 **Tradeoff**: bundling the registry (~2.8 MB) means the server starts instantly with no network dependency and works offline for search/URL queries. Only `get_icon` requires a network request (to fetch the SVG from jsDelivr). To refresh to a newer registry, rebuild the package.
 

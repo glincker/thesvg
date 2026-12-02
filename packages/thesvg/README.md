@@ -11,7 +11,7 @@
 <h3 align="center">theSVG</h3>
 
 <p align="center">
-  7,800+ brand SVG icons for developers. Tree-shakeable, typed, open source.
+  8,000+ brand SVG icons and flags for developers. Tree-shakeable, typed, open source.
   <br />
   <a href="https://thesvg.org"><strong>Browse all icons &rarr;</strong></a>
 </p>
@@ -30,7 +30,7 @@
 
 ---
 
-This is the convenience package for [`@thesvg/icons`](https://www.npmjs.com/package/@thesvg/icons). Both packages contain the same 7,800+ icons.
+This is the convenience package for [`@thesvg/icons`](https://www.npmjs.com/package/@thesvg/icons). Both packages contain the same 8,000+ icons.
 
 ## Install
 

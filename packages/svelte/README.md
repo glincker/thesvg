@@ -15,7 +15,7 @@
 
 # @thesvg/svelte
 
-Typed Svelte SVG components for all 7,800+ brand icons from [thesvg.org](https://thesvg.org).
+Typed Svelte SVG components for all 8,000+ brand icons and flags from [thesvg.org](https://thesvg.org).
 
 - Zero runtime dependencies (Svelte is a peer dep)
 - TypeScript support with full `SVGAttributes` types
@@ -134,7 +134,7 @@ For maximum control, use individual icon imports:
 
 ## Available icons
 
-Over 7,800 brand icons are available. Browse the full list at
+Over 8,000 brand icons and flags are available. Browse the full list at
 [thesvg.org](https://thesvg.org).
 
 ## Community

@@ -1,6 +1,6 @@
 # @thesvg/preact
 
-Typed Preact SVG components for all 7,800+ brand icons from [thesvg.org](https://thesvg.org).
+Typed Preact SVG components for all 8,000+ brand icons and flags from [thesvg.org](https://thesvg.org).
 
 - Zero runtime dependencies (`preact` is a peer dependency)
 - Pre-compiled `h()` calls, no JSX transform needed to consume it

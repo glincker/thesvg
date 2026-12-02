@@ -15,7 +15,7 @@
 
 # @thesvg/react
 
-Typed React SVG components for all 7,800+ brand icons from [thesvg.org](https://thesvg.org).
+Typed React SVG components for all 8,000+ brand icons and flags from [thesvg.org](https://thesvg.org).
 
 - Zero runtime dependencies (React is a peer dep)
 - TypeScript strict mode with full `SVGProps<SVGSVGElement>` support
@@ -223,7 +223,7 @@ Breaking changes:
 
 ## Available icons
 
-Over 7,800 brand icons are available. Browse the full list at
+Over 8,000 brand icons and flags are available. Browse the full list at
 [thesvg.org](https://thesvg.org).
 
 ## Community
