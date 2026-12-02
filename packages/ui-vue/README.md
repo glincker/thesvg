@@ -15,7 +15,7 @@ Part of [thesvg.org/ui](https://thesvg.org/ui), the open UI icon set for Vue and
 - `currentColor` everywhere: icons follow your text color and work in light and dark themes with no extra files
 - Optional soft `shadow` that lifts any look
 - Tree-shakeable, one file per icon, typed
-- MIT licensed and free for personal and commercial use
+- Free for personal and commercial use, no attribution needed. Republishing the icons needs permission, see the license and the [FAQ](https://thesvg.org/legal#ui-license)
 
 ## Install
 
@@ -128,4 +128,4 @@ Search by name or tag at [thesvg.org/ui](https://thesvg.org/ui). Missing an icon
 
 ## License
 
-[MIT](https://github.com/glincker/thesvg/blob/main/LICENSE) by [theSVG](https://thesvg.org).
+[thesvg UI Icons License](https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md) by [GLINR Studios](https://thesvg.org). Use the icons freely in your projects and products. Republishing them as a collection, package, mirror or site needs written permission. Versions published before 2 December 2026 stay under the MIT license they shipped with.

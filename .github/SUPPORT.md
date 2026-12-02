@@ -7,4 +7,4 @@
 - **Security:** do not open an issue. Follow [SECURITY.md](../SECURITY.md).
 - **Accessibility:** see [docs/accessibility.md](../docs/accessibility.md).
 - **Brand owners:** to correct or remove a logo, see [TRADEMARK.md](../TRADEMARK.md).
-- **Anything else:** hello@thesvg.org.
+- **Anything else:** hello@thesvg.org or support@glinr.com.

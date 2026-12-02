@@ -1,10 +1,10 @@
 {
   "name": "@thesvg/ui-vue",
   "version": "4.5.0",
-  "description": "Typed Vue 3 components for the UI icons from thesvg.org, one file per icon and one export per look",
+  "description": "Typed Vue 3 components for the UI icons from thesvg.org, one file per icon and one export per look. Free for commercial use, no attribution",
   "type": "module",
   "sideEffects": false,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "thesvg.org",
   "homepage": "https://thesvg.org/ui",
   "repository": {

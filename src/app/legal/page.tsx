@@ -64,17 +64,68 @@ export default function LegalPage() {
             {/* License */}
             <Section id="license" icon={FileText} title="License">
               <p>
-                The theSVG codebase (website, build tools, npm packages, CLI, API, and MCP
-                server) is licensed under the{" "}
+                The icon library, build tools, npm packages, CLI, API, and MCP server are
+                licensed under the{" "}
                 <a
-                  href={withUtm("https://github.com/GLINCKER/thesvg/blob/main/LICENSE", "legal_page")}
+                  href={withUtm("https://github.com/glincker/thesvg/blob/main/LICENSE", "legal_page")}
                   className="text-foreground underline underline-offset-2"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   MIT License
                 </a>
-                .
+                . The UI icons and the website itself have their own licenses, described
+                below.
+              </p>
+            </Section>
+
+            {/* UI icons and site license FAQ */}
+            <Section id="ui-license" icon={FileText} title="UI Icons & Site License FAQ">
+              <p>
+                The UI icons (
+                <a
+                  href={withUtm("https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md", "legal_page")}
+                  className="text-foreground underline underline-offset-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  thesvg UI Icons License
+                </a>
+                ) and the website (
+                <a
+                  href={withUtm("https://github.com/glincker/thesvg/blob/main/licenses/thesvg-site-license.md", "legal_page")}
+                  className="text-foreground underline underline-offset-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  thesvg Site License
+                </a>
+                ) are free to use. Republishing them, or cloning the site, needs written
+                permission.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">Can I use the UI icons in a commercial product?</span>{" "}
+                Yes. No fee and no attribution. Ship them in your app, site or design.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">Can I install them from npm and bundle them?</span>{" "}
+                Yes. Copies inside your own build output are fine.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">What counts as republishing?</span>{" "}
+                Offering the icons to other people as a collection: a gallery, mirror, package,
+                API, dataset or icon pack, under any name.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">Does my company need a lawyer to approve this?</span>{" "}
+                The license has a plain-language summary at the top. If your policy only
+                accepts standard licenses, email hello@thesvg.org or support@glinr.com and we
+                will confirm your use in writing.
+              </p>
+              <p>
+                <span className="font-medium text-foreground">Were older versions affected?</span>{" "}
+                No. Versions published before 2 December 2026 stay under the MIT license they
+                shipped with.
               </p>
             </Section>
 
