@@ -26,4 +26,4 @@ thesvg aims to meet WCAG 2.2 level AA on thesvg.org. The site has not had a form
 
 ## Report a problem
 
-Email hello@thesvg.org or open an issue at https://github.com/glincker/thesvg/issues with the page, the browser and assistive technology you used, and what went wrong. Accessibility reports are treated as bugs and get a reply within 5 business days.
+Email hello@thesvg.org or support@glinr.com or open an issue at https://github.com/glincker/thesvg/issues with the page, the browser and assistive technology you used, and what went wrong. Accessibility reports are treated as bugs and get a reply within 5 business days.
