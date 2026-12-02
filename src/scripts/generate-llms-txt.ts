@@ -359,6 +359,9 @@ Full feature-by-feature matrix: https://thesvg.org/compare
 - Submit Icon: https://thesvg.org/submit
 - Extensions: https://thesvg.org/extensions
 - Contact: https://thesvg.org/contact
+- Legal: https://thesvg.org/legal
+- Accessibility: https://github.com/glincker/thesvg/blob/main/docs/accessibility.md
+- Security policy: https://github.com/glincker/thesvg/blob/main/SECURITY.md
 - Full LLM context: https://thesvg.org/llms-full.txt
 
 ## Packages
@@ -664,6 +667,8 @@ MIT for the codebase and tooling. Brand icons are property of their respective t
 - npm: https://www.npmjs.com/package/thesvg
 - Compare Libraries: https://thesvg.org/compare
 - Legal: https://thesvg.org/legal
+- Accessibility: https://github.com/glincker/thesvg/blob/main/docs/accessibility.md
+- Security policy: https://github.com/glincker/thesvg/blob/main/SECURITY.md
 - Submit Icon: https://thesvg.org/submit
 - Contact: https://thesvg.org/contact
 `;

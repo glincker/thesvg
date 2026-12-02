@@ -27,6 +27,9 @@ Full feature-by-feature matrix: https://thesvg.org/compare
 - Submit Icon: https://thesvg.org/submit
 - Extensions: https://thesvg.org/extensions
 - Contact: https://thesvg.org/contact
+- Legal: https://thesvg.org/legal
+- Accessibility: https://github.com/glincker/thesvg/blob/main/docs/accessibility.md
+- Security policy: https://github.com/glincker/thesvg/blob/main/SECURITY.md
 - Full LLM context: https://thesvg.org/llms-full.txt
 
 ## Packages
