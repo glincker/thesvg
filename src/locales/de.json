@@ -1747,7 +1747,7 @@
       },
       "self-host": {
         "q": "Kann ich die Icons selbst hosten, ohne theSVG zu nennen?",
-        "a": "Die Icon-Bibliothek und die Tools stehen unter der MIT-Lizenz, daher ist für das Self-Hosting der Icons rechtlich keine Namensnennung nötig. Das Design und der Code der Website sowie die UI-Icons haben eigene Lizenzen, die einen öffentlichen Klon oder Mirror ohne Erlaubnis nicht gestatten, siehe /legal. Die Markenzeichen selbst bleiben Eigentum ihrer Inhaber, unabhängig davon, wo du die Dateien hostest: siehe /legal. Ein Link zurück ist willkommen, aber nicht erforderlich."
+        "a": "Die Icon-Bibliothek und die Tools stehen unter der MIT-Lizenz, daher ist für das Self-Hosting der Icons rechtlich keine Namensnennung nötig. Das Design und der Code der Website sowie die UI-Icons haben eigene Lizenzen: Du kannst sie frei nutzen, und ein Mirror oder Klon ist erlaubt, wenn er thesvg mit dem Logo in der Navigation und einem Link deutlich nennt, siehe /legal. Die Markenzeichen selbst bleiben Eigentum ihrer Inhaber, unabhängig davon, wo du die Dateien hostest: siehe /legal. Ein Link zurück ist willkommen, aber nicht erforderlich."
       },
       "dark-mode-differs": {
         "q": "Warum sieht dasselbe Icon im Dark Mode anders aus?",

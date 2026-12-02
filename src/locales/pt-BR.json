@@ -1747,7 +1747,7 @@
       },
       "self-host": {
         "q": "Posso hospedar os ícones por conta própria sem dar crédito ao theSVG?",
-        "a": "A biblioteca de ícones e as ferramentas têm licença MIT, então nenhuma atribuição é exigida legalmente para hospedar os ícones por conta própria. O design e o código do site, e os ícones de interface, têm licenças próprias que não permitem um clone ou espelho público sem permissão, veja /legal. As marcas continuam sendo propriedade de seus titulares, não importa onde você hospede os arquivos: veja /legal. Um link de volta é bem-vindo, mas não obrigatório."
+        "a": "A biblioteca de ícones e as ferramentas têm licença MIT, então nenhuma atribuição é exigida legalmente para hospedar os ícones por conta própria. O design e o código do site, e os ícones de interface, têm licenças próprias: você pode usá-los livremente, e um espelho ou clone é permitido se creditar claramente o thesvg com o logo na navegação e um link, veja /legal. As marcas continuam sendo propriedade de seus titulares, não importa onde você hospede os arquivos: veja /legal. Um link de volta é bem-vindo, mas não obrigatório."
       },
       "dark-mode-differs": {
         "q": "Por que o mesmo ícone parece diferente no modo escuro?",

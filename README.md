@@ -467,7 +467,7 @@ One export per look means a look you do not import never reaches your bundle. Vu
 | Manifest (slugs, tags, categories, quality) | `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json` |
 | CLI | `npx @thesvg/cli add ui:bell --look glass` |
 
-Looks: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. The UI icons are original drawings released under the [thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md): free to use, but republishing them needs permission. To add or change icons, see [Contributing to UI icons](./CONTRIBUTING.md#ui-icons).
+Looks: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. The UI icons are original drawings released under the [thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md): free to use, and a mirror or republication is allowed if the thesvg logo stays visible in your main navigation and links back to thesvg.org. To add or change icons, see [Contributing to UI icons](./CONTRIBUTING.md#ui-icons).
 
 ## CDN
 
@@ -536,7 +536,7 @@ openssl pkeyutl -verify -pubin -inkey thesvg-registry.pub -rawin -in registry.js
 
 Maintainers: `scripts/gen-registry-keys.ts` creates the keypair. `THESVG_REGISTRY_SIGNING_KEY` takes a PEM or base64 PKCS8 private key; `THESVG_CANARY_SECRET` enables copy-detection markers (`scripts/check-canary.ts`).
 
-You can also clone the repo (~30 MB) and self-host for your own use. The icon library and tooling are MIT-licensed; the website's design and code fall under the [thesvg Site License](./licenses/thesvg-site-license.md), which does not allow a public clone or mirror without permission. Individual brand icons remain trademarks of their respective owners (see [LEGAL.md](./LEGAL.md)).
+You can also clone the repo (~30 MB) and self-host for your own use. The icon library and tooling are MIT-licensed; the website's design and code fall under the [thesvg Site License](./licenses/thesvg-site-license.md), which allows a public mirror or fork only if the thesvg logo stays visible in the main navigation and links back to thesvg.org. Individual brand icons remain trademarks of their respective owners (see [LEGAL.md](./LEGAL.md)).
 
 > A gated, token-based API is on the roadmap at `api.thesvg.org` for advanced features (search relevance, usage analytics, webhooks). Until then, the static manifest above is the supported integration path.
 
