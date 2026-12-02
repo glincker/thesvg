@@ -13,7 +13,7 @@ This summary is for convenience only. The numbered sections below are the Licens
 | Use the Icons in apps, sites, products and client work, personal or commercial | Mirror or republish the Icons, as long as the thesvg logo is visible in your main navigation and links to https://thesvg.org | Hide, remove or shrink the thesvg credit |
 | Ship them inside your own build, with no attribution | Distribute them in your own package that says they come from thesvg | Present the Icons as your own work |
 | Install them from npm or the thesvg CDN | | Strip the license or the identifiers embedded in the Icons |
-| Modify them for your own use | | Offer them under another name, brand or domain without the credit |
+| Modify them (recolor, resize, adapt) for your projects, including client work | | Offer them under another name, brand or domain without the credit |
 
 thesvg wants one source for these icons, not many copies without a trail back. If you carry the credit, you do not need to ask. Questions: hello@thesvg.org or support@glinr.com.
 
@@ -33,7 +33,7 @@ thesvg wants one source for these icons, not many copies without a trail back. I
 
 Subject to this License, LICENSOR grants YOU a worldwide, royalty-free, non-exclusive, non-transferable license to use, copy, modify and distribute the ICONS as follows.
 
-2.1 USE. You may use, copy, modify and ship the Icons in your own projects and products, personal or commercial, with no attribution required. This includes using them in a website, app, game, document, presentation or design file, shipping them inside your own build output (including copies that end up in a bundle), installing them from npm or the thesvg CDN, and including a small subset in your own open source project's source where the subset is not offered as a collection of icons.
+2.1 USE. You may use, copy, modify and ship the Icons in your own projects and products, personal or commercial, with no attribution required. You may modify the Icons, for example by recoloring, resizing, changing stroke or fill, or combining them with other artwork, for use in your projects and products, including work you do for clients. A modified Icon that you Republish is still subject to the Credit Conditions. This includes using them in a website, app, game, document, presentation or design file, shipping them inside your own build output (including copies that end up in a bundle), installing them from npm or the thesvg CDN, and including a small subset in your own open source project's source where the subset is not offered as a collection of icons.
 
 2.2 AI ASSISTANTS. You may use an AI assistant to help you find, install and use the Icons in your own project.
 
