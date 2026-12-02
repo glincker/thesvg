@@ -3,6 +3,7 @@
 import type { ComponentType, ReactNode } from "react";
 import { Binary, Braces, Component, FileCode, Link2, SlidersHorizontal } from "@/components/own-icons";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -75,19 +76,25 @@ export function DisplayMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9 text-muted-foreground hover:text-foreground sm:h-8 sm:w-8"
-            aria-label={t("chrome.display.aria", { format: formatLabel })}
-            title={t("chrome.display.title", { format: formatLabel })}
-          />
-        }
-      >
-        <SlidersHorizontal className="h-4 w-4" />
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-9 w-9 text-muted-foreground hover:text-foreground sm:h-8 sm:w-8"
+                  aria-label={t("chrome.display.aria", { format: formatLabel })}
+                />
+              }
+            />
+          }
+        >
+          <SlidersHorizontal className="h-4 w-4" />
+        </TooltipTrigger>
+        <TooltipContent side="bottom">{t("chrome.display.title", { format: formatLabel })}</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="end" sideOffset={12} className="w-[22rem] max-w-[calc(100vw-1.5rem)] rounded-2xl p-2 shadow-xl">
         <Section
           title={t("chrome.display.copyFormat")}

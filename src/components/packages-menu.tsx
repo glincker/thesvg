@@ -1,5 +1,6 @@
 "use client";
 
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { UiGlyph } from "@/components/ui-glyph";
 import Link from "next/link";
 import { useState } from "react";
@@ -127,19 +128,25 @@ export function PackagesMenu({ lead }: { lead: PackageEntry["group"] }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            aria-label={t("chrome.packages.aria")}
-            title={t("chrome.packages.aria")}
-            className={cn("h-8 items-center gap-1 rounded-lg border border-border/50 px-1.5 text-muted-foreground transition-all hover:border-[#cb3837]/30 hover:bg-[#cb3837]/5 hover:text-[#cb3837] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/[0.06] dark:hover:border-[#cb3837]/30", SHOW.npm)}
-          />
-        }
-      >
-        <img src="/icons/npm/default.svg" alt="" width={18} height={18} className="h-[18px] w-[18px]" />
-        <UiGlyph name="chevron-down" className="h-3.5 w-3.5 opacity-60" />
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <DropdownMenuTrigger
+              render={
+                <button
+                  type="button"
+                  aria-label={t("chrome.packages.aria")}
+                  className={cn("h-8 items-center gap-1 rounded-lg border border-border/50 px-1.5 text-muted-foreground transition-all hover:border-[#cb3837]/30 hover:bg-[#cb3837]/5 hover:text-[#cb3837] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/[0.06] dark:hover:border-[#cb3837]/30", SHOW.npm)}
+                />
+              }
+            />
+          }
+        >
+          <img src="/icons/npm/default.svg" alt="" width={18} height={18} className="h-[18px] w-[18px]" />
+          <UiGlyph name="chevron-down" className="h-3.5 w-3.5 opacity-60" />
+        </TooltipTrigger>
+        <TooltipContent side="bottom">{t("chrome.packages.aria")}</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="end" sideOffset={8} className="w-[min(44rem,calc(100vw-2rem))] overflow-hidden p-0">
         {/* Header: what this is, and the package manager the copied commands use. */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 bg-muted/20 px-4 py-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
