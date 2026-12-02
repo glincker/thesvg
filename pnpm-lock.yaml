@@ -423,7 +423,7 @@ importers:
   packages/web:
     dependencies:
       '@thesvg/icons':
-        specifier: '>=4'
+        specifier: '>=4.1.0'
         version: 4.0.0
     devDependencies:
       tsx:
