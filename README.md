@@ -16,7 +16,7 @@
   <a href="https://trendshift.io/repositories/24396?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-24396" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/24396/daily?language=TypeScript" alt="glincker/thesvg | Trendshift" width="200" /></a>
 </p>
 
-<p align="center"><sub><a href="https://thesvg.org"><b>Browse icons</b></a> · <a href="https://thesvg.org/docs">Docs</a> · <a href="https://thesvg.org/collection/flags">Flags</a> · <a href="https://thesvg.org/blog/country-flags">New: country flags</a> · <a href="#quick-start">Quick start</a> · <a href="#install">Install</a> · <a href="#extensions">Extensions</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#packages">Packages</a> · <a href="https://thesvg.org/compare">Compare</a> · <a href="#community">Community</a> · <a href="#contributing">Contribute</a> · <a href="#contact">Contact</a></sub></p>
+<p align="center"><sub><a href="https://thesvg.org"><b>Browse icons</b></a> · <a href="https://thesvg.org/docs">Docs</a> · <a href="https://thesvg.org/collection/flags">Flags</a> · <a href="https://thesvg.org/blog/country-flags">New: country flags</a> · <a href="#quick-start">Quick start</a> · <a href="#quick-start">Install</a> · <a href="#extensions">Extensions</a> · <a href="#cdn-and-api">CDN</a> · <a href="#usage">Usage</a> · <a href="#packages">Packages</a> · <a href="https://thesvg.org/compare">Compare</a> · <a href="#community-and-support">Community</a> · <a href="#contributing">Contribute</a> · <a href="#community-and-support">Contact</a></sub></p>
 
 <p align="center"><sub><b>English</b> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
 
@@ -111,6 +111,164 @@ Read the full standard in [docs/standard.md](./docs/standard.md). If this is the
 
 Flags install on their own: `npm i @thesvg/flags` (guide in [docs/flags.md](./docs/flags.md), story in the [launch post](https://thesvg.org/blog/country-flags)). Families, categories and per collection notes live in [docs/collections.md](./docs/collections.md).
 
+<details>
+<summary>Why we built it and the theSVG standard</summary>
+
+### Why we built it
+
+theSVG started with a pull request. We tried to add the logo of our own product, [AskVerdict](https://www.askverdict.ai), to an existing open source logo library, and it was declined as outside that project's scope, which is a fair call for a curated set. That made us want a catalog where any real brand, large or small, can be added through a simple review. theSVG now holds over 7,900 icons, sourced from official brand assets and checked before each one is merged.
+
+**A HOME FOR EVERY BRAND.**
+
+### The theSVG standard
+
+What every icon in the catalog is held to, and what we want a brand SVG to mean everywhere:
+
+| Principle | What it means in practice |
+| --- | --- |
+| **Official, unmodified** | Taken from the brand's own kit or site, with a license and a guidelines link on every entry. No redraws. |
+| **Complete variants** | `default`, `mono`, `light`, `dark` and `wordmark` under one predictable naming scheme, with the exact file path for each variant listed in the `variants` map of `/api/icons-full.json`. |
+| **Truly clean** | A validator runs in CI on every changed file: no scripts, no embedded rasters, no `null` or `NaN` values, mono files really are single color, `viewBox` always present. |
+| **Rebrands keep history** | When a brand changes its logo, the new mark becomes current and the old one is kept as a `-legacy` entry, linked both ways. Nothing silently disappears. |
+| **Machine readable** | A static manifest, `llms.txt`, an MCP server and stable CDN URLs, so tools and AI assistants can use logos as reliably as people do. |
+| **Open to everyone** | Open code, no accounts, no API keys, no gatekeeping. If a brand is real, it belongs here. |
+
+If that is the logo library you wished existed, the single most useful thing you can do is **[star the repo](https://github.com/glincker/thesvg)**. It is how other developers find it.
+
+</details>
+
+<details>
+<summary>Highlights, flags and brand families</summary>
+
+### Highlights
+
+- **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> icons** across multiple collections
+- **4,800+ brand icons** across 150+ categories
+- **21 brand families** - every product from Amazon, Google, Microsoft and more, grouped by owner
+- **858 Auth Badge icons** - circular icon badges for 2FA/authenticator apps
+- **739 AWS Architecture icons** (2026-Q1)
+- **626 Azure Service icons** (2026-Q1)
+- **256 community-curated icons** - dev tools, databases, frameworks
+- **214 Google Cloud icons** (2026-Q1)
+- **<!-- flags:count -->263<!-- /flags:count --> country and region flags** - ISO 3166-1 plus England, Scotland, Wales, Catalonia and more, in 4x3, square and circle
+- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> SVG variants** - color, mono, light, dark, wordmark, flag shapes
+- **Tree-shakeable** - import one icon, ship only that icon
+- **TypeScript-first** - fully typed, dual ESM/CJS
+- **Framework-agnostic** - React, Vue, Svelte, plain HTML, or CDN
+- **AI-ready** - MCP server for Claude, Cursor, and Windsurf
+
+### Flags
+
+Browse at [thesvg.org/collection/flags](https://thesvg.org/collection/flags). Every ISO 3166-1 country plus England, Scotland, Wales, Catalonia, the Basque Country, Galicia, the Valencian Community, the Balearic Islands, the Canary Islands, Corsica, Occitania, the EU and the UN, in three shapes. Slugs are `flag-<code>` (`flag-us`, `flag-gb-eng`); variants are `default` (4x3), `square` and `circle`.
+
+```bash
+npm i @thesvg/flags
+```
+
+```tsx
+import { FlagUs } from "@thesvg/flags/react/us";
+import { getFlagForLocale } from "@thesvg/flags/locale";
+
+<FlagUs variant="circle" size={32} />
+```
+
+No install needed for a plain image: `https://cdn.jsdelivr.net/npm/@thesvg/flags/dist/svg/4x3/us.svg` (use `1x1` or `circle` for the other shapes).
+
+On the site, every flag has its own page (`/icon/flag-us`) with its color palette, copy and download buttons, a how-to-use card (npm, CLI and CDN) and crawlable facts. The collection page filters by region, color or locale, and the header search lists flags in their own section so brand icons stay first.
+
+A flag is a country, not a language: show the native language name beside it. Guide: [docs/flags.md](./docs/flags.md).
+
+### AWS Architecture Icons
+
+Browse all AWS service and resource icons at [thesvg.org/collection/aws](https://thesvg.org/collection/aws). Icons are sourced from the official [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) package and distributed unmodified under [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/). Updated quarterly.
+
+### Auth Badges
+
+Browse the full set at [thesvg.org/collection/auth-badges](https://thesvg.org/collection/auth-badges). Circular, flat-color badge icons designed for authenticator-app entry lists and 2FA UI - a distinct visual style from the primary brand-mark collection above. Distributed under CC0-1.0 (public domain).
+
+<details>
+<summary>Brand families, full table</summary>
+
+Products grouped by the company that owns them, each with its own page: the whole Amazon, Google or Microsoft line in one place, with every variant.
+
+| Family | Logos | Includes |
+| --- | --- | --- |
+| [Google](https://thesvg.org/family/google) | 100+ | Workspace, Gemini, Cloud, Android, Chrome |
+| [Microsoft](https://thesvg.org/family/microsoft) | 70+ | GitHub, Azure, Dynamics 365, Fabric, Copilot |
+| [Adobe](https://thesvg.org/family/adobe) | 30+ | Photoshop, Illustrator, Creative Cloud |
+| [Amazon](https://thesvg.org/family/amazon) | 18 | Prime, Kindle, Music, AWS, Twitch, Ring |
+| [Apple](https://thesvg.org/family/apple) | 16 | iOS, macOS, Music, iCloud |
+| [JetBrains](https://thesvg.org/family/jetbrains) | 16 | IntelliJ IDEA, PyCharm, WebStorm, Rider |
+| [IBM](https://thesvg.org/family/ibm) | 14 | Red Hat, HashiCorp, Terraform, Ansible |
+
+Browse all 21 families at [thesvg.org/families](https://thesvg.org/families). The same data is available as JSON at [`/api/families.json`](https://thesvg.org/api/families.json) and in [`llms.txt`](https://thesvg.org/llms.txt).
+
+</details>
+
+</details>
+
+<details>
+<summary>Built for designers and developers</summary>
+
+### Built for designers and developers
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" height="20" alt="" /> If you design</h4>
+      <ul>
+        <li>Drop official logos into Figma as <b>editable vectors</b> with the <a href="https://www.figma.com/community/plugin/1612997159050367763">Figma plugin</a>.</li>
+        <li>Pick the right variant for the background: color, mono, light, dark or wordmark.</li>
+        <li>No redrawing, no recoloring guesswork. Every mark is the brand's own, with a guidelines link.</li>
+        <li>Diagramming? Use the <a href="https://icon-sets.iconify.design/thesvg-color/">Iconify sets</a> in Mermaid, plus draw.io and Excalidraw libraries, and the AWS, Azure and Google Cloud architecture icons.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" height="20" alt="" /> If you build</h4>
+      <ul>
+        <li>Import one icon and ship one icon: <code>thesvg/github</code> is tree-shakeable and fully typed.</li>
+        <li>Use <a href="https://www.npmjs.com/package/@thesvg/react">React</a>, <a href="https://www.npmjs.com/package/@thesvg/vue">Vue</a> or <a href="https://www.npmjs.com/package/@thesvg/svelte">Svelte</a> components, or a plain <code>&lt;img&gt;</code> from the CDN.</li>
+        <li>Add icons from the terminal with the <a href="https://www.npmjs.com/package/@thesvg/cli">CLI</a>, or let your AI editor fetch them through the <a href="https://www.npmjs.com/package/@thesvg/mcp-server">MCP server</a>.</li>
+        <li>Stable URLs and a static JSON manifest, so you can build on it without keys or sign-ups.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+<details>
+<summary>Variants</summary>
+
+### Variants
+
+Icons support up to 7 variants to match any design context:
+
+| Variant | Key | Description |
+|---------|-----|-------------|
+| Default | `default` | Primary brand color |
+| Mono | `mono` | Inherits text color |
+| Light | `light` | Dark fill, for light backgrounds |
+| Dark | `dark` | Light fill, for dark backgrounds |
+| Wordmark | `wordmark` | Full text logo |
+| Wordmark Light | `wordmarkLight` | White text logo |
+| Wordmark Dark | `wordmarkDark` | Dark text logo |
+
+Not every icon has all variants. `default` is always present.
+
+</details>
+
+<details>
+<summary>Categories</summary>
+
+### Categories
+
+Icons are organized into 150+ categories:
+
+`AI` `Analytics` `Identity` `Automotive` `Aviation` `Browser` `Cloud` `CMS` `Community` `Crypto` `Database` `Design` `DevTool` `Education` `Entertainment` `Finance` `Food` `Framework` `Gaming` `Hardware` `Hosting` `IoT` `Language` `Library` `Linux` `Media` `Music` `Payment` `Platform` `Privacy` `Security` `Self-Hosted` `Shopping` `Social` `Software` and more...
+
+</details>
+
 ## Quick start
 
 ```bash
@@ -138,23 +296,48 @@ React, Vue, Svelte and every variant: [docs/usage.md](./docs/usage.md). All inst
 
 ## Packages
 
-Every package is tree-shakeable, fully typed and ships ESM and CJS. Brand icons and UI icons are separate packages, so adding one never makes the other heavier.
+Every package is tree-shakeable, fully typed and ships ESM and CJS. Pick the one that fits your stack. Brand icons and UI icons are separate packages (`@thesvg/ui*`), so adding one never makes the other heavier.
 
-| Package | Use it for |
-| --- | --- |
-| [`thesvg`](https://www.npmjs.com/package/thesvg) | The one-stop package, `import github from "thesvg/github"` |
-| [`@thesvg/icons`](https://www.npmjs.com/package/@thesvg/icons) | Raw SVG strings and metadata, same icons as `thesvg` |
-| [`@thesvg/react`](https://www.npmjs.com/package/@thesvg/react), [`vue`](https://www.npmjs.com/package/@thesvg/vue), [`svelte`](https://www.npmjs.com/package/@thesvg/svelte), [`react-native`](https://www.npmjs.com/package/@thesvg/react-native) | Typed components per framework |
-| [`@thesvg/flags`](https://www.npmjs.com/package/@thesvg/flags) | Country and region flags, with a locale to flag helper |
-| [`@thesvg/ui`](https://www.npmjs.com/package/@thesvg/ui), [`ui-react`](https://www.npmjs.com/package/@thesvg/ui-react), [`ui-vue`](https://www.npmjs.com/package/@thesvg/ui-vue), [`ui-svelte`](https://www.npmjs.com/package/@thesvg/ui-svelte), [`ui-react-native`](https://www.npmjs.com/package/@thesvg/ui-react-native) | The UI icons |
-| [`@thesvg/cli`](https://www.npmjs.com/package/@thesvg/cli) | Add icons from the terminal |
-| [`@thesvg/mcp-server`](https://www.npmjs.com/package/@thesvg/mcp-server) | Let AI editors search and fetch icons |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Package | Version | Downloads | What it is | Install |
+| --- | --- | --- | --- | --- | --- |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`thesvg`](https://www.npmjs.com/package/thesvg) | [![npm](https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/thesvg) | [![downloads](https://img.shields.io/npm/dm/thesvg?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/thesvg) | All icons in one package | `npm install thesvg` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`@thesvg/icons`](https://www.npmjs.com/package/@thesvg/icons) | [![npm](https://img.shields.io/npm/v/@thesvg/icons?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/icons) | [![downloads](https://img.shields.io/npm/dm/@thesvg/icons?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/icons) | Core icon data, tree-shakeable | `npm install @thesvg/icons` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg" width="28" height="28" alt="" /> | [`@thesvg/react`](https://www.npmjs.com/package/@thesvg/react) | [![npm](https://img.shields.io/npm/v/@thesvg/react?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/react) | [![downloads](https://img.shields.io/npm/dm/@thesvg/react?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/react) | Typed React components | `npm install @thesvg/react` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/vue/default.svg" width="28" height="28" alt="" /> | [`@thesvg/vue`](https://www.npmjs.com/package/@thesvg/vue) | [![npm](https://img.shields.io/npm/v/@thesvg/vue?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/vue) | [![downloads](https://img.shields.io/npm/dm/@thesvg/vue?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/vue) | Typed Vue 3 components | `npm install @thesvg/vue` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/svelte/default.svg" width="28" height="28" alt="" /> | [`@thesvg/svelte`](https://www.npmjs.com/package/@thesvg/svelte) | [![npm](https://img.shields.io/npm/v/@thesvg/svelte?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/svelte) | [![downloads](https://img.shields.io/npm/dm/@thesvg/svelte?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/svelte) | Typed Svelte components | `npm install @thesvg/svelte` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/react/default.svg" width="28" height="28" alt="" /> | [`@thesvg/react-native`](https://www.npmjs.com/package/@thesvg/react-native) | [![npm](https://img.shields.io/npm/v/@thesvg/react-native?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/react-native) | [![downloads](https://img.shields.io/npm/dm/@thesvg/react-native?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/react-native) | React Native components | `npm install @thesvg/react-native` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`@thesvg/ui`](https://www.npmjs.com/package/@thesvg/ui) | [![npm](https://img.shields.io/npm/v/@thesvg/ui?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui) | [![downloads](https://img.shields.io/npm/dm/@thesvg/ui?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui) | UI icons: raw SVG files and JSON manifest | `npm install @thesvg/ui` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`@thesvg/ui-react`](https://www.npmjs.com/package/@thesvg/ui-react) | [![npm](https://img.shields.io/npm/v/@thesvg/ui-react?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui-react) | [![downloads](https://img.shields.io/npm/dm/@thesvg/ui-react?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui-react) | UI icons as typed React components | `npm install @thesvg/ui-react` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`@thesvg/ui-vue`](https://www.npmjs.com/package/@thesvg/ui-vue) | [![npm](https://img.shields.io/npm/v/@thesvg/ui-vue?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui-vue) | [![downloads](https://img.shields.io/npm/dm/@thesvg/ui-vue?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui-vue) | UI icons as Vue 3 components | `npm install @thesvg/ui-vue` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`@thesvg/ui-svelte`](https://www.npmjs.com/package/@thesvg/ui-svelte) | [![npm](https://img.shields.io/npm/v/@thesvg/ui-svelte?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui-svelte) | [![downloads](https://img.shields.io/npm/dm/@thesvg/ui-svelte?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui-svelte) | UI icons as Svelte components | `npm install @thesvg/ui-svelte` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`@thesvg/ui-react-native`](https://www.npmjs.com/package/@thesvg/ui-react-native) | [![npm](https://img.shields.io/npm/v/@thesvg/ui-react-native?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui-react-native) | [![downloads](https://img.shields.io/npm/dm/@thesvg/ui-react-native?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/ui-react-native) | UI icons for React Native | `npm install @thesvg/ui-react-native` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`@thesvg/cli`](https://www.npmjs.com/package/@thesvg/cli) | [![npm](https://img.shields.io/npm/v/@thesvg/cli?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/cli) | [![downloads](https://img.shields.io/npm/dm/@thesvg/cli?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/cli) | CLI tool, shadcn-style installer | `npx @thesvg/cli add github` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [`@thesvg/mcp-server`](https://www.npmjs.com/package/@thesvg/mcp-server) | [![npm](https://img.shields.io/npm/v/@thesvg/mcp-server?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/mcp-server) | [![downloads](https://img.shields.io/npm/dm/@thesvg/mcp-server?style=flat-square&color=C2410C&label=)](https://www.npmjs.com/package/@thesvg/mcp-server) | MCP server for AI assistants | `npx @thesvg/mcp-server` |
 
 ## Extensions
 
-Published: [Figma](https://www.figma.com/community/plugin/1612997159050367763), [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg), [Raycast](https://www.raycast.com/thegdsks/thesvg), [MCP server](https://www.npmjs.com/package/@thesvg/mcp-server), [Agent Skill](https://skills.sh/glincker/thesvg), [Homebrew](https://github.com/glincker/homebrew-thesvg), [jsDelivr](https://www.jsdelivr.com/package/gh/glincker/thesvg), [Iconify](https://icon-sets.iconify.design/thesvg-color/), [Neovim](https://github.com/glincker/thesvg/tree/main/extensions/neovim) and [Alfred](https://github.com/glincker/thesvg/tree/main/extensions/alfred). The [browser extension](https://github.com/glincker/thesvg/tree/main/extensions/browser) is in beta, and JetBrains is open for help. Statuses and details: [docs/extensions.md](./docs/extensions.md) and [thesvg.org/extensions](https://thesvg.org/extensions).
+Use theSVG icons everywhere you build, design and ship. Browse the full ecosystem at [thesvg.org/extensions](https://thesvg.org/extensions).
 
-Building your own plugin? The API and CDN are open with no auth. Open a PR and we will list it.
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Extension | Status | What it does |
+| --- | --- | --- | --- |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma Plugin](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Browse 8,000+ brand SVGs, variant picker, recents row, keyboard shortcuts. Insert as editable vectors. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Search 8,000+ icons from the command palette. Copy SVG, JSX, CDN link, or insert at cursor. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/raycast/default.svg" width="28" height="28" alt="" /> | [Raycast](https://www.raycast.com/thegdsks/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Search, preview, and copy any brand SVG in one keystroke. Filter by category, preview variants. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [MCP Server](https://www.npmjs.com/package/@thesvg/mcp-server) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | AI tool calls for Claude, Cursor, Windsurf. Fetch icons by name or category. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [Agent Skill](https://skills.sh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Drop-in skill for AI agents. Install via `npx skills add glincker/thesvg`. Teaches the icon CDN and registry. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/npm/default.svg" width="28" height="28" alt="" /> | [`@thesvg/cli`](https://www.npmjs.com/package/@thesvg/cli) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | shadcn-style installer. `npx @thesvg/cli add github` drops the SVG into your project. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/homebrew/default.svg" width="28" height="28" alt="" /> | [Homebrew](https://github.com/glincker/homebrew-thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | `brew tap glincker/thesvg && brew install thesvg` |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jsdelivr/default.svg" width="28" height="28" alt="" /> | [CDN via jsDelivr](https://www.jsdelivr.com/package/gh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Serve any icon via global CDN. Drop into HTML, CSS, Markdown, Notion, Webflow, Framer. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/iconify/default.svg" width="28" height="28" alt="" /> | [Iconify](https://icon-sets.iconify.design/thesvg-color/) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Brand icons available as [`thesvg`](https://icon-sets.iconify.design/thesvg/) (mono) and [`thesvg-color`](https://icon-sets.iconify.design/thesvg-color/) sets. Works with any Iconify-consuming tool: Mermaid architecture diagrams, Iconify's VS Code and Figma plugins, `@iconify/react`, and more. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [Browser Extension](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | Chrome, Firefox, Edge popup with 8,000+ brand SVGs. MV3, no telemetry. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jetbrains/default.svg" width="28" height="28" alt="" /> | [JetBrains](https://github.com/glincker/thesvg/issues?q=label%3Aextension) | ![Help wanted](https://img.shields.io/badge/-Help%20wanted-6e7681?style=flat-square) | IntelliJ, WebStorm, PyCharm, Rider tool window. Help wanted. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/neovim/default.svg" width="28" height="28" alt="" /> | [Neovim](https://github.com/glincker/thesvg/tree/main/extensions/neovim) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Lua plugin with Telescope picker. Insert SVG URL or inline content at cursor. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/alfred/default.svg" width="28" height="28" alt="" /> | [Alfred Workflow](https://github.com/glincker/thesvg/tree/main/extensions/alfred) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | macOS quick access. Search anywhere, copy SVG, CDN URL, or markdown. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/sketch/dark.svg" /><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/sketch/light.svg" width="28" height="28" alt="" /></picture> | [Sketch / Blender / Webflow / Notion](https://github.com/glincker/thesvg/issues?q=label%3Aextension) | ![Help wanted](https://img.shields.io/badge/-Help%20wanted-6e7681?style=flat-square) | Tracking issues open. Build a plugin and we will list it here. |
+
+> **UI icons in extensions:** the CLI, MCP server, VS Code, the browser extension, Alfred and Neovim search UI icons as well as brand icons. Figma and Raycast follow after launch. Each extension reads the UI icons from their own file, so brand search is never affected.
+
+> **Build your own:** the API and CDN are fully open with no auth required. Ship a plugin or workflow, then open a PR and we will add it to the table.
 
 ## Usage
 
