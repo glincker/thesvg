@@ -1747,7 +1747,7 @@
       },
       "self-host": {
         "q": "Can I self-host the icons without crediting theSVG?",
-        "a": "The icon library and tooling are MIT-licensed, so no attribution is legally required to self-host the icons. The website's own design and code, and the UI icons, have separate licenses that do not allow a public clone or mirror without permission, see /legal. The brand marks themselves stay the property of their trademark holders regardless of where you host the files - see /legal. A link back is appreciated but not required."
+        "a": "The icon library and tooling are MIT-licensed, so no attribution is legally required to self-host the icons. The website's own design and code, and the UI icons, have separate licenses: you can use them freely, and a mirror or clone is allowed if it clearly credits thesvg with the logo in the navigation and a link back, see /legal. The brand marks themselves stay the property of their trademark holders regardless of where you host the files - see /legal. A link back is appreciated but not required."
       },
       "dark-mode-differs": {
         "q": "Why does the same icon look different in dark mode?",

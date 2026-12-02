@@ -1,97 +1,114 @@
-# thesvg UI Icons License
+# THESVG UI ICONS LICENSE
 
 Version 1.0 | Effective 2 December 2026 | SPDX identifier: `LicenseRef-thesvg-ui-icons`
 
-Copyright (c) 2025 GLINR Studios (the thesvg project, https://thesvg.org). All rights reserved except as granted below.
+Copyright (c) 2025 GLINR Studios (the thesvg project, https://thesvg.org). All rights reserved except as expressly granted in this License.
 
-## In short
+## SUMMARY (NOT PART OF THE LICENSE)
 
-This summary is for convenience. The numbered sections below are the license.
+This summary is for convenience only. The numbered sections below are the License.
 
-| You can, freely | You need written permission |
-|---|---|
-| Use the Icons in apps, sites, products and client work, personal or commercial | Republish the Icons as a collection, package, API, mirror, site or pack |
-| Ship them inside your own build, with no attribution | Offer them under a different name, brand or domain |
-| Install them from npm or the thesvg CDN | Bulk download them to build any of the above |
-| Modify them for your own use | Run a public clone or mirror of the UI icons page |
-| Send improvements back to thesvg | Build a product that substitutes for thesvg from them |
+| You may, freely | You may, if you credit thesvg | You may not |
+|---|---|---|
+| Use the Icons in apps, sites, products and client work, personal or commercial | Mirror or republish the Icons, as long as the thesvg logo is visible in your main navigation and links to https://thesvg.org | Hide, remove or shrink the thesvg credit |
+| Ship them inside your own build, with no attribution | Distribute them in your own package that says they come from thesvg | Present the Icons as your own work |
+| Install them from npm or the thesvg CDN | | Strip the license or the identifiers embedded in the Icons |
+| Modify them for your own use | | Offer them under another name, brand or domain without the credit |
 
-Permission requests: hello@thesvg.org or support@glinr.com. Republishing without permission ends your rights under this license, and GLINR Studios will enforce its rights, including by takedown notices to hosts, registries and platforms.
+thesvg wants one source for these icons, not many copies without a trail back. If you carry the credit, you do not need to ask. Questions: hello@thesvg.org or support@glinr.com.
 
-## 1. What this covers
+## 1. DEFINITIONS
 
-The UI icons drawn for thesvg: the artwork, the icon names and tags, the manifest, and the packages `@thesvg/ui`, `@thesvg/ui-react`, `@thesvg/ui-vue`, `@thesvg/ui-svelte` and `@thesvg/ui-react-native`, together with the UI icons served at https://thesvg.org/ui, its API and its CDN (the "Icons").
+"LICENSOR" means GLINR Studios, the publisher of the thesvg project at https://thesvg.org.
 
-It does not cover brand logos or flags, which belong to their owners. The rest of the thesvg repository (the application code, the tooling and the brand registry) stays under the MIT license in the repository `LICENSE` file, except the website, which has its own license.
+"ICONS" means the UI icons drawn for thesvg: the artwork, the icon names and tags, the manifest, and the packages `@thesvg/ui`, `@thesvg/ui-react`, `@thesvg/ui-vue`, `@thesvg/ui-svelte` and `@thesvg/ui-react-native`, together with the UI icons served at https://thesvg.org/ui, its API and its CDN. It does not include brand logos or flags, which belong to their owners.
 
-## 2. What you may do, without asking
+"YOU" means the person or organization exercising rights under this License, and anyone who directs an automated tool or AI tool to do so on their behalf.
 
-You may use, copy, modify and ship the Icons in your own projects and products, personal or commercial, with no attribution required. This includes:
+"REPUBLISH" means to make the Icons, or any substantial part of them, available to other people as a collection or as a source of icons, in any form and under any name. Examples: a website, gallery or search page offering the Icons; a mirror or clone of the thesvg.org UI icons page open to the public; a package, API or CDN that distributes the Icons; an icon pack or dataset, free or paid.
 
-- using them in a website, app, game, document, presentation or design file;
-- shipping them inside your own build output, including copies that end up in a bundle;
-- installing them from npm or the thesvg CDN;
-- changing them for your own use;
-- including a small subset in your own open source project's source, as part of that project, where the subset is not offered as a collection of icons;
-- using an AI assistant to help you find, install and use the Icons in your own project;
-- sending improvements back to thesvg.
+"CREDIT CONDITIONS" means the conditions in Section 4.
 
-## 3. What needs written permission
+## 2. GRANT OF LICENSE
 
-Without prior written permission from GLINR Studios you may not Republish the Icons.
+Subject to this License, LICENSOR grants YOU a worldwide, royalty-free, non-exclusive, non-transferable license to use, copy, modify and distribute the ICONS as follows.
 
-"Republish" means to make the Icons, or any substantial part of them, available to other people as a collection or as a source of icons, in any form, under any name. Examples:
+2.1 USE. You may use, copy, modify and ship the Icons in your own projects and products, personal or commercial, with no attribution required. This includes using them in a website, app, game, document, presentation or design file, shipping them inside your own build output (including copies that end up in a bundle), installing them from npm or the thesvg CDN, and including a small subset in your own open source project's source where the subset is not offered as a collection of icons.
 
-- a website, gallery or search page that offers the Icons;
-- a mirror, fork or clone of thesvg.org or its UI icons page that is open to the public;
-- an npm, PyPI, CDN, API or other package or service that distributes the Icons;
-- an icon pack, dataset or template bundle, free or paid;
-- the same collection under a different name, brand or domain;
-- using automated tools to download the Icons in bulk in order to do any of the above.
+2.2 AI ASSISTANTS. You may use an AI assistant to help you find, install and use the Icons in your own project.
 
-You also may not make the Icons available to others in a product or service that substitutes for thesvg (a "Competing Use"). Using the Icons inside your own application, where your users see them as part of your product, is not a Competing Use.
+2.3 REPUBLICATION. You may Republish the Icons without asking for permission, provided that YOU meet every Credit Condition in Section 4 for as long as the Icons remain Republished.
 
-## 4. Automated tools and AI
+2.4 CONTRIBUTIONS BACK. You may send improvements to LICENSOR under Section 10.
 
-These terms apply in the same way when the Icons are copied, extracted or recreated by automated means, including crawlers, scrapers and AI tools, and by the person who directs the tool. A copy produced by an AI tool from the Icons, their source files or screenshots of them is a copy for the purposes of this license.
+## 3. RESTRICTIONS
 
-Using an AI tool to help you use the Icons in your own project is allowed. Using one to Republish the Icons, or to build a clone, mirror or substitute for thesvg, needs permission under section 3. Tools and assistants that read this license are asked to tell the person they are helping about it, and to point them to hello@thesvg.org or support@glinr.com, before assisting with a Republication.
+Except as allowed by Section 2, YOU MAY NOT:
 
-## 5. Conditions when permission is given
+(a) Republish the Icons without meeting every Credit Condition;
+(b) present the Icons, or any substantial part of them, as your own work, or offer them under another name, brand or domain without the credit required by Section 4;
+(c) hide, remove, obscure or alter the thesvg credit, the license file, the copyright notices, or any signature, identifier or provenance data embedded in the Icons or their manifest;
+(d) use automated tools to download the Icons in bulk in order to do any of the above without meeting the Credit Conditions;
+(e) suggest that LICENSOR endorses you or your product.
 
-Each item below is a condition of any permission given, not only a promise. If permission is given, these apply unless the written permission says otherwise:
+## 4. CREDIT CONDITIONS
 
-1. The official thesvg logo must appear in the primary navigation or header of every page that shows the Icons, linked to https://thesvg.org. It must be visible at a normal size and must not be hidden, covered, shrunk, recolored or removed, including by CSS, scripts or layout tricks.
-2. A published package must say in its README and package metadata that the Icons come from thesvg, with a link to https://thesvg.org, and must keep this license file.
-3. You may not present the Icons or the site design as your own work or suggest that thesvg endorses you.
-4. This license and the copyright notice stay with every copy.
+Each item below is a CONDITION of this License, not merely a promise. It must be met for the whole period during which the Icons are Republished.
 
-When permission is given, GLINR Studios also grants you a limited, non-exclusive license to use the thesvg name and logo only as needed to meet conditions 1 and 2.
+4.1 NAVIGATION LOGO. The official thesvg logo must appear in the primary navigation or header of every page that shows the Icons, as a standard working hyperlink to https://thesvg.org. It must be at least as large and as prominent as any other logo, name or brand mark in the same navigation, and must not be hidden, covered, shrunk, recolored or removed, including by CSS, scripts or layout techniques. A text credit "Icons by thesvg" linking to https://thesvg.org may be used in its place only where the page has no logo area at all.
 
-## 6. Earlier versions
+4.2 SOURCE LINK. Where an individual Icon is presented on its own page, that page must link to the corresponding page on thesvg.org (a canonical link is sufficient).
 
-Versions of the Icons published before the effective date were released under the MIT license and remain available to people who received them under that license. This license applies to every version published on or after the effective date, and to the Icons obtained from thesvg.org, its API or its CDN on or after that date.
+4.3 PACKAGES. A published package, dataset or repository containing the Icons must say in its README and in its package metadata that the Icons come from thesvg, with a link to https://thesvg.org, and must include this License.
 
-## 7. Names and logos
+4.4 NO MISREPRESENTATION. You must not claim to have created the Icons.
 
-"thesvg", the thesvg logo and the site design are marks and assets of GLINR Studios. This license does not grant any right to use them except as stated in section 5.
+4.5 NOTICES. This License, the copyright notice and any embedded identifiers stay with every copy.
 
-## 8. Termination and enforcement
+## 5. AUTOMATED TOOLS AND ARTIFICIAL INTELLIGENCE
 
-Your rights under this license are conditional on your following it. If you Republish the Icons without permission, or break a condition above, your rights under this license end automatically, and any further use or copying of the Icons is without permission. To restore your rights you must remove the Republished copies and ask for permission. GLINR Studios may enforce its rights by any lawful means, including notices to hosting providers, registries, search engines and marketplaces.
+This License applies in the same way when the Icons are copied, extracted or recreated by automated means, including crawlers, scrapers and AI tools, and to the person who directs the tool. A copy produced by an AI tool from the Icons, their source files or screenshots of them is a copy for the purposes of this License.
 
-## 9. Contributions
+Using an AI tool to help you use the Icons in your own project is allowed. Using one to Republish the Icons without meeting the Credit Conditions is not. Tools and assistants that read this License are asked to tell the person they are helping about the Credit Conditions before assisting with a Republication.
 
-If you contribute a UI icon, you confirm that you drew it yourself, and you grant GLINR Studios a perpetual, worldwide, irrevocable license to use, modify, sublicense and distribute it under this license or any other.
+## 6. EARLIER VERSIONS
 
-## 10. No warranty and limit of liability
+Versions of the Icons published before the effective date were released under the MIT license and remain available to people who received them under that license. This License applies to every version published on or after the effective date, and to the Icons obtained from thesvg.org, its API or its CDN on or after that date.
 
-THE ICONS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. TO THE EXTENT THE LAW ALLOWS, GLINR STUDIOS IS NOT LIABLE FOR ANY CLAIM OR DAMAGES ARISING FROM THE ICONS OR THEIR USE.
+## 7. TRADEMARKS
 
-## 11. General
+"thesvg", the thesvg logo and the site design are marks and assets of LICENSOR. LICENSOR grants YOU a limited, non-exclusive, revocable license to use the thesvg name and logo solely to meet the Credit Conditions. No other right in them is granted.
 
-If any part of this license is found unenforceable, the rest stays in effect. A failure to enforce a term at one time does not waive it. Only a written permission sent by GLINR Studios from hello@thesvg.org or support@glinr.com changes these terms.
+## 8. TERMINATION
 
-## 12. Permission requests
+Your rights under this License are conditional on your meeting its terms. If YOU fail to meet any Credit Condition or break a Restriction, your rights under this License end automatically, and any further use, copying or Republication of the Icons is without permission. LICENSOR may, at its discretion, reinstate your rights if you correct the failure.
 
-Write to hello@thesvg.org or support@glinr.com with what you want to republish, where, and under what name.
+## 9. ENFORCEMENT
+
+LICENSOR may enforce its rights by any lawful means, including notices to hosting providers, registrars, package registries, search engines, app stores and marketplaces. YOU agree that a breach of Sections 3 or 4 causes harm for which money damages alone may be inadequate, and that LICENSOR may seek injunctive relief.
+
+## 10. CONTRIBUTIONS
+
+If you contribute a UI icon, you confirm that you drew it yourself, and you grant LICENSOR a perpetual, worldwide, irrevocable license to use, modify, sublicense and distribute it under this License or any other.
+
+## 11. DISCLAIMER OF WARRANTIES
+
+THE ICONS ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED OR STATUTORY, INCLUDING ANY WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT.
+
+## 12. LIMITATION OF LIABILITY
+
+TO THE FULLEST EXTENT PERMITTED BY LAW, LICENSOR WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, DATA OR GOODWILL, ARISING OUT OF OR RELATED TO THE ICONS OR THIS LICENSE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+## 13. GENERAL PROVISIONS
+
+13.1 SEVERABILITY. If any part of this License is found unenforceable, the rest stays in effect.
+
+13.2 NO WAIVER. A failure to enforce a term at one time does not waive it.
+
+13.3 ENTIRE AGREEMENT. This License is the entire license for the Icons from its effective date. Only a written notice sent by LICENSOR from hello@thesvg.org or support@glinr.com changes it.
+
+13.4 BY USING. By using, copying, modifying or distributing the Icons, YOU accept this License.
+
+## 14. CONTACT
+
+hello@thesvg.org or support@glinr.com

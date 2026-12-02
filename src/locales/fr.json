@@ -1747,7 +1747,7 @@
       },
       "self-host": {
         "q": "Puis-je auto-héberger les icônes sans citer theSVG ?",
-        "a": "La bibliothèque d'icônes et les outils sont sous licence MIT : aucune attribution n'est légalement requise pour auto-héberger les icônes. Le design et le code du site, ainsi que les icônes d'interface, ont des licences distinctes qui n'autorisent pas un clone ou un miroir public sans permission, voir /legal. Les marques elles-mêmes restent la propriété de leurs titulaires, où que vous hébergiez les fichiers : voir /legal. Un lien en retour est apprécié, mais pas obligatoire."
+        "a": "La bibliothèque d'icônes et les outils sont sous licence MIT : aucune attribution n'est légalement requise pour auto-héberger les icônes. Le design et le code du site, ainsi que les icônes d'interface, ont des licences distinctes : vous pouvez les utiliser librement, et un miroir ou un clone est autorisé s'il mentionne clairement thesvg avec le logo dans la navigation et un lien, voir /legal. Les marques elles-mêmes restent la propriété de leurs titulaires, où que vous hébergiez les fichiers : voir /legal. Un lien en retour est apprécié, mais pas obligatoire."
       },
       "dark-mode-differs": {
         "q": "Pourquoi la même icône a-t-elle un aspect différent en mode sombre ?",

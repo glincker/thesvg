@@ -1747,7 +1747,7 @@
       },
       "self-host": {
         "q": "¿Puedo alojar los iconos por mi cuenta sin dar crédito a theSVG?",
-        "a": "La biblioteca de iconos y las herramientas tienen licencia MIT, así que legalmente no se exige atribución para alojar los iconos tú mismo. El diseño y el código del sitio, y los iconos de interfaz, tienen licencias propias que no permiten un clon o espejo público sin permiso, consulta /legal. Las marcas siguen siendo propiedad de sus titulares sin importar dónde alojes los archivos: consulta /legal. Un enlace de vuelta se agradece, pero no es obligatorio."
+        "a": "La biblioteca de iconos y las herramientas tienen licencia MIT, así que legalmente no se exige atribución para alojar los iconos tú mismo. El diseño y el código del sitio, y los iconos de interfaz, tienen licencias propias: puedes usarlos libremente, y un espejo o clon está permitido si acredita claramente a thesvg con el logo en la navegación y un enlace, consulta /legal. Las marcas siguen siendo propiedad de sus titulares sin importar dónde alojes los archivos: consulta /legal. Un enlace de vuelta se agradece, pero no es obligatorio."
       },
       "dark-mode-differs": {
         "q": "¿Por qué el mismo icono se ve distinto en modo oscuro?",

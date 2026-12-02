@@ -100,8 +100,8 @@ export default function LegalPage() {
                 >
                   thesvg Site License
                 </a>
-                ) are free to use. Republishing them, or cloning the site, needs written
-                permission.
+                ) are free to use. Mirroring or republishing them is allowed without asking if
+                the thesvg logo stays visible in your main navigation and links to thesvg.org.
               </p>
               <p>
                 <span className="font-medium text-foreground">Can I use the UI icons in a commercial product?</span>{" "}
@@ -114,7 +114,9 @@ export default function LegalPage() {
               <p>
                 <span className="font-medium text-foreground">What counts as republishing?</span>{" "}
                 Offering the icons to other people as a collection: a gallery, mirror, package,
-                API, dataset or icon pack, under any name.
+                API, dataset or icon pack. It is allowed without asking, as long as the thesvg
+                logo is visible in your main navigation and links to thesvg.org. Hiding the
+                credit or presenting the icons as your own is not.
               </p>
               <p>
                 <span className="font-medium text-foreground">Does my company need a lawyer to approve this?</span>{" "}
