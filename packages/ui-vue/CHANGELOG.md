@@ -1,5 +1,11 @@
 # @thesvg/ui-vue
 
+## 4.5.0
+
+### Minor Changes
+
+- [#1643](https://github.com/glincker/thesvg/pull/1643) [`624f401`](https://github.com/glincker/thesvg/commit/624f40169597f485da91633f74c6bc09d4682022) Thanks [@thegdsks](https://github.com/thegdsks)! - Six robot bench icons: servo-motor, servo-driver-board, esp32-board, heartbeat, observe-eye and wire-i2c.
+
 ## 4.4.0
 
 ### Minor Changes

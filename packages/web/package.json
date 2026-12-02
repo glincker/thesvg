@@ -1,6 +1,6 @@
 {
   "name": "@thesvg/web",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "description": "Framework-free helper that swaps data-thesvg elements for inline brand SVGs from @thesvg/icons",
   "type": "module",
   "sideEffects": false,
@@ -34,7 +34,7 @@
     "prepublishOnly": "node scripts/build.mjs"
   },
   "peerDependencies": {
-    "@thesvg/icons": ">=4"
+    "@thesvg/icons": ">=4.1.0"
   },
   "peerDependenciesMeta": {
     "@thesvg/icons": { "optional": true }

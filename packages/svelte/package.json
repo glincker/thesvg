@@ -1,6 +1,6 @@
 {
   "name": "@thesvg/svelte",
-  "version": "4.0.22",
+  "version": "4.1.0",
   "description": "Typed Svelte SVG components for all 8,000+ brand icons and flags from thesvg.org",
   "type": "module",
   "sideEffects": false,
