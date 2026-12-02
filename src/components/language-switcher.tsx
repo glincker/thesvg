@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { UiGlyph } from "@/components/ui-glyph";
 import {
   DropdownMenu,
@@ -25,19 +26,25 @@ export function LanguageSwitcher() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9 sm:h-8 sm:w-8"
-            aria-label={`${t("language.label")}: ${current.label}`}
-            title={current.label}
-          />
-        }
-      >
-        <Flag slug={current.flag} className="h-4 w-5 rounded-[3px] object-cover" />
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-9 w-9 sm:h-8 sm:w-8"
+                  aria-label={`${t("language.label")}: ${current.label}`}
+                />
+              }
+            />
+          }
+        >
+          <Flag slug={current.flag} className="h-4 w-5 rounded-[3px] object-cover" />
+        </TooltipTrigger>
+        <TooltipContent side="bottom">{current.label}</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="end" sideOffset={12} className="w-[26rem] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl p-0 shadow-xl">
         <div className="flex items-center gap-2.5 border-b border-border/40 bg-muted/20 px-4 py-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
           <span className="flex size-8 items-center justify-center rounded-lg border border-border/50 bg-background dark:border-white/[0.08]">
