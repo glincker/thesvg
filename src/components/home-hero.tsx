@@ -746,7 +746,7 @@ export function HomeHero({
         <div
           ref={heroRef}
           data-offscreen={!heroVisible}
-          className={`hero-root relative isolate overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
+          className={`hero-root @container relative isolate overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -762,7 +762,7 @@ export function HomeHero({
           {/* Min-height reserves space so rotating slide titles/descriptions
               of different lengths don't trigger Cumulative Layout Shift.
               Sized to the longest expected slide content. */}
-          <div className="relative z-10 max-w-2xl min-h-[190px] sm:min-h-[200px]">
+          <div className="relative z-10 max-w-2xl min-h-[190px] sm:min-h-[200px] @5xl:max-w-[min(42rem,calc(100cqw-32rem))]">
             {/* Slide content with fade */}
             <div key={currentSlide} className="animate-fade-in">
               {slide.badge.startsWith("npm install") ? (
@@ -818,7 +818,7 @@ export function HomeHero({
                 )}
               </div>
               {proofLogos.length > 0 && (
-                <ul className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
+                <ul className="mt-4 flex flex-wrap items-center gap-2 @5xl:hidden">
                   {proofLogos.map(({ a, icon }) => (
                     <li key={a.slug}>
                       <a
@@ -848,7 +848,7 @@ export function HomeHero({
               entrance (opacity 0->1) whenever the slide's logo set changes,
               inner div holds the continuous float + resting dim opacity, so
               the two animations don't fight over the same CSS property. */}
-          <div className="pointer-events-none absolute inset-0 hidden lg:block">
+          <div className="pointer-events-none absolute inset-0 hidden @5xl:block">
             {slide.flags && (
               <div key={`flags-${currentSlide}`} className="hero-fade-in absolute -right-6 top-1/2 -translate-y-1/2">
                 <FlagsHeroVisual />

@@ -768,63 +768,81 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
             <div className="ml-1 flex items-center gap-0.5 border-l border-border/60 pl-2 sm:gap-1">
               <HeaderOverflowMenu stars={stars} showFigmaBadge={showFigmaBadge} />
               <PackagesMenu lead={isUi ? "ui" : isFlags ? "flags" : "brand"} />
-              <a
-                href={withUtm("https://www.raycast.com/thegdsks/thesvg", "header")}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View on Raycast"
-                title="Raycast extension"
-                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#FF6363]/30 hover:bg-[#FF6363]/5 hover:text-[#FF6363] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#FF6363]/30"
-              >
-                <img
-                  src="/icons/raycast/default.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="h-4 w-4"
-                />
-              </a>
-              <a
-                href={withUtm("https://www.figma.com/community/plugin/1612997159050367763", "header")}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={showFigmaBadge ? "Open the Figma plugin (new)" : "Open the Figma plugin"}
-                title={showFigmaBadge ? "Figma plugin - new" : "Figma plugin"}
-                className="relative hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#F24E1E]/40 hover:bg-[#F24E1E]/5 hover:text-[#F24E1E] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#F24E1E]/40"
-              >
-                <img
-                  src="/icons/figma/default.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="h-4 w-4"
-                />
-                {showFigmaBadge && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-0.5 -right-0.5 flex h-2 w-2"
-                  >
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-500/60 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
-                  </span>
-                )}
-              </a>
-              <a
-                href={withUtm("https://marketplace.visualstudio.com/items?itemName=glincker.thesvg", "header")}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Install the VS Code extension"
-                title="VS Code extension"
-                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#007ACC]/30 hover:bg-[#007ACC]/5 hover:text-[#007ACC] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#007ACC]/30"
-              >
-                <img
-                  src="/icons/visual-studio-code/default.svg"
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="h-4 w-4"
-                />
-              </a>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <a
+                      href={withUtm("https://www.raycast.com/thegdsks/thesvg", "header")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View on Raycast"
+                      className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#FF6363]/30 hover:bg-[#FF6363]/5 hover:text-[#FF6363] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#FF6363]/30"
+                    />
+                  }
+                >
+                  <img
+                    src="/icons/raycast/default.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="h-4 w-4"
+                  />
+                </TooltipTrigger>
+                <TooltipContent side="bottom">Raycast extension</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <a
+                      href={withUtm("https://www.figma.com/community/plugin/1612997159050367763", "header")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={showFigmaBadge ? "Open the Figma plugin (new)" : "Open the Figma plugin"}
+                      className="relative hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#F24E1E]/40 hover:bg-[#F24E1E]/5 hover:text-[#F24E1E] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#F24E1E]/40"
+                    />
+                  }
+                >
+                  <img
+                    src="/icons/figma/default.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="h-4 w-4"
+                  />
+                  {showFigmaBadge && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-0.5 -right-0.5 flex h-2 w-2"
+                    >
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-500/60 opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
+                    </span>
+                  )}
+                </TooltipTrigger>
+                <TooltipContent side="bottom">{showFigmaBadge ? "Figma plugin (new)" : "Figma plugin"}</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <a
+                      href={withUtm("https://marketplace.visualstudio.com/items?itemName=glincker.thesvg", "header")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Install the VS Code extension"
+                      className="hidden h-8 w-8 items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-all hover:border-[#007ACC]/30 hover:bg-[#007ACC]/5 hover:text-[#007ACC] min-[1390px]:inline-flex dark:border-white/[0.06] dark:hover:border-[#007ACC]/30"
+                    />
+                  }
+                >
+                  <img
+                    src="/icons/visual-studio-code/default.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="h-4 w-4"
+                  />
+                </TooltipTrigger>
+                <TooltipContent side="bottom">VS Code extension</TooltipContent>
+              </Tooltip>
               <Tooltip>
                 <TooltipTrigger
                   render={
@@ -835,8 +853,8 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                       onClick={() => trackStarCta("header", "clicked", stars)}
                       aria-label={stars !== null ? `Star thesvg on GitHub, ${stars} stars` : "Star thesvg on GitHub"}
                       className={cn(
-                        "group/star h-9 items-center overflow-hidden rounded-lg border border-amber-500/40 bg-amber-500/[0.07] text-xs font-semibold text-foreground shadow-sm shadow-amber-500/10 transition-[transform,opacity,border-color,background-color] duration-200 hover:-translate-y-px hover:border-amber-500/80 hover:bg-amber-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-amber-400/35 dark:bg-amber-400/[0.08] dark:hover:border-amber-400/70 dark:hover:bg-amber-400/[0.14]",
-                        SHOW.star,
+                      "group/star h-9 items-center overflow-hidden rounded-lg border border-amber-500/40 bg-amber-500/[0.07] text-xs font-semibold text-foreground shadow-sm shadow-amber-500/10 transition-[transform,opacity,border-color,background-color] duration-200 hover:-translate-y-px hover:border-amber-500/80 hover:bg-amber-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-amber-400/35 dark:bg-amber-400/[0.08] dark:hover:border-amber-400/70 dark:hover:bg-amber-400/[0.14]",
+                      SHOW.star,
                       )}
                     />
                   }
@@ -866,16 +884,25 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
               </Tooltip>
               <DisplayMenu />
               <LanguageSwitcher />
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-9 w-9 sm:h-8 sm:w-8"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                aria-label={t("header.toggleTheme")}
-              >
-                <UiGlyph name="sun" look="glass" className="h-6 w-6 scale-100 rotate-0 text-foreground transition-transform dark:scale-0 dark:-rotate-90" />
-                <UiGlyph name="moon" look="glass" className="absolute h-6 w-6 scale-0 rotate-90 text-foreground transition-transform dark:scale-100 dark:rotate-0" />
-              </Button>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-9 w-9 text-muted-foreground hover:text-foreground sm:h-8 sm:w-8"
+                      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                      aria-label={t("header.toggleTheme")}
+                    />
+                  }
+                >
+                  <UiGlyph name="sun" look="outline" className="h-[18px] w-[18px] scale-100 rotate-0 text-current transition-transform dark:scale-0 dark:-rotate-90" />
+                  <UiGlyph name="moon" look="outline" className="absolute h-[18px] w-[18px] scale-0 rotate-90 text-current transition-transform dark:scale-100 dark:rotate-0" />
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  {theme === "dark" ? t("header.switchToLight", { defaultValue: "Switch to light mode" }) : t("header.switchToDark", { defaultValue: "Switch to dark mode" })}
+                </TooltipContent>
+              </Tooltip>
             </div>
           </div>
         </div>
