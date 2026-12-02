@@ -77,15 +77,6 @@
 
 Brand logos are scattered across press kits, Figma files and random repos. **theSVG** is one open catalog where every logo is **official, clean, complete and current**, delivered as SVG, React, Vue, Svelte, CDN, CLI or MCP. Brand logos, cloud architecture diagrams, country flags and a set of interface icons we draw ourselves.
 
-- **Official and unmodified.** Taken from the brand's own kit, with a license and a guidelines link on every entry.
-- **Complete variants.** `default`, `mono`, `light`, `dark` and `wordmark` under one predictable naming scheme.
-- **Truly clean.** A validator runs in CI on every changed file: no scripts, no embedded rasters, a `viewBox` always present.
-- **Rebrands keep history.** The new mark becomes current and the old one stays as a `-legacy` entry.
-- **Machine readable.** A static manifest, `llms.txt`, an MCP server and stable CDN URLs.
-- **Open.** No accounts, no API keys, no gatekeeping. If a brand is real, it belongs here.
-
-Read the full standard in [docs/standard.md](./docs/standard.md). If this is the logo library you wished existed, **[star the repo](https://github.com/glincker/thesvg)**, it is how other developers find it.
-
 <table>
   <tr>
     <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />icons</td>
@@ -111,16 +102,13 @@ Read the full standard in [docs/standard.md](./docs/standard.md). If this is the
 
 Flags install on their own: `npm i @thesvg/flags` (guide in [docs/flags.md](./docs/flags.md), story in the [launch post](https://thesvg.org/blog/country-flags)). Families, categories and per collection notes live in [docs/collections.md](./docs/collections.md).
 
-<details>
-<summary>Why we built it and the theSVG standard</summary>
-
-### Why we built it
+## Why we built it
 
 theSVG started with a pull request. We tried to add the logo of our own product, [AskVerdict](https://www.askverdict.ai), to an existing open source logo library, and it was declined as outside that project's scope, which is a fair call for a curated set. That made us want a catalog where any real brand, large or small, can be added through a simple review. theSVG now holds over 7,900 icons, sourced from official brand assets and checked before each one is merged.
 
 **A HOME FOR EVERY BRAND.**
 
-### The theSVG standard
+## The theSVG standard
 
 What every icon in the catalog is held to, and what we want a brand SVG to mean everywhere:
 
@@ -135,12 +123,7 @@ What every icon in the catalog is held to, and what we want a brand SVG to mean 
 
 If that is the logo library you wished existed, the single most useful thing you can do is **[star the repo](https://github.com/glincker/thesvg)**. It is how other developers find it.
 
-</details>
-
-<details>
-<summary>Highlights, flags and brand families</summary>
-
-### Highlights
+## Highlights
 
 - **<!-- flags:total-icons -->8,000+<!-- /flags:total-icons --> icons** across multiple collections
 - **4,800+ brand icons** across 150+ categories
@@ -157,7 +140,7 @@ If that is the logo library you wished existed, the single most useful thing you
 - **Framework-agnostic** - React, Vue, Svelte, plain HTML, or CDN
 - **AI-ready** - MCP server for Claude, Cursor, and Windsurf
 
-### Flags
+## Flags
 
 Browse at [thesvg.org/collection/flags](https://thesvg.org/collection/flags). Every ISO 3166-1 country plus England, Scotland, Wales, Catalonia, the Basque Country, Galicia, the Valencian Community, the Balearic Islands, the Canary Islands, Corsica, Occitania, the EU and the UN, in three shapes. Slugs are `flag-<code>` (`flag-us`, `flag-gb-eng`); variants are `default` (4x3), `square` and `circle`.
 
@@ -178,11 +161,11 @@ On the site, every flag has its own page (`/icon/flag-us`) with its color palett
 
 A flag is a country, not a language: show the native language name beside it. Guide: [docs/flags.md](./docs/flags.md).
 
-### AWS Architecture Icons
+## AWS Architecture Icons
 
 Browse all AWS service and resource icons at [thesvg.org/collection/aws](https://thesvg.org/collection/aws). Icons are sourced from the official [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) package and distributed unmodified under [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/). Updated quarterly.
 
-### Auth Badges
+## Auth Badges
 
 Browse the full set at [thesvg.org/collection/auth-badges](https://thesvg.org/collection/auth-badges). Circular, flat-color badge icons designed for authenticator-app entry lists and 2FA UI - a distinct visual style from the primary brand-mark collection above. Distributed under CC0-1.0 (public domain).
 
@@ -205,12 +188,10 @@ Browse all 21 families at [thesvg.org/families](https://thesvg.org/families). Th
 
 </details>
 
-</details>
-
 <details>
 <summary>Built for designers and developers</summary>
 
-### Built for designers and developers
+## Built for designers and developers
 
 <table>
   <tr>
@@ -240,7 +221,7 @@ Browse all 21 families at [thesvg.org/families](https://thesvg.org/families). Th
 <details>
 <summary>Variants</summary>
 
-### Variants
+## Variants
 
 Icons support up to 7 variants to match any design context:
 
@@ -261,7 +242,7 @@ Not every icon has all variants. `default` is always present.
 <details>
 <summary>Categories</summary>
 
-### Categories
+## Categories
 
 Icons are organized into 150+ categories:
 
