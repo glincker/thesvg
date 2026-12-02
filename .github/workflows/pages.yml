@@ -65,6 +65,9 @@ jobs:
         env:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
+          # Sign the registry and embed copy-detection markers in the published build.
+          THESVG_REGISTRY_SIGNING_KEY: ${{ secrets.THESVG_REGISTRY_SIGNING_KEY }}
+          THESVG_CANARY_SECRET: ${{ secrets.THESVG_CANARY_SECRET }}
         run: pnpm build
 
       - name: Disable Jekyll on Pages
