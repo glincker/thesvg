@@ -240,7 +240,7 @@ def main() -> None:
                     "title": "No icons found",
                     "subtitle": (
                         f'No results for "{query}"' if query
-                        else "Type to search 7,600+ brand icons"
+                        else "Type to search 8,000+ brand icons and flags"
                     ),
                     "arg": "",
                     "valid": False,

@@ -1,7 +1,7 @@
 {
   "name": "@thesvg/astro",
   "version": "4.0.22",
-  "description": "Typed Astro SVG components for all 7,600+ brand icons from thesvg.org",
+  "description": "Typed Astro SVG components for all 8,000+ brand icons and flags from thesvg.org",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",

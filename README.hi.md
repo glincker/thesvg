@@ -10,7 +10,7 @@
 
 <h3 align="center">ओपन SVG ब्रांड लाइब्रेरी</h3>
 
-<p align="center">7,900 से अधिक लोगो, आइकन और झंडे SVG, React, Vue, Svelte, CDN, CLI या MCP में। मुफ़्त और ओपन सोर्स।</p>
+<p align="center">8,000 से अधिक लोगो, आइकन और झंडे SVG, React, Vue, Svelte, CDN, CLI या MCP में। मुफ़्त और ओपन सोर्स।</p>
 
 <p align="center">
   <a href="https://trendshift.io/repositories/24396?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-24396" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/24396/daily?language=TypeScript" alt="glincker/thesvg | Trendshift" width="200" /></a>
@@ -25,7 +25,7 @@
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/dm/thesvg?style=flat-square&color=C2410C&label=downloads" alt="downloads" /></a>
   <a href="https://github.com/glincker/thesvg/stargazers"><img src="https://img.shields.io/github/stars/glincker/thesvg?style=flat-square&label=stars" alt="stars" /></a>
   <a href="https://discord.gg/Ar5pcaZB99"><img src="https://img.shields.io/discord/829168897080557579?style=flat-square&logo=discord&logoColor=white&label=discord&color=5865F2" alt="Discord" /></a>
-  <a href="https://github.com/glincker/thesvg"><img src="https://img.shields.io/badge/icons-7%2C900%2B-C2410C?style=flat-square" alt="7,900+ icons" /></a>
+  <a href="https://github.com/glincker/thesvg"><img src="https://img.shields.io/badge/icons-8%2C000%2B-C2410C?style=flat-square" alt="8,000+ icons" /></a>
   <a href="https://github.com/glincker/thesvg/blob/main/LICENSE"><img src="https://img.shields.io/github/license/glincker/thesvg?style=flat-square" alt="license" /></a>
 </p>
 
@@ -104,7 +104,7 @@ theSVG यही करता है। यह एक खुला कैटल�
 
 ### हमने इसे क्यों बनाया
 
-theSVG की शुरुआत एक पुल रिक्वेस्ट से हुई। हमने अपने ही प्रोडक्ट [AskVerdict](https://www.askverdict.ai) का लोगो एक मौजूदा ओपन सोर्स लोगो लाइब्रेरी में जोड़ने की कोशिश की, और उसे प्रोजेक्ट के दायरे से बाहर बताकर अस्वीकार कर दिया गया। चुने हुए सेट के लिए यह उचित फ़ैसला है। इसी से हमें ऐसा कैटलॉग बनाने का विचार आया जिसमें बड़ा हो या छोटा, कोई भी असली ब्रांड एक सरल समीक्षा से जुड़ सके। आज theSVG में 7,900 से ज़्यादा आइकन हैं, जो आधिकारिक ब्रांड एसेट से लिए गए हैं और हर एक के मर्ज होने से पहले जाँचे जाते हैं।
+theSVG की शुरुआत एक पुल रिक्वेस्ट से हुई। हमने अपने ही प्रोडक्ट [AskVerdict](https://www.askverdict.ai) का लोगो एक मौजूदा ओपन सोर्स लोगो लाइब्रेरी में जोड़ने की कोशिश की, और उसे प्रोजेक्ट के दायरे से बाहर बताकर अस्वीकार कर दिया गया। चुने हुए सेट के लिए यह उचित फ़ैसला है। इसी से हमें ऐसा कैटलॉग बनाने का विचार आया जिसमें बड़ा हो या छोटा, कोई भी असली ब्रांड एक सरल समीक्षा से जुड़ सके। आज theSVG में 8,000 से ज़्यादा आइकन हैं, जो आधिकारिक ब्रांड एसेट से लिए गए हैं और हर एक के मर्ज होने से पहले जाँचे जाते हैं।
 
 **हर ब्रांड के लिए एक ठिकाना।**
 
@@ -355,8 +355,8 @@ theSVG आइकन का उपयोग वहीं करें जहा�
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | एक्सटेंशन | स्थिति | यह क्या करता है |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma प्लगइन](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 7,600+ ब्रांड SVG ब्राउज़ करें, वेरिएंट पिकर, हाल की पंक्ति, कीबोर्ड शॉर्टकट। संपादन योग्य वेक्टर के रूप में डालें। |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | कमांड पैलेट से 7,600+ आइकन खोजें। SVG, JSX, CDN लिंक कॉपी करें या कर्सर पर डालें। |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma प्लगइन](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 8,000+ ब्रांड SVG ब्राउज़ करें, वेरिएंट पिकर, हाल की पंक्ति, कीबोर्ड शॉर्टकट। संपादन योग्य वेक्टर के रूप में डालें। |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | कमांड पैलेट से 8,000+ आइकन खोजें। SVG, JSX, CDN लिंक कॉपी करें या कर्सर पर डालें। |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/raycast/default.svg" width="28" height="28" alt="" /> | [Raycast](https://www.raycast.com/thegdsks/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | किसी भी ब्रांड SVG को एक कीस्ट्रोक में खोजें, प्रीव्यू करें और कॉपी करें। श्रेणी से फ़िल्टर करें, वेरिएंट देखें। |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [MCP Server](https://www.npmjs.com/package/@thesvg/mcp-server) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Claude, Cursor और Windsurf के लिए AI टूल कॉल। नाम या श्रेणी से आइकन मँगवाएँ। |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [Agent Skill](https://skills.sh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | AI एजेंट के लिए तैयार स्किल। `npx skills add glincker/thesvg` से इंस्टॉल करें। आइकन CDN और रजिस्ट्री सिखाती है। |
@@ -364,7 +364,7 @@ theSVG आइकन का उपयोग वहीं करें जहा�
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/homebrew/default.svg" width="28" height="28" alt="" /> | [Homebrew](https://github.com/glincker/homebrew-thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | `brew tap glincker/thesvg && brew install thesvg` |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jsdelivr/default.svg" width="28" height="28" alt="" /> | [jsDelivr के ज़रिए CDN](https://www.jsdelivr.com/package/gh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | किसी भी आइकन को ग्लोबल CDN से परोसें। HTML, CSS, Markdown, Notion, Webflow और Framer में डालें। |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/iconify/default.svg" width="28" height="28" alt="" /> | [Iconify](https://icon-sets.iconify.design/thesvg-color/) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | ब्रांड आइकन [`thesvg`](https://icon-sets.iconify.design/thesvg/) (मोनो) और [`thesvg-color`](https://icon-sets.iconify.design/thesvg-color/) सेट के रूप में उपलब्ध हैं। Iconify इस्तेमाल करने वाले हर टूल के साथ काम करता है: Mermaid आर्किटेक्चर डायग्राम, Iconify के VS Code और Figma प्लगइन, `@iconify/react` और अन्य। |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [ब्राउज़र एक्सटेंशन](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | 7,600+ ब्रांड SVG वाला Chrome, Firefox और Edge पॉपअप। MV3, कोई टेलीमेट्री नहीं। |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [ब्राउज़र एक्सटेंशन](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | 8,000+ ब्रांड SVG वाला Chrome, Firefox और Edge पॉपअप। MV3, कोई टेलीमेट्री नहीं। |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jetbrains/default.svg" width="28" height="28" alt="" /> | [JetBrains](https://github.com/glincker/thesvg/issues?q=label%3Aextension) | ![Help wanted](https://img.shields.io/badge/-Help%20wanted-6e7681?style=flat-square) | IntelliJ, WebStorm, PyCharm और Rider का टूल विंडो। मदद चाहिए। |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/neovim/default.svg" width="28" height="28" alt="" /> | [Neovim](https://github.com/glincker/thesvg/tree/main/extensions/neovim) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Telescope पिकर वाला Lua प्लगइन। SVG URL या इनलाइन कंटेंट कर्सर पर डालें। |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/alfred/default.svg" width="28" height="28" alt="" /> | [Alfred Workflow](https://github.com/glincker/thesvg/tree/main/extensions/alfred) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | macOS पर तुरंत पहुँच। कहीं से भी खोजें, SVG, CDN URL या markdown कॉपी करें। |

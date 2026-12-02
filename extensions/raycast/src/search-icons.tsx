@@ -46,7 +46,7 @@ export default function SearchIcons() {
       isLoading={isLoading}
       searchText={searchText}
       onSearchTextChange={setSearchText}
-      searchBarPlaceholder="Search 7,600+ brand icons..."
+      searchBarPlaceholder="Search 8,000+ brand icons and flags..."
       filtering={false}
       searchBarAccessory={
         <List.Dropdown

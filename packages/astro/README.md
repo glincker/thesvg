@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
-      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 7,900+ Brand SVG Icons" width="700" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
     </picture>
   </a>
 </p>
@@ -15,7 +15,7 @@
 
 # @thesvg/astro
 
-Typed Astro SVG components for all 7,600+ brand icons from [thesvg.org](https://thesvg.org).
+Typed Astro SVG components for all 8,000+ brand icons and flags from [thesvg.org](https://thesvg.org).
 
 - Zero runtime dependencies (Astro is a peer dep)
 - Static markup: icons render to plain inline SVG at build time, no client JS
@@ -60,7 +60,7 @@ import VisualStudioCode from "@thesvg/astro/visual-studio-code";
 <Github size={24} />
 ```
 
-Each icon is a separate module, so importing one never loads the other 7,600.
+Each icon is a separate module, so importing one never loads the other 8,000.
 
 ## Props
 
@@ -115,7 +115,7 @@ time, so several icons on one page never overwrite each other's definitions.
 
 ## Available icons
 
-Over 7,600 brand icons are available. Browse the full list at
+Over 8,000 brand icons and flags are available. Browse the full list at
 [thesvg.org](https://thesvg.org).
 
 ## Community

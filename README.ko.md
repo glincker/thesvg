@@ -10,7 +10,7 @@
 
 <h3 align="center">오픈 SVG 브랜드 라이브러리</h3>
 
-<p align="center">7,900개 이상의 로고, 아이콘, 국기를 SVG, React, Vue, Svelte, CDN, CLI, MCP로. 무료 오픈 소스입니다.</p>
+<p align="center">8,000개 이상의 로고, 아이콘, 국기를 SVG, React, Vue, Svelte, CDN, CLI, MCP로. 무료 오픈 소스입니다.</p>
 
 <p align="center">
   <a href="https://trendshift.io/repositories/24396?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-24396" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/24396/daily?language=TypeScript" alt="glincker/thesvg | Trendshift" width="200" /></a>
@@ -25,7 +25,7 @@
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/dm/thesvg?style=flat-square&color=C2410C&label=downloads" alt="downloads" /></a>
   <a href="https://github.com/glincker/thesvg/stargazers"><img src="https://img.shields.io/github/stars/glincker/thesvg?style=flat-square&label=stars" alt="stars" /></a>
   <a href="https://discord.gg/Ar5pcaZB99"><img src="https://img.shields.io/discord/829168897080557579?style=flat-square&logo=discord&logoColor=white&label=discord&color=5865F2" alt="Discord" /></a>
-  <a href="https://github.com/glincker/thesvg"><img src="https://img.shields.io/badge/icons-7%2C900%2B-C2410C?style=flat-square" alt="7,900+ icons" /></a>
+  <a href="https://github.com/glincker/thesvg"><img src="https://img.shields.io/badge/icons-8%2C000%2B-C2410C?style=flat-square" alt="8,000+ icons" /></a>
   <a href="https://github.com/glincker/thesvg/blob/main/LICENSE"><img src="https://img.shields.io/github/license/glincker/thesvg?style=flat-square" alt="license" /></a>
 </p>
 
@@ -104,7 +104,7 @@ theSVG는 그렇게 합니다. 모든 로고가 **공식 자료이고, 깨끗하
 
 ### 만든 배경
 
-theSVG는 풀 리퀘스트 하나에서 시작됐습니다. 우리 제품인 [AskVerdict](https://www.askverdict.ai)의 로고를 기존 오픈 소스 로고 라이브러리에 추가하려 했지만, 그 프로젝트의 범위를 벗어난다는 이유로 거절당했습니다. 엄선된 세트라면 타당한 판단입니다. 그래서 크든 작든 실존하는 브랜드라면 간단한 리뷰만으로 추가할 수 있는 카탈로그를 만들고 싶어졌습니다. 현재 theSVG에는 7,900개가 넘는 아이콘이 있으며, 모두 공식 브랜드 자료에서 가져와 병합 전에 검증합니다.
+theSVG는 풀 리퀘스트 하나에서 시작됐습니다. 우리 제품인 [AskVerdict](https://www.askverdict.ai)의 로고를 기존 오픈 소스 로고 라이브러리에 추가하려 했지만, 그 프로젝트의 범위를 벗어난다는 이유로 거절당했습니다. 엄선된 세트라면 타당한 판단입니다. 그래서 크든 작든 실존하는 브랜드라면 간단한 리뷰만으로 추가할 수 있는 카탈로그를 만들고 싶어졌습니다. 현재 theSVG에는 8,000개가 넘는 아이콘이 있으며, 모두 공식 브랜드 자료에서 가져와 병합 전에 검증합니다.
 
 **모든 브랜드를 위한 자리.**
 
@@ -355,8 +355,8 @@ npm install @thesvg/icons
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 확장 프로그램 | 상태 | 기능 |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma 플러그인](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 7,600개 이상의 브랜드 SVG 탐색, 변형 선택, 최근 항목, 단축키를 지원합니다. 편집 가능한 벡터로 삽입할 수 있습니다. |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 명령 팔레트에서 7,600개 이상의 아이콘을 검색합니다. SVG, JSX, CDN 링크를 복사하거나 커서 위치에 삽입할 수 있습니다. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma 플러그인](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 8,000+개 이상의 브랜드 SVG 탐색, 변형 선택, 최근 항목, 단축키를 지원합니다. 편집 가능한 벡터로 삽입할 수 있습니다. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 명령 팔레트에서 8,000+개 이상의 아이콘을 검색합니다. SVG, JSX, CDN 링크를 복사하거나 커서 위치에 삽입할 수 있습니다. |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/raycast/default.svg" width="28" height="28" alt="" /> | [Raycast](https://www.raycast.com/thegdsks/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 키 입력 한 번으로 브랜드 SVG를 검색, 미리보기, 복사합니다. 카테고리별 필터링과 변형 미리보기를 지원합니다. |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [MCP 서버](https://www.npmjs.com/package/@thesvg/mcp-server) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Claude, Cursor, Windsurf용 AI 도구 호출. 이름이나 카테고리로 아이콘을 가져옵니다. |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [에이전트 스킬](https://skills.sh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | AI 에이전트용 바로 쓸 수 있는 스킬. `npx skills add glincker/thesvg`로 설치합니다. 아이콘 CDN과 레지스트리 사용법을 알려 줍니다. |
@@ -364,7 +364,7 @@ npm install @thesvg/icons
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/homebrew/default.svg" width="28" height="28" alt="" /> | [Homebrew](https://github.com/glincker/homebrew-thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | `brew tap glincker/thesvg && brew install thesvg` |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jsdelivr/default.svg" width="28" height="28" alt="" /> | [jsDelivr CDN](https://www.jsdelivr.com/package/gh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 글로벌 CDN으로 아이콘을 제공합니다. HTML, CSS, Markdown, Notion, Webflow, Framer에 바로 넣을 수 있습니다. |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/iconify/default.svg" width="28" height="28" alt="" /> | [Iconify](https://icon-sets.iconify.design/thesvg-color/) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 브랜드 아이콘을 [`thesvg`](https://icon-sets.iconify.design/thesvg/) (모노)와 [`thesvg-color`](https://icon-sets.iconify.design/thesvg-color/) 세트로 제공합니다. Iconify를 사용하는 모든 도구에서 작동합니다: Mermaid 아키텍처 다이어그램, Iconify의 VS Code 및 Figma 플러그인, `@iconify/react` 등. |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [브라우저 확장 프로그램](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | 7,600개 이상의 브랜드 SVG를 담은 Chrome, Firefox, Edge 팝업. MV3, 텔레메트리 없음. |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [브라우저 확장 프로그램](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | 8,000+개 이상의 브랜드 SVG를 담은 Chrome, Firefox, Edge 팝업. MV3, 텔레메트리 없음. |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jetbrains/default.svg" width="28" height="28" alt="" /> | [JetBrains](https://github.com/glincker/thesvg/issues?q=label%3Aextension) | ![Help wanted](https://img.shields.io/badge/-Help%20wanted-6e7681?style=flat-square) | IntelliJ, WebStorm, PyCharm, Rider 도구 창. 도움을 구합니다. |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/neovim/default.svg" width="28" height="28" alt="" /> | [Neovim](https://github.com/glincker/thesvg/tree/main/extensions/neovim) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Telescope 피커를 갖춘 Lua 플러그인. SVG URL 또는 인라인 내용을 커서 위치에 삽입합니다. |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/alfred/default.svg" width="28" height="28" alt="" /> | [Alfred 워크플로](https://github.com/glincker/thesvg/tree/main/extensions/alfred) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | macOS에서 빠르게 접근합니다. 어디서든 검색하고 SVG, CDN URL, 마크다운을 복사할 수 있습니다. |

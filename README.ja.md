@@ -10,7 +10,7 @@
 
 <h3 align="center">オープンな SVG ブランドライブラリ</h3>
 
-<p align="center">7,900 以上のロゴ、アイコン、国旗を SVG、React、Vue、Svelte、CDN、CLI、MCP で。無料のオープンソースです。</p>
+<p align="center">8,000 以上のロゴ、アイコン、国旗を SVG、React、Vue、Svelte、CDN、CLI、MCP で。無料のオープンソースです。</p>
 
 <p align="center">
   <a href="https://trendshift.io/repositories/24396?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-24396" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/24396/daily?language=TypeScript" alt="glincker/thesvg | Trendshift" width="200" /></a>
@@ -25,7 +25,7 @@
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/dm/thesvg?style=flat-square&color=C2410C&label=downloads" alt="downloads" /></a>
   <a href="https://github.com/glincker/thesvg/stargazers"><img src="https://img.shields.io/github/stars/glincker/thesvg?style=flat-square&label=stars" alt="stars" /></a>
   <a href="https://discord.gg/Ar5pcaZB99"><img src="https://img.shields.io/discord/829168897080557579?style=flat-square&logo=discord&logoColor=white&label=discord&color=5865F2" alt="Discord" /></a>
-  <a href="https://github.com/glincker/thesvg"><img src="https://img.shields.io/badge/icons-7%2C900%2B-C2410C?style=flat-square" alt="7,900+ icons" /></a>
+  <a href="https://github.com/glincker/thesvg"><img src="https://img.shields.io/badge/icons-8%2C000%2B-C2410C?style=flat-square" alt="8,000+ icons" /></a>
   <a href="https://github.com/glincker/thesvg/blob/main/LICENSE"><img src="https://img.shields.io/github/license/glincker/thesvg?style=flat-square" alt="license" /></a>
 </p>
 
@@ -104,7 +104,7 @@ theSVG はそれを実現します。すべてのロゴが**公式で、クリ�
 
 ### 作った理由
 
-theSVG は1つのプルリクエストから始まりました。自社プロダクトである [AskVerdict](https://www.askverdict.ai) のロゴを既存のオープンソースのロゴライブラリに追加しようとしたところ、そのプロジェクトの対象外として断られました。厳選されたセットとしては妥当な判断です。そこで、大手でも小さなブランドでも、実在するブランドなら簡単なレビューで追加できるカタログがほしいと考えるようになりました。現在 theSVG には7,900以上のアイコンがあり、すべて公式のブランド素材から取得し、マージ前に検証しています。
+theSVG は1つのプルリクエストから始まりました。自社プロダクトである [AskVerdict](https://www.askverdict.ai) のロゴを既存のオープンソースのロゴライブラリに追加しようとしたところ、そのプロジェクトの対象外として断られました。厳選されたセットとしては妥当な判断です。そこで、大手でも小さなブランドでも、実在するブランドなら簡単なレビューで追加できるカタログがほしいと考えるようになりました。現在 theSVG には8,000以上のアイコンがあり、すべて公式のブランド素材から取得し、マージ前に検証しています。
 
 **すべてのブランドに居場所を。**
 
@@ -355,8 +355,8 @@ theSVG のアイコンを、作る、デザインする、リリースするあ�
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 拡張機能 | ステータス | できること |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma プラグイン](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 7,600以上のブランド SVG を閲覧でき、バリアント選択、最近使った項目、キーボードショートカットに対応。編集可能なベクターとして挿入できます。 |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | コマンドパレットから7,600以上のアイコンを検索。SVG、JSX、CDN リンクをコピーするか、カーソル位置に挿入できます。 |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/figma/default.svg" width="28" height="28" alt="" /> | [Figma プラグイン](https://www.figma.com/community/plugin/1612997159050367763) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 8,000+以上のブランド SVG を閲覧でき、バリアント選択、最近使った項目、キーボードショートカットに対応。編集可能なベクターとして挿入できます。 |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visual-studio-code/default.svg" width="28" height="28" alt="" /> | [VS Code](https://marketplace.visualstudio.com/items?itemName=glincker.thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | コマンドパレットから8,000+以上のアイコンを検索。SVG、JSX、CDN リンクをコピーするか、カーソル位置に挿入できます。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/raycast/default.svg" width="28" height="28" alt="" /> | [Raycast](https://www.raycast.com/thegdsks/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | 任意のブランド SVG をキー操作ひとつで検索、プレビュー、コピー。カテゴリで絞り込み、バリアントもプレビューできます。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [MCP サーバー](https://www.npmjs.com/package/@thesvg/mcp-server) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Claude、Cursor、Windsurf 向けの AI ツール呼び出し。名前やカテゴリでアイコンを取得できます。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/claude/default.svg" width="28" height="28" alt="" /> | [エージェントスキル](https://skills.sh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | AI エージェント向けのドロップインスキル。`npx skills add glincker/thesvg` でインストールします。アイコン CDN とレジストリの使い方を教えます。 |
@@ -364,7 +364,7 @@ theSVG のアイコンを、作る、デザインする、リリースするあ�
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/homebrew/default.svg" width="28" height="28" alt="" /> | [Homebrew](https://github.com/glincker/homebrew-thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | `brew tap glincker/thesvg && brew install thesvg` |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jsdelivr/default.svg" width="28" height="28" alt="" /> | [jsDelivr 経由の CDN](https://www.jsdelivr.com/package/gh/glincker/thesvg) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | グローバル CDN 経由で任意のアイコンを配信。HTML、CSS、Markdown、Notion、Webflow、Framer にそのまま使えます。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/iconify/default.svg" width="28" height="28" alt="" /> | [Iconify](https://icon-sets.iconify.design/thesvg-color/) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | ブランドアイコンを [`thesvg`](https://icon-sets.iconify.design/thesvg/) (モノ) と [`thesvg-color`](https://icon-sets.iconify.design/thesvg-color/) のセットとして提供。Iconify を使うあらゆるツールで動作します: Mermaid のアーキテクチャ図、Iconify の VS Code と Figma プラグイン、`@iconify/react` など。 |
-| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [ブラウザ拡張機能](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | 7,600以上のブランド SVG を収録した Chrome、Firefox、Edge のポップアップ。MV3、テレメトリなし。 |
+| <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-chrome/default.svg" width="28" height="28" alt="" /> | [ブラウザ拡張機能](https://github.com/glincker/thesvg/tree/main/extensions/browser) | ![Beta](https://img.shields.io/badge/-Beta-d29922?style=flat-square) | 8,000+以上のブランド SVG を収録した Chrome、Firefox、Edge のポップアップ。MV3、テレメトリなし。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/jetbrains/default.svg" width="28" height="28" alt="" /> | [JetBrains](https://github.com/glincker/thesvg/issues?q=label%3Aextension) | ![Help wanted](https://img.shields.io/badge/-Help%20wanted-6e7681?style=flat-square) | IntelliJ、WebStorm、PyCharm、Rider のツールウィンドウ。協力者募集中。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/neovim/default.svg" width="28" height="28" alt="" /> | [Neovim](https://github.com/glincker/thesvg/tree/main/extensions/neovim) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | Telescope ピッカー付きの Lua プラグイン。SVG の URL またはインライン内容をカーソル位置に挿入します。 |
 | <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/alfred/default.svg" width="28" height="28" alt="" /> | [Alfred ワークフロー](https://github.com/glincker/thesvg/tree/main/extensions/alfred) | ![Published](https://img.shields.io/badge/-Published-2ea043?style=flat-square) | macOS ですばやくアクセス。どこからでも検索し、SVG、CDN URL、Markdown をコピーできます。 |

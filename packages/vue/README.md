@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
-      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 7,900+ Brand SVG Icons" width="700" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
     </picture>
   </a>
 </p>
@@ -15,7 +15,7 @@
 
 # @thesvg/vue
 
-Typed Vue 3 SVG components for all 7,600+ brand icons from [thesvg.org](https://thesvg.org).
+Typed Vue 3 SVG components for all 8,000+ brand icons and flags from [thesvg.org](https://thesvg.org).
 
 - Zero runtime dependencies (Vue is a peer dep)
 - TypeScript strict mode - full `SVGAttributes` support
@@ -137,7 +137,7 @@ import Github from "@thesvg/vue/github";
 
 ## Available icons
 
-Over 7,600 brand icons are available. Browse the full list at
+Over 8,000 brand icons and flags are available. Browse the full list at
 [thesvg.org](https://thesvg.org).
 
 ## Community

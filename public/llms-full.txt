@@ -224,7 +224,7 @@ Accessibility, Advertising, Agency, AI, AI Medical Scribe, Analytics, AntV, App 
 
 - 8,000+ SVG icons across 8 collections
 - 157 categories
-- 14,924+ total SVG variants
+- 14,985+ total SVG variants
 - 1,349 icons with verified brand guidelines links
 - All icons have license metadata
 - 17 of 19 packages ship with zero runtime dependencies (framework peers like React, Vue, and Svelte are not counted); the rest declare a small, explicit dependency list, see the Packages table
