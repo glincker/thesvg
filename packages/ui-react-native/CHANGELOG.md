@@ -1,5 +1,11 @@
 # @thesvg/ui-react-native
 
+## 5.0.0
+
+### Major Changes
+
+- [#1659](https://github.com/glincker/thesvg/pull/1659) [`3e12c01`](https://github.com/glincker/thesvg/commit/3e12c01b7f5c188caeb8c5da31b0c7330002fcf9) Thanks [@thegdsks](https://github.com/thegdsks)! - The UI icons now ship under the thesvg UI Icons License. Using them in your projects and products stays free, with no attribution needed. Mirroring or republishing them is allowed without asking if the thesvg logo stays visible in your main navigation with a link to thesvg.org; hiding that credit is not allowed. Earlier versions stay under the MIT license they were published with.
+
 ## 4.5.0
 
 ### Minor Changes

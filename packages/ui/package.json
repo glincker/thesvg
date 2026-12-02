@@ -1,6 +1,6 @@
 {
   "name": "@thesvg/ui",
-  "version": "4.5.0",
+  "version": "5.0.0",
   "description": "UI icons from thesvg.org: raw SVG files in seven looks plus a JSON manifest. Free for commercial use, no attribution",
   "type": "module",
   "sideEffects": false,
