@@ -14,7 +14,7 @@ Part of [thesvg.org/ui](https://thesvg.org/ui), the open UI icon set. Use it for
 - Seven looks for every icon, so one drawing serves outline, glass, duotone, offset, fill, glass outline and depth designs
 - `currentColor` everywhere: icons follow your text color and work in light and dark themes with no extra files
 - One file per icon and look, plus a JSON manifest with names, tags and sets
-- MIT licensed and free for personal and commercial use
+- Free for personal and commercial use. Republishing the icons needs permission, see the license
 
 ## Install
 
@@ -106,4 +106,4 @@ Search by name or tag at [thesvg.org/ui](https://thesvg.org/ui). Missing an icon
 
 ## License
 
-[MIT](https://github.com/glincker/thesvg/blob/main/LICENSE) by [theSVG](https://thesvg.org).
+[thesvg UI Icons License](https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md) by [GLINR Studios](https://thesvg.org). Use the icons freely in your projects and products. Republishing them as a collection, package, mirror or site needs written permission. Versions published before 2 December 2026 stay under the MIT license they shipped with.

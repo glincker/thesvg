@@ -4,7 +4,7 @@
   "description": "Typed React components for the UI icons from thesvg.org, one file per icon and one export per look",
   "type": "module",
   "sideEffects": false,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "thesvg.org",
   "homepage": "https://thesvg.org/ui",
   "repository": {

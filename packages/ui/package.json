@@ -4,7 +4,7 @@
   "description": "UI icons from thesvg.org: raw SVG files in seven looks plus a JSON manifest",
   "type": "module",
   "sideEffects": false,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "thesvg.org",
   "homepage": "https://thesvg.org/ui",
   "repository": {
