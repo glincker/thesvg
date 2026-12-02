@@ -1747,7 +1747,7 @@
       },
       "self-host": {
         "q": "theSVG'yi belirtmeden ikonları kendim barındırabilir miyim?",
-        "a": "Kod tabanı ve araçlar MIT lisanslıdır; bu yüzden kendi sunucunuzda barındırmak için yasal olarak atıf gerekmez. Dosyaları nerede barındırdığınızdan bağımsız olarak marka işaretlerinin kendisi ticari marka sahiplerinin mülkiyetinde kalır: /legal sayfasına bakın. Geri bağlantı verilmesi takdir edilir ama zorunlu değildir."
+        "a": "İkon kütüphanesi ve araçlar MIT lisanslıdır; bu yüzden ikonları kendi sunucunuzda barındırmak için yasal olarak atıf gerekmez. Sitenin tasarımı ve kodu ile arayüz ikonlarının ayrı lisansları vardır ve izin olmadan herkese açık bir klon ya da yansıma yapılmasına izin vermez, bkz. /legal. Dosyaları nerede barındırdığınızdan bağımsız olarak marka işaretlerinin kendisi ticari marka sahiplerinin mülkiyetinde kalır: /legal sayfasına bakın. Geri bağlantı verilmesi takdir edilir ama zorunlu değildir."
       },
       "dark-mode-differs": {
         "q": "Aynı ikon karanlık modda neden farklı görünüyor?",
