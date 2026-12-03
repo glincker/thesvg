@@ -70,6 +70,9 @@ jobs:
           THESVG_CANARY_SECRET: ${{ secrets.THESVG_CANARY_SECRET }}
         run: pnpm build
 
+      - name: Prune unrequested page data
+        run: node scripts/prune-export.mjs
+
       - name: Disable Jekyll on Pages
         run: touch out/.nojekyll
 
