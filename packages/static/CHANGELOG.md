@@ -1,5 +1,11 @@
 # @thesvg/static
 
+## 4.1.1
+
+### Patch Changes
+
+- fix: remove 99designs icon ([#1673](https://github.com/glincker/thesvg/issues/1673))
+
 ## 4.1.0
 
 ### Minor Changes
