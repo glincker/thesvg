@@ -1,6 +1,6 @@
 {
   "name": "@thesvg/solid",
-  "version": "4.1.0",
+  "version": "4.1.1",
   "description": "Typed Solid SVG components for all 8,000+ brand icons and flags from thesvg.org",
   "type": "module",
   "sideEffects": false,
