@@ -100,6 +100,13 @@ function extractFirstSvg(body) {
   return null;
 }
 
+// thesvg.org asks for an attachment when an SVG is too large to prefill, and attachments arrive as links.
+function hasSvgAttachment(body) {
+  if (/https:\/\/github\.com\/user-attachments\/files\/\d+\/[^\s)"]+\.svg/i.test(body)) return true;
+  if (/\[[^\]]*\.svg\]\(https:\/\/github\.com\/user-attachments\/assets\//i.test(body)) return true;
+  return body.includes("It is too large to prefill.") && body.includes("https://github.com/user-attachments/assets/");
+}
+
 function validateSvg(svg) {
   const errors = [];
   if (!svg) return { ok: false, errors: ["no SVG content found"], bytes: 0 };
@@ -155,7 +162,7 @@ function readIcons() {
   }
 }
 
-function buildComment({ kind, name, slug, hex, categories, svgCheck, license, dup }) {
+function buildComment({ kind, name, slug, hex, categories, svgCheck, license, dup, attached }) {
   const lines = [];
   lines.push(`### Auto-triage`);
   lines.push("");
@@ -171,7 +178,9 @@ function buildComment({ kind, name, slug, hex, categories, svgCheck, license, du
   if (license) lines.push(`- License: \`${license}\``);
   lines.push("");
   lines.push("**SVG check**");
-  if (kind === KIND_REQUEST || svgCheck.bytes > 0) {
+  if (attached) {
+    lines.push("- SVG attached as a file. The automatic check does not read attachments, so review it by hand.");
+  } else if (kind === KIND_REQUEST || svgCheck.bytes > 0) {
     if (svgCheck.bytes > 0) lines.push(`- Size: ${(svgCheck.bytes / 1024).toFixed(1)}KB`);
     if (svgCheck.ok) {
       lines.push(`- ✓ Passes the basic checks (root element, viewBox, no scripts, no rasters).`);
@@ -180,7 +189,7 @@ function buildComment({ kind, name, slug, hex, categories, svgCheck, license, du
       svgCheck.errors.forEach((e) => lines.push(`  - ${e}`));
     }
   } else {
-    lines.push("- (no SVG provided — fine for an update issue if you've described the change)");
+    lines.push("- (no SVG provided, fine for an update issue if you've described the change)");
   }
   lines.push("");
   lines.push("**Maintainer notes**");
@@ -231,6 +240,7 @@ function main() {
   const license = getField(body, "License") || extractLicenseFromJsonSnippet(body);
   const svg = extractFirstSvg(body);
   const svgCheck = validateSvg(svg);
+  const attached = !svg && hasSvgAttachment(body);
 
   const icons = readIcons();
   const slugSet = new Set(icons.map((i) => i.slug));
@@ -244,7 +254,7 @@ function main() {
     if (KNOWN_CATEGORY_SLUGS.has(cs)) labels.push(`category:${cs}`);
   }
   if (dup && kind === KIND_REQUEST) labels.push(STATUS_LABEL.duplicate);
-  if (kind === KIND_REQUEST && !svg) labels.push(STATUS_LABEL.needsSvg);
+  if (kind === KIND_REQUEST && !svg && !attached) labels.push(STATUS_LABEL.needsSvg);
   if (svg && !svgCheck.ok) {
     const oversize = svgCheck.errors.some((e) => e.includes("50KB"));
     const otherErrors = svgCheck.errors.some((e) => !e.includes("50KB"));
@@ -265,7 +275,7 @@ function main() {
     labels.push(STATUS_LABEL.ready);
   }
 
-  const comment = buildComment({ kind, name, slug, hex, categories, svgCheck, license, dup });
+  const comment = buildComment({ kind, name, slug, hex, categories, svgCheck, license, dup, attached });
 
   const decision = {
     skipped: false,

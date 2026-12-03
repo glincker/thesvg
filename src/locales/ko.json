@@ -1074,9 +1074,8 @@
       }
     },
     "submit": {
-      "badge": "아이콘 {{count}}개 이상, 계속 늘어나는 중",
       "title": "아이콘 제출",
-      "intro": "모든 브랜드는 자리를 가질 자격이 있습니다. 진입 장벽은 없습니다. SVG를 놓고 세부 정보를 입력한 뒤 GitHub으로 바로 제출하세요.",
+      "intro": "모든 브랜드는 자리를 가질 자격이 있습니다. SVG를 추가하고 정보를 입력한 뒤 GitHub로 제출하세요.",
       "how": "진행 방법",
       "steps": {
         "fork": {
@@ -1093,13 +1092,13 @@
         },
         "pr": {
           "title": "PR 열기",
-          "description": "pnpm validate를 실행한 뒤 풀 리퀘스트를 엽니다."
+          "description": "풀 리퀘스트를 열면 CI가 SVG를 검사합니다."
         }
       },
       "requirements": {
         "title": "SVG 요구 사항",
         "valid": "유효한 SVG/XML 마크업",
-        "size": "파일 크기 50KB 미만",
+        "size": "파일 크기 {{limit}}KB 미만",
         "scripts": "내장 스크립트나 외부 참조 없음",
         "viewBox": "viewBox 속성이 있음",
         "gradients": "그라디언트와 다색 SVG 환영",
@@ -1108,8 +1107,6 @@
       "viewRepo": "저장소 보기",
       "openIssues": "열린 이슈",
       "schemaTitle": "아이콘 항목 스키마",
-      "quickTitle": "빠른 제출",
-      "quickDescription": "SVG를 놓아 검증하고 GitHub으로 제출하세요",
       "form": {
         "validation": {
           "pass": "모든 검사 통과",
@@ -1118,7 +1115,8 @@
         "preview": {
           "title": "미리보기",
           "light": "라이트",
-          "dark": "다크"
+          "dark": "다크",
+          "empty": "아이콘이 여기에 표시됩니다."
         },
         "license": {
           "label": "라이선스",
@@ -1142,7 +1140,7 @@
             "title": "회사 브랜드 마크, 사용자 정의 라이선스 또는 잘 모름",
             "hint": "→ 기타 / 사용자 정의 (저희가 확인합니다)"
           },
-          "select": "라이선스 선택…",
+          "select": "라이선스 선택...",
           "otherLabel": "라이선스 설명",
           "otherPlaceholder": "예: Acme Brand Guidelines v2 (비상업적 사용만 허용)",
           "otherEmpty": "기타를 선택하면 간단한 설명이 필요합니다.",
@@ -1151,18 +1149,20 @@
         },
         "categories": {
           "label": "카테고리",
-          "placeholder": "사용자 정의 카테고리 추가...",
-          "add": "추가"
+          "search": "카테고리 검색 또는 추가",
+          "remove": "{{name}} 제거",
+          "addCustom": "\"{{name}}\" 새 카테고리로 추가"
         },
         "file": {
-          "label": "SVG 파일",
-          "aria": "SVG 파일 업로드",
           "dropActive": "여기에 SVG를 놓으세요",
           "drop": "SVG를 끌어다 놓으세요",
-          "hint": "또는 클릭해서 찾아보기 (.svg 파일만, 최대 50KB)",
-          "remove": "파일 제거"
+          "hint": "또는 클릭해서 선택. .svg 파일만, 최대 {{limit}}KB",
+          "remove": "제거",
+          "replace": "교체",
+          "pasteLabel": "또는 SVG 코드를 붙여넣기",
+          "usePaste": "붙여넣은 SVG 사용",
+          "pastedName": "붙여넣은 코드"
         },
-        "details": "아이콘 상세 정보",
         "name": "아이콘 이름",
         "namePlaceholder": "예: Vercel",
         "slug": "슬러그 (kebab-case)",
@@ -1170,11 +1170,53 @@
         "website": "웹사이트 URL",
         "guidelines": "브랜드 가이드라인 URL",
         "hex": "브랜드 16진수 색상",
-        "hexPreview": "색상 미리보기: #{{hex}}",
         "submit": "GitHub으로 제출",
         "copied": "복사됨",
         "copy": "제출 내용 복사",
-        "needsMore": "SVG 파일을 업로드하고 아이콘 이름을 입력하고 라이선스를 선택하면 제출할 수 있습니다."
+        "steps": {
+          "svg": "SVG 놓기 또는 붙여넣기",
+          "brand": "브랜드"
+        },
+        "errors": {
+          "type": "{{name}} 거부됨: .svg 파일만 허용됩니다.",
+          "empty": "{{name}} 이(가) 비어 있습니다.",
+          "tooBig": "{{name}} 은(는) 크기 제한을 크게 초과해 불러오지 않았습니다.",
+          "notSvg": "{{name}} 에 <svg> 요소가 없습니다.",
+          "read": "{{name}} 을(를) 읽을 수 없습니다."
+        },
+        "hexPicker": "색상 선택",
+        "checks": {
+          "title": "검사",
+          "empty": "SVG를 추가하면 검사가 실행됩니다."
+        },
+        "large": {
+          "title": "미리 채우기에는 너무 큽니다",
+          "body": "이슈가 SVG 없이 열립니다. 만들기 전에 .svg 파일을 이슈에 끌어다 놓으세요.",
+          "copySvg": "SVG 복사",
+          "download": ".svg 다운로드"
+        },
+        "copyFailed": "복사 실패: 브라우저가 클립보드 접근을 차단했습니다. 허용한 뒤 다시 시도하세요.",
+        "blocked": {
+          "title": "제출하기 전에:",
+          "svg": "SVG를 추가하세요.",
+          "checks": "실패한 검사를 수정하세요: {{names}}",
+          "name": "아이콘 이름을 입력하세요.",
+          "license": "라이선스를 선택하세요 (기타를 고르면 설명도 필요)."
+        },
+        "draft": {
+          "saved": "초안이 이 브라우저에 저장되었습니다.",
+          "clear": "초안 지우기"
+        }
+      },
+      "openGithub": "GitHub에서 열기",
+      "pr": "풀 리퀘스트를 선호하나요? 단계, 규칙, 스키마",
+      "other": {
+        "title": "다른 용건인가요?",
+        "update": "아이콘 업데이트",
+        "removal": "삭제 요청",
+        "flag": "국기 수정",
+        "ui": "UI 아이콘 요청",
+        "owner": "브랜드 소유자인가요? {{email}} 로 메일을 보내세요."
       }
     }
   },

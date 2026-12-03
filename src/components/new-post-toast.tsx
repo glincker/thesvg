@@ -3,6 +3,7 @@
 import { UiGlyph } from "@/components/ui-glyph";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useT } from "@/i18n/use-t";
 
 interface LatestPost {
@@ -14,14 +15,18 @@ interface LatestPost {
 const STORAGE_KEY = "thesvg-last-seen-post-date";
 const SHOW_DELAY_MS = 1500;
 const AUTO_DISMISS_MS = 8000;
+// The popup would cover the submit buttons on these pages.
+const HIDDEN_PREFIXES = ["/submit"];
 
 export function NewPostToast({ post }: { post: LatestPost | undefined }) {
   const { t } = useT();
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const pathname = usePathname();
+  const hidden = HIDDEN_PREFIXES.some((prefix) => pathname?.startsWith(prefix));
 
   useEffect(() => {
-    if (!post) return;
+    if (!post || hidden) return;
 
     let lastSeen: string | null = null;
     try {
@@ -33,14 +38,14 @@ export function NewPostToast({ post }: { post: LatestPost | undefined }) {
       const timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
       return () => clearTimeout(timer);
     }
-  }, [post]);
+  }, [post, hidden]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || hidden) return;
     const timer = setTimeout(dismiss, AUTO_DISMISS_MS);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible]);
+  }, [visible, hidden]);
 
   function dismiss() {
     setDismissed(true);
@@ -52,7 +57,7 @@ export function NewPostToast({ post }: { post: LatestPost | undefined }) {
     }
   }
 
-  if (!post || !visible || dismissed) return null;
+  if (!post || hidden || !visible || dismissed) return null;
 
   return (
     <div

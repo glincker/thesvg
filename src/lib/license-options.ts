@@ -28,7 +28,7 @@ export interface LicenseOption {
 /**
  * The five licenses we routinely accept for icon submissions, plus an
  * explicit "Other / unsure" escape hatch so we don't reject borderline
- * cases — those just get labeled for review instead of merged blindly.
+ * cases: those just get labeled for review instead of merged blindly.
  *
  * Order matters: most common first.
  */
@@ -90,7 +90,7 @@ export const LICENSE_OPTIONS: readonly LicenseOption[] = [
   // Free-text escape hatch
   {
     id: "Other",
-    label: "Other / custom — needs maintainer review",
+    label: "Other / custom (needs maintainer review)",
     description: "Pick this for company brand marks, custom licenses, or anything you can't confirm. We'll verify before merging.",
     needsTriage: true,
   },
@@ -117,7 +117,7 @@ export type LicenseValidation =
  * land in icons.json `license`, plus a flag for whether the submission
  * needs maintainer license review.
  *
- * Pure — call from React, call from a test, call from a script.
+ * Pure: call from React, call from a test, call from a script.
  */
 export function validateLicenseSelection(
   licenseId: string,
