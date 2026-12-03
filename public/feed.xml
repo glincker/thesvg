@@ -5,8 +5,19 @@
     <link>https://thesvg.org/blog</link>
     <description>Announcements, releases, and updates from theSVG - the open SVG brand library</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 12 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://thesvg.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>thesvg passes 8,000 icons: brand logos, cloud diagrams, flags and UI icons</title>
+      <link>https://thesvg.org/blog/8000-icons</link>
+      <guid isPermaLink="true">https://thesvg.org/blog/8000-icons</guid>
+      <description>thesvg is now an open catalog of 8,000+ icons and flags with 14,900+ SVG variants across 150+ categories, free to use as SVG, React, Vue, Svelte, CDN, CLI or MCP.</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+            <author>team@thesvg.org (theSVG Team)</author>
+      <category>release</category>
+      <category>milestone</category>
+      <category>open-source</category>
+    </item>
     <item>
       <title>Country flags in thesvg: 263 flags, three variants, one package</title>
       <link>https://thesvg.org/blog/country-flags</link>
