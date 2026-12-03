@@ -1074,9 +1074,8 @@
       }
     },
     "submit": {
-      "badge": "{{count}}+ simge ve büyüyor",
       "title": "Simge gönder",
-      "intro": "Her markanın bir yeri olmayı hak eder. Kapı bekçiliği yok. SVG'nizi bırakın, ayrıntıları doldurun ve doğrudan GitHub üzerinden gönderin.",
+      "intro": "Her marka bir yeri hak eder. SVG'nizi ekleyin, bilgileri doldurun ve GitHub üzerinden gönderin.",
       "how": "Nasıl çalışır",
       "steps": {
         "fork": {
@@ -1093,13 +1092,13 @@
         },
         "pr": {
           "title": "PR açın",
-          "description": "pnpm validate çalıştırın, ardından bir pull request açın."
+          "description": "Bir pull request açın. SVG'yi CI doğrular."
         }
       },
       "requirements": {
         "title": "SVG gereksinimleri",
         "valid": "Geçerli SVG/XML işaretlemesi",
-        "size": "Dosya boyutu 50KB'ın altında",
+        "size": "Dosya boyutu {{limit}}KB altında",
         "scripts": "Gömülü betik veya harici başvuru yok",
         "viewBox": "viewBox özniteliği mevcut",
         "gradients": "Gradyanlar ve çok renkli SVG'ler kabul edilir",
@@ -1108,8 +1107,6 @@
       "viewRepo": "Depoyu görüntüle",
       "openIssues": "Açık issue'lar",
       "schemaTitle": "Simge girdisi şeması",
-      "quickTitle": "Hızlı gönderim",
-      "quickDescription": "Doğrulamak ve GitHub üzerinden göndermek için SVG'nizi bırakın",
       "form": {
         "validation": {
           "pass": "Tüm kontroller geçti",
@@ -1118,7 +1115,8 @@
         "preview": {
           "title": "Önizleme",
           "light": "Açık",
-          "dark": "Koyu"
+          "dark": "Koyu",
+          "empty": "Simgeniz burada görünür."
         },
         "license": {
           "label": "Lisans",
@@ -1142,7 +1140,7 @@
             "title": "Şirket marka işareti, özel lisans veya emin değilim",
             "hint": "→ Diğer / özel (biz doğrularız)"
           },
-          "select": "Lisans seçin…",
+          "select": "Lisans seçin...",
           "otherLabel": "Lisansı açıklayın",
           "otherPlaceholder": "örn. Acme Brand Guidelines v2: yalnızca ticari olmayan kullanım",
           "otherEmpty": "Diğer seçildiğinde kısa bir açıklama gereklidir.",
@@ -1151,18 +1149,20 @@
         },
         "categories": {
           "label": "Kategoriler",
-          "placeholder": "Özel kategori ekle...",
-          "add": "Ekle"
+          "search": "Kategori arayın veya ekleyin",
+          "remove": "{{name}} kaldır",
+          "addCustom": "\"{{name}}\" yeni kategori olarak ekle"
         },
         "file": {
-          "label": "SVG dosyası",
-          "aria": "SVG dosyası yükle",
           "dropActive": "SVG'nizi buraya bırakın",
           "drop": "SVG'nizi sürükleyip bırakın",
-          "hint": "veya göz atmak için tıklayın, yalnızca .svg dosyaları, en fazla 50KB",
-          "remove": "Dosyayı kaldır"
+          "hint": "veya seçmek için tıklayın. Yalnızca .svg, en fazla {{limit}}KB",
+          "remove": "Kaldır",
+          "replace": "Değiştir",
+          "pasteLabel": "Ya da SVG kodunu yapıştırın",
+          "usePaste": "Yapıştırılan SVG'yi kullan",
+          "pastedName": "Yapıştırılan kod"
         },
-        "details": "Simge ayrıntıları",
         "name": "Simge adı",
         "namePlaceholder": "örn. Vercel",
         "slug": "Slug (kebab-case)",
@@ -1170,11 +1170,53 @@
         "website": "Web sitesi URL'si",
         "guidelines": "Marka yönergeleri URL'si",
         "hex": "Marka hex rengi",
-        "hexPreview": "Renk önizlemesi: #{{hex}}",
         "submit": "GitHub üzerinden gönder",
         "copied": "Kopyalandı!",
         "copy": "Gönderimi kopyala",
-        "needsMore": "Göndermeyi etkinleştirmek için bir SVG dosyası yükleyin, simge adını girin ve bir lisans seçin."
+        "steps": {
+          "svg": "SVG'yi bırakın veya yapıştırın",
+          "brand": "Marka"
+        },
+        "errors": {
+          "type": "{{name}} reddedildi: yalnızca .svg dosyaları kabul edilir.",
+          "empty": "{{name}} boş.",
+          "tooBig": "{{name}} boyut sınırını çok aştığı için yüklenmedi.",
+          "notSvg": "{{name}} bir <svg> öğesi içermiyor.",
+          "read": "{{name}} okunamadı."
+        },
+        "hexPicker": "Renk seç",
+        "checks": {
+          "title": "Kontroller",
+          "empty": "Kontroller için bir SVG ekleyin."
+        },
+        "large": {
+          "title": "Önceden doldurmak için çok büyük",
+          "body": "Issue SVG olmadan açılır. Oluşturmadan önce .svg dosyasını issue'ya sürükleyin.",
+          "copySvg": "SVG'yi kopyala",
+          "download": ".svg indir"
+        },
+        "copyFailed": "Kopyalanamadı: tarayıcı pano erişimini engelledi. İzin verip tekrar deneyin.",
+        "blocked": {
+          "title": "Göndermeden önce:",
+          "svg": "Bir SVG ekleyin.",
+          "checks": "Başarısız kontrolleri düzeltin: {{names}}",
+          "name": "Simge adını girin.",
+          "license": "Lisans seçin (Diğer seçtiyseniz açıklayın)."
+        },
+        "draft": {
+          "saved": "Taslak bu tarayıcıda kaydedildi.",
+          "clear": "Taslağı temizle"
+        }
+      },
+      "openGithub": "GitHub'da aç",
+      "pr": "Pull request mi tercih edersiniz? Adımlar, kurallar, şema",
+      "other": {
+        "title": "Başka bir şey mi?",
+        "update": "Simge güncelle",
+        "removal": "Kaldırma talebi",
+        "flag": "Bayrak düzelt",
+        "ui": "UI simgesi iste",
+        "owner": "Marka sahibi misiniz? {{email}} adresine yazın."
       }
     }
   },

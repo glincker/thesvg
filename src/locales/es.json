@@ -1074,9 +1074,8 @@
       }
     },
     "submit": {
-      "badge": "Más de {{count}} iconos y creciendo",
-      "title": "Envía un icono",
-      "intro": "Cada marca merece un lugar. Sin filtros. Suelta tu SVG, completa los datos y envíalo directamente por GitHub.",
+      "title": "Enviar un icono",
+      "intro": "Toda marca merece un lugar. Añade tu SVG, completa los datos y envíalo a través de GitHub.",
       "how": "Cómo funciona",
       "steps": {
         "fork": {
@@ -1093,13 +1092,13 @@
         },
         "pr": {
           "title": "Abre un PR",
-          "description": "Ejecuta pnpm validate y luego abre un pull request."
+          "description": "Abre un pull request. La CI valida el SVG."
         }
       },
       "requirements": {
         "title": "Requisitos del SVG",
         "valid": "Marcado SVG/XML válido",
-        "size": "Menos de 50 KB de tamaño",
+        "size": "Tamaño de archivo inferior a {{limit}}KB",
         "scripts": "Sin scripts incrustados ni referencias externas",
         "viewBox": "Atributo viewBox presente",
         "gradients": "Se aceptan degradados y SVG multicolor",
@@ -1108,8 +1107,6 @@
       "viewRepo": "Ver repositorio",
       "openIssues": "Issues abiertos",
       "schemaTitle": "Esquema de entrada de icono",
-      "quickTitle": "Envío rápido",
-      "quickDescription": "Suelta tu SVG para validarlo y enviarlo por GitHub",
       "form": {
         "validation": {
           "pass": "Todas las comprobaciones superadas",
@@ -1118,7 +1115,8 @@
         "preview": {
           "title": "Vista previa",
           "light": "Claro",
-          "dark": "Oscuro"
+          "dark": "Oscuro",
+          "empty": "Tu icono aparecerá aquí."
         },
         "license": {
           "label": "Licencia",
@@ -1142,7 +1140,7 @@
             "title": "Marca de empresa, licencia personalizada o no estoy seguro",
             "hint": "→ Otra / personalizada (lo verificaremos)"
           },
-          "select": "Selecciona una licencia…",
+          "select": "Selecciona una licencia...",
           "otherLabel": "Describe la licencia",
           "otherPlaceholder": "p. ej. Acme Brand Guidelines v2: solo uso no comercial",
           "otherEmpty": "Se requiere una breve descripción al elegir Otra.",
@@ -1151,18 +1149,20 @@
         },
         "categories": {
           "label": "Categorías",
-          "placeholder": "Añadir categoría personalizada...",
-          "add": "Añadir"
+          "search": "Busca o añade una categoría",
+          "remove": "Quitar {{name}}",
+          "addCustom": "Añadir \"{{name}}\" como categoría nueva"
         },
         "file": {
-          "label": "Archivo SVG",
-          "aria": "Subir archivo SVG",
           "dropActive": "Suelta tu SVG aquí",
           "drop": "Arrastra y suelta tu SVG",
-          "hint": "o haz clic para buscar, solo archivos .svg, máx. 50 KB",
-          "remove": "Quitar archivo"
+          "hint": "o haz clic para buscar. Solo archivos .svg, máx. {{limit}}KB",
+          "remove": "Quitar",
+          "replace": "Reemplazar",
+          "pasteLabel": "O pega el código SVG",
+          "usePaste": "Usar el SVG pegado",
+          "pastedName": "Código pegado"
         },
-        "details": "Detalles del icono",
         "name": "Nombre del icono",
         "namePlaceholder": "p. ej. Vercel",
         "slug": "Slug (kebab-case)",
@@ -1170,11 +1170,53 @@
         "website": "URL del sitio web",
         "guidelines": "URL de las pautas de marca",
         "hex": "Color hexadecimal de la marca",
-        "hexPreview": "Vista previa del color: #{{hex}}",
         "submit": "Enviar por GitHub",
         "copied": "¡Copiado!",
-        "copy": "Copiar envío",
-        "needsMore": "Sube un archivo SVG, escribe un nombre de icono y elige una licencia para habilitar el envío."
+        "copy": "Copiar el envío",
+        "steps": {
+          "svg": "Suelta o pega el SVG",
+          "brand": "Marca"
+        },
+        "errors": {
+          "type": "{{name}} rechazado: solo se aceptan archivos .svg.",
+          "empty": "{{name}} está vacío.",
+          "tooBig": "{{name}} supera con creces el límite y no se cargó.",
+          "notSvg": "{{name}} no contiene un elemento <svg>.",
+          "read": "No se pudo leer {{name}}."
+        },
+        "hexPicker": "Elegir un color",
+        "checks": {
+          "title": "Comprobaciones",
+          "empty": "Añade un SVG para ejecutar las comprobaciones."
+        },
+        "large": {
+          "title": "Demasiado grande para rellenar",
+          "body": "La incidencia se abrirá sin el SVG. Arrastra el archivo .svg a la incidencia antes de crearla.",
+          "copySvg": "Copiar SVG",
+          "download": "Descargar .svg"
+        },
+        "copyFailed": "No se pudo copiar: el navegador bloqueó el portapapeles. Permítelo e inténtalo de nuevo.",
+        "blocked": {
+          "title": "Antes de enviar:",
+          "svg": "Añade un SVG.",
+          "checks": "Corrige las comprobaciones fallidas: {{names}}",
+          "name": "Introduce el nombre del icono.",
+          "license": "Elige una licencia (y descríbela si elegiste Otra)."
+        },
+        "draft": {
+          "saved": "Borrador guardado en este navegador.",
+          "clear": "Borrar borrador"
+        }
+      },
+      "openGithub": "Abrir en GitHub",
+      "pr": "¿Prefieres un pull request? Pasos, reglas y esquema",
+      "other": {
+        "title": "¿Otra cosa?",
+        "update": "Actualizar un icono",
+        "removal": "Solicitar eliminación",
+        "flag": "Corregir una bandera",
+        "ui": "Pedir un icono de UI",
+        "owner": "¿Eres propietario de la marca? Escribe a {{email}}."
       }
     }
   },

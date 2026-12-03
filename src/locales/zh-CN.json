@@ -1074,9 +1074,8 @@
       }
     },
     "submit": {
-      "badge": "{{count}}+ 个图标，持续增加",
       "title": "提交图标",
-      "intro": "每个品牌都值得拥有一席之地，没有门槛。拖入你的 SVG,填写详情，直接通过 GitHub 提交。",
+      "intro": "每个品牌都值得拥有一席之地。添加 SVG、填写信息，然后通过 GitHub 提交。",
       "how": "如何操作",
       "steps": {
         "fork": {
@@ -1093,13 +1092,13 @@
         },
         "pr": {
           "title": "提交 PR",
-          "description": "运行 pnpm validate,然后提交 pull request。"
+          "description": "提交 Pull Request，CI 会校验 SVG。"
         }
       },
       "requirements": {
         "title": "SVG 要求",
         "valid": "有效的 SVG/XML 标记",
-        "size": "文件大小不超过 50KB",
+        "size": "文件小于 {{limit}}KB",
         "scripts": "不含内嵌脚本或外部引用",
         "viewBox": "包含 viewBox 属性",
         "gradients": "欢迎使用渐变和多色 SVG",
@@ -1108,8 +1107,6 @@
       "viewRepo": "查看仓库",
       "openIssues": "未关闭的 Issue",
       "schemaTitle": "图标条目结构",
-      "quickTitle": "快速提交",
-      "quickDescription": "拖入 SVG 即可验证，并通过 GitHub 提交",
       "form": {
         "validation": {
           "pass": "所有检查均已通过",
@@ -1118,7 +1115,8 @@
         "preview": {
           "title": "预览",
           "light": "浅色",
-          "dark": "深色"
+          "dark": "深色",
+          "empty": "图标会显示在这里。"
         },
         "license": {
           "label": "许可证",
@@ -1142,7 +1140,7 @@
             "title": "公司品牌标志、自定义许可证或不确定",
             "hint": "→ 其他 / 自定义(我们会核实)"
           },
-          "select": "选择许可证…",
+          "select": "选择许可证...",
           "otherLabel": "描述该许可证",
           "otherPlaceholder": "例如:Acme Brand Guidelines v2,仅限非商业用途",
           "otherEmpty": "选择“其他”时必须填写简短说明。",
@@ -1151,18 +1149,20 @@
         },
         "categories": {
           "label": "分类",
-          "placeholder": "添加自定义分类...",
-          "add": "添加"
+          "search": "搜索或添加分类",
+          "remove": "移除 {{name}}",
+          "addCustom": "将“{{name}}”添加为新分类"
         },
         "file": {
-          "label": "SVG 文件",
-          "aria": "上传 SVG 文件",
           "dropActive": "将 SVG 拖放到此处",
           "drop": "拖放你的 SVG",
-          "hint": "或点击浏览，仅限 .svg 文件，最大 50KB",
-          "remove": "移除文件"
+          "hint": "或点击选择。仅限 .svg 文件，最大 {{limit}}KB",
+          "remove": "移除",
+          "replace": "替换",
+          "pasteLabel": "或粘贴 SVG 代码",
+          "usePaste": "使用粘贴的 SVG",
+          "pastedName": "粘贴的代码"
         },
-        "details": "图标详情",
         "name": "图标名称",
         "namePlaceholder": "例如:Vercel",
         "slug": "Slug(kebab-case)",
@@ -1170,11 +1170,53 @@
         "website": "网站 URL",
         "guidelines": "品牌规范 URL",
         "hex": "品牌十六进制颜色",
-        "hexPreview": "颜色预览:#{{hex}}",
         "submit": "通过 GitHub 提交",
         "copied": "已复制",
         "copy": "复制提交内容",
-        "needsMore": "上传 SVG 文件、填写图标名称并选择许可证后即可提交。"
+        "steps": {
+          "svg": "拖放或粘贴 SVG",
+          "brand": "品牌"
+        },
+        "errors": {
+          "type": "{{name}} 被拒绝：仅接受 .svg 文件。",
+          "empty": "{{name}} 是空的。",
+          "tooBig": "{{name}} 远超大小限制，未加载。",
+          "notSvg": "{{name}} 不包含 <svg> 元素。",
+          "read": "无法读取 {{name}}。"
+        },
+        "hexPicker": "选择颜色",
+        "checks": {
+          "title": "检查",
+          "empty": "添加 SVG 后开始检查。"
+        },
+        "large": {
+          "title": "过大，无法预填",
+          "body": "Issue 打开时不含 SVG。创建前请将 .svg 文件拖入 Issue。",
+          "copySvg": "复制 SVG",
+          "download": "下载 .svg"
+        },
+        "copyFailed": "复制失败：浏览器阻止了剪贴板访问。请允许后重试。",
+        "blocked": {
+          "title": "提交前请：",
+          "svg": "添加 SVG。",
+          "checks": "修复未通过的检查：{{names}}",
+          "name": "填写图标名称。",
+          "license": "选择许可证（如选“其他”请加以说明）。"
+        },
+        "draft": {
+          "saved": "草稿已保存在此浏览器。",
+          "clear": "清除草稿"
+        }
+      },
+      "openGithub": "在 GitHub 上打开",
+      "pr": "更想提交 Pull Request？步骤、规则与结构",
+      "other": {
+        "title": "其他需求？",
+        "update": "更新图标",
+        "removal": "申请移除",
+        "flag": "修正旗帜",
+        "ui": "申请 UI 图标",
+        "owner": "品牌所有者？请发邮件至 {{email}}。"
       }
     }
   },

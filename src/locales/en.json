@@ -1074,9 +1074,8 @@
       }
     },
     "submit": {
-      "badge": "{{count}}+ icons and growing",
-      "title": "Submit an Icon",
-      "intro": "Every brand deserves a place. No gatekeeping. Drop your SVG, fill in the details, and submit directly via GitHub.",
+      "title": "Submit an icon",
+      "intro": "Every brand deserves a place. Add your SVG, fill in the details and submit through GitHub.",
       "how": "How it works",
       "steps": {
         "fork": {
@@ -1093,13 +1092,13 @@
         },
         "pr": {
           "title": "Open a PR",
-          "description": "Run pnpm validate, then open a pull request."
+          "description": "Open a pull request. CI validates the SVG."
         }
       },
       "requirements": {
         "title": "SVG Requirements",
         "valid": "Valid SVG/XML markup",
-        "size": "Under 50KB file size",
+        "size": "Under {{limit}}KB file size",
         "scripts": "No embedded scripts or external references",
         "viewBox": "viewBox attribute present",
         "gradients": "Gradients and multi-color SVGs welcome",
@@ -1108,8 +1107,6 @@
       "viewRepo": "View Repository",
       "openIssues": "Open Issues",
       "schemaTitle": "Icon Entry Schema",
-      "quickTitle": "Quick Submit",
-      "quickDescription": "Drop your SVG to validate and submit via GitHub",
       "form": {
         "validation": {
           "pass": "All checks passed",
@@ -1118,7 +1115,8 @@
         "preview": {
           "title": "Preview",
           "light": "Light",
-          "dark": "Dark"
+          "dark": "Dark",
+          "empty": "Your icon shows up here."
         },
         "license": {
           "label": "License",
@@ -1142,7 +1140,7 @@
             "title": "Company brand mark, custom license, or unsure",
             "hint": "→ Other / custom (we'll verify)"
           },
-          "select": "Select a license…",
+          "select": "Select a license...",
           "otherLabel": "Describe the license",
           "otherPlaceholder": "e.g. Acme Brand Guidelines v2: non-commercial use only",
           "otherEmpty": "A short description is required when picking Other.",
@@ -1151,18 +1149,20 @@
         },
         "categories": {
           "label": "Categories",
-          "placeholder": "Add custom category...",
-          "add": "Add"
+          "search": "Search or add a category",
+          "remove": "Remove {{name}}",
+          "addCustom": "Add \"{{name}}\" as a new category"
         },
         "file": {
-          "label": "SVG File",
-          "aria": "Upload SVG file",
           "dropActive": "Drop your SVG here",
-          "drop": "Drag & drop your SVG",
-          "hint": "or click to browse, .svg files only, max 50KB",
-          "remove": "Remove file"
+          "drop": "Drag and drop your SVG",
+          "hint": "or click to browse. .svg files only, max {{limit}}KB",
+          "remove": "Remove",
+          "replace": "Replace",
+          "pasteLabel": "Or paste SVG markup",
+          "usePaste": "Use pasted SVG",
+          "pastedName": "Pasted markup"
         },
-        "details": "Icon Details",
         "name": "Icon name",
         "namePlaceholder": "e.g. Vercel",
         "slug": "Slug (kebab-case)",
@@ -1170,11 +1170,53 @@
         "website": "Website URL",
         "guidelines": "Brand guidelines URL",
         "hex": "Brand hex color",
-        "hexPreview": "Color preview: #{{hex}}",
         "submit": "Submit via GitHub",
         "copied": "Copied!",
-        "copy": "Copy Submission",
-        "needsMore": "Upload an SVG file, enter an icon name, and pick a license to enable submission."
+        "copy": "Copy submission",
+        "steps": {
+          "svg": "Drop or paste SVG",
+          "brand": "Brand"
+        },
+        "errors": {
+          "type": "{{name}} was rejected: only .svg files are accepted.",
+          "empty": "{{name}} is empty.",
+          "tooBig": "{{name}} is far over the size limit and was not loaded.",
+          "notSvg": "{{name}} does not contain an <svg> element.",
+          "read": "{{name}} could not be read."
+        },
+        "hexPicker": "Pick a color",
+        "checks": {
+          "title": "Checks",
+          "empty": "Add an SVG to run the checks."
+        },
+        "large": {
+          "title": "Too large to prefill",
+          "body": "The issue will open without the SVG. Drag the .svg file into the issue before you create it.",
+          "copySvg": "Copy SVG",
+          "download": "Download .svg"
+        },
+        "copyFailed": "Could not copy: your browser blocked clipboard access. Allow it and try again.",
+        "blocked": {
+          "title": "Before you can submit:",
+          "svg": "Add an SVG.",
+          "checks": "Fix the failed checks: {{names}}",
+          "name": "Enter the icon name.",
+          "license": "Pick a license (and describe it if you chose Other)."
+        },
+        "draft": {
+          "saved": "Draft saved in this browser.",
+          "clear": "Clear draft"
+        }
+      },
+      "openGithub": "Open on GitHub",
+      "pr": "Prefer a pull request? Steps, rules, schema",
+      "other": {
+        "title": "Something else?",
+        "update": "Update an icon",
+        "removal": "Request removal",
+        "flag": "Fix a flag",
+        "ui": "Request a UI icon",
+        "owner": "Brand owner? Email {{email}}."
       }
     }
   },

@@ -1074,9 +1074,8 @@
       }
     },
     "submit": {
-      "badge": "{{count}} 以上のアイコン、さらに増加中",
       "title": "アイコンを投稿",
-      "intro": "どのブランドにも居場所があります。審査の壁はありません。SVG をドロップして詳細を入力し、GitHub から直接投稿してください。",
+      "intro": "すべてのブランドに居場所を。SVG を追加して詳細を入力し、GitHub から投稿してください。",
       "how": "進め方",
       "steps": {
         "fork": {
@@ -1093,13 +1092,13 @@
         },
         "pr": {
           "title": "PR を作成",
-          "description": "pnpm validate を実行してから、プルリクエストを作成します。"
+          "description": "プルリクエストを作成すると、CI が SVG を検証します。"
         }
       },
       "requirements": {
         "title": "SVG の要件",
         "valid": "有効な SVG/XML マークアップ",
-        "size": "ファイルサイズは 50KB 未満",
+        "size": "ファイルサイズは {{limit}}KB 未満",
         "scripts": "埋め込みスクリプトや外部参照を含まない",
         "viewBox": "viewBox 属性がある",
         "gradients": "グラデーションや多色の SVG も歓迎",
@@ -1108,8 +1107,6 @@
       "viewRepo": "リポジトリを見る",
       "openIssues": "オープンな Issue",
       "schemaTitle": "アイコンエントリのスキーマ",
-      "quickTitle": "クイック投稿",
-      "quickDescription": "SVG をドロップして検証し、GitHub から投稿します",
       "form": {
         "validation": {
           "pass": "すべてのチェックに合格",
@@ -1118,7 +1115,8 @@
         "preview": {
           "title": "プレビュー",
           "light": "ライト",
-          "dark": "ダーク"
+          "dark": "ダーク",
+          "empty": "ここにアイコンが表示されます。"
         },
         "license": {
           "label": "ライセンス",
@@ -1142,7 +1140,7 @@
             "title": "企業のブランドマーク、独自ライセンス、または不明",
             "hint": "→ その他 / 独自(こちらで確認します)"
           },
-          "select": "ライセンスを選択…",
+          "select": "ライセンスを選択...",
           "otherLabel": "ライセンスの説明",
           "otherPlaceholder": "例: Acme Brand Guidelines v2(非商用のみ)",
           "otherEmpty": "「その他」を選んだ場合は短い説明が必要です。",
@@ -1151,18 +1149,20 @@
         },
         "categories": {
           "label": "カテゴリ",
-          "placeholder": "カスタムカテゴリを追加...",
-          "add": "追加"
+          "search": "カテゴリを検索または追加",
+          "remove": "{{name}} を削除",
+          "addCustom": "「{{name}}」を新しいカテゴリとして追加"
         },
         "file": {
-          "label": "SVG ファイル",
-          "aria": "SVG ファイルをアップロード",
           "dropActive": "ここに SVG をドロップ",
-          "drop": "SVG をドラッグ&ドロップ",
-          "hint": "またはクリックして選択(.svg のみ、最大 50KB)",
-          "remove": "ファイルを削除"
+          "drop": "SVG をドラッグ＆ドロップ",
+          "hint": "またはクリックして選択。.svg のみ、最大 {{limit}}KB",
+          "remove": "削除",
+          "replace": "差し替え",
+          "pasteLabel": "または SVG コードを貼り付け",
+          "usePaste": "貼り付けた SVG を使う",
+          "pastedName": "貼り付けたコード"
         },
-        "details": "アイコンの詳細",
         "name": "アイコン名",
         "namePlaceholder": "例: Vercel",
         "slug": "スラッグ(kebab-case)",
@@ -1170,11 +1170,53 @@
         "website": "Web サイトの URL",
         "guidelines": "ブランドガイドラインの URL",
         "hex": "ブランドの 16 進カラー",
-        "hexPreview": "色のプレビュー: #{{hex}}",
         "submit": "GitHub から投稿",
         "copied": "コピーしました",
         "copy": "投稿内容をコピー",
-        "needsMore": "SVG ファイルのアップロード、アイコン名の入力、ライセンスの選択をすると投稿できます。"
+        "steps": {
+          "svg": "SVG をドロップまたは貼り付け",
+          "brand": "ブランド"
+        },
+        "errors": {
+          "type": "{{name}} は受け付けられません。.svg ファイルのみ対応しています。",
+          "empty": "{{name}} は空です。",
+          "tooBig": "{{name}} は上限を大幅に超えているため読み込めませんでした。",
+          "notSvg": "{{name}} に <svg> 要素がありません。",
+          "read": "{{name}} を読み込めませんでした。"
+        },
+        "hexPicker": "色を選択",
+        "checks": {
+          "title": "チェック",
+          "empty": "SVG を追加するとチェックを実行します。"
+        },
+        "large": {
+          "title": "大きすぎて自動入力できません",
+          "body": "Issue は SVG なしで開きます。作成前に .svg ファイルを Issue にドラッグしてください。",
+          "copySvg": "SVG をコピー",
+          "download": ".svg をダウンロード"
+        },
+        "copyFailed": "コピーできません。ブラウザがクリップボードへのアクセスをブロックしました。許可して再試行してください。",
+        "blocked": {
+          "title": "投稿する前に:",
+          "svg": "SVG を追加してください。",
+          "checks": "失敗したチェックを修正してください: {{names}}",
+          "name": "アイコン名を入力してください。",
+          "license": "ライセンスを選択してください（その他の場合は説明も）。"
+        },
+        "draft": {
+          "saved": "下書きはこのブラウザに保存されます。",
+          "clear": "下書きを消去"
+        }
+      },
+      "openGithub": "GitHub で開く",
+      "pr": "プルリクエスト派ですか？手順、ルール、スキーマ",
+      "other": {
+        "title": "その他のご用件",
+        "update": "アイコンを更新",
+        "removal": "削除を依頼",
+        "flag": "国旗を修正",
+        "ui": "UI アイコンをリクエスト",
+        "owner": "ブランドの権利者の方は {{email}} までメールしてください。"
       }
     }
   },
