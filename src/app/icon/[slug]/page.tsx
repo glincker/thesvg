@@ -107,6 +107,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const seo = flag ? flagSeo(flag) : null;
   const title = seo?.title ?? `${icon.title} SVG Icon - Free Download | Official Logo SVG | theSVG`;
 
+  // One shared card: a rendered image per icon pushed the export past the Pages size limit.
+  const previewImage = { url: "/og-icon.png", width: 1200, height: 630, alt: "theSVG, free brand SVG icons" };
+
   return {
     title,
     description: seo?.description ?? description,
@@ -136,11 +139,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `https://thesvg.org/icon/${slug}`,
       type: "website",
       siteName: "theSVG",
+      images: [previewImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: seo?.description ?? description,
+      images: [previewImage],
     },
     alternates: {
       canonical: `https://thesvg.org/icon/${slug}`,
