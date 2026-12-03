@@ -10,7 +10,7 @@ import { Footer } from "@/components/footer";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { MobileShell } from "@/components/mobile/mobile-shell";
 import { NotificationToasts } from "@/components/notification-toasts";
-import { CommandPalette } from "@/components/command-palette";
+import { CommandPaletteLoader } from "@/components/command-palette-loader";
 import { StarPrompt } from "@/components/star-prompt";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { StoreHydration } from "@/components/store-hydration";
@@ -198,7 +198,7 @@ export default async function RootLayout({
             </MobileShell>
           </Suspense>
           <NotificationToasts post={latestPost} />
-          <CommandPalette />
+          <CommandPaletteLoader />
           <StarPrompt />
           </TooltipProvider>
           </I18nProvider>

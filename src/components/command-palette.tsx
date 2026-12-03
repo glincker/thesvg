@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { BookOpen, Clock, Copy, Folder, Plug, Upload } from "@/components/own-icons";
 import {
   Command,
@@ -48,10 +48,8 @@ function actionIcon(action: PaletteAction) {
 export function CommandPalette() {
   const { t } = useT();
   const router = useRouter();
-  const pathname = usePathname();
   const open = useCommandPaletteStore((s) => s.open);
   const setOpen = useCommandPaletteStore((s) => s.setOpen);
-  const toggle = useCommandPaletteStore((s) => s.toggle);
   const viewed = useRecentsStore((s) => s.viewed);
   const searched = useRecentsStore((s) => s.searched);
   const copied = useRecentsStore((s) => s.copied);
@@ -60,20 +58,6 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [manifest, setManifest] = useState<IconEntry[]>([]);
   const [notice, setNotice] = useState("");
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        // The header search bar owns Cmd+K whenever it is on screen; the palette is the fallback for pages without one.
-        const headerSearch = document.querySelector<HTMLInputElement>("input[data-global-search]");
-        if (headerSearch && headerSearch.offsetParent !== null) return;
-        e.preventDefault();
-        toggle();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [toggle]);
 
   useEffect(() => {
     if (!open || manifest.length > 0) return;
@@ -103,11 +87,6 @@ export function CommandPalette() {
     },
     [setOpen],
   );
-
-  // Close on any route change so the dialog never lingers over the next page.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname, setOpen]);
 
   const { results: iconResults, isLoading: iconsLoading } = useIconSearch({
     query: open ? query : "",

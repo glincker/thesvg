@@ -129,12 +129,16 @@ jobs:
       - name: Build
         run: pnpm build
 
-      # Pages gives a deploy 10 minutes and caps the upload at 1 GB, so growth has to fail here first.
+      - name: Prune unrequested page data
+        run: node scripts/prune-export.mjs
+
+      # Pages documents a 1 GB site limit and a 10 minute deploy timeout. The export is already past the first,
+      # so these are ceilings against further growth: lower them whenever the export shrinks.
       - name: Check export size
         env:
-          EXPORT_MAX_COMPRESSED_MB: "900"
-          EXPORT_MAX_UNPACKED_MB: "3900"
-          FIRST_LOAD_JS_MAX_GZIP_KB: "520"
+          EXPORT_MAX_COMPRESSED_MB: "700"
+          EXPORT_MAX_UNPACKED_MB: "3000"
+          FIRST_LOAD_JS_MAX_GZIP_KB: "500"
         run: node scripts/check-export-size.mjs
 
   # One stable check to require in branch protection. A job that was skipped on purpose counts as passing.
