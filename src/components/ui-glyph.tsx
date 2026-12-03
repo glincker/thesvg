@@ -1,3 +1,6 @@
+"use client";
+
+// A client component so server pages send only the props, not a copy of each drawing in every page's data files.
 import { useId } from "react";
 import { renderIcon, type IconNode, type Variant } from "@/lib/ui-icons/engine";
 import { CHROME_SCALE, chromeLook } from "@/lib/ui-icons/chrome-look";
