@@ -521,25 +521,6 @@
     "collection": "brands"
   },
   {
-    "slug": "99designs",
-    "title": "99designs",
-    "aliases": [],
-    "hex": "FE5F50",
-    "categories": [
-      "Design",
-      "Business"
-    ],
-    "variants": {
-      "default": "/icons/99designs/default.svg",
-      "mono": "/icons/99designs/mono.svg"
-    },
-    "license": "CC0-1.0",
-    "url": "https://99designs.com/branding",
-    "guidelines": "https://99designs.com/branding",
-    "dateAdded": "2026-03-07",
-    "collection": "brands"
-  },
-  {
     "slug": "9gag",
     "title": "9GAG",
     "aliases": [],
