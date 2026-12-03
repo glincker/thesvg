@@ -1,7 +1,7 @@
 import type { IconNode } from "@/lib/ui-icons/engine";
 import { SETS } from "./sets.generated";
 import popular from "@/data/ui/popular.json";
-import manifest from "@/data/ui-icons.json";
+import scoresJson from "@/data/ui/scores.json";
 import { conceptOf, domainLabel } from "./taxonomy";
 import { DOMAINS as _taxonomyDomains } from "./taxonomy";
 
@@ -40,13 +40,13 @@ export interface ViewSet {
 
 // Every set file committed under src/data/ui/sets is released. The newest release date is the "new" drop,
 // so the label never depends on today's date and server and browser always agree.
-// ⚡ Bolt: Use a single-pass loop instead of `new Map(array.map(...))` to prevent intermediate tuple array allocations.
-const scores = new Map<string, { slug: string; score?: number; q?: number[] }>();
-const manifestIcons = manifest.icons as { slug: string; score?: number; q?: number[] }[];
-for (let i = 0; i < manifestIcons.length; i++) {
-  scores.set(manifestIcons[i].slug, manifestIcons[i]);
-}
+// Total score first, then its parts.
+const scores = scoresJson as unknown as Record<string, number[] | undefined>;
 const newest = SETS.reduce((max, s) => (s.releaseDate > max ? s.releaseDate : max), "");
+
+function toQuality(row: number[] | undefined): Glyph["quality"] {
+  return row ? { score: row[0], parts: row.slice(1) } : undefined;
+}
 
 export const GLYPHS: Glyph[] = SETS.flatMap((s) =>
   s.glyphs.map((g) => ({
@@ -61,7 +61,7 @@ export const GLYPHS: Glyph[] = SETS.flatMap((s) =>
     released: true,
     isNew: s.releaseDate === newest,
     releasedOn: s.releaseDate,
-    quality: scores.get(g.slug)?.score !== undefined ? { score: scores.get(g.slug)?.score ?? 0, parts: scores.get(g.slug)?.q ?? [] } : undefined,
+    quality: toQuality(scores[g.slug]),
   })),
 );
 export const VIEW_SETS: ViewSet[] = SETS.map((s) => ({ id: s.id, name: s.name, note: s.note, releaseDate: s.releaseDate, released: true, isNew: s.releaseDate === newest, count: s.glyphs.length }));

@@ -1,5 +1,6 @@
 // Builds everything derived from the UI icon set files in src/data/ui/sets:
 //   src/data/ui-icons.json          the manifest every extension and package reads
+//   src/data/ui/scores.json         quality score and its parts per slug, the slice the site ships to browsers
 //   src/data/ui/looks/<look>.json   every icon rendered in one look, slug to full SVG text, one icon per line
 //   src/lib/ui-icons/sets.generated.ts   the site's import list for the set files
 //   src/lib/ui-icons/chrome-glyphs.generated.ts   only the glyphs the site code names, so <UiGlyph> never loads the whole registry
@@ -96,6 +97,8 @@ const byText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 for (const [look, lines] of looks) out.set(`src/data/ui/looks/${look}.json`, `{\n${lines.sort(byText).join(",\n")}\n}\n`);
 const manifest = { version: 1, kind: "ui", looks: VARIANTS, files: "/ui/{slug}/{look}.svg", lookFiles: "/src/data/ui/looks/{look}.json", sets: sets.map((s) => ({ id: s.id, name: s.name, releaseDate: s.releaseDate, count: s.glyphs.length })), icons };
 out.set("src/data/ui-icons.json", `${JSON.stringify(manifest)}\n`);
+// The site needs only the scores in the browser, and importing the whole manifest there ships every title and tag twice.
+out.set("src/data/ui/scores.json", `${JSON.stringify(Object.fromEntries(icons.map((i) => [i.slug, [i.score, ...(i.q ?? [])]])))}\n`);
 
 // The file name is the set id, so the generated import list follows release order without a second index to keep in sync.
 for (const s of sets) if (!files.includes(`${s.id}.json`)) throw new Error(`set ${s.id} must live in ${s.id}.json`);
