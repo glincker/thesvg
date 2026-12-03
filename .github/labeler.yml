@@ -1,5 +1,5 @@
 # Auto-label PRs by which paths changed.
-# Consumed by .github/workflows/labeler.yml using actions/labeler@v5.
+# Consumed by .github/workflows/labeler.yml using actions/labeler.
 
 icons:
   - changed-files:
@@ -34,21 +34,22 @@ ci/cd:
       - any-glob-to-any-file:
           - ".github/workflows/**"
           - ".github/scripts/**"
+          - ".github/actions/**"
           - ".github/labeler.yml"
           - ".github/dependabot.yml"
 
 documentation:
   - changed-files:
       - any-glob-to-any-file:
-          - "**/*.md"
+          - "*.md"
+          - "[!.]*/**/*.md"
+          - ".github/**/*.md"
           - "docs-local/**"
 
 packages:
   - changed-files:
       - any-glob-to-any-file:
           - "packages/**"
-          - "extensions/vscode/**"
-          - "extensions/raycast/**"
 
 dependencies:
   - changed-files:
@@ -56,6 +57,8 @@ dependencies:
           - "package.json"
           - "pnpm-lock.yaml"
           - "packages/**/package.json"
+          - "extensions/**/package.json"
+          - "extensions/**/pnpm-lock.yaml"
 
 config:
   - changed-files:
@@ -65,3 +68,42 @@ config:
           - "tailwind.config.*"
           - "postcss.config.*"
           - "eslint.config.*"
+
+extensions:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "extensions/**"
+
+flags:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "public/icons/flag-*/**"
+          - "packages/flags/**"
+          - "src/components/flags/**"
+          - "src/lib/flags-browser/**"
+          - "scripts/flags/**"
+
+i18n:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/i18n/**"
+
+blog:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/data/posts.json"
+          - "src/app/blog/**"
+          - "src/components/blog/**"
+          - "public/blog/**"
+          - "public/feed.xml"
+
+legal:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "LEGAL.md"
+          - "TRADEMARK.md"
+          - "DISCLAIMER.md"
+          - "LICENSING.md"
+          - "LICENSE*"
+          - "licenses/**"
+          - "src/app/legal/**"
