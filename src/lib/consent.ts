@@ -56,7 +56,14 @@ function updateGtag(choice: ConsentChoice): void {
 // A choice made in another tab has to apply to this one too.
 function onStorage(event: StorageEvent): void {
   if (event.key !== STORAGE_KEY && event.key !== null) return;
-  memory = event.newValue === "granted" || event.newValue === "denied" ? event.newValue : null;
+  // Events can arrive late, so trust what storage holds now over the event payload.
+  let current: string | null = null;
+  try {
+    current = window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // storage blocked, fall back to denied
+  }
+  memory = current === "granted" || current === "denied" ? current : null;
   updateGtag(memory ?? "denied");
   notify();
 }
