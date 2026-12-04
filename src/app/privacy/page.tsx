@@ -7,9 +7,9 @@ import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { withUtm } from "@/lib/external-link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - thesvg Browser Extension",
+  title: "Privacy Policy",
   description:
-    "Privacy policy for the thesvg browser extension. No personal data collected, no tracking, no analytics. Local-only preferences and public CDN requests.",
+    "How thesvg.org uses analytics, and the privacy policy for the thesvg browser extension.",
   alternates: {
     canonical: "https://thesvg.org/privacy",
   },
@@ -55,15 +55,64 @@ export default function PrivacyPage() {
             </div>
             <h1 className="mb-2 text-2xl font-bold sm:text-3xl">Privacy Policy</h1>
             <p className="text-muted-foreground">
-              Applies to the thesvg browser extension for Chrome, Firefox, and Edge.
+              Covers the thesvg.org website and the thesvg browser extension.
             </p>
             <p className="mt-2 text-xs text-muted-foreground/70">
-              Effective date: 2026-06-12
+              Effective date: 2026-12-03
             </p>
           </div>
 
           <div className="space-y-10">
-            <Section id="summary" icon={Shield} title="Summary">
+            <Section id="website" icon={BarChart3} title="Website analytics">
+              <p>
+                When you visit thesvg.org, we use Google Analytics and PostHog to
+                understand how the site is used and to fix errors. They collect
+                pages viewed, actions such as searches, copies, downloads and
+                feedback, device and browser details, approximate location,
+                referring page and error reports. They use cookies or similar
+                browser storage.
+              </p>
+              <p>
+                We have enabled Google signals and user-provided data features.
+                Google may associate visit data with signed-in Google users who
+                have consented to this, and may receive contact details you enter
+                on the site in hashed form for measurement and advertising
+                features.
+              </p>
+              <p>
+                You can block cookies in your browser or install the{" "}
+                <a
+                  href={withUtm("https://tools.google.com/dlpage/gaoptout", "privacy_page")}
+                  className="text-foreground underline underline-offset-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google Analytics opt-out add-on
+                </a>
+                . See the{" "}
+                <a
+                  href={withUtm("https://policies.google.com/privacy", "privacy_page")}
+                  className="text-foreground underline underline-offset-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google
+                </a>{" "}
+                and{" "}
+                <a
+                  href={withUtm("https://posthog.com/privacy", "privacy_page")}
+                  className="text-foreground underline underline-offset-2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  PostHog
+                </a>{" "}
+                privacy policies. To ask for access to or deletion of your data,
+                contact us below.
+              </p>
+            </Section>
+
+            <Section id="summary" icon={Shield} title="Browser extension">
               <p>
                 The thesvg browser extension collects no personal data. It does not
                 track you, does not phone home, and does not share anything with
@@ -81,14 +130,14 @@ export default function PrivacyPage() {
               </p>
             </Section>
 
-            <Section id="data-collected" icon={Database} title="Data collected">
+            <Section id="data-collected" icon={Database} title="Extension: data collected">
               <p>
                 <strong>None.</strong> The extension does not collect, store
                 remotely, or transmit any personally identifiable information.
               </p>
             </Section>
 
-            <Section id="local-storage" icon={Database} title="Local storage">
+            <Section id="local-storage" icon={Database} title="Extension: local storage">
               <p>
                 The extension uses the browser&apos;s built-in{" "}
                 <code className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.04]">
@@ -108,7 +157,7 @@ export default function PrivacyPage() {
               </p>
             </Section>
 
-            <Section id="network" icon={Globe} title="Network requests">
+            <Section id="network" icon={Globe} title="Extension: network requests">
               <p>
                 The extension fetches SVG files from the jsDelivr public CDN (
                 <code className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.04]">
@@ -134,7 +183,7 @@ export default function PrivacyPage() {
               <p>The extension makes no other network requests.</p>
             </Section>
 
-            <Section id="clipboard" icon={Clipboard} title="Clipboard access">
+            <Section id="clipboard" icon={Clipboard} title="Extension: clipboard access">
               <p>
                 The extension uses the browser{" "}
                 <code className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.04]">
@@ -145,14 +194,14 @@ export default function PrivacyPage() {
               </p>
             </Section>
 
-            <Section id="analytics" icon={BarChart3} title="Analytics and tracking">
+            <Section id="analytics" icon={BarChart3} title="Extension: analytics and tracking">
               <p>
                 None. The extension contains no analytics SDK, no error reporting
                 service, no tracking pixels, and no remote logging.
               </p>
             </Section>
 
-            <Section id="remote-code" icon={Shield} title="Remote code">
+            <Section id="remote-code" icon={Shield} title="Extension: remote code">
               <p>
                 None. All extension logic is bundled locally and reviewed as part of
                 the open-source codebase at{" "}
@@ -169,7 +218,7 @@ export default function PrivacyPage() {
               </p>
             </Section>
 
-            <Section id="third-parties" icon={Globe} title="Third-party services">
+            <Section id="third-parties" icon={Globe} title="Extension: third-party services">
               <p>
                 The only third-party service the extension interacts with is the
                 jsDelivr CDN for fetching SVG files, as described above.
@@ -178,16 +227,15 @@ export default function PrivacyPage() {
 
             <Section id="children" icon={Shield} title="Children's privacy">
               <p>
-                The extension is a developer tool and is not directed at children
-                under 13. It collects no data from any user.
+                thesvg is a developer tool and is not directed at children under
+                13.
               </p>
             </Section>
 
             <Section id="changes" icon={Shield} title="Changes to this policy">
               <p>
                 If this policy changes materially, the updated version will be
-                published at this URL and the extension listing will be updated
-                accordingly.
+                published at this URL with a new effective date.
               </p>
             </Section>
 
