@@ -579,11 +579,11 @@
       "new": "Yeni"
     },
     "consent": {
-      "title": "Çerezler ve analiz",
-      "message": "Kullanımı ölçmek ve hataları düzeltmek için Google Analytics ve PostHog kullanıyoruz. Kabul ederseniz Google bu verileri reklam ölçümü ve kişiselleştirme için de kullanabilir.",
+      "title": "Çerez tercihleri",
+      "message": "Sitenin kullanımını ölçmek ve hataları düzeltmek için çerez kullanıyoruz. Kabul ederseniz buna reklam ölçümü ve kişiselleştirme de dahil olabilir.",
       "accept": "Kabul et",
       "decline": "Reddet",
-      "privacy": "Gizlilik Politikası"
+      "privacy": "Ayrıntılar"
     }
   },
   "home": {

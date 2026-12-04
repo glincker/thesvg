@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Download, Plus, Share, X } from "@/components/own-icons";
 import { useT } from "@/i18n/use-t";
+import { useConsentBanner } from "@/components/consent/use-consent-banner";
 
 // Sentinels let the translated sentence place the inline icons in any word order.
 const SHARE_TOKEN = "\u0001share\u0001";
@@ -22,6 +23,7 @@ type Mode = "hidden" | "prompt" | "ios";
 // iOS Safari never fires `beforeinstallprompt`, so we route iOS to a
 // custom Share -> Add to Home Screen card instead.
 export function PwaInstallPrompt() {
+  const consentOpen = useConsentBanner() !== "hidden";
   const { t } = useT();
   const [event, setEvent] = useState<BeforeInstallPromptEvent | null>(null);
   const [mode, setMode] = useState<Mode>("hidden");
@@ -89,7 +91,7 @@ export function PwaInstallPrompt() {
     }
   }, [event]);
 
-  if (mode === "hidden") return null;
+  if (consentOpen || mode === "hidden") return null;
 
   if (mode === "ios") {
     return (

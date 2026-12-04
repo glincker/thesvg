@@ -579,11 +579,11 @@
       "new": "新"
     },
     "consent": {
-      "title": "Cookie 与分析",
-      "message": "我们使用 Google Analytics 和 PostHog 来统计使用情况并修复错误。如果您接受，Google 还可能将这些数据用于广告衡量和个性化。",
+      "title": "Cookie 偏好设置",
+      "message": "我们使用 Cookie 来统计网站使用情况并修复错误。如果您接受，其中可能包括广告衡量和个性化。",
       "accept": "接受",
       "decline": "拒绝",
-      "privacy": "隐私政策"
+      "privacy": "详情"
     }
   },
   "home": {

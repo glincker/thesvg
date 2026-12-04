@@ -24,7 +24,7 @@ export function NewPostToast({ post }: { post: LatestPost | undefined }) {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const pathname = usePathname();
-  const consentOpen = useConsentBanner();
+  const consentOpen = useConsentBanner() !== "hidden";
   const hidden = consentOpen || HIDDEN_PREFIXES.some((prefix) => pathname?.startsWith(prefix));
 
   useEffect(() => {

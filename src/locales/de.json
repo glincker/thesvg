@@ -579,11 +579,11 @@
       "new": "Neu"
     },
     "consent": {
-      "title": "Cookies und Analyse",
-      "message": "Wir nutzen Google Analytics und PostHog, um die Nutzung zu messen und Fehler zu beheben. Wenn du zustimmst, kann Google diese Daten auch zur Anzeigenmessung und Personalisierung verwenden.",
+      "title": "Cookie-Einstellungen",
+      "message": "Wir verwenden Cookies, um die Nutzung der Website zu messen und Fehler zu beheben. Wenn du zustimmst, kann dies Anzeigenmessung und Personalisierung umfassen.",
       "accept": "Akzeptieren",
       "decline": "Ablehnen",
-      "privacy": "Datenschutzerklärung"
+      "privacy": "Details"
     }
   },
   "home": {

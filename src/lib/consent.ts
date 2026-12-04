@@ -1,4 +1,5 @@
 export type ConsentChoice = "granted" | "denied";
+export type ConsentView = "hidden" | "collapsed" | "expanded";
 
 const STORAGE_KEY = "thesvg-consent";
 
@@ -30,8 +31,9 @@ export function getConsent(): ConsentChoice | null {
   return memory;
 }
 
-export function isConsentBannerOpen(): boolean {
-  return reopened || getConsent() === null;
+export function getConsentView(): ConsentView {
+  if (reopened) return "expanded";
+  return getConsent() === null ? "collapsed" : "hidden";
 }
 
 export function subscribeConsent(listener: () => void): () => void {
@@ -54,6 +56,16 @@ function clearAnalyticsCookies(): void {
     if (!name.startsWith("_ga") && !name.startsWith("_gcl")) continue;
     for (const domain of domains) document.cookie = `${name}=; path=/; max-age=0${domain}`;
   }
+}
+
+// Dismissing never grants anything, and an earlier choice is left as it was.
+export function dismissConsentBanner(): void {
+  if (getConsent() === null) {
+    setConsent("denied");
+    return;
+  }
+  reopened = false;
+  listeners.forEach((listener) => listener());
 }
 
 export function setConsent(choice: ConsentChoice): void {

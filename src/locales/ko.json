@@ -579,11 +579,11 @@
       "new": "신규"
     },
     "consent": {
-      "title": "쿠키 및 분석",
-      "message": "사용 현황 측정과 오류 수정을 위해 Google Analytics와 PostHog를 사용합니다. 동의하면 Google이 광고 측정 및 맞춤설정에도 이 데이터를 사용할 수 있습니다.",
+      "title": "쿠키 설정",
+      "message": "사이트 이용 현황 측정과 오류 수정을 위해 쿠키를 사용합니다. 동의하면 광고 측정 및 맞춤설정이 포함될 수 있습니다.",
       "accept": "동의",
       "decline": "거부",
-      "privacy": "개인정보처리방침"
+      "privacy": "자세히"
     }
   },
   "home": {

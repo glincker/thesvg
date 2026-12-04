@@ -292,6 +292,20 @@ export default function LegalPage() {
               Home
             </Link>
             <span className="text-muted-foreground/30">|</span>
+            <Link
+              href="/privacy"
+              className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-muted-foreground/30">|</span>
+            <Link
+              href="/cookies"
+              className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+            >
+              Cookie Policy
+            </Link>
+            <span className="text-muted-foreground/30">|</span>
             <a
               href={withUtm("https://github.com/GLINCKER/thesvg/blob/main/TRADEMARK.md", "legal_page")}
               className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"

@@ -6,41 +6,16 @@ import { getCategoryCounts } from "@/lib/icons";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { withUtm } from "@/lib/external-link";
 import { ConsentSettingsButton } from "@/components/consent/consent-settings-button";
+import { ExternalPolicyLink, Section } from "@/components/legal/policy";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How thesvg.org uses analytics, and the privacy policy for the thesvg browser extension.",
+    "How thesvg.org handles personal data, and the privacy policy for the thesvg browser extension.",
   alternates: {
     canonical: "https://thesvg.org/privacy",
   },
 };
-
-function Section({
-  id,
-  icon: Icon,
-  title,
-  children,
-}: {
-  id: string;
-  icon: React.ElementType;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="scroll-mt-20">
-      <div className="mb-4 flex items-center gap-2.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted/50 dark:bg-white/[0.04]">
-          <Icon className="h-4 w-4 text-muted-foreground" />
-        </div>
-        <h2 className="text-lg font-semibold">{title}</h2>
-      </div>
-      <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
-        {children}
-      </div>
-    </section>
-  );
-}
 
 export default function PrivacyPage() {
   const categoryCounts = getCategoryCounts();
@@ -64,58 +39,97 @@ export default function PrivacyPage() {
           </div>
 
           <div className="space-y-10">
+            <Section id="who-we-are" icon={Shield} title="Who we are">
+              <p>
+                thesvg.org is published by GLINR Studios, which is responsible for
+                the personal data described here. Contact us at{" "}
+                <a href="mailto:support@glinr.com" className="text-foreground underline underline-offset-2">
+                  support@glinr.com
+                </a>
+                .
+              </p>
+            </Section>
+
             <Section id="website" icon={BarChart3} title="Website analytics">
               <p>
-                When you visit thesvg.org, we use Google Analytics and PostHog to
-                understand how the site is used and to fix errors. They collect
-                pages viewed, actions such as searches, copies, downloads and
+                We use Google Analytics and PostHog to understand how the site is
+                used and to fix errors. They collect pages viewed, actions such as
+                searches (including the search text), copies, downloads and
                 feedback, device and browser details, approximate location,
                 referring page and error reports.
               </p>
               <p>
-                Analytics cookies are used only if you accept them in the cookie
-                banner. Until then, or if you decline, PostHog does not load and
-                Google Analytics receives limited signals without cookies. You can
-                change your choice at any time.
+                Analytics cookies are used only if you accept them. Until then, or
+                if you decline, PostHog does not load and Google Analytics receives
+                limited signals without cookies. See the{" "}
+                <Link href="/cookies" className="text-foreground underline underline-offset-2">
+                  Cookie Policy
+                </Link>
+                .
               </p>
-              <ConsentSettingsButton />
               <p>
                 We have enabled Google signals and user-provided data features. If
-                you accept, Google may associate visit data with signed-in Google users who
-                have consented to this, and may receive contact details you enter
-                on the site in hashed form for measurement and advertising
-                features.
+                you accept, Google may associate visit data with signed-in Google
+                users who have consented to this, and may receive contact details
+                you enter on the site in hashed form for measurement and
+                advertising features.
               </p>
+              <ConsentSettingsButton />
+            </Section>
+
+            <Section id="you-send" icon={Mail} title="Information you send us">
               <p>
-                You can block cookies in your browser or install the{" "}
-                <a
-                  href={withUtm("https://tools.google.com/dlpage/gaoptout", "privacy_page")}
-                  className="text-foreground underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                If you email us, we receive your address and message and use them to
+                reply. Icons, issues and comments you submit through GitHub are
+                public and handled under GitHub&apos;s terms.
+              </p>
+            </Section>
+
+            <Section id="legal-basis" icon={Shield} title="Why we may process it">
+              <ul className="list-inside list-disc space-y-1">
+                <li>Consent, for analytics cookies and advertising features</li>
+                <li>Legitimate interests, for serving and securing the site and answering you</li>
+                <li>Legal obligations, such as handling takedown and data requests</li>
+              </ul>
+              <p>You can withdraw consent at any time. We do not sell personal data for money.</p>
+            </Section>
+
+            <Section id="providers" icon={Globe} title="Service providers">
+              <ul className="list-inside list-disc space-y-1">
+                <li>
+                  <ExternalPolicyLink href="https://policies.google.com/privacy">Google</ExternalPolicyLink>: analytics
+                </li>
+                <li>
+                  <ExternalPolicyLink href="https://posthog.com/privacy">PostHog</ExternalPolicyLink>: product analytics and error reports
+                </li>
+                <li>
+                  <ExternalPolicyLink href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</ExternalPolicyLink>: website hosting, which logs visitor IP addresses
+                </li>
+                <li>
+                  <ExternalPolicyLink href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net">jsDelivr</ExternalPolicyLink>: icon delivery
+                </li>
+              </ul>
+              <p>
+                These providers may process data in the United States and other
+                countries, under their own transfer safeguards. Data is kept for the
+                retention period set with each provider, or as long as needed for the
+                purpose above.
+              </p>
+            </Section>
+
+            <Section id="rights" icon={Shield} title="Your rights">
+              <p>
+                Depending on where you live, you can ask to access, correct, delete
+                or export your data, object to or limit its use, and complain to your
+                data protection authority. Email{" "}
+                <a href="mailto:support@glinr.com" className="text-foreground underline underline-offset-2">
+                  support@glinr.com
+                </a>{" "}
+                to make a request. You can also use the{" "}
+                <ExternalPolicyLink href="https://tools.google.com/dlpage/gaoptout">
                   Google Analytics opt-out add-on
-                </a>
-                . See the{" "}
-                <a
-                  href={withUtm("https://policies.google.com/privacy", "privacy_page")}
-                  className="text-foreground underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google
-                </a>{" "}
-                and{" "}
-                <a
-                  href={withUtm("https://posthog.com/privacy", "privacy_page")}
-                  className="text-foreground underline underline-offset-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  PostHog
-                </a>{" "}
-                privacy policies. To ask for access to or deletion of your data,
-                contact us below.
+                </ExternalPolicyLink>
+                .
               </p>
             </Section>
 
@@ -272,6 +286,13 @@ export default function PrivacyPage() {
               className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
             >
               Legal Notice
+            </Link>
+            <span className="text-muted-foreground/30">|</span>
+            <Link
+              href="/cookies"
+              className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+            >
+              Cookie Policy
             </Link>
             <span className="text-muted-foreground/30">|</span>
             <a

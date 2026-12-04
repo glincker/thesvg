@@ -579,11 +579,11 @@
       "new": "新着"
     },
     "consent": {
-      "title": "Cookie とアクセス解析",
-      "message": "利用状況の測定と不具合の修正のために Google Analytics と PostHog を使用しています。同意すると、Google が広告の測定とパーソナライズにもこのデータを使用する場合があります。",
+      "title": "Cookie の設定",
+      "message": "サイトの利用状況の測定と不具合の修正のために Cookie を使用します。同意すると、広告の測定とパーソナライズが含まれる場合があります。",
       "accept": "同意する",
       "decline": "拒否する",
-      "privacy": "プライバシーポリシー"
+      "privacy": "詳細"
     }
   },
   "home": {

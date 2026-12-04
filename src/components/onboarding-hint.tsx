@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useT } from "@/i18n/use-t";
+import { useConsentBanner } from "@/components/consent/use-consent-banner";
 import { X, MousePointerClick } from "@/components/own-icons";
 
 const STORAGE_KEY = "thesvg-hint-dismissed";
 
 export function OnboardingHint() {
+  const consentOpen = useConsentBanner() !== "hidden";
   const { t } = useT();
   const [visible, setVisible] = useState(false);
   const [entering, setEntering] = useState(false);
@@ -36,7 +38,7 @@ export function OnboardingHint() {
     };
   }, []);
 
-  if (!visible) return null;
+  if (consentOpen || !visible) return null;
 
   return (
     <div
