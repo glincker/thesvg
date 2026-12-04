@@ -577,6 +577,14 @@
     },
     "flagsPill": {
       "new": "新"
+    },
+    "consent": {
+      "title": "Cookie 偏好设置",
+      "message": "我们使用 Cookie 来统计网站使用情况并修复错误。如果您接受，其中可能包括广告衡量和个性化。",
+      "accept": "接受",
+      "decline": "拒绝",
+      "privacy": "详情",
+      "settings": "更改 Cookie 设置"
     }
   },
   "home": {

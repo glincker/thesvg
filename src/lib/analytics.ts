@@ -1,4 +1,5 @@
 import type { CaptureResult, PostHog, Properties } from "posthog-js";
+import { getConsent, subscribeConsent } from "@/lib/consent";
 
 const shouldIgnore =
   typeof document !== "undefined" &&
@@ -70,8 +71,13 @@ const enabled = Boolean(posthogKey) && !isLocalEnvironment;
 let client: Promise<PostHog | null> | null = null;
 
 function loadClient(): Promise<PostHog | null> {
-  if (!enabled || !posthogKey) return Promise.resolve(null);
+  if (!enabled || !posthogKey || getConsent() !== "granted") return Promise.resolve(null);
   client ??= import("posthog-js").then(({ default: posthog }) => {
+    // Consent can be withdrawn while the library is still downloading.
+    if (getConsent() !== "granted") {
+      client = null;
+      return null;
+    }
     posthog.init(posthogKey, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
       ui_host: "https://us.posthog.com",
@@ -85,14 +91,30 @@ function loadClient(): Promise<PostHog | null> {
       debug: process.env.NODE_ENV === "development",
     });
     if (shouldIgnore) posthog.opt_out_capturing();
+    else if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing();
     return posthog;
   });
   return client;
 }
 
+// PostHog only loads after consent, so a later withdrawal has to stop a live client.
+function applyConsent(): void {
+  if (getConsent() === "granted") {
+    void loadClient().then((ph) => {
+      if (ph && !shouldIgnore && ph.has_opted_out_capturing()) ph.opt_in_capturing();
+    });
+    return;
+  }
+  void client?.then((ph) => {
+    ph?.reset();
+    ph?.opt_out_capturing();
+  });
+}
+
 /** Starts analytics once the page has loaded and the browser is idle. */
 export function scheduleAnalytics(): void {
   if (!enabled || typeof window === "undefined") return;
+  subscribeConsent(applyConsent);
   const start = () => {
     if ("requestIdleCallback" in window) window.requestIdleCallback(() => void loadClient(), { timeout: 4000 });
     else setTimeout(() => void loadClient(), 2000);
@@ -102,9 +124,13 @@ export function scheduleAnalytics(): void {
 }
 
 export function capture(event: string, properties?: Properties): void {
-  void loadClient().then((ph) => ph?.capture(event, properties));
+  void loadClient().then((ph) => {
+    if (getConsent() === "granted") ph?.capture(event, properties);
+  });
 }
 
 export function captureException(error: unknown, properties?: Properties): void {
-  void loadClient().then((ph) => ph?.captureException(error, properties));
+  void loadClient().then((ph) => {
+    if (getConsent() === "granted") ph?.captureException(error, properties);
+  });
 }

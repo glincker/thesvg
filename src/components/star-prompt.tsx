@@ -8,6 +8,7 @@ import { withUtm } from "@/lib/external-link";
 import { formatStarCount } from "@/lib/github-stars";
 import { useGithubStars } from "@/lib/hooks/use-github-stars";
 import { trackStarCta } from "@/lib/track-star-cta";
+import { useConsentBanner } from "@/components/consent/use-consent-banner";
 import {
   STAR_PROMPT_REPO_URL,
   STAR_PROMPT_STORAGE_KEY,
@@ -34,6 +35,7 @@ function markHandled(): void {
 }
 
 export function StarPrompt() {
+  const consentOpen = useConsentBanner() !== "hidden";
   const { t } = useT();
   const copied = useRecentsStore((s) => s.copied);
   const [visible, setVisible] = useState(false);
@@ -42,18 +44,18 @@ export function StarPrompt() {
   const stars = useGithubStars(null);
 
   useEffect(() => {
-    if (visible || dismissed || !shouldShowStarPrompt(copied, readHandled())) return;
+    if (consentOpen || visible || dismissed || !shouldShowStarPrompt(copied, readHandled())) return;
     const timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [copied, visible, dismissed]);
+  }, [consentOpen, copied, visible, dismissed]);
 
   useEffect(() => {
-    if (visible) trackStarCta("star_prompt", "viewed", stars);
+    if (visible && !consentOpen) trackStarCta("star_prompt", "viewed", stars);
     // Fire when the prompt appears, not again when the count refreshes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
-  if (!visible) return null;
+  if (!visible || consentOpen) return null;
 
   const close = () => {
     markHandled();

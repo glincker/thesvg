@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "@/i18n/use-t";
+import { useConsentBanner } from "@/components/consent/use-consent-banner";
 
 interface LatestPost {
   slug: string;
@@ -23,7 +24,8 @@ export function NewPostToast({ post }: { post: LatestPost | undefined }) {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const pathname = usePathname();
-  const hidden = HIDDEN_PREFIXES.some((prefix) => pathname?.startsWith(prefix));
+  const consentOpen = useConsentBanner() !== "hidden";
+  const hidden = consentOpen || HIDDEN_PREFIXES.some((prefix) => pathname?.startsWith(prefix));
 
   useEffect(() => {
     if (!post || hidden) return;

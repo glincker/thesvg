@@ -577,6 +577,14 @@
     },
     "flagsPill": {
       "new": "Neu"
+    },
+    "consent": {
+      "title": "Cookie-Einstellungen",
+      "message": "Wir verwenden Cookies, um die Nutzung der Website zu messen und Fehler zu beheben. Wenn du zustimmst, kann dies Anzeigenmessung und Personalisierung umfassen.",
+      "accept": "Akzeptieren",
+      "decline": "Ablehnen",
+      "privacy": "Details",
+      "settings": "Cookie-Einstellungen ändern"
     }
   },
   "home": {

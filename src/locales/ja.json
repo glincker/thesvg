@@ -577,6 +577,14 @@
     },
     "flagsPill": {
       "new": "新着"
+    },
+    "consent": {
+      "title": "Cookie の設定",
+      "message": "サイトの利用状況の測定と不具合の修正のために Cookie を使用します。同意すると、広告の測定とパーソナライズが含まれる場合があります。",
+      "accept": "同意する",
+      "decline": "拒否する",
+      "privacy": "詳細",
+      "settings": "Cookie の設定を変更"
     }
   },
   "home": {
