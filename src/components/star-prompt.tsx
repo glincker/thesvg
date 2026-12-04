@@ -44,13 +44,13 @@ export function StarPrompt() {
   const stars = useGithubStars(null);
 
   useEffect(() => {
-    if (visible || dismissed || !shouldShowStarPrompt(copied, readHandled())) return;
+    if (consentOpen || visible || dismissed || !shouldShowStarPrompt(copied, readHandled())) return;
     const timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [copied, visible, dismissed]);
+  }, [consentOpen, copied, visible, dismissed]);
 
   useEffect(() => {
-    if (visible) trackStarCta("star_prompt", "viewed", stars);
+    if (visible && !consentOpen) trackStarCta("star_prompt", "viewed", stars);
     // Fire when the prompt appears, not again when the count refreshes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);

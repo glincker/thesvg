@@ -583,7 +583,8 @@
       "message": "Sitenin kullanımını ölçmek ve hataları düzeltmek için çerez kullanıyoruz. Kabul ederseniz buna reklam ölçümü ve kişiselleştirme de dahil olabilir.",
       "accept": "Kabul et",
       "decline": "Reddet",
-      "privacy": "Ayrıntılar"
+      "privacy": "Ayrıntılar",
+      "settings": "Çerez ayarlarını değiştir"
     }
   },
   "home": {

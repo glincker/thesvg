@@ -73,6 +73,11 @@ let client: Promise<PostHog | null> | null = null;
 function loadClient(): Promise<PostHog | null> {
   if (!enabled || !posthogKey || getConsent() !== "granted") return Promise.resolve(null);
   client ??= import("posthog-js").then(({ default: posthog }) => {
+    // Consent can be withdrawn while the library is still downloading.
+    if (getConsent() !== "granted") {
+      client = null;
+      return null;
+    }
     posthog.init(posthogKey, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
       ui_host: "https://us.posthog.com",
@@ -119,9 +124,13 @@ export function scheduleAnalytics(): void {
 }
 
 export function capture(event: string, properties?: Properties): void {
-  void loadClient().then((ph) => ph?.capture(event, properties));
+  void loadClient().then((ph) => {
+    if (getConsent() === "granted") ph?.capture(event, properties);
+  });
 }
 
 export function captureException(error: unknown, properties?: Properties): void {
-  void loadClient().then((ph) => ph?.captureException(error, properties));
+  void loadClient().then((ph) => {
+    if (getConsent() === "granted") ph?.captureException(error, properties);
+  });
 }

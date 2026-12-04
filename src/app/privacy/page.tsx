@@ -125,7 +125,8 @@ export default function PrivacyPage() {
                 <a href="mailto:support@glinr.com" className="text-foreground underline underline-offset-2">
                   support@glinr.com
                 </a>{" "}
-                to make a request. You can also use the{" "}
+                to make a request. Declining under the cookie settings keeps PostHog
+                off. For Google Analytics you can also use the{" "}
                 <ExternalPolicyLink href="https://tools.google.com/dlpage/gaoptout">
                   Google Analytics opt-out add-on
                 </ExternalPolicyLink>

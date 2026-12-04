@@ -583,7 +583,8 @@
       "message": "Usamos cookies para medir el uso del sitio y corregir errores. Si aceptas, esto puede incluir medición y personalización de anuncios.",
       "accept": "Aceptar",
       "decline": "Rechazar",
-      "privacy": "Detalles"
+      "privacy": "Detalles",
+      "settings": "Cambiar ajustes de cookies"
     }
   },
   "home": {

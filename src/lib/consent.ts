@@ -22,13 +22,15 @@ try {
 
 export function getConsent(): ConsentChoice | null {
   if (typeof window === "undefined") return null;
+  // A choice made on this page wins, in case writing it to storage failed.
+  if (memory) return memory;
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "granted" || stored === "denied") return stored;
   } catch {
     // storage blocked, the choice lasts for this page only
   }
-  return memory;
+  return null;
 }
 
 export function getConsentView(): ConsentView {
@@ -36,16 +38,41 @@ export function getConsentView(): ConsentView {
   return getConsent() === null ? "collapsed" : "hidden";
 }
 
+function notify(): void {
+  listeners.forEach((listener) => listener());
+}
+
+function updateGtag(choice: ConsentChoice): void {
+  const w = window as Window & { gtag?: (...args: unknown[]) => void };
+  w.gtag?.("consent", "update", {
+    ad_storage: choice,
+    ad_user_data: choice,
+    ad_personalization: choice,
+    analytics_storage: choice,
+  });
+  if (choice === "denied") clearAnalyticsCookies();
+}
+
+// A choice made in another tab has to apply to this one too.
+function onStorage(event: StorageEvent): void {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  memory = event.newValue === "granted" || event.newValue === "denied" ? event.newValue : null;
+  updateGtag(memory ?? "denied");
+  notify();
+}
+
 export function subscribeConsent(listener: () => void): () => void {
+  if (listeners.size === 0) window.addEventListener("storage", onStorage);
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
+    if (listeners.size === 0) window.removeEventListener("storage", onStorage);
   };
 }
 
 export function openConsentBanner(): void {
   reopened = true;
-  listeners.forEach((listener) => listener());
+  notify();
 }
 
 // Consent mode stops using existing GA cookies but leaves them behind.
@@ -65,7 +92,7 @@ export function dismissConsentBanner(): void {
     return;
   }
   reopened = false;
-  listeners.forEach((listener) => listener());
+  notify();
 }
 
 export function setConsent(choice: ConsentChoice): void {
@@ -76,13 +103,6 @@ export function setConsent(choice: ConsentChoice): void {
   } catch {
     // storage blocked
   }
-  const w = window as Window & { gtag?: (...args: unknown[]) => void };
-  w.gtag?.("consent", "update", {
-    ad_storage: choice,
-    ad_user_data: choice,
-    ad_personalization: choice,
-    analytics_storage: choice,
-  });
-  if (choice === "denied") clearAnalyticsCookies();
-  listeners.forEach((listener) => listener());
+  updateGtag(choice);
+  notify();
 }

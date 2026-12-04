@@ -20,6 +20,7 @@ export function OnboardingHint() {
   };
 
   useEffect(() => {
+    if (consentOpen) return;
     const dismissed = localStorage.getItem(STORAGE_KEY);
     if (dismissed) return;
 
@@ -36,7 +37,7 @@ export function OnboardingHint() {
       clearTimeout(timer);
       clearTimeout(autoHide);
     };
-  }, []);
+  }, [consentOpen]);
 
   if (consentOpen || !visible) return null;
 
