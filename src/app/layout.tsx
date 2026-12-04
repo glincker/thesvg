@@ -19,6 +19,8 @@ import { INTERFACE_SIZE_SCRIPT } from "@/lib/interface-size";
 import { HeaderSkeleton, MobileHeaderSkeleton, ContentSkeleton } from "@/components/skeletons";
 import { getFormattedIconCount, getCollections } from "@/lib/icons";
 import postsData from "@/data/posts.json";
+import { ConsentBanner } from "@/components/consent/consent-banner";
+import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import "./globals.css";
 
 interface Post {
@@ -148,6 +150,7 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTERFACE_SIZE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
         <link rel="search" type="application/opensearchdescription+xml" title="theSVG" href="/opensearch.xml" />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-1VSDVTDKDR"
@@ -200,6 +203,7 @@ export default async function RootLayout({
           <NotificationToasts post={latestPost} />
           <CommandPaletteLoader />
           <StarPrompt />
+          <ConsentBanner />
           </TooltipProvider>
           </I18nProvider>
         </ThemeProvider>

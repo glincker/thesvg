@@ -5,6 +5,7 @@ import { Shield, Database, Globe, Clipboard, BarChart3, Mail } from "@/component
 import { getCategoryCounts } from "@/lib/icons";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { withUtm } from "@/lib/external-link";
+import { ConsentSettingsButton } from "@/components/consent/consent-settings-button";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -69,12 +70,18 @@ export default function PrivacyPage() {
                 understand how the site is used and to fix errors. They collect
                 pages viewed, actions such as searches, copies, downloads and
                 feedback, device and browser details, approximate location,
-                referring page and error reports. They use cookies or similar
-                browser storage.
+                referring page and error reports.
               </p>
               <p>
-                We have enabled Google signals and user-provided data features.
-                Google may associate visit data with signed-in Google users who
+                Analytics cookies are used only if you accept them in the cookie
+                banner. Until then, or if you decline, PostHog does not load and
+                Google Analytics receives limited signals without cookies. You can
+                change your choice at any time.
+              </p>
+              <ConsentSettingsButton />
+              <p>
+                We have enabled Google signals and user-provided data features. If
+                you accept, Google may associate visit data with signed-in Google users who
                 have consented to this, and may receive contact details you enter
                 on the site in hashed form for measurement and advertising
                 features.

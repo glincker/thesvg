@@ -577,6 +577,13 @@
     },
     "flagsPill": {
       "new": "Nuevo"
+    },
+    "consent": {
+      "title": "Cookies y analíticas",
+      "message": "Usamos Google Analytics y PostHog para medir el uso y corregir errores. Si aceptas, Google también puede usar estos datos para medición y personalización de anuncios.",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "privacy": "Política de privacidad"
     }
   },
   "home": {

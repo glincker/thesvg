@@ -577,6 +577,13 @@
     },
     "flagsPill": {
       "new": "Yeni"
+    },
+    "consent": {
+      "title": "Çerezler ve analiz",
+      "message": "Kullanımı ölçmek ve hataları düzeltmek için Google Analytics ve PostHog kullanıyoruz. Kabul ederseniz Google bu verileri reklam ölçümü ve kişiselleştirme için de kullanabilir.",
+      "accept": "Kabul et",
+      "decline": "Reddet",
+      "privacy": "Gizlilik Politikası"
     }
   },
   "home": {
