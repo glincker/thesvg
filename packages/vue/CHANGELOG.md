@@ -1,5 +1,11 @@
 # @thesvg/vue
 
+## 4.1.2
+
+### Patch Changes
+
+- feat: add amux-ai icon ([#1680](https://github.com/glincker/thesvg/issues/1680))
+
 ## 4.1.1
 
 ### Patch Changes
