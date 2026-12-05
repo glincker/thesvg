@@ -4,6 +4,7 @@ import { parseStackInput } from "../stack-parse";
 import { buildStackIndex, matchStack } from "../stack-match";
 import { buildZip, crc32 } from "../stack-zip";
 import { htmlImages, markdownBadges, reactImport } from "../stack-export";
+import { generateSnippet } from "../code-snippets";
 
 function makeIcon(partial: Partial<IconEntry> & { slug: string; title: string }): IconEntry {
   return {
@@ -134,6 +135,12 @@ describe("exports", () => {
 
   it("builds a react import", () => {
     expect(reactImport(picks)).toBe("import { React, Github } from '@thesvg/react';");
+  });
+
+  it("uses the React package export name for numeric-leading slugs", () => {
+    const numeric = [{ slug: "1password", title: "1Password", variant: "default" }];
+    expect(reactImport(numeric)).toBe("import { I1password } from '@thesvg/react';");
+    expect(generateSnippet("1password", "1Password", "react")).toContain("import { I1password } from '@thesvg/react';");
   });
 });
 
