@@ -9,7 +9,7 @@ import { CDN_ORIGIN, SITE_ORIGIN, guessVariantPath, type VariantMap } from "@/li
  * Examples:
  *   "github"              -> "Github"
  *   "visual-studio-code"  -> "VisualStudioCode"
- *   "42crunch"            -> "Icon42crunch"
+ *   "42crunch"            -> "I42crunch"
  *   "c++"                 -> "CPlusPlus" (sanitized)
  *   "node.js"             -> "NodeJs"
  */
@@ -32,9 +32,9 @@ export function slugToPascalCase(slug: string): string {
   );
   const pascal = pascalParts.join("");
 
-  // If result starts with a digit, prefix with "Icon"
+  // Match the React package's prefix for numeric-leading slugs.
   if (/^\d/.test(pascal)) {
-    return `Icon${pascal}`;
+    return `I${pascal}`;
   }
 
   return pascal;
