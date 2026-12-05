@@ -4042,6 +4042,32 @@
     "dateAdded": "2026-05-05"
   },
   {
+    "slug": "amux-ai",
+    "title": "Amux AI",
+    "aliases": [
+      "amux",
+      "amuxai"
+    ],
+    "hex": "0A0A0A",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/amux-ai/default.svg",
+      "mono": "/icons/amux-ai/mono.svg",
+      "light": "/icons/amux-ai/light.svg",
+      "dark": "/icons/amux-ai/dark.svg",
+      "wordmark": "/icons/amux-ai/wordmark.svg",
+      "wordmarkLight": "/icons/amux-ai/wordmark-light.svg",
+      "wordmarkDark": "/icons/amux-ai/wordmark-dark.svg"
+    },
+    "license": "Trademark of Amux AI. Used for identification under nominative fair use.",
+    "url": "https://amux.ai",
+    "dateAdded": "2026-12-04",
+    "collection": "brands"
+  },
+  {
     "slug": "ana",
     "title": "ANA",
     "aliases": [],
