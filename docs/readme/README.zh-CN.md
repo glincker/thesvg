@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>浏览图标</b></a> · <a href="https://thesvg.org/docs">文档</a> · <a href="https://thesvg.org/collection/flags">国旗</a> · <a href="https://thesvg.org/blog/country-flags">新增: 国旗</a> · <a href="#快速开始">快速开始</a> · <a href="#安装">安装</a> · <a href="#扩展">扩展</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#软件包">软件包</a> · <a href="https://thesvg.org/compare">对比</a> · <a href="#社区">社区</a> · <a href="#参与贡献">参与贡献</a></sub></p>
 
-<p align="center"><sub><a href="README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <b>简体中文</b> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <b>简体中文</b> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
@@ -182,7 +182,7 @@ theSVG 将图标整理成多个图标集：
   </tr>
 </table>
 
-完整明细见 [图标集、家族与分类](./docs/collections.md)。
+完整明细见 [图标集、家族与分类](../../docs/collections.md)。
 
 ### 亮点
 
@@ -220,7 +220,7 @@ import { getFlagForLocale } from "@thesvg/flags/locale";
 
 在网站上，每面旗帜都有独立页面（`/icon/flag-us`），包含配色、复制和下载按钮、使用说明卡片（npm、CLI 和 CDN）以及可被搜索引擎抓取的信息。图标集页面支持按地区、颜色或语言区域筛选，顶部搜索会把旗帜单独分组显示，品牌图标始终排在前面。
 
-旗帜代表的是国家，而不是语言：请在旗帜旁标注该语言的本地名称。指南：[docs/flags.md](./docs/flags.md)。
+旗帜代表的是国家，而不是语言：请在旗帜旁标注该语言的本地名称。指南：[docs/flags.md](../../docs/flags.md)。
 
 ### AWS 架构图标
 
@@ -272,7 +272,7 @@ github.hex;      // "181717"
 <img src="https://thesvg.org/icons/github/default.svg" width="32" height="32" alt="GitHub" />
 ```
 
-每个图标都有独立页面，包含全部变体、复制格式和实时预览，例如 [thesvg.org/icon/github](https://thesvg.org/icon/github)。支持 Tree-shaking，完整类型，ESM 和 CJS。更多内容见 [安装与软件包](./docs/install.md)、[用法与变体](./docs/usage.md) 和 [CDN 与 API](./docs/cdn-api.md)。
+每个图标都有独立页面，包含全部变体、复制格式和实时预览，例如 [thesvg.org/icon/github](https://thesvg.org/icon/github)。支持 Tree-shaking，完整类型，ESM 和 CJS。更多内容见 [安装与软件包](../../docs/install.md)、[用法与变体](../../docs/usage.md) 和 [CDN 与 API](../../docs/cdn-api.md)。
 
 ## 为设计师和开发者打造
 
@@ -467,7 +467,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 | 清单（slug、标签、分类、质量） | `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json` |
 | CLI | `npx @thesvg/cli add ui:bell --look glass` |
 
-风格：`outline`、`glass`、`duotone`、`offset`、`fill`、`glass-outline`、`depth`。UI 图标是原创绘制，与其余代码一样以 [MIT 许可](./LICENSE)发布。如需添加或修改图标，请见 [UI 图标贡献指南](./CONTRIBUTING.md#ui-icons)。
+风格：`outline`、`glass`、`duotone`、`offset`、`fill`、`glass-outline`、`depth`。UI 图标是原创绘制，与其余代码一样以 [MIT 许可](../../LICENSE)发布。如需添加或修改图标，请见 [UI 图标贡献指南](../../CONTRIBUTING.md#ui-icons)。
 
 ## CDN
 
@@ -517,7 +517,7 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.s
 
 `src/data/icons.json` 是权威清单（与生成 `/api/registry.json` 的数据相同，包含每个图标的完整字段，如 `license` 和 `dateAdded`）。
 
-你也可以克隆仓库（约 30 MB）自行托管。代码库采用 MIT 许可；各个品牌图标仍是其各自所有者的商标（见 [LEGAL.md](./LEGAL.md)）。
+你也可以克隆仓库（约 30 MB）自行托管。代码库采用 MIT 许可；各个品牌图标仍是其各自所有者的商标（见 [LEGAL.md](../../LEGAL.md)）。
 
 > 我们计划在 `api.thesvg.org` 提供需要令牌的 API，用于高级功能（搜索相关性、使用分析、webhook）。在此之前，上面的静态清单是受支持的集成方式。
 
@@ -554,7 +554,7 @@ pnpm dev          # http://localhost:3333
 | `pnpm test` | 运行 Vitest 测试集，以及 CLI 和图标包的测试 |
 | `npx tsx scripts/validate-icons.ts` | 检查每个 SVG 是否含脚本、非法值、非单色的单色文件以及缺失的 `viewBox` |
 
-**添加图标：** 把文件放进 `public/icons/{slug}/`（`default.svg`，以及按需的 `mono`、`light`、`dark` 或 `wordmark`），在 `src/data/icons.json` 中注册 slug，运行校验器，然后提交 pull request。完整规则见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+**添加图标：** 把文件放进 `public/icons/{slug}/`（`default.svg`，以及按需的 `mono`、`light`、`dark` 或 `wordmark`），在 `src/data/icons.json` 中注册 slug，运行校验器，然后提交 pull request。完整规则见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 ## 参与贡献
 
@@ -571,7 +571,7 @@ pnpm install
 pnpm dev     # http://localhost:3333
 ```
 
-**UI 图标**有自己的流程：编辑 `src/data/ui/sets` 中的集合文件，运行 `pnpm ui:build`，用 `pnpm test:ui` 测试。品牌相关工作仍使用 `pnpm test:brand`。完整指南见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+**UI 图标**有自己的流程：编辑 `src/data/ui/sets` 中的集合文件，运行 `pnpm ui:build`，用 `pnpm test:ui` 测试。品牌相关工作仍使用 `pnpm test:brand`。完整指南见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 欢迎在 [Discord](https://discord.gg/Ar5pcaZB99) 中提问或提出图标需求。
 
@@ -592,7 +592,7 @@ pnpm dev     # http://localhost:3333
 
 ## 赞助
 
-theSVG 的运转依赖托管、带宽和维护者的时间。如果这个目录每年为你节省几个小时，请 [选择一个档位](./SPONSORS.md) 锁定这份价值。档位从每月 $5 起，从 Sketch 逐级递增到 Canvas。
+theSVG 的运转依赖托管、带宽和维护者的时间。如果这个目录每年为你节省几个小时，请 [选择一个档位](../../SPONSORS.md) 锁定这份价值。档位从每月 $5 起，从 Sketch 逐级递增到 Canvas。
 
 [在 GitHub 上赞助](https://github.com/sponsors/glincker)
 
@@ -618,11 +618,11 @@ theSVG 的运转依赖托管、带宽和维护者的时间。[在 GitHub 上赞�
 
 AWS 架构图标按 [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/)（禁止演绎）提供。Amazon Web Services 及所有相关标志是 Amazon.com, Inc. 的商标。
 
-如果你是品牌所有者，希望更新或移除某个图标，请[提交 issue](https://github.com/glincker/thesvg/issues) 或发邮件至 **support@glinr.com**。完整说明见我们的 [法律声明](https://thesvg.org/legal)、[TRADEMARK.md](./TRADEMARK.md) 和 [LEGAL.md](./LEGAL.md)。
+如果你是品牌所有者，希望更新或移除某个图标，请[提交 issue](https://github.com/glincker/thesvg/issues) 或发邮件至 **support@glinr.com**。完整说明见我们的 [法律声明](https://thesvg.org/legal)、[TRADEMARK.md](../../TRADEMARK.md) 和 [LEGAL.md](../../LEGAL.md)。
 
 ## 许可证
 
-代码库、工具和 UI 图标采用 [MIT](./LICENSE) 许可。各个品牌图标仍是其各自商标持有者的知识产权。
+代码库、工具和 UI 图标采用 [MIT](../../LICENSE) 许可。各个品牌图标仍是其各自商标持有者的知识产权。
 
 ---
 
@@ -632,8 +632,8 @@ AWS 架构图标按 [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.
 
 <p align="center">
   <a href="https://thesvg.org">thesvg.org</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/install.md">安装</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/extensions.md">扩展</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/install.md">安装</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/extensions.md">扩展</a> &nbsp;&bull;&nbsp;
   <a href="https://github.com/glincker/thesvg/issues">问题反馈</a>
 </p>
 

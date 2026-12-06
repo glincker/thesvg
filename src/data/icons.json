@@ -77503,7 +77503,8 @@
       "DevTool"
     ],
     "variants": {
-      "default": "/icons/fluxer/default.svg"
+      "default": "/icons/fluxer/default.svg",
+      "mono": "/icons/fluxer/mono.svg"
     },
     "license": "CC0-1.0",
     "url": "https://fluxer.app",

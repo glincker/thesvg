@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>Explorar iconos</b></a> · <a href="https://thesvg.org/docs">Docs</a> · <a href="https://thesvg.org/collection/flags">Banderas</a> · <a href="https://thesvg.org/blog/country-flags">Nuevo: banderas</a> · <a href="#inicio-rápido">Inicio rápido</a> · <a href="#instalación">Instalar</a> · <a href="#extensiones">Extensiones</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#paquetes">Paquetes</a> · <a href="https://thesvg.org/compare">Comparar</a> · <a href="#comunidad">Comunidad</a> · <a href="#contribuir">Contribuir</a></sub></p>
 
-<p align="center"><sub><a href="README.md">English</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <b>Español</b> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
@@ -182,7 +182,7 @@ Productos agrupados por la empresa que los posee, para que tengas toda la línea
   </tr>
 </table>
 
-El desglose completo está en [Colecciones, familias y categorías](./docs/collections.md).
+El desglose completo está en [Colecciones, familias y categorías](../../docs/collections.md).
 
 ### Lo más destacado
 
@@ -220,7 +220,7 @@ No hace falta instalar nada para usar una imagen simple: `https://cdn.jsdelivr.n
 
 En el sitio, cada bandera tiene su propia página (`/icon/flag-us`) con su paleta de colores, botones de copiar y descargar, una tarjeta de uso (npm, CLI y CDN) y datos indexables. La página de la colección filtra por región, color o idioma, y el buscador del encabezado muestra las banderas en su propia sección para que los iconos de marcas sigan apareciendo primero.
 
-Una bandera es un país, no un idioma: muestra junto a ella el nombre del idioma en su lengua nativa. Guía: [docs/flags.md](./docs/flags.md).
+Una bandera es un país, no un idioma: muestra junto a ella el nombre del idioma en su lengua nativa. Guía: [docs/flags.md](../../docs/flags.md).
 
 ### Iconos de arquitectura de AWS
 
@@ -272,7 +272,7 @@ github.hex;      // "181717"
 <img src="https://thesvg.org/icons/github/default.svg" width="32" height="32" alt="GitHub" />
 ```
 
-Cada icono tiene su propia página con todas las variantes, formatos de copia y vista previa en vivo, por ejemplo [thesvg.org/icon/github](https://thesvg.org/icon/github). Compatible con tree-shaking, totalmente tipado, ESM y CJS. Más en [Instalación y paquetes](./docs/install.md), [Uso y variantes](./docs/usage.md) y [CDN y API](./docs/cdn-api.md).
+Cada icono tiene su propia página con todas las variantes, formatos de copia y vista previa en vivo, por ejemplo [thesvg.org/icon/github](https://thesvg.org/icon/github). Compatible con tree-shaking, totalmente tipado, ESM y CJS. Más en [Instalación y paquetes](../../docs/install.md), [Uso y variantes](../../docs/usage.md) y [CDN y API](../../docs/cdn-api.md).
 
 ## Pensado para diseñadores y desarrolladores
 
@@ -467,7 +467,7 @@ Una exportación por estilo significa que un estilo que no importas nunca llega 
 | Manifiesto (slugs, etiquetas, categorías, calidad) | `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json` |
 | CLI | `npx @thesvg/cli add ui:bell --look glass` |
 
-Estilos: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. Los iconos de interfaz son dibujos originales publicados bajo la [licencia MIT](./LICENSE), igual que el resto del código. Para añadir o modificar iconos, consulta [Contribuir a los iconos de interfaz](./CONTRIBUTING.md#ui-icons).
+Estilos: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. Los iconos de interfaz son dibujos originales publicados bajo la [licencia MIT](../../LICENSE), igual que el resto del código. Para añadir o modificar iconos, consulta [Contribuir a los iconos de interfaz](../../CONTRIBUTING.md#ui-icons).
 
 ## CDN
 
@@ -517,7 +517,7 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.s
 
 `src/data/icons.json` es el manifiesto de referencia (los mismos datos con los que se genera `/api/registry.json`, con todos los campos de cada icono, incluidos `license` y `dateAdded`).
 
-También puedes clonar el repositorio (~30 MB) y alojarlo tú mismo. El código está bajo licencia MIT; los iconos de cada marca siguen siendo marcas registradas de sus respectivos propietarios (consulta [LEGAL.md](./LEGAL.md)).
+También puedes clonar el repositorio (~30 MB) y alojarlo tú mismo. El código está bajo licencia MIT; los iconos de cada marca siguen siendo marcas registradas de sus respectivos propietarios (consulta [LEGAL.md](../../LEGAL.md)).
 
 > En la hoja de ruta hay una API con tokens y acceso restringido en `api.thesvg.org` para funciones avanzadas (relevancia de búsqueda, analítica de uso, webhooks). Hasta entonces, el manifiesto estático de arriba es la vía de integración compatible.
 
@@ -554,7 +554,7 @@ pnpm dev          # http://localhost:3333
 | `pnpm test` | Ejecuta la suite de Vitest y las pruebas de la CLI y del paquete de iconos |
 | `npx tsx scripts/validate-icons.ts` | Audita cada SVG en busca de scripts, valores incorrectos, archivos mono que no lo son y `viewBox` ausente |
 
-**Añadir un icono:** coloca los archivos en `public/icons/{slug}/` (`default.svg`, más `mono`, `light`, `dark` o `wordmark` según corresponda), registra el slug en `src/data/icons.json`, ejecuta el validador y abre una pull request. Las reglas completas están en [CONTRIBUTING.md](./CONTRIBUTING.md).
+**Añadir un icono:** coloca los archivos en `public/icons/{slug}/` (`default.svg`, más `mono`, `light`, `dark` o `wordmark` según corresponda), registra el slug en `src/data/icons.json`, ejecuta el validador y abre una pull request. Las reglas completas están en [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Contribuir
 
@@ -571,7 +571,7 @@ pnpm install
 pnpm dev     # http://localhost:3333
 ```
 
-Los **iconos de interfaz** tienen su propio flujo: edita un archivo de conjunto en `src/data/ui/sets`, ejecuta `pnpm ui:build` y prueba con `pnpm test:ui`. El trabajo con marcas sigue en `pnpm test:brand`. Consulta [CONTRIBUTING.md](./CONTRIBUTING.md) para ver todas las pautas.
+Los **iconos de interfaz** tienen su propio flujo: edita un archivo de conjunto en `src/data/ui/sets`, ejecuta `pnpm ui:build` y prueba con `pnpm test:ui`. El trabajo con marcas sigue en `pnpm test:brand`. Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md) para ver todas las pautas.
 
 Las preguntas y solicitudes de iconos son bienvenidas en el [Discord](https://discord.gg/Ar5pcaZB99).
 
@@ -592,7 +592,7 @@ Cada semana llegan nuevos iconos, rebrandings y versiones. Para no perderte nada
 
 ## Patrocinio
 
-theSVG funciona gracias al alojamiento, al ancho de banda y al tiempo de los mantenedores. Si el catálogo te ahorra un par de horas al año, [elige un nivel](./SPONSORS.md) y asegura ese valor. Los niveles empiezan en $5/mes y van de Sketch a Canvas.
+theSVG funciona gracias al alojamiento, al ancho de banda y al tiempo de los mantenedores. Si el catálogo te ahorra un par de horas al año, [elige un nivel](../../SPONSORS.md) y asegura ese valor. Los niveles empiezan en $5/mes y van de Sketch a Canvas.
 
 [Patrocinar en GitHub](https://github.com/sponsors/glincker)
 
@@ -618,11 +618,11 @@ Todos los nombres de marcas, logotipos y marcas registradas son propiedad de sus
 
 Los AWS Architecture Icons se proporcionan bajo [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/) (Sin Obra Derivada). Amazon Web Services y todas las marcas relacionadas son marcas registradas de Amazon.com, Inc.
 
-Si eres titular de una marca y quieres que se actualice o se retire un icono, [abre una incidencia](https://github.com/glincker/thesvg/issues) o escribe a **support@glinr.com**. Consulta nuestro [Aviso legal](https://thesvg.org/legal), [TRADEMARK.md](./TRADEMARK.md) y [LEGAL.md](./LEGAL.md) para más detalles.
+Si eres titular de una marca y quieres que se actualice o se retire un icono, [abre una incidencia](https://github.com/glincker/thesvg/issues) o escribe a **support@glinr.com**. Consulta nuestro [Aviso legal](https://thesvg.org/legal), [TRADEMARK.md](../../TRADEMARK.md) y [LEGAL.md](../../LEGAL.md) para más detalles.
 
 ## Licencia
 
-[MIT](./LICENSE) para el código, las herramientas y los iconos de interfaz. Los iconos de cada marca siguen siendo propiedad intelectual de sus respectivos titulares de marca.
+[MIT](../../LICENSE) para el código, las herramientas y los iconos de interfaz. Los iconos de cada marca siguen siendo propiedad intelectual de sus respectivos titulares de marca.
 
 ---
 
@@ -632,8 +632,8 @@ Si eres titular de una marca y quieres que se actualice o se retire un icono, [a
 
 <p align="center">
   <a href="https://thesvg.org">thesvg.org</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/install.md">Instalación</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/extensions.md">Extensiones</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/install.md">Instalación</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/extensions.md">Extensiones</a> &nbsp;&bull;&nbsp;
   <a href="https://github.com/glincker/thesvg/issues">Incidencias</a>
 </p>
 
