@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>आइकन देखें</b></a> · <a href="https://thesvg.org/docs">डॉक्स</a> · <a href="https://thesvg.org/collection/flags">झंडे</a> · <a href="https://thesvg.org/blog/country-flags">नया: झंडे</a> · <a href="#त्वरित-शुरुआत">क्विक स्टार्ट</a> · <a href="#इंस्टॉल-करें">इंस्टॉल</a> · <a href="#एक्सटेंशन">एक्सटेंशन</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#पैकेज">पैकेज</a> · <a href="https://thesvg.org/compare">तुलना</a> · <a href="#समुदाय">समुदाय</a> · <a href="#योगदान-करें">योगदान दें</a></sub></p>
 
-<p align="center"><sub><a href="README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <b>हिन्दी</b></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <b>हिन्दी</b></sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
@@ -182,7 +182,7 @@ theSVG आइकन को संग्रहों में व्यवस्
   </tr>
 </table>
 
-पूरा ब्योरा [संग्रह, परिवार और श्रेणियाँ](./docs/collections.md) में है।
+पूरा ब्योरा [संग्रह, परिवार और श्रेणियाँ](../../docs/collections.md) में है।
 
 ### मुख्य विशेषताएँ
 
@@ -220,7 +220,7 @@ import { getFlagForLocale } from "@thesvg/flags/locale";
 
 साइट पर हर झंडे का अपना पेज (`/icon/flag-us`) है, जिसमें उसका रंग पैलेट, कॉपी और डाउनलोड बटन, उपयोग कैसे करें कार्ड (npm, CLI और CDN) और क्रॉल होने योग्य तथ्य हैं। संग्रह पेज क्षेत्र, रंग या लोकेल से फ़िल्टर होता है, और हेडर सर्च झंडों को अलग सेक्शन में दिखाती है ताकि ब्रांड आइकन सबसे ऊपर रहें।
 
-झंडा एक देश है, भाषा नहीं: उसके साथ उस देश की अपनी भाषा का नाम दिखाएँ। गाइड: [docs/flags.md](./docs/flags.md)।
+झंडा एक देश है, भाषा नहीं: उसके साथ उस देश की अपनी भाषा का नाम दिखाएँ। गाइड: [docs/flags.md](../../docs/flags.md)।
 
 ### AWS आर्किटेक्चर आइकन
 
@@ -272,7 +272,7 @@ github.hex;      // "181717"
 <img src="https://thesvg.org/icons/github/default.svg" width="32" height="32" alt="GitHub" />
 ```
 
-हर आइकन का अपना पेज है जिसमें सभी वेरिएंट, कॉपी फ़ॉर्मेट और लाइव प्रीव्यू मिलते हैं, उदाहरण के लिए [thesvg.org/icon/github](https://thesvg.org/icon/github)। Tree-shakeable, पूरी तरह टाइप किया हुआ, ESM और CJS। और जानकारी [इंस्टॉल और पैकेज](./docs/install.md), [उपयोग और वेरिएंट](./docs/usage.md) और [CDN और API](./docs/cdn-api.md) में।
+हर आइकन का अपना पेज है जिसमें सभी वेरिएंट, कॉपी फ़ॉर्मेट और लाइव प्रीव्यू मिलते हैं, उदाहरण के लिए [thesvg.org/icon/github](https://thesvg.org/icon/github)। Tree-shakeable, पूरी तरह टाइप किया हुआ, ESM और CJS। और जानकारी [इंस्टॉल और पैकेज](../../docs/install.md), [उपयोग और वेरिएंट](../../docs/usage.md) और [CDN और API](../../docs/cdn-api.md) में।
 
 ## डिज़ाइनरों और डेवलपरों के लिए
 
@@ -467,7 +467,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 | मैनिफ़ेस्ट (स्लग, टैग, श्रेणियाँ, गुणवत्ता) | `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json` |
 | CLI | `npx @thesvg/cli add ui:bell --look glass` |
 
-रूप: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`। UI आइकन मौलिक ड्रॉइंग हैं जो बाक़ी कोड की तरह [MIT लाइसेंस](./LICENSE) के तहत जारी हैं। आइकन जोड़ने या बदलने के लिए [UI आइकन में योगदान](./CONTRIBUTING.md#ui-icons) देखें।
+रूप: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`। UI आइकन मौलिक ड्रॉइंग हैं जो बाक़ी कोड की तरह [MIT लाइसेंस](../../LICENSE) के तहत जारी हैं। आइकन जोड़ने या बदलने के लिए [UI आइकन में योगदान](../../CONTRIBUTING.md#ui-icons) देखें।
 
 ## CDN
 
@@ -517,7 +517,7 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.s
 
 `src/data/icons.json` मूल स्रोत मैनिफ़ेस्ट है (वही डेटा जिससे `/api/registry.json` बनता है, हर आइकन के पूरे फ़ील्ड के साथ, जिनमें `license` और `dateAdded` शामिल हैं)।
 
-आप रिपॉज़िटरी क्लोन (~30 MB) करके खुद भी होस्ट कर सकते हैं। कोडबेस MIT लाइसेंस वाला है; अलग-अलग ब्रांड आइकन अपने-अपने मालिकों के ट्रेडमार्क बने रहते हैं ([LEGAL.md](./LEGAL.md) देखें)।
+आप रिपॉज़िटरी क्लोन (~30 MB) करके खुद भी होस्ट कर सकते हैं। कोडबेस MIT लाइसेंस वाला है; अलग-अलग ब्रांड आइकन अपने-अपने मालिकों के ट्रेडमार्क बने रहते हैं ([LEGAL.md](../../LEGAL.md) देखें)।
 
 > `api.thesvg.org` पर उन्नत सुविधाओं (सर्च रेलेवेंस, उपयोग एनालिटिक्स, वेबहुक) के लिए टोकन-आधारित, गेटेड API रोडमैप पर है। तब तक ऊपर का स्टैटिक मैनिफ़ेस्ट ही समर्थित इंटीग्रेशन का रास्ता है।
 
@@ -554,7 +554,7 @@ pnpm dev          # http://localhost:3333
 | `pnpm test` | Vitest सूट के साथ CLI और आइकन पैकेज के टेस्ट चलाता है |
 | `npx tsx scripts/validate-icons.ts` | हर SVG में स्क्रिप्ट, गलत मान, मोनो न होने वाली मोनो फ़ाइलें और गायब `viewBox` की जाँच करता है |
 
-**आइकन जोड़ें:** फ़ाइलें `public/icons/{slug}/` में रखें (`default.svg`, और लागू हो तो `mono`, `light`, `dark` या `wordmark`), स्लग को `src/data/icons.json` में दर्ज करें, वैलिडेटर चलाएँ, फिर पुल रिक्वेस्ट खोलें। पूरे नियम [CONTRIBUTING.md](./CONTRIBUTING.md) में हैं।
+**आइकन जोड़ें:** फ़ाइलें `public/icons/{slug}/` में रखें (`default.svg`, और लागू हो तो `mono`, `light`, `dark` या `wordmark`), स्लग को `src/data/icons.json` में दर्ज करें, वैलिडेटर चलाएँ, फिर पुल रिक्वेस्ट खोलें। पूरे नियम [CONTRIBUTING.md](../../CONTRIBUTING.md) में हैं।
 
 ## योगदान करें
 
@@ -571,7 +571,7 @@ pnpm install
 pnpm dev     # http://localhost:3333
 ```
 
-**UI आइकन** का अपना प्रवाह है: `src/data/ui/sets` में कोई सेट फ़ाइल बदलें, `pnpm ui:build` चलाएँ, और `pnpm test:ui` से टेस्ट करें। ब्रांड का काम `pnpm test:brand` में रहता है। पूरे दिशानिर्देशों के लिए [CONTRIBUTING.md](./CONTRIBUTING.md) देखें।
+**UI आइकन** का अपना प्रवाह है: `src/data/ui/sets` में कोई सेट फ़ाइल बदलें, `pnpm ui:build` चलाएँ, और `pnpm test:ui` से टेस्ट करें। ब्रांड का काम `pnpm test:brand` में रहता है। पूरे दिशानिर्देशों के लिए [CONTRIBUTING.md](../../CONTRIBUTING.md) देखें।
 
 सवाल और आइकन के अनुरोध [Discord](https://discord.gg/Ar5pcaZB99) में सादर आमंत्रित हैं।
 
@@ -592,7 +592,7 @@ pnpm dev     # http://localhost:3333
 
 ## स्पॉन्सर
 
-theSVG होस्टिंग, बैंडविड्थ और मेंटेनर के समय पर चलता है। अगर यह कैटलॉग आपके साल के कुछ घंटे बचाता है, तो [एक टियर चुनें](./SPONSORS.md) और उस मूल्य को पक्का कर लें। टियर $5/माह से शुरू होते हैं और Sketch से Canvas तक बढ़ते हैं।
+theSVG होस्टिंग, बैंडविड्थ और मेंटेनर के समय पर चलता है। अगर यह कैटलॉग आपके साल के कुछ घंटे बचाता है, तो [एक टियर चुनें](../../SPONSORS.md) और उस मूल्य को पक्का कर लें। टियर $5/माह से शुरू होते हैं और Sketch से Canvas तक बढ़ते हैं।
 
 [GitHub पर स्पॉन्सर करें](https://github.com/sponsors/glincker)
 
@@ -618,11 +618,11 @@ theSVG होस्टिंग, बैंडविड्थ और मेंट
 
 AWS Architecture Icons [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/) (No Derivatives) के तहत दिए गए हैं। Amazon Web Services और सभी संबंधित चिह्न Amazon.com, Inc. के ट्रेडमार्क हैं।
 
-अगर आप किसी ब्रांड के मालिक हैं और चाहते हैं कि कोई आइकन अपडेट या हटाया जाए, तो कृपया [इश्यू खोलें](https://github.com/glincker/thesvg/issues) या **support@glinr.com** पर ईमेल करें। पूरे ब्योरे के लिए हमारा [क़ानूनी नोटिस](https://thesvg.org/legal), [TRADEMARK.md](./TRADEMARK.md) और [LEGAL.md](./LEGAL.md) देखें।
+अगर आप किसी ब्रांड के मालिक हैं और चाहते हैं कि कोई आइकन अपडेट या हटाया जाए, तो कृपया [इश्यू खोलें](https://github.com/glincker/thesvg/issues) या **support@glinr.com** पर ईमेल करें। पूरे ब्योरे के लिए हमारा [क़ानूनी नोटिस](https://thesvg.org/legal), [TRADEMARK.md](../../TRADEMARK.md) और [LEGAL.md](../../LEGAL.md) देखें।
 
 ## लाइसेंस
 
-कोडबेस, टूलिंग और UI आइकन के लिए [MIT](./LICENSE)। अलग-अलग ब्रांड आइकन अपने-अपने ट्रेडमार्क धारकों की बौद्धिक संपत्ति बने रहते हैं।
+कोडबेस, टूलिंग और UI आइकन के लिए [MIT](../../LICENSE)। अलग-अलग ब्रांड आइकन अपने-अपने ट्रेडमार्क धारकों की बौद्धिक संपत्ति बने रहते हैं।
 
 ---
 
@@ -632,8 +632,8 @@ AWS Architecture Icons [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd
 
 <p align="center">
   <a href="https://thesvg.org">thesvg.org</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/install.md">इंस्टॉल</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/extensions.md">एक्सटेंशन</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/install.md">इंस्टॉल</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/extensions.md">एक्सटेंशन</a> &nbsp;&bull;&nbsp;
   <a href="https://github.com/glincker/thesvg/issues">इश्यू</a>
 </p>
 

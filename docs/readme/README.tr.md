@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>Simgelere göz at</b></a> · <a href="https://thesvg.org/docs">Belgeler</a> · <a href="https://thesvg.org/collection/flags">Bayraklar</a> · <a href="https://thesvg.org/blog/country-flags">Yeni: bayraklar</a> · <a href="#hızlı-başlangıç">Hızlı başlangıç</a> · <a href="#kurulum">Kurulum</a> · <a href="#eklentiler">Eklentiler</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#paketler">Paketler</a> · <a href="https://thesvg.org/compare">Karşılaştır</a> · <a href="#topluluk">Topluluk</a> · <a href="#katkıda-bulunma">Katkıda bulun</a></sub></p>
 
-<p align="center"><sub><a href="README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <b>Türkçe</b> · <a href="README.hi.md">हिन्दी</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <b>Türkçe</b> · <a href="README.hi.md">हिन्दी</a></sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
@@ -182,7 +182,7 @@ theSVG ikonları koleksiyonlar halinde düzenler:
   </tr>
 </table>
 
-Tam döküm [Koleksiyonlar, aileler ve kategoriler](./docs/collections.md) sayfasında.
+Tam döküm [Koleksiyonlar, aileler ve kategoriler](../../docs/collections.md) sayfasında.
 
 ### Öne çıkanlar
 
@@ -220,7 +220,7 @@ Düz görsel için kurulum gerekmez: `https://cdn.jsdelivr.net/npm/@thesvg/flags
 
 Sitede her bayrağın kendi sayfası (`/icon/flag-us`) vardır: renk paleti, kopyalama ve indirme düğmeleri, nasıl kullanılır kartı (npm, CLI ve CDN) ve taranabilir bilgiler. Koleksiyon sayfası bölgeye, renge veya yerele göre filtrelenir; üst bardaki arama bayrakları ayrı bir bölümde listeler, böylece marka ikonları önde kalır.
 
-Bayrak bir ülkedir, dil değil: yanında ana dilin adını gösterin. Rehber: [docs/flags.md](./docs/flags.md).
+Bayrak bir ülkedir, dil değil: yanında ana dilin adını gösterin. Rehber: [docs/flags.md](../../docs/flags.md).
 
 ### AWS Mimari İkonları
 
@@ -272,7 +272,7 @@ github.hex;      // "181717"
 <img src="https://thesvg.org/icons/github/default.svg" width="32" height="32" alt="GitHub" />
 ```
 
-Her ikonun tüm varyantları, kopyalama biçimleri ve canlı önizlemesiyle kendi sayfası vardır, örneğin [thesvg.org/icon/github](https://thesvg.org/icon/github). Tree-shaking uyumlu, tam tipli, ESM ve CJS. Daha fazlası için [Kurulum ve paketler](./docs/install.md), [Kullanım ve varyantlar](./docs/usage.md) ve [CDN ve API](./docs/cdn-api.md).
+Her ikonun tüm varyantları, kopyalama biçimleri ve canlı önizlemesiyle kendi sayfası vardır, örneğin [thesvg.org/icon/github](https://thesvg.org/icon/github). Tree-shaking uyumlu, tam tipli, ESM ve CJS. Daha fazlası için [Kurulum ve paketler](../../docs/install.md), [Kullanım ve varyantlar](../../docs/usage.md) ve [CDN ve API](../../docs/cdn-api.md).
 
 ## Tasarımcılar ve geliştiriciler için
 
@@ -467,7 +467,7 @@ Görünüm başına bir export, içe aktarmadığınız görünümün paketinize
 | Manifest (slug'lar, etiketler, kategoriler, kalite) | `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json` |
 | CLI | `npx @thesvg/cli add ui:bell --look glass` |
 
-Görünümler: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. UI ikonları, kodun geri kalanı gibi [MIT lisansı](./LICENSE) altında yayımlanan özgün çizimlerdir. İkon eklemek veya değiştirmek için [UI ikonlarına katkı](./CONTRIBUTING.md#ui-icons) bölümüne bakın.
+Görünümler: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. UI ikonları, kodun geri kalanı gibi [MIT lisansı](../../LICENSE) altında yayımlanan özgün çizimlerdir. İkon eklemek veya değiştirmek için [UI ikonlarına katkı](../../CONTRIBUTING.md#ui-icons) bölümüne bakın.
 
 ## CDN
 
@@ -517,7 +517,7 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.s
 
 `src/data/icons.json` ana kaynak manifesttir (`/api/registry.json` dosyasını oluşturan aynı veri; ikon başına `license` ve `dateAdded` dahil tüm alanlarla).
 
-Repoyu klonlayıp (~30 MB) kendi sunucunuzda da barındırabilirsiniz. Kod tabanı MIT lisanslıdır; tek tek marka ikonları ilgili sahiplerinin ticari markası olmaya devam eder ([LEGAL.md](./LEGAL.md) dosyasına bakın).
+Repoyu klonlayıp (~30 MB) kendi sunucunuzda da barındırabilirsiniz. Kod tabanı MIT lisanslıdır; tek tek marka ikonları ilgili sahiplerinin ticari markası olmaya devam eder ([LEGAL.md](../../LEGAL.md) dosyasına bakın).
 
 > `api.thesvg.org` adresinde, gelişmiş özellikler (arama alaka düzeyi, kullanım analitiği, webhook'lar) için kimlik doğrulamalı, token tabanlı bir API yol haritasında. O zamana kadar desteklenen entegrasyon yolu yukarıdaki statik manifesttir.
 
@@ -554,7 +554,7 @@ pnpm dev          # http://localhost:3333
 | `pnpm test` | Vitest paketini ve CLI ile ikon paketi testlerini çalıştırır |
 | `npx tsx scripts/validate-icons.ts` | Her SVG'yi betik, hatalı değer, mono olmayan mono dosya ve eksik `viewBox` açısından denetler |
 
-**İkon ekleyin:** dosyaları `public/icons/{slug}/` altına koyun (`default.svg`, ayrıca geçerli olanlara göre `mono`, `light`, `dark` veya `wordmark`), slug'ı `src/data/icons.json` içine kaydedin, doğrulayıcıyı çalıştırın, ardından pull request açın. Tüm kurallar [CONTRIBUTING.md](./CONTRIBUTING.md) içinde.
+**İkon ekleyin:** dosyaları `public/icons/{slug}/` altına koyun (`default.svg`, ayrıca geçerli olanlara göre `mono`, `light`, `dark` veya `wordmark`), slug'ı `src/data/icons.json` içine kaydedin, doğrulayıcıyı çalıştırın, ardından pull request açın. Tüm kurallar [CONTRIBUTING.md](../../CONTRIBUTING.md) içinde.
 
 ## Katkıda bulunma
 
@@ -571,7 +571,7 @@ pnpm install
 pnpm dev     # http://localhost:3333
 ```
 
-**UI ikonlarının** kendi akışı vardır: `src/data/ui/sets` içindeki bir set dosyasını düzenleyin, `pnpm ui:build` çalıştırın ve `pnpm test:ui` ile test edin. Marka işleri `pnpm test:brand` altında kalır. Tüm yönergeler için [CONTRIBUTING.md](./CONTRIBUTING.md) dosyasına bakın.
+**UI ikonlarının** kendi akışı vardır: `src/data/ui/sets` içindeki bir set dosyasını düzenleyin, `pnpm ui:build` çalıştırın ve `pnpm test:ui` ile test edin. Marka işleri `pnpm test:brand` altında kalır. Tüm yönergeler için [CONTRIBUTING.md](../../CONTRIBUTING.md) dosyasına bakın.
 
 Sorular ve ikon istekleri [Discord](https://discord.gg/Ar5pcaZB99)'da memnuniyetle karşılanır.
 
@@ -592,7 +592,7 @@ Yeni ikonlar, yeniden markalaşmalar ve sürümler her hafta geliyor. Haberdar o
 
 ## Sponsorluk
 
-theSVG hosting, bant genişliği ve bakımcı emeğiyle ayakta duruyor. Katalog size yılda birkaç saat kazandırıyorsa, [bir seviye seçin](./SPONSORS.md) ve bu değeri güvenceye alın. Seviyeler aylık 5 $'dan başlar ve Sketch'ten Canvas'a kadar yükselir.
+theSVG hosting, bant genişliği ve bakımcı emeğiyle ayakta duruyor. Katalog size yılda birkaç saat kazandırıyorsa, [bir seviye seçin](../../SPONSORS.md) ve bu değeri güvenceye alın. Seviyeler aylık 5 $'dan başlar ve Sketch'ten Canvas'a kadar yükselir.
 
 [GitHub'da sponsor olun](https://github.com/sponsors/glincker)
 
@@ -618,11 +618,11 @@ Tüm marka adları, logolar ve ticari markalar ilgili sahiplerinin mülkiyetinde
 
 AWS Architecture Icons, [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/) (Türev Eser Yok) kapsamında sağlanır. Amazon Web Services ve ilgili tüm markalar Amazon.com, Inc. şirketinin ticari markalarıdır.
 
-Bir marka sahibiyseniz ve bir ikonun güncellenmesini veya kaldırılmasını istiyorsanız, lütfen [issue açın](https://github.com/glincker/thesvg/issues) veya **support@glinr.com** adresine e-posta gönderin. Tüm ayrıntılar için [Yasal Bildirim](https://thesvg.org/legal), [TRADEMARK.md](./TRADEMARK.md) ve [LEGAL.md](./LEGAL.md) dosyalarına bakın.
+Bir marka sahibiyseniz ve bir ikonun güncellenmesini veya kaldırılmasını istiyorsanız, lütfen [issue açın](https://github.com/glincker/thesvg/issues) veya **support@glinr.com** adresine e-posta gönderin. Tüm ayrıntılar için [Yasal Bildirim](https://thesvg.org/legal), [TRADEMARK.md](../../TRADEMARK.md) ve [LEGAL.md](../../LEGAL.md) dosyalarına bakın.
 
 ## Lisans
 
-Kod tabanı, araçlar ve UI ikonları için [MIT](./LICENSE). Tek tek marka ikonları, ilgili ticari marka sahiplerinin fikri mülkiyeti olmaya devam eder.
+Kod tabanı, araçlar ve UI ikonları için [MIT](../../LICENSE). Tek tek marka ikonları, ilgili ticari marka sahiplerinin fikri mülkiyeti olmaya devam eder.
 
 ---
 
@@ -632,8 +632,8 @@ Kod tabanı, araçlar ve UI ikonları için [MIT](./LICENSE). Tek tek marka ikon
 
 <p align="center">
   <a href="https://thesvg.org">thesvg.org</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/install.md">Kurulum</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/extensions.md">Eklentiler</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/install.md">Kurulum</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/extensions.md">Eklentiler</a> &nbsp;&bull;&nbsp;
   <a href="https://github.com/glincker/thesvg/issues">Issue'lar</a>
 </p>
 

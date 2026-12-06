@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>아이콘 둘러보기</b></a> · <a href="https://thesvg.org/docs">문서</a> · <a href="https://thesvg.org/collection/flags">국기</a> · <a href="https://thesvg.org/blog/country-flags">신규: 국기</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#설치">설치</a> · <a href="#확장-프로그램">확장 프로그램</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#패키지">패키지</a> · <a href="https://thesvg.org/compare">비교</a> · <a href="#커뮤니티">커뮤니티</a> · <a href="#기여하기">기여하기</a></sub></p>
 
-<p align="center"><sub><a href="README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
@@ -182,7 +182,7 @@ theSVG는 아이콘을 컬렉션으로 정리합니다.
   </tr>
 </table>
 
-전체 내역은 [컬렉션, 패밀리, 카테고리](./docs/collections.md)에 있습니다.
+전체 내역은 [컬렉션, 패밀리, 카테고리](../../docs/collections.md)에 있습니다.
 
 ### 주요 특징
 
@@ -220,7 +220,7 @@ import { getFlagForLocale } from "@thesvg/flags/locale";
 
 사이트에서는 모든 국기에 전용 페이지(`/icon/flag-us`)가 있어 색상 팔레트, 복사 및 다운로드 버튼, 사용법 카드(npm, CLI, CDN), 크롤링 가능한 정보를 볼 수 있습니다. 컬렉션 페이지에서는 지역, 색상, 로케일로 필터링할 수 있고, 헤더 검색에서는 국기가 별도 섹션에 나와 브랜드 아이콘이 먼저 보입니다.
 
-국기는 국가를 나타내는 것이지 언어를 나타내는 것이 아닙니다. 옆에 해당 언어의 이름을 함께 표시하세요. 가이드: [docs/flags.md](./docs/flags.md).
+국기는 국가를 나타내는 것이지 언어를 나타내는 것이 아닙니다. 옆에 해당 언어의 이름을 함께 표시하세요. 가이드: [docs/flags.md](../../docs/flags.md).
 
 ### AWS 아키텍처 아이콘
 
@@ -272,7 +272,7 @@ github.hex;      // "181717"
 <img src="https://thesvg.org/icons/github/default.svg" width="32" height="32" alt="GitHub" />
 ```
 
-모든 아이콘에는 전용 페이지가 있어 모든 변형, 복사 형식, 실시간 미리보기를 볼 수 있습니다. 예: [thesvg.org/icon/github](https://thesvg.org/icon/github). 트리 셰이킹 지원, 완전한 타입 지원, ESM과 CJS 모두 지원합니다. 자세한 내용은 [설치 및 패키지](./docs/install.md), [사용법 및 변형](./docs/usage.md), [CDN 및 API](./docs/cdn-api.md)를 참고하세요.
+모든 아이콘에는 전용 페이지가 있어 모든 변형, 복사 형식, 실시간 미리보기를 볼 수 있습니다. 예: [thesvg.org/icon/github](https://thesvg.org/icon/github). 트리 셰이킹 지원, 완전한 타입 지원, ESM과 CJS 모두 지원합니다. 자세한 내용은 [설치 및 패키지](../../docs/install.md), [사용법 및 변형](../../docs/usage.md), [CDN 및 API](../../docs/cdn-api.md)를 참고하세요.
 
 ## 디자이너와 개발자를 위해
 
@@ -467,7 +467,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 | 매니페스트 (슬러그, 태그, 카테고리, 품질) | `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json` |
 | CLI | `npx @thesvg/cli add ui:bell --look glass` |
 
-스타일: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. UI 아이콘은 직접 그린 원본이며, 나머지 코드와 마찬가지로 [MIT 라이선스](./LICENSE)로 공개됩니다. 아이콘을 추가하거나 수정하려면 [UI 아이콘 기여](./CONTRIBUTING.md#ui-icons)를 참고하세요.
+스타일: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. UI 아이콘은 직접 그린 원본이며, 나머지 코드와 마찬가지로 [MIT 라이선스](../../LICENSE)로 공개됩니다. 아이콘을 추가하거나 수정하려면 [UI 아이콘 기여](../../CONTRIBUTING.md#ui-icons)를 참고하세요.
 
 ## CDN
 
@@ -517,7 +517,7 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.s
 
 `src/data/icons.json`이 기준이 되는 매니페스트입니다(`/api/registry.json`을 만드는 것과 같은 데이터이며, `license`와 `dateAdded`를 포함한 아이콘별 전체 필드가 있습니다).
 
-저장소(약 30 MB)를 클론해서 직접 호스팅할 수도 있습니다. 코드베이스는 MIT 라이선스이며, 개별 브랜드 아이콘은 각 소유자의 상표로 남습니다([LEGAL.md](./LEGAL.md) 참고).
+저장소(약 30 MB)를 클론해서 직접 호스팅할 수도 있습니다. 코드베이스는 MIT 라이선스이며, 개별 브랜드 아이콘은 각 소유자의 상표로 남습니다([LEGAL.md](../../LEGAL.md) 참고).
 
 > 고급 기능(검색 관련도, 사용량 분석, 웹훅)을 위한 토큰 기반 API를 `api.thesvg.org`에서 제공할 계획입니다. 그때까지는 위의 정적 매니페스트가 공식 지원하는 연동 방법입니다.
 
@@ -554,7 +554,7 @@ pnpm dev          # http://localhost:3333
 | `pnpm test` | Vitest 스위트와 CLI 및 icons 패키지 테스트를 실행합니다 |
 | `npx tsx scripts/validate-icons.ts` | 모든 SVG에서 스크립트, 잘못된 값, 단색이 아닌 모노 파일, 누락된 `viewBox`를 검사합니다 |
 
-**아이콘 추가하기:** `public/icons/{slug}/`에 파일을 넣고(`default.svg`, 필요에 따라 `mono`, `light`, `dark`, `wordmark`), `src/data/icons.json`에 슬러그를 등록한 뒤 검증기를 실행하고 풀 리퀘스트를 여세요. 전체 규칙은 [CONTRIBUTING.md](./CONTRIBUTING.md)에 있습니다.
+**아이콘 추가하기:** `public/icons/{slug}/`에 파일을 넣고(`default.svg`, 필요에 따라 `mono`, `light`, `dark`, `wordmark`), `src/data/icons.json`에 슬러그를 등록한 뒤 검증기를 실행하고 풀 리퀘스트를 여세요. 전체 규칙은 [CONTRIBUTING.md](../../CONTRIBUTING.md)에 있습니다.
 
 ## 기여하기
 
@@ -571,7 +571,7 @@ pnpm install
 pnpm dev     # http://localhost:3333
 ```
 
-**UI 아이콘**은 별도의 흐름이 있습니다. `src/data/ui/sets`의 세트 파일을 수정하고, `pnpm ui:build`를 실행한 뒤 `pnpm test:ui`로 테스트하세요. 브랜드 작업은 계속 `pnpm test:brand`를 사용합니다. 전체 가이드라인은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참고하세요.
+**UI 아이콘**은 별도의 흐름이 있습니다. `src/data/ui/sets`의 세트 파일을 수정하고, `pnpm ui:build`를 실행한 뒤 `pnpm test:ui`로 테스트하세요. 브랜드 작업은 계속 `pnpm test:brand`를 사용합니다. 전체 가이드라인은 [CONTRIBUTING.md](../../CONTRIBUTING.md)를 참고하세요.
 
 질문과 아이콘 요청은 [Discord](https://discord.gg/Ar5pcaZB99)에서 환영합니다.
 
@@ -592,7 +592,7 @@ pnpm dev     # http://localhost:3333
 
 ## 후원
 
-theSVG는 호스팅, 대역폭, 메인테이너의 시간으로 운영됩니다. 이 카탈로그가 1년에 몇 시간이라도 아껴 준다면 [티어를 선택](./SPONSORS.md)해서 그 가치를 지켜 주세요. 티어는 월 $5부터 시작하며 Sketch부터 Canvas까지 단계별로 이어집니다.
+theSVG는 호스팅, 대역폭, 메인테이너의 시간으로 운영됩니다. 이 카탈로그가 1년에 몇 시간이라도 아껴 준다면 [티어를 선택](../../SPONSORS.md)해서 그 가치를 지켜 주세요. 티어는 월 $5부터 시작하며 Sketch부터 Canvas까지 단계별로 이어집니다.
 
 [GitHub에서 후원하기](https://github.com/sponsors/glincker)
 
@@ -618,11 +618,11 @@ theSVG는 호스팅, 대역폭, 메인테이너의 시간으로 운영됩니다.
 
 AWS Architecture Icons는 [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/)(변경 금지) 라이선스로 제공됩니다. Amazon Web Services 및 관련된 모든 마크는 Amazon.com, Inc.의 상표입니다.
 
-브랜드 소유자이고 아이콘의 업데이트나 삭제를 원하시면 [이슈를 열거나](https://github.com/glincker/thesvg/issues) **support@glinr.com**으로 이메일을 보내 주세요. 자세한 내용은 [법적 고지](https://thesvg.org/legal), [TRADEMARK.md](./TRADEMARK.md), [LEGAL.md](./LEGAL.md)를 참고하세요.
+브랜드 소유자이고 아이콘의 업데이트나 삭제를 원하시면 [이슈를 열거나](https://github.com/glincker/thesvg/issues) **support@glinr.com**으로 이메일을 보내 주세요. 자세한 내용은 [법적 고지](https://thesvg.org/legal), [TRADEMARK.md](../../TRADEMARK.md), [LEGAL.md](../../LEGAL.md)를 참고하세요.
 
 ## 라이선스
 
-코드베이스, 도구, UI 아이콘은 [MIT](./LICENSE)입니다. 개별 브랜드 아이콘의 지식재산권은 각 상표권자에게 있습니다.
+코드베이스, 도구, UI 아이콘은 [MIT](../../LICENSE)입니다. 개별 브랜드 아이콘의 지식재산권은 각 상표권자에게 있습니다.
 
 ---
 
@@ -632,8 +632,8 @@ AWS Architecture Icons는 [CC BY-ND 2.0](https://creativecommons.org/licenses/by
 
 <p align="center">
   <a href="https://thesvg.org">thesvg.org</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/install.md">설치</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/extensions.md">확장 프로그램</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/install.md">설치</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/extensions.md">확장 프로그램</a> &nbsp;&bull;&nbsp;
   <a href="https://github.com/glincker/thesvg/issues">이슈</a>
 </p>
 

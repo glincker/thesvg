@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>アイコンを探す</b></a> · <a href="https://thesvg.org/docs">ドキュメント</a> · <a href="https://thesvg.org/collection/flags">国旗</a> · <a href="https://thesvg.org/blog/country-flags">新機能: 国旗</a> · <a href="#クイックスタート">クイックスタート</a> · <a href="#インストール">インストール</a> · <a href="#拡張機能">拡張機能</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#パッケージ">パッケージ</a> · <a href="https://thesvg.org/compare">比較</a> · <a href="#コミュニティ">コミュニティ</a> · <a href="#コントリビューション">貢献する</a></sub></p>
 
-<p align="center"><sub><a href="README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a></sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
@@ -182,7 +182,7 @@ theSVG はアイコンをコレクションに整理しています。
   </tr>
 </table>
 
-詳細は [コレクション、ファミリー、カテゴリ](./docs/collections.md) にあります。
+詳細は [コレクション、ファミリー、カテゴリ](../../docs/collections.md) にあります。
 
 ### 主な特長
 
@@ -220,7 +220,7 @@ import { getFlagForLocale } from "@thesvg/flags/locale";
 
 サイトでは、すべての国旗に専用ページ (`/icon/flag-us`) があり、カラーパレット、コピーとダウンロードのボタン、使い方カード (npm、CLI、CDN)、クロール可能な情報が載っています。コレクションページでは地域、色、ロケールで絞り込めます。ヘッダーの検索では国旗が別セクションに表示されるので、ブランドアイコンが先頭に来ます。
 
-国旗は国を表すもので、言語を表すものではありません。横に、その言語での名称を併記してください。ガイド: [docs/flags.md](./docs/flags.md)。
+国旗は国を表すもので、言語を表すものではありません。横に、その言語での名称を併記してください。ガイド: [docs/flags.md](../../docs/flags.md)。
 
 ### AWS アーキテクチャアイコン
 
@@ -272,7 +272,7 @@ github.hex;      // "181717"
 <img src="https://thesvg.org/icons/github/default.svg" width="32" height="32" alt="GitHub" />
 ```
 
-すべてのアイコンに専用ページがあり、全バリアント、コピー形式、ライブプレビューを確認できます。例: [thesvg.org/icon/github](https://thesvg.org/icon/github)。ツリーシェイク対応、完全な型付け、ESM と CJS に対応。詳細は [インストールとパッケージ](./docs/install.md)、[使い方とバリアント](./docs/usage.md)、[CDN と API](./docs/cdn-api.md) を参照してください。
+すべてのアイコンに専用ページがあり、全バリアント、コピー形式、ライブプレビューを確認できます。例: [thesvg.org/icon/github](https://thesvg.org/icon/github)。ツリーシェイク対応、完全な型付け、ESM と CJS に対応。詳細は [インストールとパッケージ](../../docs/install.md)、[使い方とバリアント](../../docs/usage.md)、[CDN と API](../../docs/cdn-api.md) を参照してください。
 
 ## デザイナーにも開発者にも
 
@@ -467,7 +467,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 | マニフェスト (スラッグ、タグ、カテゴリ、品質) | `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json` |
 | CLI | `npx @thesvg/cli add ui:bell --look glass` |
 
-スタイル: `outline`、`glass`、`duotone`、`offset`、`fill`、`glass-outline`、`depth`。UI アイコンはすべて私たちのオリジナルで、コードの他の部分と同じく [MIT ライセンス](./LICENSE) で公開しています。アイコンを追加、変更するには [UI アイコンへの貢献](./CONTRIBUTING.md#ui-icons) を参照してください。
+スタイル: `outline`、`glass`、`duotone`、`offset`、`fill`、`glass-outline`、`depth`。UI アイコンはすべて私たちのオリジナルで、コードの他の部分と同じく [MIT ライセンス](../../LICENSE) で公開しています。アイコンを追加、変更するには [UI アイコンへの貢献](../../CONTRIBUTING.md#ui-icons) を参照してください。
 
 ## CDN
 
@@ -517,7 +517,7 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.s
 
 `src/data/icons.json` は信頼できる唯一のマニフェストです (`/api/registry.json` を生成するのと同じデータで、`license` や `dateAdded` を含むアイコンごとの全フィールドを持ちます)。
 
-リポジトリ (約30 MB) をクローンしてセルフホストすることもできます。コードベースは MIT ライセンスですが、個々のブランドアイコンはそれぞれの所有者の商標のままです ([LEGAL.md](./LEGAL.md) を参照)。
+リポジトリ (約30 MB) をクローンしてセルフホストすることもできます。コードベースは MIT ライセンスですが、個々のブランドアイコンはそれぞれの所有者の商標のままです ([LEGAL.md](../../LEGAL.md) を参照)。
 
 > 高度な機能 (検索の関連度、利用状況の分析、Webhook) 向けに、トークン認証の API を `api.thesvg.org` で提供する予定です。それまでは、上記の静的マニフェストが公式にサポートする連携方法です。
 
@@ -554,7 +554,7 @@ pnpm dev          # http://localhost:3333
 | `pnpm test` | Vitest のスイートに加え、CLI と icons パッケージのテストを実行します |
 | `npx tsx scripts/validate-icons.ts` | すべての SVG について、スクリプト、不正な値、単色でないモノファイル、`viewBox` の欠落を検査します |
 
-**アイコンを追加する:** `public/icons/{slug}/` にファイルを置き (`default.svg` に加え、必要に応じて `mono`、`light`、`dark`、`wordmark`)、`src/data/icons.json` にスラッグを登録し、バリデーターを実行して、プルリクエストを送ってください。詳しいルールは [CONTRIBUTING.md](./CONTRIBUTING.md) にあります。
+**アイコンを追加する:** `public/icons/{slug}/` にファイルを置き (`default.svg` に加え、必要に応じて `mono`、`light`、`dark`、`wordmark`)、`src/data/icons.json` にスラッグを登録し、バリデーターを実行して、プルリクエストを送ってください。詳しいルールは [CONTRIBUTING.md](../../CONTRIBUTING.md) にあります。
 
 ## コントリビューション
 
@@ -571,7 +571,7 @@ pnpm install
 pnpm dev     # http://localhost:3333
 ```
 
-**UI アイコン**には独自の流れがあります。`src/data/ui/sets` のセットファイルを編集し、`pnpm ui:build` を実行して、`pnpm test:ui` でテストします。ブランド関連の作業は引き続き `pnpm test:brand` です。詳しいガイドラインは [CONTRIBUTING.md](./CONTRIBUTING.md) を参照してください。
+**UI アイコン**には独自の流れがあります。`src/data/ui/sets` のセットファイルを編集し、`pnpm ui:build` を実行して、`pnpm test:ui` でテストします。ブランド関連の作業は引き続き `pnpm test:brand` です。詳しいガイドラインは [CONTRIBUTING.md](../../CONTRIBUTING.md) を参照してください。
 
 質問やアイコンのリクエストは [Discord](https://discord.gg/Ar5pcaZB99) で歓迎します。
 
@@ -592,7 +592,7 @@ pnpm dev     # http://localhost:3333
 
 ## スポンサー
 
-theSVG はホスティング、帯域、メンテナーの時間で成り立っています。このカタログが年に数時間でも節約になるなら、[プランを選んで](./SPONSORS.md) その価値を確保してください。プランは月額 $5 から、Sketch から Canvas まで段階的に用意しています。
+theSVG はホスティング、帯域、メンテナーの時間で成り立っています。このカタログが年に数時間でも節約になるなら、[プランを選んで](../../SPONSORS.md) その価値を確保してください。プランは月額 $5 から、Sketch から Canvas まで段階的に用意しています。
 
 [GitHub でスポンサーになる](https://github.com/sponsors/glincker)
 
@@ -618,11 +618,11 @@ theSVG はホスティング、帯域、メンテナーの時間で成り立っ�
 
 AWS Architecture Icons は [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/) (改変禁止) の下で提供されています。Amazon Web Services および関連するすべてのマークは Amazon.com, Inc. の商標です。
 
-ブランドの所有者でアイコンの更新や削除をご希望の場合は、[issue を作成](https://github.com/glincker/thesvg/issues) するか、**support@glinr.com** までメールしてください。詳細は [法的通知](https://thesvg.org/legal)、[TRADEMARK.md](./TRADEMARK.md)、[LEGAL.md](./LEGAL.md) を参照してください。
+ブランドの所有者でアイコンの更新や削除をご希望の場合は、[issue を作成](https://github.com/glincker/thesvg/issues) するか、**support@glinr.com** までメールしてください。詳細は [法的通知](https://thesvg.org/legal)、[TRADEMARK.md](../../TRADEMARK.md)、[LEGAL.md](../../LEGAL.md) を参照してください。
 
 ## ライセンス
 
-コードベース、ツール、UI アイコンは [MIT](./LICENSE) です。個々のブランドアイコンの知的財産権は、それぞれの商標権者に帰属します。
+コードベース、ツール、UI アイコンは [MIT](../../LICENSE) です。個々のブランドアイコンの知的財産権は、それぞれの商標権者に帰属します。
 
 ---
 
@@ -632,8 +632,8 @@ AWS Architecture Icons は [CC BY-ND 2.0](https://creativecommons.org/licenses/b
 
 <p align="center">
   <a href="https://thesvg.org">thesvg.org</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/install.md">インストール</a> &nbsp;&bull;&nbsp;
-  <a href="./docs/extensions.md">拡張機能</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/install.md">インストール</a> &nbsp;&bull;&nbsp;
+  <a href="../../docs/extensions.md">拡張機能</a> &nbsp;&bull;&nbsp;
   <a href="https://github.com/glincker/thesvg/issues">Issues</a>
 </p>
 
