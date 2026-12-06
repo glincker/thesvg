@@ -34,7 +34,7 @@ export default function PrivacyPage() {
               Covers the thesvg.org website and the thesvg browser extension.
             </p>
             <p className="mt-2 text-xs text-muted-foreground/70">
-              Effective date: 2026-12-03
+              Effective date: 2026-12-05
             </p>
           </div>
 
@@ -59,17 +59,17 @@ export default function PrivacyPage() {
                 referring page and error reports.
               </p>
               <p>
-                Analytics cookies are used only if you accept them. Until then, or
-                if you decline, PostHog does not load and Google Analytics receives
-                limited signals without cookies. See the{" "}
+                Analytics cookies are set when you visit the site. If you decline, we
+                stop setting them, and PostHog and Google Analytics still receive
+                anonymous usage data without cookies. See the{" "}
                 <Link href="/cookies" className="text-foreground underline underline-offset-2">
                   Cookie Policy
                 </Link>
                 .
               </p>
               <p>
-                We have enabled Google signals and user-provided data features. If
-                you accept, Google may associate visit data with signed-in Google
+                We have enabled Google signals and user-provided data features. Unless
+                you decline, Google may associate visit data with signed-in Google
                 users who have consented to this, and may receive contact details
                 you enter on the site in hashed form for measurement and
                 advertising features.
@@ -87,11 +87,10 @@ export default function PrivacyPage() {
 
             <Section id="legal-basis" icon={Shield} title="Why we may process it">
               <ul className="list-inside list-disc space-y-1">
-                <li>Consent, for analytics cookies and advertising features</li>
-                <li>Legitimate interests, for serving and securing the site and answering you</li>
+                <li>Legitimate interests, for analytics, advertising measurement, serving and securing the site and answering you</li>
                 <li>Legal obligations, such as handling takedown and data requests</li>
               </ul>
-              <p>You can withdraw consent at any time. We do not sell personal data for money.</p>
+              <p>You can decline analytics cookies and advertising features at any time. We do not sell personal data for money.</p>
             </Section>
 
             <Section id="providers" icon={Globe} title="Service providers">
@@ -125,8 +124,9 @@ export default function PrivacyPage() {
                 <a href="mailto:support@glinr.com" className="text-foreground underline underline-offset-2">
                   support@glinr.com
                 </a>{" "}
-                to make a request. Declining under the cookie settings keeps PostHog
-                off. For Google Analytics you can also use the{" "}
+                to make a request. Declining under the cookie settings removes analytics
+                cookies and keeps what we collect anonymous. To block Google Analytics
+                entirely you can also use the{" "}
                 <ExternalPolicyLink href="https://tools.google.com/dlpage/gaoptout">
                   Google Analytics opt-out add-on
                 </ExternalPolicyLink>

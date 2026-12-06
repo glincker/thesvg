@@ -28,19 +28,21 @@ export default function CookiesPage() {
           <div className="mb-10">
             <h1 className="mb-2 text-2xl font-bold sm:text-3xl">Cookie Policy</h1>
             <p className="text-muted-foreground">Cookies and browser storage on thesvg.org.</p>
-            <p className="mt-2 text-xs text-muted-foreground/70">Effective date: 2026-12-03</p>
+            <p className="mt-2 text-xs text-muted-foreground/70">Effective date: 2026-12-05</p>
           </div>
 
           <div className="space-y-10">
             <Section id="choice" icon={Shield} title="Your choice">
               <p>
-                Analytics cookies are set only after you accept them. Declining or
-                dismissing the cookie notice keeps them off, and the site works the same.
+                Analytics cookies are set when you visit the site. You can decline
+                them in the cookie notice, with the button below or under Cookie
+                preferences in the footer. We then stop setting them and collect only
+                anonymous usage data without cookies. The site works the same.
               </p>
               <ConsentSettingsButton />
             </Section>
 
-            <Section id="analytics" icon={BarChart3} title="Analytics cookies (optional)">
+            <Section id="analytics" icon={BarChart3} title="Analytics cookies">
               <div className="overflow-x-auto rounded-lg border border-border/40 dark:border-white/[0.06]">
                 <table className="w-full text-xs">
                   <thead>
@@ -63,7 +65,7 @@ export default function CookiesPage() {
                 </table>
               </div>
               <p>
-                If you accept, Google may also set advertising cookies for ads
+                Unless you decline, Google may also set advertising cookies for ads
                 measurement and personalisation.
               </p>
             </Section>

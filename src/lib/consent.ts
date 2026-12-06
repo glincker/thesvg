@@ -2,22 +2,21 @@ export type ConsentChoice = "granted" | "denied";
 export type ConsentView = "hidden" | "collapsed" | "expanded";
 
 const STORAGE_KEY = "thesvg-consent";
+const DISMISSED_KEY = "thesvg-consent-dismissed";
 
 let memory: ConsentChoice | null = null;
 let reopened = false;
+let dismissed = false;
 const listeners = new Set<() => void>();
 
-// Runs before gtag.js so the denied default is in place before any hit is sent.
+// Runs before gtag.js. Everything is on unless the visitor declined, which leaves Google with cookieless pings.
 export const CONSENT_DEFAULT_SCRIPT = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-gtag('set', 'ads_data_redaction', true);
-try {
-  if (localStorage.getItem('${STORAGE_KEY}') === 'granted') {
-    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-  }
-} catch (e) {}
+var value = 'granted';
+try { if (localStorage.getItem('${STORAGE_KEY}') === 'denied') value = 'denied'; } catch (e) {}
+gtag('consent', 'default', { ad_storage: value, ad_user_data: value, ad_personalization: value, analytics_storage: value });
+if (value === 'denied') gtag('set', 'ads_data_redaction', true);
 `;
 
 export function getConsent(): ConsentChoice | null {
@@ -33,22 +32,32 @@ export function getConsent(): ConsentChoice | null {
   return null;
 }
 
+function isDismissed(): boolean {
+  if (dismissed) return true;
+  try {
+    return window.localStorage.getItem(DISMISSED_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function getConsentView(): ConsentView {
   if (reopened) return "expanded";
-  return getConsent() === null ? "collapsed" : "hidden";
+  return getConsent() === null && !isDismissed() ? "collapsed" : "hidden";
 }
 
 function notify(): void {
   listeners.forEach((listener) => listener());
 }
 
-function updateGtag(choice: ConsentChoice): void {
+function updateGtag(choice: ConsentChoice | null): void {
+  const value = choice === "denied" ? "denied" : "granted";
   const w = window as Window & { gtag?: (...args: unknown[]) => void };
   w.gtag?.("consent", "update", {
-    ad_storage: choice,
-    ad_user_data: choice,
-    ad_personalization: choice,
-    analytics_storage: choice,
+    ad_storage: value,
+    ad_user_data: value,
+    ad_personalization: value,
+    analytics_storage: value,
   });
   if (choice === "denied") clearAnalyticsCookies();
 }
@@ -61,10 +70,10 @@ function onStorage(event: StorageEvent): void {
   try {
     current = window.localStorage.getItem(STORAGE_KEY);
   } catch {
-    // storage blocked, fall back to denied
+    // storage blocked, fall back to the default
   }
   memory = current === "granted" || current === "denied" ? current : null;
-  updateGtag(memory ?? "denied");
+  updateGtag(memory);
   notify();
 }
 
@@ -92,13 +101,15 @@ function clearAnalyticsCookies(): void {
   }
 }
 
-// Dismissing never grants anything, and an earlier choice is left as it was.
+// Closing the notice is not a refusal, it only stops the notice from coming back.
 export function dismissConsentBanner(): void {
-  if (getConsent() === null) {
-    setConsent("denied");
-    return;
-  }
   reopened = false;
+  dismissed = true;
+  try {
+    window.localStorage.setItem(DISMISSED_KEY, "1");
+  } catch {
+    // storage blocked
+  }
   notify();
 }
 
