@@ -580,7 +580,7 @@
     },
     "consent": {
       "title": "Cookie-Einstellungen",
-      "message": "Wir verwenden Cookies, um die Nutzung der Website zu messen und Fehler zu beheben. Wenn du zustimmst, kann dies Anzeigenmessung und Personalisierung umfassen.",
+      "message": "Wir verwenden Cookies, um die Nutzung der Website zu messen und Fehler zu beheben, gegebenenfalls auch für Anzeigenmessung und Personalisierung. Wenn du ablehnst, setzen wir keine Cookies und erfassen nur anonyme Nutzungsdaten.",
       "accept": "Akzeptieren",
       "decline": "Ablehnen",
       "privacy": "Details",

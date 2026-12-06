@@ -16,6 +16,7 @@ import {
 import { AnimatedCounter } from "@/components/footer-counter";
 import { T } from "@/components/t";
 import { FooterLanguages } from "@/components/footer-languages";
+import { ConsentSettingsButton } from "@/components/consent/consent-settings-button";
 import uiManifest from "@/data/ui-icons.json";
 
 interface FooterLink {
@@ -333,7 +334,10 @@ export function Footer() {
                 <UiGlyph name="arrow-up-right" className="size-3 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
               </a>
             </div>
-            <FooterColumn title="Legal" titleKey="footer.columns.legal" links={LEGAL_LINKS} />
+            <div className="flex flex-col gap-2.5">
+              <FooterColumn title="Legal" titleKey="footer.columns.legal" links={LEGAL_LINKS} />
+              <ConsentSettingsButton footer />
+            </div>
           </div>
 
           <FooterLanguages />

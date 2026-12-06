@@ -580,7 +580,7 @@
     },
     "consent": {
       "title": "Çerez tercihleri",
-      "message": "Sitenin kullanımını ölçmek ve hataları düzeltmek için çerez kullanıyoruz. Kabul ederseniz buna reklam ölçümü ve kişiselleştirme de dahil olabilir.",
+      "message": "Sitenin kullanımını ölçmek ve hataları düzeltmek için çerez kullanıyoruz; buna reklam ölçümü ve kişiselleştirme de dahil olabilir. Reddederseniz yalnızca anonim kullanım verisi toplarız.",
       "accept": "Kabul et",
       "decline": "Reddet",
       "privacy": "Ayrıntılar",

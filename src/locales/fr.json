@@ -580,7 +580,7 @@
     },
     "consent": {
       "title": "Préférences de cookies",
-      "message": "Nous utilisons des cookies pour mesurer l'usage du site et corriger les erreurs. Si vous acceptez, cela peut inclure la mesure et la personnalisation publicitaires.",
+      "message": "Nous utilisons des cookies pour mesurer l'usage du site et corriger les erreurs, ce qui peut inclure la mesure et la personnalisation publicitaires. Si vous refusez, nous ne collectons que des données d'usage anonymes.",
       "accept": "Accepter",
       "decline": "Refuser",
       "privacy": "Détails",

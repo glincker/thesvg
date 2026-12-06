@@ -70,19 +70,26 @@ const enabled = Boolean(posthogKey) && !isLocalEnvironment;
 // first bundle. Events fired earlier wait on the same promise, so none are lost.
 let client: Promise<PostHog | null> | null = null;
 
+// Accepting or ignoring the notice keeps cookies; declining switches PostHog to anonymous, cookieless capture.
+function syncConsent(posthog: PostHog): void {
+  const status = posthog.get_explicit_consent_status();
+  if (getConsent() === "denied") {
+    if (status !== "denied") posthog.opt_out_capturing();
+  } else if (status !== "granted") {
+    posthog.opt_in_capturing({ captureEventName: false });
+  }
+}
+
 function loadClient(): Promise<PostHog | null> {
-  if (!enabled || !posthogKey || getConsent() !== "granted") return Promise.resolve(null);
+  // Cookieless mode still sends events after an opt-out, so ignored browsers never load the library.
+  if (!enabled || !posthogKey || shouldIgnore) return Promise.resolve(null);
   client ??= import("posthog-js").then(({ default: posthog }) => {
-    // Consent can be withdrawn while the library is still downloading.
-    if (getConsent() !== "granted") {
-      client = null;
-      return null;
-    }
     posthog.init(posthogKey, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
       ui_host: "https://us.posthog.com",
       defaults: "2026-01-30",
-      capture_exceptions: !shouldIgnore,
+      cookieless_mode: "on_reject",
+      capture_exceptions: true,
       before_send: (result) => {
         if (result && isInAppBrowserBridgeError(result)) return null;
         if (result && isResizeObserverLoopError(result)) return null;
@@ -90,24 +97,16 @@ function loadClient(): Promise<PostHog | null> {
       },
       debug: process.env.NODE_ENV === "development",
     });
-    if (shouldIgnore) posthog.opt_out_capturing();
-    else if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing();
+    syncConsent(posthog);
     return posthog;
   });
   return client;
 }
 
-// PostHog only loads after consent, so a later withdrawal has to stop a live client.
+// A choice made after the client is live has to reach it.
 function applyConsent(): void {
-  if (getConsent() === "granted") {
-    void loadClient().then((ph) => {
-      if (ph && !shouldIgnore && ph.has_opted_out_capturing()) ph.opt_in_capturing();
-    });
-    return;
-  }
   void client?.then((ph) => {
-    ph?.reset();
-    ph?.opt_out_capturing();
+    if (ph) syncConsent(ph);
   });
 }
 
@@ -124,13 +123,9 @@ export function scheduleAnalytics(): void {
 }
 
 export function capture(event: string, properties?: Properties): void {
-  void loadClient().then((ph) => {
-    if (getConsent() === "granted") ph?.capture(event, properties);
-  });
+  void loadClient().then((ph) => ph?.capture(event, properties));
 }
 
 export function captureException(error: unknown, properties?: Properties): void {
-  void loadClient().then((ph) => {
-    if (getConsent() === "granted") ph?.captureException(error, properties);
-  });
+  void loadClient().then((ph) => ph?.captureException(error, properties));
 }
