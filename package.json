@@ -31,7 +31,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-i18next": "17.0.16",
-    "shadcn": "^4.23.1",
+    "shadcn": "^4.24.0",
     "shiki": "^4.5.0",
     "svg-path-commander": "^2.3.5",
     "tailwind-merge": "^3.7.1",
