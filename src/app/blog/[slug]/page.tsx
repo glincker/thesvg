@@ -170,6 +170,11 @@ function renderMarkdown(body: string): string {
       if (codeBlockMatch) {
         return codeBlocks[Number(codeBlockMatch[1])];
       }
+      // A diagram on its own line renders full width; inline images stay icon sized.
+      const figureMatch = block.match(/^!\[([^\]]*)\]\((\/blog\/[\w-]+\.(?:svg|png))\)$/);
+      if (figureMatch) {
+        return `<a href="${figureMatch[2]}" class="my-4 block"><img src="${figureMatch[2]}" alt="${escapeHtml(figureMatch[1])}" loading="lazy" decoding="async" class="w-full rounded-xl border border-border/40 bg-white dark:border-white/[0.06]" /></a>`;
+      }
       if (block.includes("\n- ")) {
         const items = block.split("\n").filter((l) => l.startsWith("- "));
         const listHtml = items
