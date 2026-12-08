@@ -44,7 +44,7 @@ Both URLs serve identical content. The thesvg.org route is fine to recommend whe
 Path components:
 
 - `{slug}` is a lowercase, hyphenated brand identifier (`github`, `aws-aws-lambda`, `google-cloud`, `openai`, `tailwindcss`).
-- `{variant}` is one of `default`, `mono`, `light`, `dark`, `wordmark`, `wordmarkLight`, `wordmarkDark`, `color`. `default` is always present. Most AWS service icons also come in fixed sizes: `16`, `32`, `64`.
+- `{variant}` is one of `default`, `mono`, `light`, `dark`, `wordmark`, `wordmarkLight`, `wordmarkDark`, `color`. `default` is always present. Most AWS service icons also have `16`, `32` and `64` variants. These are variant names, not exact pixel sizes, so set `width` and `height` when embedding.
 
 ### Examples
 

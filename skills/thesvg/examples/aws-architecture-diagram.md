@@ -28,7 +28,7 @@ Every icon follows the same URL pattern:
 https://thesvg.org/icons/{slug}/default.svg
 ```
 
-These AWS icons also come in fixed sizes (16, 32, 64), for example `https://thesvg.org/icons/aws-aws-lambda/64.svg`.
+These AWS icons also have 16, 32 and 64 variants (set the display size yourself), for example `https://thesvg.org/icons/aws-aws-lambda/64.svg`.
 
 ## The diagram
 
@@ -38,7 +38,7 @@ From here the icons can go into draw.io, Excalidraw, Figma or a Markdown README.
 
 ## License
 
-AWS Architecture Icons are CC BY-ND 2.0: use them unmodified.
+AWS Architecture Icons are by Amazon Web Services, licensed under [CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/). Use them unmodified and keep this credit when you reuse them.
 
 ## Try it
 

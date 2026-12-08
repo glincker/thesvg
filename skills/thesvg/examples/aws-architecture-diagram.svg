@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="860" viewBox="0 0 960 860" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="AWS architecture of a photo-sharing app">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="884" viewBox="0 0 960 884" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="AWS architecture of a photo-sharing app">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
-<rect width="960" height="860" fill="#ffffff"/>
+<rect width="960" height="884" fill="#ffffff"/>
 <text x="40" y="48" font-size="22" fill="#0f172a" font-weight="700" text-anchor="start">Photo-sharing app on AWS</text>
 <rect x="220" y="80" width="700" height="650" rx="12" fill="none" stroke="#94a3b8" stroke-dasharray="4 4"/>
 <text x="236" y="104" font-size="13" fill="#475569" font-weight="700" text-anchor="start">AWS</text>
@@ -47,4 +47,5 @@
 <text x="326" y="791" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start">CloudWatch</text>
 <text x="326" y="811" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Logs and metrics from the services above</text>
 <text x="40" y="800" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Dashed: async</text>
+<text x="920" y="866" font-size="11" fill="#475569" text-anchor="end">AWS Architecture Icons by Amazon Web Services, CC BY-ND 2.0 (creativecommons.org/licenses/by-nd/2.0)</text>
 </svg>
