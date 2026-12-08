@@ -1,5 +1,11 @@
 # @thesvg/icons
 
+## 4.1.2
+
+### Patch Changes
+
+- feat: add accessibility icons, fix categories, update dependencies ([#1700](https://github.com/glincker/thesvg/issues/1700))
+
 ## 4.1.1
 
 ### Patch Changes

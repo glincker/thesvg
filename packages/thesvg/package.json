@@ -1,6 +1,6 @@
 {
   "name": "thesvg",
-  "version": "4.1.1",
+  "version": "4.1.2",
   "description": "8,000+ brand SVG icons and flags - tree-shakeable, typed, dual ESM/CJS. The one-stop brand icon library.",
   "type": "module",
   "sideEffects": false,
