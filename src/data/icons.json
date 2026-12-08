@@ -93838,6 +93838,24 @@
     "collection": "brands"
   },
   {
+    "slug": "idira",
+    "title": "Idira",
+    "aliases": [
+      "IDIRA"
+    ],
+    "hex": "265BFF",
+    "categories": [
+      "Security"
+    ],
+    "variants": {
+      "default": "/icons/idira/default.svg"
+    },
+    "license": "Trademark of Palo Alto Networks. Used for identification under nominative fair use.",
+    "url": "https://www.paloaltonetworks.com/idira",
+    "dateAdded": "2026-12-08",
+    "collection": "brands"
+  },
+  {
     "slug": "idrive-badge",
     "title": "IDrive",
     "aliases": [],
