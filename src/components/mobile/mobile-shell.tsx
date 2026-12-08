@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useSyncExternalStore } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { ContentSkeleton } from "@/components/skeletons";
 import { MOBILE_FOCUS_SEARCH_EVENT, MobileTopBar } from "./mobile-top-bar";
 import { MobileBottomDock } from "./mobile-bottom-dock";
@@ -19,19 +19,6 @@ const PULL_DOWN_PX = 80;
 const subscribeToHydration = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
-
-function MobileSearchShortcut() {
-  const searchParams = useSearchParams();
-  const hasHandledShortcutRef = useRef(false);
-
-  useEffect(() => {
-    if (hasHandledShortcutRef.current || searchParams.get("action") !== "search") return;
-    hasHandledShortcutRef.current = true;
-    window.dispatchEvent(new Event(MOBILE_FOCUS_SEARCH_EVENT));
-  }, [searchParams]);
-
-  return null;
-}
 
 /**
  * Mobile shell: top bar + dock + sheets. Renders below `md`.
@@ -188,7 +175,6 @@ export function MobileShell({ children, footer }: { children: React.ReactNode; f
       <div className="contents md:hidden">
         {/* Query parameters are only available after hydration on static routes. */}
         <Suspense fallback={null}>
-          <MobileSearchShortcut />
           <MobileBottomDock />
         </Suspense>
         <MobileIconSheet />

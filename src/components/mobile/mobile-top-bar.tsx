@@ -1,18 +1,30 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Link from "next/link";
+import { Suspense, useCallback, useEffect, useRef } from "react";
 import { Moon, Search, Sun, X } from "@/components/own-icons";
 import { TheSVGMark } from "@/components/icons/the-svg-mark";
 import { BrandLockup } from "@/components/brand-lockup";
 import { useTheme } from "next-themes";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useSearchStore } from "@/lib/stores/search-store";
 import { useT } from "@/i18n/use-t";
 
 export const MOBILE_FOCUS_SEARCH_EVENT = "thesvg:mobile-focus-search";
+
+function MobileSearchShortcut({ focusSearch }: { focusSearch: () => void }) {
+  const searchParams = useSearchParams();
+  const handled = useRef(false);
+
+  useEffect(() => {
+    if (handled.current || searchParams.get("action") !== "search") return;
+    handled.current = true;
+    focusSearch();
+  }, [searchParams, focusSearch]);
+
+  return null;
+}
 
 export function MobileTopBar() {
   const { t } = useT();
@@ -23,14 +35,15 @@ export function MobileTopBar() {
   const pathname = usePathname();
   const router = useRouter();
 
-  useEffect(() => {
-    function onFocus() {
-      inputRef.current?.focus();
-      inputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    }
-    window.addEventListener(MOBILE_FOCUS_SEARCH_EVENT, onFocus);
-    return () => window.removeEventListener(MOBILE_FOCUS_SEARCH_EVENT, onFocus);
+  const focusSearch = useCallback(() => {
+    inputRef.current?.focus();
+    inputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, []);
+
+  useEffect(() => {
+    window.addEventListener(MOBILE_FOCUS_SEARCH_EVENT, focusSearch);
+    return () => window.removeEventListener(MOBILE_FOCUS_SEARCH_EVENT, focusSearch);
+  }, [focusSearch]);
 
   function onChange(value: string) {
     setQuery(value);
@@ -76,6 +89,9 @@ export function MobileTopBar() {
                focus communicates active state without screaming. */
             className="h-9 w-full rounded-full border border-foreground/15 bg-muted/50 pr-8 pl-8 text-base text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] outline-none transition-all placeholder:text-sm placeholder:text-muted-foreground/70 focus:border-orange-500/60 focus:bg-background focus:ring-[3px] focus:ring-orange-500/20 md:text-sm md:placeholder:text-sm dark:border-white/[0.14] dark:bg-white/[0.06] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:placeholder:text-muted-foreground/60 dark:focus:border-orange-500/70 dark:focus:bg-white/[0.08]"
           />
+          <Suspense fallback={null}>
+            <MobileSearchShortcut focusSearch={focusSearch} />
+          </Suspense>
           {query && (
             <button
               type="button"
