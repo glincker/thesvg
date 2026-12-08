@@ -43,8 +43,8 @@ Both URLs serve identical content. The thesvg.org route is fine to recommend whe
 
 Path components:
 
-- `{slug}` is a lowercase, hyphenated brand identifier (`github`, `aws-lambda`, `google-cloud`, `openai`, `tailwindcss`).
-- `{variant}` is one of `default`, `mono`, `light`, `dark`, `wordmark`, `wordmarkLight`, `wordmarkDark`, `color`. `default` is always present.
+- `{slug}` is a lowercase, hyphenated brand identifier (`github`, `aws-aws-lambda`, `google-cloud`, `openai`, `tailwindcss`).
+- `{variant}` is one of `default`, `mono`, `light`, `dark`, `wordmark`, `wordmarkLight`, `wordmarkDark`, `color`. `default` is always present. Most AWS service icons also have `16`, `32` and `64` variants. These are variant names, not exact pixel sizes, so set `width` and `height` when embedding.
 
 ### Examples
 
@@ -52,7 +52,7 @@ Path components:
 https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/github/default.svg
 https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/github/mono.svg
 https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/stripe/default.svg
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/aws-lambda/default.svg
+https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/aws-aws-lambda/default.svg
 https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/openai/dark.svg
 ```
 
@@ -93,11 +93,17 @@ When the user mentions a dark background (or asks for a "white version"), prefer
 
 ## Cloud architecture diagrams
 
-For AWS, Azure, and GCP service icons, use the same URL pattern. Common slugs:
+For AWS, Azure, and GCP service icons, use the same URL pattern with the `aws-`, `azure-` or `gcp-` prefix.
 
-- AWS: `aws-lambda`, `aws-s3`, `aws-ec2`, `aws-rds`, `aws-dynamodb`, `aws-cloudfront`
-- Azure: `azure-functions`, `azure-blob-storage`, `azure-cosmos-db`, `azure-kubernetes-service`
-- GCP: `google-cloud-run`, `google-bigquery`, `google-kubernetes-engine`, `google-cloud-storage`
+Do not build a cloud slug from the service's short name. Slugs follow the vendor's full icon name, so AWS Lambda is `aws-aws-lambda` and Amazon S3 is `aws-amazon-simple-storage-service`. Search the registry by `title` and use the `slug` and `variants` it returns.
+
+Common slugs:
+
+- AWS: `aws-aws-lambda`, `aws-amazon-simple-storage-service`, `aws-amazon-ec2`, `aws-amazon-rds`, `aws-amazon-dynamodb`, `aws-amazon-cloudfront`
+- Azure: `azure-function-apps`, `azure-blob`, `azure-azure-cosmos-db`, `azure-kubernetes-services`
+- GCP: `gcp-cloud-run`, `gcp-bigquery`, `gcp-google-kubernetes-engine`, `gcp-cloud-storage`
+
+See [examples/aws-architecture-diagram.md](examples/aws-architecture-diagram.md) for a worked diagram request.
 
 If the user is building an architecture diagram, return URLs in a list grouped by service tier (compute / storage / network) so they can drop them into Excalidraw, Mermaid, or a Figma board.
 
