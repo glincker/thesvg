@@ -16,7 +16,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { StoreHydration } from "@/components/store-hydration";
 import { InterfaceSizeSync } from "@/components/interface-size-sync";
 import { INTERFACE_SIZE_SCRIPT } from "@/lib/interface-size";
-import { HeaderSkeleton, MobileHeaderSkeleton, ContentSkeleton } from "@/components/skeletons";
+import { HeaderSkeleton } from "@/components/skeletons";
 import { getFormattedIconCount, getCollections } from "@/lib/icons";
 import postsData from "@/data/posts.json";
 import { ConsentBanner } from "@/components/consent/consent-banner";
@@ -185,21 +185,11 @@ export default async function RootLayout({
           <Suspense fallback={<HeaderSkeleton />}>
             <Header collectionCounts={collectionCounts} githubStars={githubStars} />
           </Suspense>
-          <Suspense
-            fallback={
-              <>
-                <MobileHeaderSkeleton />
-                <ContentSkeleton />
-              </>
-            }
-          >
-            <MobileShell>
-              <main className="min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.75rem)]">
-                {children}
-              </main>
-              <Footer />
-            </MobileShell>
-          </Suspense>
+          <MobileShell footer={<Footer />}>
+            <main className="min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.75rem)]">
+              {children}
+            </main>
+          </MobileShell>
           <NotificationToasts post={latestPost} />
           <CommandPaletteLoader />
           <StarPrompt />
