@@ -1,6 +1,6 @@
 {
   "name": "@thesvg/react",
-  "version": "4.1.1",
+  "version": "4.1.2",
   "description": "Typed React SVG components for all 8,000+ brand icons and flags from thesvg.org",
   "type": "module",
   "sideEffects": false,
