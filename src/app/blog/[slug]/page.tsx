@@ -173,7 +173,7 @@ function renderMarkdown(body: string): string {
       // A diagram on its own line renders full width; inline images stay icon sized.
       const figureMatch = block.match(/^!\[([^\]]*)\]\((\/blog\/[\w-]+\.(?:svg|png))\)$/);
       if (figureMatch) {
-        return `<a href="${figureMatch[2]}" class="my-4 block"><img src="${figureMatch[2]}" alt="${escapeHtml(figureMatch[1])}" loading="lazy" decoding="async" class="w-full rounded-xl border border-border/40 bg-white dark:border-white/[0.06]" /></a>`;
+        return `<a href="${figureMatch[2]}" class="my-4 block"><img src="${figureMatch[2]}" alt="${escapeHtml(figureMatch[1])}" width="960" height="884" loading="lazy" decoding="async" class="h-auto w-full rounded-xl border border-border/40 bg-white dark:border-white/[0.06]" /></a>`;
       }
       if (block.includes("\n- ")) {
         const items = block.split("\n").filter((l) => l.startsWith("- "));

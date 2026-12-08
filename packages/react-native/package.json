@@ -62,7 +62,7 @@
   "peerDependencies": {
     "react": ">=18",
     "react-native": ">=0.70",
-    "react-native-svg": "^15.16.2"
+    "react-native-svg": ">=13"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
