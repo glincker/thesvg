@@ -41,26 +41,27 @@ export function MobileIconSheet() {
   const iconOpenMode = useMobilePrefsStore((s) => s.iconOpenMode);
   const setIconOpenMode = useMobilePrefsStore((s) => s.setIconOpenMode);
 
-  const [icon, setIcon] = useState<IconEntry | null>(null);
+  const [lookup, setLookup] = useState<{ slug: string; icon: IconEntry | null } | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [iconSheetSnap, setIconSheetSnap] = useState<BottomSheetSnap>("half");
   const open = sheet === "icon";
+  const currentLookup = open && lookup?.slug === slug ? lookup : null;
+  const icon = currentLookup?.icon ?? null;
   const recordedRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!open || !slug) {
-      setIcon(null);
+      setLookup(null);
       return;
     }
     let active = true;
     loadIconsManifest()
       .then(() => {
         if (!active) return;
-        const match = getIconBySlugFromManifest(slug);
-        setIcon(match);
+        setLookup({ slug, icon: getIconBySlugFromManifest(slug) });
       })
       .catch(() => {
-        if (active) setIcon(null);
+        if (active) setLookup({ slug, icon: null });
       });
     return () => {
       active = false;
@@ -356,8 +357,21 @@ export function MobileIconSheet() {
             </button>
           </div>
         </div>
+      ) : currentLookup ? (
+        <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center text-sm">
+          <p role="status" className="text-muted-foreground">{t("home.failedToLoad")}</p>
+          <Link
+            href={`/icon/${currentLookup.slug}`}
+            prefetch={false}
+            onClick={closeSheet}
+            className="inline-flex items-center gap-2 rounded-lg bg-foreground px-3 py-2 font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            {t("mobile.icon.openFullDetails")}
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
       ) : (
-        <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+        <div role="status" className="flex h-full items-center justify-center text-sm text-muted-foreground">
           {t("mobile.icon.loading")}
         </div>
       )}
