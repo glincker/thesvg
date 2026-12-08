@@ -1,5 +1,11 @@
 # @thesvg/mcp-server
 
+## 0.9.5
+
+### Patch Changes
+
+- feat: cloud diagram blog post, dependency updates and security patches ([#1698](https://github.com/glincker/thesvg/issues/1698))
+
 ## 0.9.4
 
 ### Patch Changes
