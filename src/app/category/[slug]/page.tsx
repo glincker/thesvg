@@ -8,7 +8,6 @@ import {
   getCollections,
   getIconCount,
   getIconsByCategory,
-  getRecentlyAddedIcons,
 } from "@/lib/icons";
 import { slugifyCategory } from "@/lib/categories";
 import { HomeContent } from "@/components/home-content";
@@ -92,7 +91,6 @@ export default async function CategoryPage({ params }: PageProps) {
 
   const categoryCounts = getCategoryCounts();
   const iconCount = getIconCount();
-  const recentIcons = getRecentlyAddedIcons(12);
   const collections = getCollections();
   const categoryIcons = getIconsByCategory(category);
   const categoryItemCount = categoryIcons.length;
@@ -135,7 +133,6 @@ export default async function CategoryPage({ params }: PageProps) {
         <HomeContent
           categoryCounts={categoryCounts}
           count={iconCount}
-          recentIcons={recentIcons}
           collections={collections}
           defaultCategory={category}
           defaultCategorySlug={slug}

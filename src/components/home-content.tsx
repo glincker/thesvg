@@ -6,9 +6,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { capture } from "@/lib/analytics";
 import { ArrowDownAZ, ArrowDownZA, ArrowUpDown, Clock, Flame, Grid3X3, LayoutGrid, X } from "@/components/own-icons";
 import { compareDateDesc } from "@/lib/icon-dates";
+import type { HomeHeroData } from "@/lib/home-hero-data";
 import type { Collection, IconEntry } from "@/lib/icons";
 import { getPopularSlugs, getAllPopularSlugs } from "@/lib/popular-icons";
-import { loadIconsManifest, prefetchIconsManifest } from "@/lib/icons-manifest";
+import { loadIconsManifest } from "@/lib/icons-manifest";
 import { Sidebar } from "@/components/layout/sidebar";
 import { IconGrid } from "@/components/icons/icon-grid";
 import { HomeHero } from "@/components/home-hero";
@@ -79,7 +80,7 @@ function matchesCategoryFilters(
 interface HomeContentProps {
   categoryCounts: { name: string; count: number }[];
   count: number;
-  recentIcons: IconEntry[];
+  heroData?: HomeHeroData;
   collections: { name: Collection; count: number }[];
   defaultCollection?: Collection;
   defaultCategory?: string;
@@ -88,7 +89,7 @@ interface HomeContentProps {
   children?: React.ReactNode;
 }
 
-export function HomeContent({ categoryCounts, count, recentIcons, collections, defaultCollection, defaultCategory, defaultCategorySlug, children }: HomeContentProps) {
+export function HomeContent({ categoryCounts, count, heroData, collections, defaultCollection, defaultCategory, defaultCategorySlug, children }: HomeContentProps) {
   const { t } = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -128,26 +129,20 @@ export function HomeContent({ categoryCounts, count, recentIcons, collections, d
   const query = globalQuery;
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(null);
   const isDefaultView = !query.trim() && !categoryParam && !sortParam && !favoritesParam && (!collectionParam || !!defaultCollection);
+  const hero = isDefaultView ? heroData : undefined;
 
   // Lazy-loaded full icons manifest. null = not yet loaded; [] = loading/empty.
   const [allIcons, setAllIcons] = useState<IconEntry[] | null>(null);
   const [manifestError, setManifestError] = useState(false);
 
-  // Prefetch the manifest while the hero is shown so it's ready when the user searches.
+  // Only the browse grid needs the full catalog. Custom browsers supply their own data.
   useEffect(() => {
-    if (isDefaultView) {
-      prefetchIconsManifest();
-    }
-  }, [isDefaultView]);
-
-  // Load the manifest when the user leaves the default (hero) view.
-  useEffect(() => {
-    if (!isDefaultView && allIcons === null && !manifestError) {
+    if (!hero && !children && allIcons === null && !manifestError) {
       loadIconsManifest()
         .then((icons) => setAllIcons(icons))
         .catch(() => setManifestError(true));
     }
-  }, [isDefaultView, allIcons, manifestError]);
+  }, [hero, children, allIcons, manifestError]);
 
   // Sync global store from URL (e.g. shared link)
   useEffect(() => {
@@ -434,16 +429,14 @@ export function HomeContent({ categoryCounts, count, recentIcons, collections, d
       <div className={cn("transition-[padding] duration-200 ease-in-out", collapsed ? "md:pl-21" : "md:pl-59")}>
         {children ? (
           <div className="mx-auto max-w-7xl px-3 py-4 sm:px-4">{children}</div>
-        ) : isDefaultView ? (
+        ) : hero ? (
           /* Hero landing */
           <div className="mx-auto max-w-7xl px-3 py-4 sm:px-4">
             <HomeHero
-              recentIcons={recentIcons}
-              categoryCounts={categoryCounts}
+              data={hero}
               count={count}
               collections={collections}
               defaultCollection={defaultCollection}
-              onSelectIcon={() => {}}
               onCategorySelect={(cat) => updateUrl({ category: cat })}
               onCollectionSelect={(col) => router.push(`/collection/${col}`)}
             />

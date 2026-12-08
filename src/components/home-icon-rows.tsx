@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DriftScene } from "@/components/drift-scene";
 import { cn } from "@/lib/utils";
-import type { IconEntry } from "@/lib/icons";
+import type { HeroVisualIcon } from "@/lib/home-hero-data";
 
 // Rows alternate tile size so the grid does not read as one repeated pattern.
 const ROWS = [
@@ -15,7 +15,7 @@ const ROWS = [
 const PER_ROW = 14;
 
 interface IconRowsVisualProps {
-  icons: IconEntry[];
+  icons: HeroVisualIcon[];
   /** Positive tilts clockwise; alternating it between slides keeps the carousel from feeling repeated. */
   tilt: "left" | "right";
   tileClass: string;
