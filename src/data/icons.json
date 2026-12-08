@@ -557,6 +557,25 @@
     "collection": "brands"
   },
   {
+    "slug": "a11y-project",
+    "title": "The A11Y Project",
+    "aliases": [
+      "A11y Project"
+    ],
+    "hex": "000000",
+    "categories": [
+      "Accessibility",
+      "Community"
+    ],
+    "variants": {
+      "default": "/icons/a11y-project/default.svg"
+    },
+    "license": "Trademark of The A11Y Project. Used for identification under nominative fair use.",
+    "url": "https://www.a11yproject.com",
+    "dateAdded": "2026-12-08",
+    "collection": "brands"
+  },
+  {
     "slug": "aarch64",
     "title": "Aarch64",
     "aliases": [
@@ -39113,6 +39132,22 @@
     "dateAdded": "2026-05-16"
   },
   {
+    "slug": "be-my-eyes",
+    "title": "Be My Eyes",
+    "aliases": [],
+    "hex": "005AEE",
+    "categories": [
+      "Accessibility"
+    ],
+    "variants": {
+      "default": "/icons/be-my-eyes/default.svg"
+    },
+    "license": "Trademark of Be My Eyes. Used for identification under nominative fair use.",
+    "url": "https://www.bemyeyes.com",
+    "dateAdded": "2026-12-08",
+    "collection": "brands"
+  },
+  {
     "slug": "beacon",
     "title": "Beacon",
     "aliases": [],
@@ -53295,6 +53330,8 @@
     "aliases": [],
     "hex": "0077C8",
     "categories": [
+      "Accessibility",
+      "DevTool",
       "Software"
     ],
     "variants": {
@@ -59229,6 +59266,23 @@
     "license": "MIT",
     "url": "https://evidence.dev",
     "dateAdded": "2026-09-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "evinced",
+    "title": "Evinced",
+    "aliases": [],
+    "hex": "1B3050",
+    "categories": [
+      "Accessibility",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/evinced/default.svg"
+    },
+    "license": "Trademark of Evinced. Used for identification under nominative fair use.",
+    "url": "https://www.evinced.com",
+    "dateAdded": "2026-12-08",
     "collection": "brands"
   },
   {
@@ -93838,6 +93892,24 @@
     "collection": "brands"
   },
   {
+    "slug": "idira",
+    "title": "Idira",
+    "aliases": [
+      "IDIRA"
+    ],
+    "hex": "265BFF",
+    "categories": [
+      "Security"
+    ],
+    "variants": {
+      "default": "/icons/idira/default.svg"
+    },
+    "license": "Trademark of Palo Alto Networks. Used for identification under nominative fair use.",
+    "url": "https://www.paloaltonetworks.com/idira",
+    "dateAdded": "2026-12-08",
+    "collection": "brands"
+  },
+  {
     "slug": "idrive-badge",
     "title": "IDrive",
     "aliases": [],
@@ -104327,7 +104399,7 @@
     "hex": "F44B21",
     "categories": [
       "DevTool",
-      "Community"
+      "Accessibility"
     ],
     "variants": {
       "default": "/icons/lighthouse/default.svg",
@@ -116467,8 +116539,7 @@
     "aliases": [],
     "hex": "000000",
     "categories": [
-      "Framework",
-      "Vercel"
+      "Framework"
     ],
     "variants": {
       "default": "/icons/nextdotjs/default.svg",
@@ -122749,6 +122820,24 @@
     "license": "CC0-1.0",
     "url": "https://p5js.org",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "pa11y",
+    "title": "Pa11y",
+    "aliases": [],
+    "hex": "3498DB",
+    "categories": [
+      "Accessibility",
+      "DevTool",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/pa11y/default.svg"
+    },
+    "license": "Trademark of Pa11y. Used for identification under nominative fair use.",
+    "url": "https://pa11y.org",
+    "dateAdded": "2026-12-08",
     "collection": "brands"
   },
   {
@@ -139919,7 +140008,6 @@
       "Data",
       "Web",
       "Analytics",
-      "AntV",
       "Visualization"
     ],
     "variants": {
@@ -154296,8 +154384,8 @@
     "aliases": [],
     "hex": "000000",
     "categories": [
-      "Vercel",
-      "Hosting"
+      "AI",
+      "DevTool"
     ],
     "variants": {
       "default": "/icons/v0/default.svg",
@@ -157907,8 +157995,7 @@
       "Analytics",
       "SaaS",
       "Payment",
-      "WeaveFox",
-      "Developer Tools"
+      "DevTool"
     ],
     "variants": {
       "default": "/icons/weavefox/default.svg"
@@ -163170,8 +163257,7 @@
     "aliases": [],
     "hex": "F9B21D",
     "categories": [
-      "Communication",
-      "Zoho"
+      "Communication"
     ],
     "variants": {
       "default": "/icons/zohomail/default.svg"

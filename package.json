@@ -51,7 +51,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.5.0",
     "html-to-image": "^1.11.13",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
@@ -86,7 +86,8 @@
       "launch-editor": ">=2.14.2 <3",
       "terser": ">=5.51.3 <6",
       "astro@^7": ">=7.4.7 <8",
-      "@vue/server-renderer": ">=3.5.42 <4",
+      "vue@^3": ">=3.5.47 <4",
+      "@vue/server-renderer": ">=3.5.47 <4",
       "cross-spawn@^7": ">=7.1.0 <8"
     }
   }
