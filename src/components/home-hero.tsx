@@ -4,11 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Anchor, ArrowRight, Check, ChevronRight, Clock, Cloud, Copy, Flame, Package, ShieldCheck, Sparkles, Users, X, Zap } from "@/components/own-icons";
 import Link from "next/link";
 import { capture } from "@/lib/analytics";
-import { compareDateDesc } from "@/lib/icon-dates";
 import type { Collection, IconEntry } from "@/lib/icons";
 import { COLLECTIONS_META } from "@/lib/collections-meta";
 import { IconRowsVisual } from "@/components/home-icon-rows";
 import { FlagsHeroVisual } from "@/components/flags/flags-hero-visual";
+import { DEV_FLOAT_SLUGS, HERO_ROW_ICON_LIMIT, type HeroVisualIcon, type HomeHeroData } from "@/lib/home-hero-data";
 import { getIconsBySlugMap, loadIconsManifest } from "@/lib/icons-manifest";
 import { IconCard } from "@/components/icons/icon-card";
 import { IconGrid } from "@/components/icons/icon-grid";
@@ -20,8 +20,8 @@ import { useHomePrefsStore } from "@/lib/stores/home-prefs-store";
 import { cn } from "@/lib/utils";
 import { withUtm } from "@/lib/external-link";
 import dynamic from "next/dynamic";
-import { MENTIONS } from "@/lib/mentions";
 import { useT } from "@/i18n/use-t";
+import { IconGridSkeleton } from "@/components/skeletons";
 
 import { getPopularSlugs } from "@/lib/popular-icons";
 
@@ -36,26 +36,8 @@ const POPULAR_AWS_SLUGS = getPopularSlugs("aws");
 const POPULAR_AZURE_SLUGS = getPopularSlugs("azure");
 const POPULAR_GCP_SLUGS = getPopularSlugs("gcp");
 const POPULAR_K8S_SLUGS = getPopularSlugs("k8s");
-// Package managers, runtimes and languages lead the developer-facing slides, ahead of the generic popular set.
-const DEV_SLUGS = [
-  "npm", "pnpm", "yarn", "bun", "deno", "nodejs", "typescript", "javascript", "python", "go", "rust", "java",
-  "php", "ruby", "swift", "kotlin", "react", "vue", "svelte", "angular", "nextjs", "vite", "docker", "tailwindcss",
-  "webpack", "esbuild", "babel", "eslint", "prettier", "github", "jsdelivr", "unpkg",
-];
-const DEV_FLOAT_SLUGS = [...DEV_SLUGS, ...POPULAR_SLUGS.filter((s) => !DEV_SLUGS.includes(s))];
-const POPULAR_FLAG_SLUGS = getPopularSlugs("flags");
 const POPULAR_COMMUNITY_SLUGS = getPopularSlugs("community");
 const POPULAR_AUTH_BADGES_SLUGS = getPopularSlugs("auth-badges");
-
-// Adopters come from the mentions data (entries that carry a logo slug) so the
-// slide cannot drift from /extensions/mentions. Slugs missing from the icons
-// manifest are skipped at render time.
-const ADOPTERS: { slug: string; label: string; href: string }[] = [];
-for (const m of [...MENTIONS].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))) {
-  if (m.logo && m.kind === "code" && !ADOPTERS.some((a) => a.slug === m.logo)) {
-    ADOPTERS.push({ slug: m.logo, label: `${m.source}, opens ${m.title}`, href: m.url });
-  }
-}
 
 // Tile surface per collection, so each banner picks up its own brand colour.
 const ROW_TILE: Record<string, string> = {
@@ -329,12 +311,10 @@ const ALL_SLIDES: Slide[] = [
 ];
 
 interface HomeHeroProps {
-  categoryCounts: { name: string; count: number }[];
+  data: HomeHeroData;
   count: number;
-  recentIcons: IconEntry[];
   collections: { name: Collection; count: number }[];
   defaultCollection?: Collection;
-  onSelectIcon: (icon: IconEntry) => void;
   onCategorySelect: (category: string) => void;
   onCollectionSelect: (collection: string) => void;
 }
@@ -380,30 +360,14 @@ function InstallBadge({
 }
 
 export function HomeHero({
-  categoryCounts: _categoryCounts,
+  data,
   count,
-  recentIcons,
   collections,
   defaultCollection,
   onCategorySelect,
   onCollectionSelect,
 }: HomeHeroProps) {
   const { t } = useT();
-  // Lazy-load the full icons manifest for decorative elements (floating icons,
-  // popular grids, category rows). The hero carousel content renders immediately;
-  // icons appear progressively as the manifest loads.
-  const [icons, setIcons] = useState<IconEntry[]>([]);
-  const iconsBySlug = useMemo(() => {
-    // ⚡ Bolt: Reuse the centrally cached map instead of re-allocating a new Map per consumer.
-    return icons.length > 0 ? getIconsBySlugMap() : new Map<string, IconEntry>();
-  }, [icons]);
-  useEffect(() => {
-    loadIconsManifest()
-      .then(setIcons)
-      .catch(() => {
-        // Decorative elements are non-critical; silently ignore load failures
-      });
-  }, []);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   // Off screen or in a hidden tab the banner stops rotating (no re-render of the page below) and its animations pause.
@@ -450,10 +414,6 @@ export function HomeHero({
     setSelectedIcon(icon);
   }, []);
 
-  // Returning-visitor rail: resolve recently viewed slugs to icons. Only
-  // renders when the user actually has history, so first-time visitors see
-  // no change. Bounded to 8 to keep the rail compact above the fold.
-  // Reuses the `iconsBySlug` map declared above (already O(1) lookups).
   const recentViewed = useRecentsStore((s) => s.viewed);
   const clearViewed = useRecentsStore((s) => s.clearViewed);
   const compactHeroDismissed = useCompactHeroStore((s) => s.dismissed);
@@ -462,8 +422,44 @@ export function HomeHero({
   const setSectionOrder = useHomePrefsStore((s) => s.setSectionOrder);
   const continueCollapsed = useHomePrefsStore((s) => s.continueCollapsed);
   const toggleContinueCollapsed = useHomePrefsStore((s) => s.toggleContinueCollapsed);
+  const allIconsRef = useRef<HTMLElement>(null);
+  const [browseVisible, setBrowseVisible] = useState(false);
+  const [manifest, setManifest] = useState<IconEntry[] | "error" | null>(null);
+  const hasRecentViews = recentViewed.length > 0;
+  useEffect(() => {
+    const section = allIconsRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setBrowseVisible(true);
+      observer.disconnect();
+    }, { rootMargin: "400px 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // The grid and stored history can reference any icon in the catalog.
+  useEffect(() => {
+    if (!browseVisible && !hasRecentViews) return;
+    let active = true;
+    loadIconsManifest()
+      .then((icons) => {
+        if (active) setManifest(icons);
+      })
+      .catch(() => {
+        if (active) setManifest("error");
+      });
+    return () => { active = false; };
+  }, [browseVisible, hasRecentViews]);
+
+  const collectionIcons = useMemo(
+    () => browseVisible && Array.isArray(manifest) ? manifest.filter((icon) => icon.collection === activeCollection) : null,
+    [activeCollection, browseVisible, manifest],
+  );
+
   const recentViewedIcons = useMemo(() => {
-    if (recentViewed.length === 0 || icons.length === 0) return [];
+    if (!Array.isArray(manifest) || recentViewed.length === 0) return [];
+    const iconsBySlug = getIconsBySlugMap();
     const result: { entry: IconEntry; ts: number }[] = [];
     for (let i = 0; i < recentViewed.length; i++) {
       const r = recentViewed[i];
@@ -474,14 +470,13 @@ export function HomeHero({
       }
     }
     return result;
-  }, [recentViewed, icons, iconsBySlug]);
+  }, [recentViewed, manifest]);
 
   // First-time visitors (nothing viewed yet) see universally-recognizable
   // Popular icons first; returning visitors see Recently Added first, since
   // that's the part most likely to have genuinely new content on a repeat
   // visit. An explicit toggle overrides this and sticks once set.
-  const isReturningVisitor = recentViewed.length > 0;
-  let effectiveOrder: "popular" | "recent" = isReturningVisitor ? "recent" : "popular";
+  let effectiveOrder: "popular" | "recent" = hasRecentViews ? "recent" : "popular";
   if (sectionOrder === "recent-first") effectiveOrder = "recent";
   if (sectionOrder === "popular-first") effectiveOrder = "popular";
 
@@ -503,46 +498,7 @@ export function HomeHero({
     return t("home.ago.months", { count: Math.floor(d / 30) });
   }
 
-  // Filter icons by active collection
-  const collectionIcons = useMemo(
-    () => icons.filter((i) => i.collection === activeCollection),
-    [icons, activeCollection]
-  );
-
-  // Popular icons per collection
-  const popularIcons = useMemo(() => {
-    const slugs = getPopularSlugs(activeCollection);
-    const result: IconEntry[] = [];
-    for (let i = 0; i < slugs.length; i++) {
-      const entry = iconsBySlug.get(slugs[i]);
-      if (entry) result.push(entry);
-    }
-    return result;
-  }, [activeCollection, iconsBySlug]);
-
-  // Categories for active collection
-  const topCategories = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const icon of collectionIcons) {
-      for (const c of icon.categories) {
-        counts.set(c, (counts.get(c) || 0) + 1);
-      }
-    }
-    // ⚡ Bolt: Use Array.from with mapping function instead of [...counts.entries()].map()
-    // to prevent intermediate tuple array allocations.
-    return Array.from(counts, ([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 8);
-  }, [collectionIcons]);
-
-  // Recently added for active collection
-  const collectionRecentIcons = useMemo(() => {
-    if (activeCollection === "brands") return recentIcons;
-    return collectionIcons
-      .filter((i) => i.dateAdded)
-      .sort((a, b) => compareDateDesc(a.dateAdded, b.dateAdded))
-      .slice(0, 12);
-  }, [activeCollection, collectionIcons, recentIcons]);
+  const { popularIcons, recentIcons: collectionRecentIcons, topCategories } = data.collections[activeCollection];
 
   const fallbackSlide = ALL_SLIDES.find((s) => s.dynamicCount) ?? ALL_SLIDES[0];
   const slide = collectionSlides.length > 0
@@ -564,7 +520,7 @@ export function HomeHero({
   };
   const slideTx = slideText(slide);
   const proofLogos = (slide.adopters ?? []).flatMap((a) => {
-    const icon = iconsBySlug.get(a.slug);
+    const icon = data.slideIcons[a.slug];
     return icon ? [{ a, icon }] : [];
   });
 
@@ -581,34 +537,34 @@ export function HomeHero({
       ? collectionSlides[currentSlide % collectionSlides.length]
       : fallbackSlide;
     const MAX_FLOAT = activeSlide.adopters ? 8 : 6;
-    const result: IconEntry[] = [];
+    const result: HeroVisualIcon[] = [];
     for (let i = 0; i < activeSlide.floatSlugs.length; i++) {
-      const entry = iconsBySlug.get(activeSlide.floatSlugs[i]);
+      const entry = data.slideIcons[activeSlide.floatSlugs[i]];
       if (entry) {
         result.push(entry);
         if (result.length >= MAX_FLOAT) break;
       }
     }
     return result;
-  }, [currentSlide, collectionSlides, fallbackSlide, iconsBySlug]);
+  }, [currentSlide, collectionSlides, fallbackSlide, data.slideIcons]);
 
-  // Collection slides show angled rows drawn from the whole collection (popular first), so the rows do not repeat.
+  // Start the rows with the slide's curated icons and fill the remaining slots in catalog order.
   const rowIcons = useMemo(() => {
     const activeSlide = collectionSlides.length > 0
       ? collectionSlides[currentSlide % collectionSlides.length]
       : fallbackSlide;
     const seen = new Set<string>();
-    const out: IconEntry[] = [];
+    const out: HeroVisualIcon[] = [];
     for (const slug of activeSlide.floatSlugs) {
-      const entry = iconsBySlug.get(slug);
+      const entry = data.slideIcons[slug];
       if (entry && !seen.has(slug)) { seen.add(slug); out.push(entry); }
     }
-    for (const entry of icons) {
-      if (out.length >= 70) break;
-      if (entry.collection === activeSlide.collection && !seen.has(entry.slug)) { seen.add(entry.slug); out.push(entry); }
+    for (const entry of data.collections[activeSlide.collection].rowCandidates) {
+      if (out.length >= HERO_ROW_ICON_LIMIT) break;
+      if (!seen.has(entry.slug)) { seen.add(entry.slug); out.push(entry); }
     }
     return out;
-  }, [currentSlide, collectionSlides, fallbackSlide, iconsBySlug, icons]);
+  }, [currentSlide, collectionSlides, fallbackSlide, data]);
 
   // Warm the next slide's first icons while the current one is showing, so the switch does not pop in image by image.
   useEffect(() => {
@@ -616,13 +572,13 @@ export function HomeHero({
     const next = collectionSlides[(currentSlide + 1) % collectionSlides.length];
     if (!next || next.flags || next.ui) return;
     for (const slug of next.floatSlugs.slice(0, 20)) {
-      const entry = iconsBySlug.get(slug);
+      const entry = data.slideIcons[slug];
       if (entry) {
         const img = new Image();
         img.src = entry.variants.light || entry.variants.default;
       }
     }
-  }, [currentSlide, collectionSlides, heroVisible, iconsBySlug]);
+  }, [currentSlide, collectionSlides, heroVisible, data.slideIcons]);
 
   const rowsMode = !slide.flags && !slide.ui && !slide.adopters && rowIcons.length > 0;
 
@@ -1140,7 +1096,7 @@ export function HomeHero({
         </div>
       )}
 
-      {/* Popular / Recently Added - order depends on isReturningVisitor
+      {/* Popular / Recently Added - order depends on hasRecentViews
           (first-time sees universally-recognizable Popular first) unless
           overridden by the switch embedded in whichever section is
           currently first, which then sticks. */}
@@ -1183,15 +1139,21 @@ export function HomeHero({
       </section>
 
       {/* All Icons - with infinite scroll */}
-      <section>
+      <section ref={allIconsRef}>
         <div className="mb-4 flex items-center gap-2">
           <h2 className="text-sm font-semibold text-foreground">
             {activeCollection === "brands" ? t("home.allIcons") : t("home.allCollectionIcons", { collection: COLLECTIONS_META[activeCollection]?.heroLabel ?? activeCollection })}
           </h2>
-          <span className="text-xs text-muted-foreground">{collectionIcons.length.toLocaleString()}</span>
+          <span className="text-xs text-muted-foreground">{collections.find((entry) => entry.name === activeCollection)?.count.toLocaleString()}</span>
           <div className="h-px flex-1 bg-border/40 dark:bg-white/[0.04]" />
         </div>
-        <IconGrid icons={collectionIcons} />
+        {collectionIcons ? (
+          <IconGrid icons={collectionIcons} />
+        ) : manifest === "error" && browseVisible ? (
+          <p className="py-24 text-center text-sm text-muted-foreground">{t("home.failedToLoadRefresh")}</p>
+        ) : (
+          <IconGridSkeleton />
+        )}
       </section>
 
       {/* Cloud provider attributions */}

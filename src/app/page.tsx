@@ -1,10 +1,12 @@
 import {
+  getAllIcons,
   getCategoryCounts,
   getIconCount,
   getFormattedIconCount,
   getRecentlyAddedIcons,
   getCollections,
 } from "@/lib/icons";
+import { getHomeHeroData } from "@/lib/home-hero-data";
 import { HomeContent } from "@/components/home-content";
 import { JsonLd } from "@/components/json-ld";
 import { BrowseSuspense } from "@/components/skeletons";
@@ -52,7 +54,6 @@ const jsonLd = {
 export default function Home() {
   const categoryCounts = getCategoryCounts();
   const iconCount = getIconCount();
-  const recentIcons = getRecentlyAddedIcons(12);
   const collections = getCollections();
 
   return (
@@ -62,7 +63,7 @@ export default function Home() {
         <HomeContent
           categoryCounts={categoryCounts}
           count={iconCount}
-          recentIcons={recentIcons}
+          heroData={getHomeHeroData(getAllIcons(), getRecentlyAddedIcons(12))}
           collections={collections}
         />
       </BrowseSuspense>

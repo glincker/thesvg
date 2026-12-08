@@ -1,10 +1,8 @@
 /**
  * Client-side lazy loader for the full icons manifest.
  *
- * Instead of serializing the 2.5 MB icons array into the initial HTML payload,
- * the server passes only lightweight props (recentIcons, categoryCounts, collections).
- * The full manifest is fetched from /api/icons-full.json only when the user
- * searches or filters (i.e., leaves the hero/default view).
+ * Landing pages get a small set of icon data from the server. Search, browse
+ * filters and recent-history lookups fetch /api/icons-full.json when needed.
  */
 
 import type { IconEntry } from "@/lib/icons";
@@ -70,17 +68,6 @@ export async function loadIconsManifest(): Promise<IconEntry[]> {
   }
 
   return fetchPromise;
-}
-
-/**
- * Prefetch the manifest without blocking. Call this to warm the cache
- * when idle (e.g. after the hero renders).
- */
-export function prefetchIconsManifest(): void {
-  if (cachedIcons || fetchPromise) return;
-  loadIconsManifest().catch(() => {
-    // Silently ignore prefetch failures
-  });
 }
 
 /**

@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { BrowseSuspense } from "@/components/skeletons";
 import { notFound } from "next/navigation";
 import {
+  getAllIcons,
   getCategoryCounts,
   getIconCount,
   getRecentlyAddedIcons,
@@ -10,6 +11,7 @@ import {
   getIconsByCollection,
   type Collection,
 } from "@/lib/icons";
+import { getHomeHeroData } from "@/lib/home-hero-data";
 import { COLLECTION_IDS, COLLECTIONS_META, isValidCollectionId } from "@/lib/collections-meta";
 import { HomeContent } from "@/components/home-content";
 import { FlagsBrowser } from "@/components/flags/flags-browser";
@@ -80,7 +82,6 @@ export default async function CollectionPage({ params }: PageProps) {
 
   const categoryCounts = getCategoryCounts();
   const iconCount = getIconCount();
-  const recentIcons = getRecentlyAddedIcons(12);
   const collections = getCollections();
 
   const collectionName = name as Collection;
@@ -128,7 +129,6 @@ export default async function CollectionPage({ params }: PageProps) {
           <HomeContent
             categoryCounts={categoryCounts}
             count={iconCount}
-            recentIcons={recentIcons}
             collections={collections}
             defaultCollection={collectionName}
           >
@@ -151,7 +151,7 @@ export default async function CollectionPage({ params }: PageProps) {
         <HomeContent
           categoryCounts={categoryCounts}
           count={iconCount}
-          recentIcons={recentIcons}
+          heroData={getHomeHeroData(getAllIcons(), getRecentlyAddedIcons(12))}
           collections={collections}
           defaultCollection={collectionName}
         />
