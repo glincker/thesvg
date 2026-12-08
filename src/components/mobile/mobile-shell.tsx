@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { ContentSkeleton } from "@/components/skeletons";
 import { MOBILE_FOCUS_SEARCH_EVENT, MobileTopBar } from "./mobile-top-bar";
 import { MobileBottomDock } from "./mobile-bottom-dock";
 import { MobileIconSheet } from "./mobile-icon-sheet";
@@ -15,25 +16,21 @@ import { useMobilePrefsStore } from "@/lib/stores/mobile-prefs-store";
 const LONG_PRESS_MS = 500;
 const PULL_DOWN_PX = 80;
 
+const subscribeToHydration = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 /**
  * Mobile shell: top bar + dock + sheets. Renders below `md`.
  */
-export function MobileShell({ children }: { children: React.ReactNode }) {
+export function MobileShell({ children, footer }: { children: React.ReactNode; footer: React.ReactNode }) {
   const isMobile = useIsMobileShell();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const hydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
+  const isUiCatalog = pathname === "/ui" || pathname.startsWith("/ui/");
   const openIcon = useMobileShellStore((s) => s.openIcon);
   const openAction = useMobileShellStore((s) => s.openAction);
   const closeSheet = useMobileShellStore((s) => s.closeSheet);
-
-  const hasHandledShortcutRef = useRef(false);
-  useEffect(() => {
-    if (hasHandledShortcutRef.current) return;
-    if (searchParams.get("action") === "search") {
-      hasHandledShortcutRef.current = true;
-      window.dispatchEvent(new Event(MOBILE_FOCUS_SEARCH_EVENT));
-    }
-  }, [searchParams]);
 
   useEffect(() => {
     closeSheet();
@@ -171,10 +168,17 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
         <MobileTopBar />
       </div>
 
-      <div className="mobile-shell-body">{children}</div>
+      <div className="mobile-shell-body">
+        {/* Keep the repeated UI catalog artwork and footer out of each exported HTML file. */}
+        {hydrated || !isUiCatalog ? children : <ContentSkeleton />}
+        {hydrated && footer}
+      </div>
 
       <div className="contents md:hidden">
-        <MobileBottomDock />
+        {/* Query parameters are only available after hydration on static routes. */}
+        <Suspense fallback={null}>
+          <MobileBottomDock />
+        </Suspense>
         <MobileIconSheet />
         <MobileMoreSheet />
         <MobileActionSheet />
