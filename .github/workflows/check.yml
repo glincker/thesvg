@@ -129,6 +129,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Check prerendered content
+        run: node scripts/check-prerender.mjs
+
       - name: Prune unrequested page data
         run: node scripts/prune-export.mjs
 
