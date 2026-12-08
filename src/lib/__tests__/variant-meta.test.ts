@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "fs";
 import { join } from "path";
-import { buildVariantMeta, parseSvgMeta } from "../variant-meta";
+import { applyVariantArtworkTypes, buildVariantMeta, parseSvgMeta, type VariantMeta } from "../variant-meta";
 import icons from "../../data/icons.json";
+import { variantArtworkTypes } from "../../data/variant-artwork-types";
 
 const svg = (attrs: string) => `<svg xmlns="http://www.w3.org/2000/svg" ${attrs}><path d="M0 0"/></svg>`;
 
@@ -93,21 +94,57 @@ describe("buildVariantMeta", () => {
   });
 });
 
+describe("applyVariantArtworkTypes", () => {
+  it("leaves unreviewed variants without an artwork type", () => {
+    const square = { width: 24, height: 24, viewBox: "0 0 24 24", aspectRatio: 1 };
+    const meta = { example: { default: { ...square }, wordmark: { ...square } } };
+
+    applyVariantArtworkTypes(meta, { example: { default: "symbol" } });
+
+    expect(meta.example.wordmark).toEqual(square);
+  });
+
+  it.each([
+    ["missing", "default"],
+    ["example", "missing"],
+  ])("rejects a curated entry for %s/%s without dimensions", (slug, variant) => {
+    const meta = {
+      example: { default: { width: 24, height: 24, viewBox: "0 0 24 24", aspectRatio: 1 } },
+    };
+    expect(() => applyVariantArtworkTypes(meta, { [slug]: { [variant]: "symbol" } }))
+      .toThrow(`${slug}/${variant}`);
+  });
+});
+
 describe("real registry", () => {
   it("every variant file yields meta", () => {
     const root = join(__dirname, "../../../public");
     let total = 0;
     const skipped: string[] = [];
-    for (const icon of icons as { variants: Record<string, string | undefined> }[]) {
+    const meta: Record<string, Record<string, VariantMeta>> = {};
+    for (const icon of icons as { slug: string; variants: Record<string, string | undefined> }[]) {
       const r = buildVariantMeta(icon.variants, (p) => {
         const f = join(root, p);
         return existsSync(f) ? readFileSync(f, "utf-8") : null;
       });
+      meta[icon.slug] = r.meta;
       total += Object.keys(r.meta).length;
       skipped.push(...r.skipped);
     }
     process.stdout.write(`variant-meta: ${total} variants, ${skipped.length} skipped ${skipped.slice(0, 5).join(",")}\n`);
     expect(skipped).toEqual([]);
     expect(total).toBeGreaterThan(14000);
+
+    applyVariantArtworkTypes(meta, variantArtworkTypes);
+    expect(meta.coinbase.default.artworkType).toBe("symbol");
+    expect(meta.coinbase.wordmark).toEqual({
+      width: 24,
+      height: 24,
+      viewBox: "0 0 24 24",
+      aspectRatio: 1,
+      artworkType: "wordmark",
+    });
+    expect(meta.stripe.default.artworkType).toBe("wordmark");
+    expect(meta.thesvg.wordmark.artworkType).toBe("combination");
   }, 60000);
 });

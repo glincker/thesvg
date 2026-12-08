@@ -48,6 +48,8 @@ You have two options:
 - One valid category from the [issue template's dropdown](.github/ISSUE_TEMPLATE/icon_request.yml)
 - Preferably optimized with [SVGO](https://github.com/svg/svgo)
 
+You can add a reviewed variant to [`src/data/variant-artwork-types.ts`](src/data/variant-artwork-types.ts). Use its slug and variant key from `icons.json`. Review the actual SVG to choose `symbol`, `wordmark`, or `combination`. Update the classification if you replace the artwork.
+
 ### Report an Issue
 
 - **Incorrect icon data** - wrong brand name, color, category, or URL

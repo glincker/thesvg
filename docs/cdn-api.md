@@ -20,7 +20,7 @@ Use any icon directly without installing:
 
 ## API
 
-thesvg ships as a fully static site, served from a CDN. There is no dynamic API; instead, two pre-built JSON manifests cover every use case. Search, filter, and pagination happen on the client.
+thesvg serves pre-built JSON manifests from a CDN. Search, filtering, and pagination happen on the client.
 
 Base URL: `https://thesvg.org`
 
@@ -28,6 +28,7 @@ Base URL: `https://thesvg.org`
 |----------|-------------|
 | `GET /api/registry.json` | Full icon manifest (slug, title, aliases, categories, hex, url, variant keys) |
 | `GET /api/categories.json` | Category list with counts |
+| `GET /api/variant-meta.json` | Variant dimensions and curated artwork types, keyed by slug and variant |
 | `GET /icons/{slug}/{variant}.svg` | Raw SVG file (e.g. `/icons/openai/default.svg`) |
 
 ```bash
@@ -55,14 +56,21 @@ You can also clone the repo (~30 MB) and self-host. The codebase is MIT-licensed
 
 ## Variant dimensions
 
-Each variant's viewBox size is published so you can skip wide art without fetching the SVG. `/api/variant-meta.json` is `{ total, icons: { [slug]: { [variant]: { width, height, viewBox, aspectRatio } } } }`:
+`/api/variant-meta.json` reports each variant's dimensions as `{ width, height, viewBox, aspectRatio }`, keyed by slug and variant under `icons`. `total` counts icons with metadata. Reviewed variants also have an `artworkType` field.
 
 ```bash
 curl -s "https://thesvg.org/api/variant-meta.json" | jq '.icons.vercel.wordmark'
-# { "width": 262, "height": 52, "viewBox": "0 0 262 52", "aspectRatio": 5.038 }
+# { "width": 262, "height": 52, "viewBox": "0 0 262 52", "aspectRatio": 5.038, "artworkType": "combination" }
 ```
 
-Sizes are viewBox units, not pixels, and differ per variant. Artwork type (symbol, wordmark, combination) will follow after curation.
+Sizes use viewBox units. `artworkType` can be `symbol` for a standalone brand mark (including a monogram), `wordmark` for a text logo, or `combination` for a symbol paired with text. The field is omitted until the variant is reviewed. A variant's label and canvas proportions are independent of its artwork type.
+
+For a square icon slot, this query selects reviewed symbols with equal width and height.
+
+```bash
+curl -s "https://thesvg.org/api/variant-meta.json" \
+  | jq '.icons.coinbase | to_entries[] | select(.value.artworkType == "symbol" and .value.width == .value.height) | .key'
+```
 
 
 ## Verifying the registry
