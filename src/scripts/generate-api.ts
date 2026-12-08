@@ -8,7 +8,7 @@
  *   public/api/registry.json      - all icons (slug, title, aliases, categories, hex, url, variant keys)
  *   public/api/categories.json    - category list with counts
  *   public/api/icons-full.json    - slim, minified browse index for client-side lazy loading
- *   public/api/variant-meta.json  - per-variant viewBox size (width, height, viewBox, aspectRatio)
+ *   public/api/variant-meta.json  - per-variant dimensions and curated artwork type
  *
  * Note: Individual per-icon detail files are NOT generated to stay within
  * Cloudflare Pages' 20,000 file deployment limit. Extensions should fetch
@@ -26,7 +26,8 @@ import {
   parsePrivateKey,
   signBytes,
 } from "../lib/registry-provenance";
-import { buildVariantMeta, type VariantMeta } from "../lib/variant-meta";
+import { applyVariantArtworkTypes, buildVariantMeta, type VariantMeta } from "../lib/variant-meta";
+import { variantArtworkTypes } from "../data/variant-artwork-types";
 import versionInfo from "../data/thesvg-version.json";
 
 const ROOT = join(__dirname, "../..");
@@ -177,6 +178,7 @@ function main() {
     skippedVariants.push(...skipped);
     if (Object.keys(meta).length > 0) variantMeta[icon.slug] = meta;
   }
+  applyVariantArtworkTypes(variantMeta, variantArtworkTypes);
   const metaCount = Object.keys(variantMeta).length;
   writeFileSync(
     join(PUBLIC_API, "variant-meta.json"),

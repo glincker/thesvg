@@ -1,13 +1,18 @@
 /**
- * Per-variant artwork dimensions derived from each SVG's root viewBox.
- * Pure helpers with an injectable reader so the generator and tests share them.
+ * Per-variant artwork metadata. Dimensions come from each SVG's root viewBox.
+ * An injectable SVG reader lets the generator and tests share dimension parsing.
  */
+
+export type ArtworkType = "symbol" | "wordmark" | "combination";
+
+export type VariantArtworkTypes = Readonly<Record<string, Readonly<Record<string, ArtworkType>>>>;
 
 export interface VariantMeta {
   width: number;
   height: number;
   viewBox: string;
   aspectRatio: number;
+  artworkType?: ArtworkType;
 }
 
 const SVG_TAG = /<svg\b[^>]*>/i;
@@ -71,4 +76,18 @@ export function buildVariantMeta(
     else skipped.push(path);
   }
   return { meta, skipped };
+}
+
+export function applyVariantArtworkTypes(
+  meta: Record<string, Record<string, VariantMeta>>,
+  artworkTypes: VariantArtworkTypes,
+): void {
+  for (const [slug, variants] of Object.entries(artworkTypes)) {
+    for (const [variant, artworkType] of Object.entries(variants)) {
+      if (!Object.hasOwn(meta, slug) || !Object.hasOwn(meta[slug], variant)) {
+        throw new Error(`Missing variant metadata for curated artwork ${slug}/${variant}`);
+      }
+      meta[slug][variant].artworkType = artworkType;
+    }
+  }
 }
