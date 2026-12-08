@@ -30,27 +30,9 @@ https://thesvg.org/icons/{slug}/default.svg
 
 These AWS icons also come in fixed sizes (16, 32, 64), for example `https://thesvg.org/icons/aws-aws-lambda/64.svg`.
 
-## The request flow, laid out
+## The diagram
 
-Web app delivery:
-
-<p><img src="https://thesvg.org/icons/aws-amazon-route-53/default.svg" width="40" alt="Route 53" /> → <img src="https://thesvg.org/icons/aws-amazon-cloudfront/default.svg" width="40" alt="CloudFront" /> → <img src="https://thesvg.org/icons/aws-amazon-simple-storage-service/default.svg" width="40" alt="S3" /></p>
-
-Sign-in:
-
-<p><img src="https://thesvg.org/icons/aws-amazon-cognito/default.svg" width="40" alt="Cognito" /></p>
-
-API calls:
-
-<p><img src="https://thesvg.org/icons/aws-amazon-api-gateway/default.svg" width="40" alt="API Gateway" /> → <img src="https://thesvg.org/icons/aws-aws-lambda/default.svg" width="40" alt="Lambda" /> → <img src="https://thesvg.org/icons/aws-amazon-dynamodb/default.svg" width="40" alt="DynamoDB" /></p>
-
-Image processing (async):
-
-<p><img src="https://thesvg.org/icons/aws-aws-lambda/default.svg" width="40" alt="Lambda" /> → <img src="https://thesvg.org/icons/aws-amazon-simple-queue-service/default.svg" width="40" alt="SQS" /> → <img src="https://thesvg.org/icons/aws-aws-lambda/default.svg" width="40" alt="Lambda" /></p>
-
-Logs and metrics from all of the above:
-
-<p><img src="https://thesvg.org/icons/aws-amazon-cloudwatch/default.svg" width="40" alt="CloudWatch" /></p>
+![AWS architecture of a photo-sharing app: Route 53, CloudFront and S3 serve the web app, Cognito handles sign-in, API Gateway, Lambda and DynamoDB serve the API, SQS feeds a worker Lambda, and CloudWatch collects logs](aws-architecture-diagram.svg)
 
 From here the icons can go into draw.io, Excalidraw, Figma or a Markdown README. The same kind of prompt works for Azure and Google Cloud.
 

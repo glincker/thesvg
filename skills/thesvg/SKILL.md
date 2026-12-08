@@ -103,7 +103,7 @@ Common slugs:
 - Azure: `azure-function-apps`, `azure-blob`, `azure-azure-cosmos-db`, `azure-kubernetes-services`
 - GCP: `gcp-cloud-run`, `gcp-bigquery`, `gcp-google-kubernetes-engine`, `gcp-cloud-storage`
 
-See [examples/aws-architecture.md](examples/aws-architecture.md) for a worked diagram request.
+See [examples/aws-architecture-diagram.md](examples/aws-architecture-diagram.md) for a worked diagram request.
 
 If the user is building an architecture diagram, return URLs in a list grouped by service tier (compute / storage / network) so they can drop them into Excalidraw, Mermaid, or a Figma board.
 
