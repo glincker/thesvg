@@ -77,6 +77,8 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
     }
 
     function onPointerDown(e: PointerEvent) {
+      // Some browsers emit no click after the held gesture.
+      suppressClick = false;
       if (e.pointerType === "mouse") return;
       const slug = findSlug(e.target);
       if (!slug) return;
