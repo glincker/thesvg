@@ -5,8 +5,21 @@
     <link>https://thesvg.org/blog</link>
     <description>Announcements, releases, and updates from theSVG - the open SVG brand library</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://thesvg.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>One app, three clouds: drawing architecture diagrams with real service icons</title>
+      <link>https://thesvg.org/blog/cloud-architecture-diagrams</link>
+      <guid isPermaLink="true">https://thesvg.org/blog/cloud-architecture-diagrams</guid>
+      <description>The same photo-sharing app drawn on AWS, Azure and Google Cloud, with the icon slug for every box.</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <enclosure url="https://thesvg.org/blog/cloud-architecture-diagrams-og.png" length="84848" type="image/png"/>
+      <media:content url="https://thesvg.org/blog/cloud-architecture-diagrams-og.png" medium="image" type="image/png" width="1200" height="630"/>
+      <media:thumbnail url="https://thesvg.org/blog/cloud-architecture-diagrams-og.png" width="1200" height="630"/>
+            <author>team@thesvg.org (theSVG Team)</author>
+      <category>guide</category>
+      <category>cloud</category>
+    </item>
     <item>
       <title>thesvg passes 8,000 icons: brand logos, cloud diagrams, flags and UI icons</title>
       <link>https://thesvg.org/blog/8000-icons</link>

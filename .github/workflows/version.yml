@@ -32,7 +32,7 @@ jobs:
         with:
           version: 9
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
@@ -43,7 +43,7 @@ jobs:
       - name: Auto-generate changeset if missing
         run: |
           # Check if there are already pending changesets
-          EXISTING=$(ls .changeset/*.md 2>/dev/null | grep -v README.md | head -1 || true)
+          EXISTING=$(find .changeset -maxdepth 1 -name '*.md' ! -name README.md -print -quit)
           if [ -n "$EXISTING" ]; then
             echo "Changeset already exists, skipping auto-generation"
             exit 0
@@ -58,47 +58,47 @@ jobs:
 
           # Map changed directories to package names
           PACKAGES=""
-          if echo "$CHANGED_FILES" | grep -q "^packages/icons/\|^icons/\|^public/icons/\|^src/data/icons\.json"; then
+          if grep -q "^packages/icons/\|^icons/\|^public/icons/\|^src/data/icons\.json" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/icons\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/react/"; then
+          if grep -q "^packages/react/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/react\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/vue/"; then
+          if grep -q "^packages/vue/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/vue\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/svelte/"; then
+          if grep -q "^packages/svelte/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/svelte\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/solid/"; then
+          if grep -q "^packages/solid/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/solid\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/preact/"; then
+          if grep -q "^packages/preact/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/preact\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/astro/"; then
+          if grep -q "^packages/astro/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/astro\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/web/"; then
+          if grep -q "^packages/web/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/web\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/static/"; then
+          if grep -q "^packages/static/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/static\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/thesvg/"; then
+          if grep -q "^packages/thesvg/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"thesvg\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/cli/"; then
+          if grep -q "^packages/cli/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/cli\": patch"$'\n'
           fi
-          if echo "$CHANGED_FILES" | grep -q "^packages/mcp/"; then
+          if grep -q "^packages/mcp/" <<<"$CHANGED_FILES"; then
             PACKAGES="$PACKAGES \"@thesvg/mcp-server\": patch"$'\n'
           fi
 
           # If icons changed, also bump framework packages (they re-export icons)
-          if echo "$CHANGED_FILES" | grep -q "^packages/icons/\|^icons/\|^public/icons/\|^src/data/icons\.json"; then
+          if grep -q "^packages/icons/\|^icons/\|^public/icons/\|^src/data/icons\.json" <<<"$CHANGED_FILES"; then
             for PKG in "@thesvg/react" "@thesvg/vue" "@thesvg/svelte" "@thesvg/solid" "@thesvg/preact" "@thesvg/astro" "@thesvg/static" "thesvg"; do
-              if ! echo "$PACKAGES" | grep -q "$PKG"; then
+              if ! grep -q "$PKG" <<<"$PACKAGES"; then
                 PACKAGES="$PACKAGES \"$PKG\": patch"$'\n'
               fi
             done
