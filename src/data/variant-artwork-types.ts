@@ -1,7 +1,10 @@
 import type { VariantArtworkTypes } from "../lib/variant-meta";
 
 export const variantArtworkTypes = {
+  adobe: { default: "symbol" },
   amazon: { default: "combination" },
+  android: { default: "symbol", mono: "symbol" },
+  apple: { default: "symbol", mono: "symbol", light: "symbol", dark: "symbol" },
   aws: {
     default: "combination",
     color: "combination",
@@ -9,6 +12,8 @@ export const variantArtworkTypes = {
     icon: "symbol",
     refresh: "combination",
   },
+  chrome: { default: "symbol" },
+  cloudflare: { default: "symbol", mono: "symbol", wordmark: "combination" },
   coinbase: {
     default: "symbol",
     mono: "wordmark",
@@ -16,7 +21,10 @@ export const variantArtworkTypes = {
     wordmarkLight: "wordmark",
     wordmarkDark: "wordmark",
   },
+  discord: { default: "symbol", mono: "symbol", wordmark: "combination" },
   ebay: { default: "wordmark", mono: "wordmark" },
+  figma: { default: "symbol", mono: "symbol", wordmark: "combination" },
+  firefox: { default: "symbol", mono: "symbol" },
   github: {
     default: "symbol",
     mono: "symbol",
@@ -26,6 +34,7 @@ export const variantArtworkTypes = {
     wordmarkLight: "wordmark",
     wordmarkDark: "wordmark",
   },
+  gitlab: { default: "symbol", mono: "symbol", wordmark: "combination" },
   google: { default: "symbol", mono: "symbol", wordmark: "wordmark" },
   instagram: {
     default: "symbol",
@@ -34,13 +43,32 @@ export const variantArtworkTypes = {
     wordmarkLight: "wordmark",
     wordmarkDark: "wordmark",
   },
+  linkedin: { default: "symbol", wordmark: "combination" },
   mastercard: { default: "symbol", mono: "symbol" },
+  meta: { default: "symbol", mono: "symbol", wordmark: "combination" },
   microsoft: { default: "symbol", wordmark: "combination" },
+  notion: { default: "symbol", mono: "symbol", wordmark: "combination" },
+  npm: { default: "symbol", mono: "symbol", wordmark: "wordmark" },
+  nvidia: {
+    default: "combination",
+    mono: "symbol",
+    light: "combination",
+    dark: "combination",
+    wordmark: "combination",
+    wordmarkLight: "combination",
+    wordmarkDark: "combination",
+  },
   openai: {
     default: "symbol",
     light: "symbol",
     dark: "symbol",
     wordmark: "wordmark",
+    wordmarkLight: "wordmark",
+    wordmarkDark: "wordmark",
+  },
+  reddit: {
+    default: "symbol",
+    mono: "symbol",
     wordmarkLight: "wordmark",
     wordmarkDark: "wordmark",
   },
@@ -51,6 +79,7 @@ export const variantArtworkTypes = {
     wordmarkLight: "combination",
     wordmarkDark: "combination",
   },
+  slack: { default: "symbol", wordmark: "combination" },
   spotify: { default: "symbol", mono: "symbol", wordmark: "combination" },
   stripe: { default: "wordmark", mono: "symbol" },
   thesvg: {
@@ -63,6 +92,16 @@ export const variantArtworkTypes = {
     lockup: "combination",
     lockupDark: "combination",
   },
+  tiktok: {
+    default: "symbol",
+    mono: "symbol",
+    light: "symbol",
+    dark: "symbol",
+    wordmark: "combination",
+    wordmarkLight: "combination",
+    wordmarkDark: "combination",
+  },
+  uber: { default: "wordmark", mono: "wordmark", light: "wordmark", dark: "wordmark" },
   vercel: {
     default: "symbol",
     mono: "symbol",
@@ -73,6 +112,12 @@ export const variantArtworkTypes = {
     wordmarkDark: "combination",
   },
   visa: { default: "wordmark", mono: "wordmark" },
+  walmart: {
+    default: "wordmark",
+    wordmarkDark: "wordmark",
+    wordmarkLight: "wordmark",
+    mono: "symbol",
+  },
   youtube: {
     default: "symbol",
     mono: "symbol",
