@@ -39,6 +39,8 @@ describe("matchLocale", () => {
     expect(matchLocale("pt-PT")).toBe("pt-BR");
     expect(matchLocale("zh-Hans-CN")).toBe("zh-CN");
     expect(matchLocale("ja")).toBe("ja");
+    expect(matchLocale("vi")).toBe("vi");
+    expect(matchLocale("vi-VN")).toBe("vi");
   });
   it("returns null for unsupported or empty tags", () => {
     expect(matchLocale("sv")).toBeNull();

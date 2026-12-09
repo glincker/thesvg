@@ -21,6 +21,7 @@ export const LOCALES = [
   { code: "ru", label: "Русский", flag: "flag-ru" },
   { code: "tr", label: "Türkçe", flag: "flag-tr" },
   { code: "hi", label: "हिन्दी", flag: "flag-in" },
+  { code: "vi", label: "Tiếng Việt", flag: "flag-vn" },
 ] as const satisfies readonly LocaleMeta[];
 
 export type LocaleCode = (typeof LOCALES)[number]["code"];

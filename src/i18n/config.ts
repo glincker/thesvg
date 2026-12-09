@@ -18,6 +18,7 @@ const LOADERS: Record<Exclude<LocaleCode, "en">, () => Promise<{ default: Bundle
   ru: () => import("@/locales/ru.json"),
   tr: () => import("@/locales/tr.json"),
   hi: () => import("@/locales/hi.json"),
+  vi: () => import("@/locales/vi.json"),
 };
 
 // Always starts in English so the static HTML and first client render match;
