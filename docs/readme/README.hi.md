@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>आइकन देखें</b></a> · <a href="https://thesvg.org/docs">डॉक्स</a> · <a href="https://thesvg.org/collection/flags">झंडे</a> · <a href="https://thesvg.org/blog/country-flags">नया: झंडे</a> · <a href="#त्वरित-शुरुआत">क्विक स्टार्ट</a> · <a href="#इंस्टॉल-करें">इंस्टॉल</a> · <a href="#एक्सटेंशन">एक्सटेंशन</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#पैकेज">पैकेज</a> · <a href="https://thesvg.org/compare">तुलना</a> · <a href="#समुदाय">समुदाय</a> · <a href="#योगदान-करें">योगदान दें</a></sub></p>
 
-<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <b>हिन्दी</b> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <b>हिन्दी</b> · <a href="README.vi.md">Tiếng Việt</a><br />वेबसाइट 12 भाषाओं में उपलब्ध है।</sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>

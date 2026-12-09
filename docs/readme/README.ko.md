@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>아이콘 둘러보기</b></a> · <a href="https://thesvg.org/docs">문서</a> · <a href="https://thesvg.org/collection/flags">국기</a> · <a href="https://thesvg.org/blog/country-flags">신규: 국기</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#설치">설치</a> · <a href="#확장-프로그램">확장 프로그램</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#패키지">패키지</a> · <a href="https://thesvg.org/compare">비교</a> · <a href="#커뮤니티">커뮤니티</a> · <a href="#기여하기">기여하기</a></sub></p>
 
-<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.vi.md">Tiếng Việt</a><br />웹사이트는 12개 언어를 지원합니다.</sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
