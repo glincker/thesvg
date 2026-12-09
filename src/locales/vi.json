@@ -1,0 +1,1860 @@
+{
+  "language": {
+    "label": "Ngôn ngữ"
+  },
+  "nav": {
+    "brandIcons": "Thương hiệu",
+    "uiIcons": "Giao diện",
+    "categories": "Danh mục",
+    "flags": "Cờ",
+    "docs": "Tài liệu",
+    "submitIcon": "Đóng góp biểu tượng",
+    "blog": "Blog",
+    "cdnUsage": "Cách dùng CDN",
+    "compare": "So sánh"
+  },
+  "uikit": {
+    "breadcrumb": "Đường dẫn điều hướng",
+    "look": {
+      "outline": "Nét viền",
+      "duotone": "Hai tông màu",
+      "offset": "Lệch nét",
+      "fill": "Tô đầy",
+      "glass": "Kính",
+      "glassOutline": "Viền kính",
+      "depth": "Chiều sâu"
+    },
+    "copy": {
+      "name": "Tên"
+    },
+    "copyHint": {
+      "svg": "Mã SVG theo kiểu bạn đã chọn",
+      "name": "Tên biểu tượng",
+      "cli": "Lệnh thêm biểu tượng",
+      "import": "Cách import và dùng {{pkg}}",
+      "url": "Liên kết đến SVG trên CDN"
+    },
+    "hero": {
+      "title": "Cùng một lưới, nhiều kiểu hiển thị",
+      "show": "Hiện phần giới thiệu",
+      "hide": "Ẩn phần giới thiệu",
+      "badge": "Mới trong 4.0: biểu tượng giao diện",
+      "intro": "Các biểu tượng dùng chung một lưới và có thể đổi kiểu ngay khi xem. Các kiểu nét viền, hai tông màu, tô đầy, kính và viền kính đều đổi màu qua currentColor.",
+      "browse": "Khám phá biểu tượng"
+    },
+    "nav": {
+      "allIcons": "Tất cả biểu tượng",
+      "favorites": "Yêu thích",
+      "extensions": "Tiện ích mở rộng",
+      "whatIsNew": "Có gì mới",
+      "categories": "Danh mục",
+      "new": "Mới",
+      "allCategories": "Tất cả danh mục",
+      "expandSidebar": "Mở rộng thanh bên",
+      "collapseSidebar": "Thu gọn thanh bên",
+      "navigation": "Điều hướng"
+    },
+    "mode": {
+      "iconType": "Loại biểu tượng"
+    },
+    "browse": {
+      "all": "Tất cả",
+      "allUi": "Tất cả biểu tượng giao diện",
+      "popular": "Phổ biến",
+      "popularHint": "Những biểu tượng bạn thường dùng nhất",
+      "bestMatches": "Kết quả sát nhất",
+      "related": "Liên quan",
+      "relatedHint": "cùng nhóm, từ đồng nghĩa hoặc cách viết tương tự",
+      "noMatch": "Không có biểu tượng phù hợp.",
+      "didYouMean": "Bạn muốn tìm",
+      "didYouMeanEnd": "?",
+      "tryAnother": "Thử từ khóa khác hoặc xóa bộ lọc.",
+      "loadingMore": "Đang tải thêm biểu tượng",
+      "thatIsAll": "Đã hiển thị hết {{count}} biểu tượng"
+    },
+    "card": {
+      "addFavorite": "Thêm vào danh sách yêu thích",
+      "removeFavorite": "Xóa khỏi danh sách yêu thích",
+      "backlog": "Chờ thực hiện",
+      "draft": "Bản nháp",
+      "clickToCopy": "Nhấn để sao chép {{what}}",
+      "copied": "Đã sao chép",
+      "copiedWhat": "Đã sao chép {{what}}",
+      "copyWhat": "Sao chép {{what}}",
+      "downloadSvg": "Tải SVG",
+      "quickPreview": "Xem nhanh",
+      "openFull": "Xem chi tiết"
+    },
+    "category": {
+      "count": "{{count}} biểu tượng",
+      "countNew": "{{count}} biểu tượng ({{fresh}} mới)",
+      "allIn": "Tất cả biểu tượng trong {{name}}",
+      "others": "Danh mục khác",
+      "browseBy": "Khám phá theo danh mục",
+      "intro": "Có {{count}} biểu tượng giao diện trong {{categories}} danh mục. Tất cả dùng chung một lưới và có đủ các kiểu hiển thị."
+    },
+    "changelog": {
+      "intro": "Chúng tôi đã phát hành {{count}} biểu tượng giao diện và sẽ bổ sung dần theo từng đợt nhỏ.",
+      "upcoming": "Xem trước kế hoạch phát hành. Dự kiến có {{icons}} biểu tượng mới trong {{drops}} đợt."
+    },
+    "quality": {
+      "title": "Chất lượng thiết kế",
+      "footnote": "Điểm thiết kế dựa trên độ khớp với lưới, độ rõ ở từng kiểu hiển thị, độ dày nét so với cả bộ và mức độ đầy đủ của siêu dữ liệu."
+    },
+    "code": {
+      "form": "Định dạng mã",
+      "source": "Mã nguồn",
+      "package": "Gói",
+      "customNote": "Kiểu tùy chỉnh chỉ áp dụng khi bạn sao chép mã nguồn.",
+      "copy": "Sao chép"
+    },
+    "color": {
+      "custom": "Màu tùy chỉnh",
+      "pick": "Chọn màu",
+      "satBright": "Bão hòa & độ sáng",
+      "hue": "Sắc độ",
+      "hex": "Mã màu hex",
+      "eyedropper": "Lấy màu từ màn hình",
+      "recent": "Gần đây",
+      "use": "Dùng {{hex}}"
+    },
+    "ctx": {
+      "rest": "Bình thường",
+      "hover": "Di chuột",
+      "active": "Đang kích hoạt",
+      "interactive": "Tương tác",
+      "sameAsRest": "giống trạng thái bình thường",
+      "showState": "Hiện trạng thái",
+      "pressed": "Đã nhấn",
+      "action": "Thao tác",
+      "secondary": "Phụ",
+      "iconButton": "Nút biểu tượng",
+      "tab": {
+        "overview": "Tổng quan",
+        "activity": "Hoạt động",
+        "settings": "Cài đặt"
+      },
+      "placeholder": "Chọn ô này rồi thử nhập",
+      "notificationsOn": "Đã bật thông báo",
+      "notificationsOff": "Đã tắt thông báo",
+      "toggleChip": "Bật/tắt chip {{n}}"
+    },
+    "detail": {
+      "iconColour": "Màu biểu tượng",
+      "fit": "Vừa khung",
+      "fitLower": "vừa khung",
+      "realSize": "Kích thước thực",
+      "zoomFit": "Điều chỉnh để vừa khung",
+      "previewSize": "Kích thước xem trước",
+      "grid": "Lưới",
+      "anchors": "Điểm neo",
+      "lightCanvas": "Bật/tắt nền sáng",
+      "looks": "Kiểu hiển thị",
+      "lineOnly": "Biểu tượng này chỉ có nét, nên ở các kiểu tô đầy, kính và chiều sâu, nét viền sẽ dày hơn. Các kiểu nét viền, hai tông màu, lệch nét và viền kính vẫn hiển thị đầy đủ.",
+      "allLooks": "Biểu tượng này có đầy đủ ở mọi kiểu hiển thị.",
+      "gridValue": "24 × 24",
+      "category": "Danh mục",
+      "color": "Màu",
+      "noTags": "Chưa có thẻ",
+      "subtitle": "{{slug}} · Biểu tượng giao diện thuộc {{category}}",
+      "rasterPicked": "Ảnh raster hiển thị theo màu bạn chọn.",
+      "rasterBlack": "Ảnh raster đang dùng màu gần đen. Bạn có thể đổi màu ở trên.",
+      "officialLogo": "Logo thương hiệu chính thức và các phiên bản",
+      "looksHint": "chọn một kiểu để cập nhật nội dung bên dưới",
+      "inContext": "Thử trên giao diện",
+      "inContextHint": "thử rê chuột, chuyển tiêu điểm, nhấn hoặc bật tắt",
+      "opticalSizes": "Kích thước quang học",
+      "moreIn": "Thêm biểu tượng trong {{category}}",
+      "aboutTitle": "Về biểu tượng {{title}}",
+      "aboutBody": "Biểu tượng {{title}} thuộc danh mục {{category}}, dùng lưới 24 × 24 và có {{count}} kiểu hiển thị ({{looks}}). Nhờ currentColor, biểu tượng lấy màu chữ của phần tử chứa nó. Bạn có thể sao chép mỗi kiểu dưới dạng SVG, React, Vue, Svelte, HTML hoặc mặt nạ CSS."
+    },
+    "docs": {
+      "quickStart": "Bắt đầu nhanh",
+      "props": "Props",
+      "prop": "Prop",
+      "type": "Kiểu",
+      "whatItDoes": "Chức năng",
+      "looks": "Khi nào nên dùng từng kiểu",
+      "states": "Trạng thái",
+      "color": "Màu sắc và giao diện",
+      "sizes": "Kích thước",
+      "a11y": "Khả năng tiếp cận",
+      "drops": "Các đợt bổ sung biểu tượng"
+    },
+    "ext": {
+      "title": "Tiện ích và gói biểu tượng giao diện",
+      "intro": "Dùng biểu tượng giao diện trong công cụ lập trình, thiết kế và phát hành của bạn. Các tiện ích cho biểu tượng thương hiệu nằm ở trang riêng.",
+      "buildOwn": "Tự xây dựng tiện ích",
+      "buildOwnText": "Bạn có thể truy cập tệp biểu tượng, manifest và tệp JSON của từng kiểu mà không cần xác thực. Mỗi tệp JSON chứa SVG của từng biểu tượng theo slug. Nếu bạn viết plugin hoặc tạo quy trình tích hợp, hãy mở PR để bổ sung vào danh sách.",
+      "viewGithub": "Xem trên GitHub",
+      "cdnDocs": "Tài liệu CDN"
+    },
+    "style": {
+      "button": "Kiểu hiển thị",
+      "hint": "Chỉnh độ dày nét, góc và màu biểu tượng",
+      "quick": "Chỉnh kiểu nhanh",
+      "quickHint": "Mở mục Kiểu hiển thị để xem tất cả tùy chọn",
+      "dialog": "Kiểu hiển thị biểu tượng",
+      "presets": "Kiểu có sẵn",
+      "savedTitle": "Kiểu đã lưu",
+      "live": "Xem trước khi chỉnh",
+      "preset": {
+        "house": "Mặc định",
+        "crisp": "Sắc nét",
+        "soft": "Mềm mại",
+        "bold": "Đậm",
+        "hairline": "Nét mảnh",
+        "float": "Nổi",
+        "mine": "Kiểu của tôi"
+      },
+      "resetNamed": "Đặt lại {{label}}",
+      "backTo": "Trở về {{value}}",
+      "weight": "Độ dày",
+      "scale": "Tỷ lệ",
+      "shadow": "Bóng đổ",
+      "corners": "Góc",
+      "corner": {
+        "sharp": "Nhọn",
+        "chamfer": "Vát",
+        "round": "Bo tròn"
+      },
+      "cut": "Cắt",
+      "cutEnds": "Đầu nét đã cắt",
+      "plainEnds": "đầu nét thường",
+      "weightChip": "độ dày {{value}}",
+      "colour": "Màu sắc",
+      "colourAccent": "Màu biểu tượng và màu nhấn tùy chỉnh",
+      "iconColours": "Màu biểu tượng",
+      "colorMode": {
+        "natural": "Màu gốc",
+        "mono": "Đơn sắc"
+      },
+      "noAccent": "Không có màu nhấn",
+      "none": "không có",
+      "accentNamed": "Màu nhấn {{hex}}",
+      "clickCopies": "Nhấn để sao chép",
+      "clickToCopy": "Nhấn biểu tượng để sao chép",
+      "whatCopied": "Nội dung sao chép",
+      "saved": "Đã lưu",
+      "saveMine": "Lưu kiểu của tôi",
+      "reset": "Đặt lại"
+    }
+  },
+  "header": {
+    "home": "Trang chủ theSVG",
+    "submitAria": "Đóng góp biểu tượng",
+    "searchPlaceholder": "Tìm “{{brand}}”",
+    "searchIcons": "Tìm biểu tượng",
+    "clearSearch": "Xóa từ khóa",
+    "searchIn": "Tìm trong",
+    "all": "Tất cả",
+    "toggleMenu": "Mở/đóng menu",
+    "toggleTheme": "Đổi chế độ sáng/tối",
+    "star": "Gắn sao",
+    "docsGuides": "Tài liệu và hướng dẫn",
+    "extensionsIntegrations": "Tiện ích & tích hợp",
+    "blogUpdates": "Blog và tin cập nhật",
+    "submitAnIcon": "Đóng góp biểu tượng"
+  },
+  "mobile": {
+    "dock": {
+      "primary": "Điều hướng chính",
+      "browse": "Khám phá",
+      "favorites": "Yêu thích",
+      "recents": "Gần đây",
+      "submit": "Đóng góp",
+      "more": "Thêm",
+      "favoritesCount": "{{n}} mục yêu thích"
+    },
+    "recents": {
+      "label": "Gần đây",
+      "aria": "Biểu tượng đã xem gần đây",
+      "seeAll": "Xem tất cả"
+    },
+    "pwa": {
+      "installIos": "Cài đặt trên iPhone",
+      "iosSteps": "Nhấn {{share}} Chia sẻ, sau đó chọn {{add}}.",
+      "iosAdd": "Thêm vào Màn hình chính",
+      "iosAria": "Cài thesvg trên iOS",
+      "installTitle": "Cài đặt thesvg",
+      "installDesc": "Nhấn Cài đặt để thêm ứng dụng vào thiết bị này.",
+      "install": "Cài đặt",
+      "dismiss": "Bỏ qua"
+    },
+    "sheet": {
+      "close": "Đóng"
+    },
+    "action": {
+      "title": "Thao tác",
+      "copySvg": "Sao chép SVG",
+      "downloadSvg": "Tải SVG",
+      "openQuickView": "Xem nhanh",
+      "openFullPage": "Xem chi tiết"
+    },
+    "search": {
+      "placeholder": "Tìm biểu tượng…",
+      "brands": "Thương hiệu",
+      "searching": "Đang tìm…",
+      "results": "Kết quả · {{n}}",
+      "noMatch": "Không có biểu tượng phù hợp với “{{query}}”",
+      "recentSearches": "Tìm kiếm gần đây",
+      "try": "Thử"
+    },
+    "more": {
+      "tools": "Công cụ",
+      "learn": "Tìm hiểu",
+      "yourIcons": "Biểu tượng của bạn",
+      "integrations": "Tích hợp",
+      "families": "Thương hiệu",
+      "familiesDesc": "Amazon, Google, Microsoft và các nhóm khác",
+      "categoriesDesc": "Tìm biểu tượng theo chức năng sản phẩm",
+      "awsDesc": "Biểu tượng dịch vụ và tài nguyên",
+      "azureDesc": "Biểu tượng Microsoft Azure",
+      "gcpDesc": "Biểu tượng kiến trúc GCP",
+      "k8sDesc": "Thành phần Kubernetes",
+      "flags": "Cờ quốc gia",
+      "flagsDesc": "Cờ quốc gia và vùng lãnh thổ theo ISO",
+      "viewer": "Trình xem SVG",
+      "viewerDesc": "Xem trước, kiểm tra và sao chép mọi SVG",
+      "extensions": "Tiện ích mở rộng",
+      "extensionsDesc": "VS Code, Raycast, Figma, gói npm",
+      "docs": "Tài liệu và hướng dẫn",
+      "docsDesc": "Hướng dẫn CDN, React, CLI, MCP và các công cụ khác",
+      "blogDesc": "Cập nhật và lịch sử thay đổi",
+      "compare": "So sánh thư viện",
+      "recentsDesc": "Biểu tượng bạn vừa xem hoặc sao chép",
+      "favoritesDesc": "Biểu tượng bạn đã lưu",
+      "githubDesc": "Mã nguồn và báo lỗi",
+      "discordDesc": "Tham gia cộng đồng",
+      "npm": "Gói npm",
+      "npmDesc": "thesvg trên npm",
+      "raycast": "Tiện ích Raycast",
+      "raycastDesc": "Tìm biểu tượng từ Raycast",
+      "figma": "Plugin Figma",
+      "figmaDesc": "Thêm biểu tượng vào tệp Figma",
+      "vscode": "Tiện ích VS Code",
+      "vscodeDesc": "Tìm và sao chép từ VS Code",
+      "tagline": "Thư viện SVG thương hiệu mã nguồn mở"
+    },
+    "icon": {
+      "fallbackTitle": "Biểu tượng",
+      "previewAlt": "Xem trước biểu tượng {{title}}",
+      "brandColor": "Màu thương hiệu",
+      "removeFavorite": "Xóa {{title}} khỏi danh sách yêu thích",
+      "addFavorite": "Thêm {{title}} vào danh sách yêu thích",
+      "copied": "Đã sao chép",
+      "license": "Giấy phép",
+      "unknown": "Không rõ",
+      "variants": "Các phiên bản",
+      "collection": "Bộ sưu tập",
+      "slug": "Slug",
+      "openFullDetails": "Xem chi tiết",
+      "openFullDetailsDesc": "Xem mọi phiên bản, xuất PNG, lấy SVG gốc và lệnh cài đặt",
+      "skipPreview": "Bỏ qua xem trước lần sau",
+      "skipPreviewDesc": "Đi thẳng đến trang chi tiết",
+      "loading": "Đang tải biểu tượng…"
+    }
+  },
+  "footer": {
+    "headline": "Dự án mã nguồn mở do cộng đồng phát triển",
+    "tagline": "SVG thương hiệu miễn phí cho lập trình viên, nhà thiết kế và các nhóm. Bạn có thể dùng trong mọi dự án mà không cần ghi nguồn.",
+    "stats": {
+      "brandIcons": "Biểu tượng thương hiệu",
+      "uiIcons": "Biểu tượng giao diện",
+      "svgVariants": "Các phiên bản SVG",
+      "collections": "Bộ sưu tập"
+    },
+    "submitAnIcon": "Đóng góp biểu tượng",
+    "meetFounder": "Gặp người sáng lập",
+    "columns": {
+      "product": "Sản phẩm",
+      "resources": "Tài nguyên",
+      "community": "Cộng đồng",
+      "legal": "Pháp lý"
+    },
+    "links": {
+      "figmaPlugin": "Plugin Figma",
+      "vscodeExtension": "Tiện ích VS Code",
+      "raycastExtension": "Tiện ích Raycast",
+      "issues": "Báo lỗi",
+      "discussions": "Thảo luận",
+      "mentions": "Được nhắc đến",
+      "contributing": "Đóng góp",
+      "sponsor": "Tài trợ",
+      "legal": "Pháp lý",
+      "privacy": "Quyền riêng tư",
+      "trademarkPolicy": "Chính sách nhãn hiệu",
+      "contact": "Liên hệ"
+    }
+  },
+  "sidebar": {
+    "allIcons": "Tất cả biểu tượng",
+    "categories": "Danh mục",
+    "favorites": "Yêu thích",
+    "favoritesWithCount": "Yêu thích ({{count}})",
+    "shareFavorites": "Chia sẻ danh sách yêu thích",
+    "shareFavoritesAria": "Sao chép liên kết đến danh sách yêu thích của bạn",
+    "extensions": "Tiện ích mở rộng",
+    "extLibraries": "Thư viện & SDK",
+    "extEditors": "Tiện ích trình soạn thảo",
+    "extDesign": "Công cụ thiết kế",
+    "extDeveloper": "Công cụ phát triển",
+    "extAi": "AI & tự động hóa",
+    "extIntegrations": "Tích hợp",
+    "extFrameworks": "Component theo framework",
+    "viewer": "Trình xem",
+    "new": "Mới",
+    "docs": "Tài liệu",
+    "blog": "Blog",
+    "submitIcon": "Đóng góp biểu tượng",
+    "collections": "Bộ sưu tập",
+    "families": "Thương hiệu",
+    "featured": "Nổi bật",
+    "allFamilies": "Tất cả thương hiệu",
+    "recentlyAdded": "Mới thêm",
+    "popular": "Phổ biến",
+    "searchCategories": "Tìm danh mục",
+    "clearCategorySearch": "Xóa từ khóa tìm danh mục",
+    "clearSearch": "Xóa từ khóa",
+    "noCategoriesMatch": "Không có danh mục phù hợp với “{{query}}”",
+    "noCategoriesMatchStatus": "Không có danh mục phù hợp với {{query}}",
+    "categoryFoundOne": "Tìm thấy 1 danh mục",
+    "categoriesFound": "Tìm thấy {{count}} danh mục",
+    "expandSidebar": "Mở rộng thanh bên ({{shortcut}})",
+    "collapseSidebar": "Thu gọn thanh bên ({{shortcut}})",
+    "navigation": "Điều hướng",
+    "jumpToLetterGroup": "Chuyển đến nhóm danh mục theo chữ cái",
+    "jumpTo": "Chuyển đến {{letter}}"
+  },
+  "chrome": {
+    "display": {
+      "aria": "Cài đặt hiển thị. Định dạng sao chép hiện tại là {{format}}",
+      "title": "Cài đặt hiển thị (sao chép dưới dạng {{format}})",
+      "copyFormat": "Định dạng sao chép mặc định",
+      "copyFormatHint": "Áp dụng khi bạn nhấn nút sao chép trên thẻ biểu tượng",
+      "fmt": {
+        "svg": "Mã SVG gốc",
+        "jsx": "Component React",
+        "vue": "Component Vue (một tệp)",
+        "cdn": "Liên kết CDN jsDelivr",
+        "dataUri": "URI dữ liệu Base64"
+      },
+      "preview": "Nền xem trước",
+      "previewHint": "Chọn nền để xem trước logo",
+      "bg": {
+        "auto": "Tự động",
+        "autoDesc": "Điều chỉnh theo từng logo để các phiên bản sáng và tối luôn rõ nét",
+        "light": "Sáng",
+        "lightDesc": "Luôn dùng nền sáng",
+        "dark": "Tối",
+        "darkDesc": "Luôn dùng nền tối",
+        "checker": "Ô bàn cờ",
+        "checkerDesc": "Hiển thị vùng trong suốt"
+      },
+      "size": "Kích thước giao diện",
+      "sizeHint": "Tăng kích thước chữ, biểu tượng và nút mà không cần phóng to cả trang",
+      "sz": {
+        "default": "Mặc định",
+        "defaultDesc": "Kích thước tiêu chuẩn",
+        "large": "Lớn",
+        "largeDesc": "Tăng một mức, lên khoảng 112%",
+        "larger": "Lớn hơn",
+        "largerDesc": "Tăng hai mức, lên 125%"
+      }
+    },
+    "packages": {
+      "aria": "Các gói npm",
+      "openTitle": "Mở trên npm",
+      "copyAria": "Sao chép lệnh cài {{name}}",
+      "openAria": "Mở {{name}} trên npm",
+      "copiedStatus": "Đã sao chép lệnh cài {{name}}",
+      "all": "Tất cả gói và lệnh cài đặt",
+      "group": {
+        "brand": "Biểu tượng thương hiệu",
+        "ui": "Biểu tượng giao diện",
+        "flags": "Cờ",
+        "tools": "Công cụ"
+      },
+      "label": {
+        "everything": "Tất cả trong một",
+        "rawData": "Dữ liệu SVG gốc",
+        "plainJs": "JavaScript thuần",
+        "cdnFiles": "Tệp SVG gốc cho CDN",
+        "rawManifest": "Tệp gốc và manifest",
+        "flags": "Cờ quốc gia và vùng lãnh thổ",
+        "cli": "Dòng lệnh",
+        "mcp": "Máy chủ MCP"
+      }
+    },
+    "palette": {
+      "title": "Bảng lệnh",
+      "description": "Tìm biểu tượng, chuyển đến danh mục hoặc thực hiện thao tác nhanh",
+      "placeholder": "Tìm biểu tượng, danh mục, thao tác...",
+      "empty": "Không tìm thấy kết quả.",
+      "icons": "Biểu tượng",
+      "recent": "Gần đây",
+      "categories": "Danh mục",
+      "quickActions": "Thao tác nhanh",
+      "action": {
+        "submit": "Đóng góp biểu tượng",
+        "docs": "Đọc tài liệu",
+        "integrations": "Xem các tích hợp",
+        "copySvg": "Sao chép {{title}} dưới dạng SVG",
+        "copyJsx": "Sao chép {{title}} dưới dạng JSX"
+      },
+      "copied": "Đã sao chép {{title}} dưới dạng {{format}}",
+      "copyFailed": "Không thể sao chép. Hãy thử lại.",
+      "navigate": "di chuyển",
+      "select": "chọn",
+      "close": "đóng"
+    },
+    "search": {
+      "placeholder": "Tìm biểu tượng…",
+      "aria": "Tìm biểu tượng",
+      "clear": "Xóa từ khóa",
+      "brandIcons": "Biểu tượng thương hiệu",
+      "uiIcons": "Biểu tượng giao diện",
+      "flags": "Cờ",
+      "thisSection": "Mục này",
+      "viewAll": "Xem tất cả {{total}}",
+      "viewAllFlags": "Xem tất cả {{total}} lá cờ",
+      "searching": "Đang tìm…",
+      "failed": "Không thể tải kết quả. Hãy kiểm tra kết nối rồi thử lại.",
+      "noMatch": "Không có biểu tượng phù hợp với “{{query}}”",
+      "submitThis": "Đóng góp biểu tượng này"
+    },
+    "help": {
+      "aria": "Trợ giúp và mẹo",
+      "close": "Đóng",
+      "badge": "Bắt đầu",
+      "title": "Mẹo nhanh",
+      "subtitle": "Cách dùng các tính năng của theSVG",
+      "tip": {
+        "click": {
+          "title": "Nhấn vào biểu tượng bất kỳ",
+          "desc": "Xem phiên bản, sao chép mã hoặc xuất tệp từ trang chi tiết"
+        },
+        "copy": {
+          "title": "Sao chép nhanh",
+          "desc": "Dùng nút sao chép trên thẻ biểu tượng để lấy mã SVG"
+        },
+        "download": {
+          "title": "Tải xuống & xuất",
+          "desc": "Tải SVG hoặc xuất PNG từ 32–512px trên trang chi tiết"
+        },
+        "search": {
+          "title": "Tìm nhanh biểu tượng",
+          "desc": "Nhấn Cmd+K để tìm trong {{total}} biểu tượng"
+        },
+        "fav": {
+          "title": "Lưu mục yêu thích",
+          "desc": "Nhấn biểu tượng trái tim để lưu. Bạn có thể mở danh sách yêu thích từ thanh bên."
+        },
+        "use": {
+          "title": "Dùng biểu tượng trong dự án",
+          "desc": "npm, React, Vue, CLI, CDN hoặc máy chủ MCP cho trợ lý AI"
+        }
+      },
+      "escHint": "Nhấn {{key}} để đóng",
+      "gotIt": "Đã hiểu"
+    },
+    "hint": {
+      "title": "Nhấn vào biểu tượng để xem chi tiết",
+      "desc": "Sao chép mã, tải SVG hoặc xuất PNG"
+    },
+    "star": {
+      "title": "Bạn thấy thesvg hữu ích?",
+      "withStars": "{{stars}} lập trình viên đã gắn sao. Bạn cũng có thể gắn sao để nhiều người biết đến dự án hơn.",
+      "noStars": "Gắn sao trên GitHub giúp nhiều lập trình viên biết đến dự án miễn phí, mã nguồn mở này.",
+      "cta": "Gắn sao trên GitHub"
+    },
+    "post": {
+      "label": "Bài viết mới",
+      "read": "Đọc"
+    },
+    "common": {
+      "dismiss": "Bỏ qua"
+    },
+    "flagsPill": {
+      "new": "Mới"
+    },
+    "consent": {
+      "title": "Tùy chọn cookie",
+      "message": "Chúng tôi dùng cookie để thống kê cách bạn sử dụng trang web và sửa lỗi. Cookie cũng có thể dùng để đo lường quảng cáo và cá nhân hóa. Nếu bạn chọn Từ chối, chúng tôi sẽ tắt cookie và chỉ thu thập dữ liệu sử dụng ẩn danh.",
+      "accept": "Chấp nhận",
+      "decline": "Từ chối",
+      "privacy": "Chi tiết",
+      "settings": "Thay đổi cài đặt cookie"
+    }
+  },
+  "home": {
+    "navigation": "Điều hướng",
+    "failedToLoad": "Không thể tải biểu tượng",
+    "failedToLoadRefresh": "Không thể tải biểu tượng. Hãy tải lại trang để thử lại.",
+    "loading": "Đang tải…",
+    "favCount": "Yêu thích: {{count}}",
+    "comfortableView": "Hiển thị thoáng",
+    "compactView": "Hiển thị gọn",
+    "sortBy": "Sắp xếp theo {{label}}",
+    "sort": {
+      "default": "Sắp xếp",
+      "az": "A-Z",
+      "za": "Z-A",
+      "recent": "Gần đây",
+      "popular": "Phổ biến"
+    },
+    "removeCollectionFilter": "Bỏ bộ lọc bộ sưu tập",
+    "removeCategoryFilter": "Bỏ bộ lọc danh mục",
+    "removeFavoritesFilter": "Bỏ bộ lọc yêu thích",
+    "removeSearchFilter": "Bỏ bộ lọc tìm kiếm",
+    "favorites": "Yêu thích",
+    "clearAll": "Xóa tất cả",
+    "clear": "Xóa",
+    "all": "Tất cả",
+    "googleBanner": {
+      "badge": "Mới",
+      "title": "Diện mạo Google 2026 đã có mặt",
+      "body": "13 biểu tượng sản phẩm dùng bộ nhận diện chuyển sắc mới. theSVG là thư viện đầu tiên có bộ này.",
+      "cta": "Xem bộ biểu tượng 2026"
+    },
+    "copyCommand": "Sao chép lệnh: {{command}}",
+    "ago": {
+      "now": "vừa xong",
+      "minutes": "{{count}} phút trước",
+      "hours": "{{count}} giờ trước",
+      "days": "{{count}} ngày trước",
+      "months": "{{count}} tháng trước"
+    },
+    "goToSlide": "Chuyển đến mục {{count}}",
+    "dismissBanner": "Ẩn banner",
+    "dismiss": "Bỏ qua",
+    "continue": "Tiếp tục",
+    "whereYouLeftOff": "Tiếp tục từ lần trước",
+    "viewAll": "Xem tất cả",
+    "expandContinue": "Mở rộng mục Tiếp tục từ lần trước",
+    "collapseContinue": "Thu gọn mục Tiếp tục từ lần trước",
+    "expand": "Mở rộng",
+    "collapse": "Thu gọn",
+    "clearViewed": "Xóa mục đã xem gần đây",
+    "clearRecents": "Xóa mục gần đây",
+    "iconCollections": "Bộ sưu tập biểu tượng",
+    "showingPopularFirst": "Ưu tiên biểu tượng phổ biến",
+    "showingRecentFirst": "Ưu tiên biểu tượng mới thêm",
+    "popular": "Phổ biến",
+    "recent": "Gần đây",
+    "recentlyAdded": "Mới thêm",
+    "scopedRecentlyAdded": "{{scope}} · Mới thêm",
+    "scopedPopular": "{{scope}} · Phổ biến",
+    "popularAws": "Dịch vụ AWS phổ biến",
+    "popularAzure": "Dịch vụ Azure phổ biến",
+    "popularGcp": "Dịch vụ GCP phổ biến",
+    "browseByCategory": "Khám phá theo danh mục",
+    "allIcons": "Tất cả biểu tượng",
+    "allCollectionIcons": "Tất cả biểu tượng {{collection}}",
+    "attribution": {
+      "aws": "Biểu tượng kiến trúc AWS được cung cấp theo CC-BY-ND 2.0. Amazon Web Services và mọi nhãn hiệu liên quan là nhãn hiệu của Amazon.com, Inc.",
+      "azure": "Biểu tượng Microsoft Azure được cung cấp theo giấy phép MIT. Microsoft Azure và mọi nhãn hiệu liên quan là nhãn hiệu của Microsoft Corporation.",
+      "gcp": "Biểu tượng Google Cloud được cung cấp theo giấy phép Apache 2.0. Google Cloud và mọi nhãn hiệu liên quan là nhãn hiệu của Google LLC."
+    },
+    "google": {
+      "skip": "Chuyển đến biểu tượng",
+      "eyebrow": "Google · Diện mạo 2026",
+      "titleLine1": "Bộ nhận diện",
+      "titleLine2": "thương hiệu Workspace",
+      "icons": "biểu tượng",
+      "gradientPerfect": "chuyển sắc mượt",
+      "released": "đã phát hành",
+      "markAria": "Logo Google Workspace · mở trang chi tiết",
+      "open": "Mở",
+      "fullSet": "Trọn bộ",
+      "countOf": "{{shown}} / {{total}} biểu tượng",
+      "filterPlaceholder": "Lọc (Gmail, Drive, xanh dương…)",
+      "filterAria": "Lọc biểu tượng Google 2026",
+      "clearFilter": "Xóa bộ lọc",
+      "allGoogle": "Tất cả biểu tượng Google",
+      "filterByColor": "Lọc theo màu thương hiệu",
+      "noColorIcons": "Không có biểu tượng màu {{color}} trong bộ này",
+      "colorIcons": "Biểu tượng màu {{color}}: {{count}}",
+      "colors": {
+        "red": "Đỏ",
+        "yellow": "Vàng",
+        "green": "Xanh lá",
+        "blue": "Xanh dương",
+        "purple": "Tím",
+        "neutral": "Trung tính"
+      },
+      "gridAria": "Biểu tượng thương hiệu Google 2026",
+      "noMatchBoth": "Không có biểu tượng phù hợp với “{{query}}” và {{colors}}.",
+      "noMatchQuery": "Không có biểu tượng phù hợp với “{{query}}”.",
+      "noMatchColors": "Không có biểu tượng phù hợp với {{colors}}.",
+      "clearFilters": "Xóa bộ lọc"
+    },
+    "tile": {
+      "svgIcon": "Biểu tượng SVG {{name}}",
+      "quickActions": "Thao tác nhanh",
+      "copyMarkup": "Sao chép mã SVG {{name}}",
+      "copySvg": "Sao chép SVG",
+      "downloadFile": "Tải tệp SVG {{name}}",
+      "downloadSvg": "Tải SVG",
+      "svgCopied": "Đã sao chép SVG",
+      "colorCopied": "Đã sao chép {{color}}",
+      "copyColor": "Sao chép màu {{color}}",
+      "copied": "Đã sao chép"
+    },
+    "recents": {
+      "allTime": "Tất cả thời gian",
+      "today": "Hôm nay",
+      "thisWeek": "Tuần này",
+      "thisMonth": "Tháng này",
+      "justNow": "vừa xong",
+      "titleCopied": "Đã sao chép {{name}}",
+      "copyFailed": "Không thể sao chép",
+      "deviceOnly": "Hoạt động chỉ được lưu trên thiết bị này",
+      "title": "Gần đây",
+      "viewedLabel": "đã xem",
+      "copiedLabel": "đã sao chép",
+      "searchedLabel": "đã tìm",
+      "confirmClearAll": "Xóa tất cả hoạt động gần đây?",
+      "clearEverything": "Xóa mọi thứ",
+      "loading": "Đang tải hoạt động gần đây",
+      "loadFailedTitle": "Không thể tải biểu tượng gần đây",
+      "loadFailedBody": "Lịch sử xem và sao chép vẫn còn. Hiện chưa tải được thông tin biểu tượng.",
+      "retry": "Thử lại",
+      "emptyTitle": "Chưa có hoạt động gần đây",
+      "emptyBody": "Các biểu tượng bạn xem sẽ xuất hiện ở đây để bạn dễ mở hoặc sao chép lại.",
+      "browseLibrary": "Khám phá thư viện",
+      "viewed": "Đã xem",
+      "copySvg": "Sao chép SVG",
+      "copy": "Sao chép",
+      "download": "Tải xuống",
+      "copied": "Đã sao chép",
+      "copyAgain": "Sao chép lại {{name}}",
+      "recopy": "Sao chép lại",
+      "searches": "Tìm kiếm"
+    },
+    "slides": {
+      "open": {
+        "title": "Tìm và sao chép hơn {{count, number}} biểu tượng SVG",
+        "description": "Bạn có thể lấy biểu tượng thương hiệu trong vài giây. Thư viện miễn phí, có mã nguồn mở và do cộng đồng phát triển.",
+        "cta": "Bắt đầu",
+        "ctaSecondary": "Đóng góp biểu tượng",
+        "badge": "Hơn {{count, number}} biểu tượng"
+      },
+      "ui": {
+        "title": "Biểu tượng giao diện đã có mặt với bảy phong cách",
+        "description": "Các biểu tượng dùng chung một lưới. Bạn có thể đổi kiểu ngay khi xem và sao chép miễn phí.",
+        "cta": "Khám phá biểu tượng giao diện",
+        "ctaSecondary": "Cách hoạt động",
+        "badge": "theSVG 4.0"
+      },
+      "npm": {
+        "title": "Một gói, mọi thương hiệu",
+        "description": "Gói có sẵn kiểu dữ liệu, hỗ trợ tree-shaking, ESM và CJS. Bạn có thể import từng biểu tượng mà không cần cấu hình thêm.",
+        "cta": "Xem trên npm",
+        "ctaSecondary": "Tiện ích mở rộng"
+      },
+      "copy": {
+        "title": "Sao chép SVG, JSX, liên kết CDN hoặc tải tệp",
+        "description": "Sao chép mã SVG gốc, lấy liên kết CDN hoặc tải tệp về. Có cả phiên bản dành cho giao diện tối.",
+        "cta": "Khám phá biểu tượng",
+        "ctaSecondary": "Tiện ích mở rộng",
+        "badge": "Sao chép & sử dụng"
+      },
+      "flagsNew": {
+        "title": "Cờ của 263 quốc gia và vùng lãnh thổ",
+        "description": "Có cờ của mọi quốc gia, cùng với Anh, Scotland, Catalonia và nhiều vùng khác. Mỗi lá cờ có ba hình dạng trong một gói nhỏ gọn.",
+        "cta": "Khám phá cờ",
+        "ctaSecondary": "Cách sử dụng",
+        "badge": "Mới: Cờ"
+      },
+      "aws": {
+        "title": "Mọi biểu tượng AWS cho sơ đồ của bạn",
+        "description": "Có hơn 300 biểu tượng dịch vụ, hơn 400 biểu tượng tài nguyên và các biểu tượng danh mục. Bạn có thể sao chép trực tiếp vào sơ đồ kiến trúc.",
+        "cta": "Khám phá dịch vụ",
+        "ctaSecondary": "Tất cả danh mục",
+        "badge": "Kiến trúc AWS"
+      },
+      "awsOfficial": {
+        "title": "Biểu tượng kiến trúc AWS chính thức",
+        "description": "SVG nguyên bản từ bộ biểu tượng AWS chính thức. Cập nhật hàng quý. Có dịch vụ, tài nguyên, danh mục và nhóm.",
+        "cta": "Xem tất cả",
+        "ctaSecondary": "Xem giấy phép",
+        "badge": "Phát hành Quý 1/2026"
+      },
+      "azure": {
+        "title": "626 biểu tượng dịch vụ Azure",
+        "description": "Dùng miễn phí các biểu tượng dịch vụ Azure trong sơ đồ kiến trúc, gồm VM, App Services, SQL, Cosmos DB và các dịch vụ khác.",
+        "cta": "Khám phá dịch vụ",
+        "ctaSecondary": "Tất cả danh mục",
+        "badge": "Microsoft Azure"
+      },
+      "azureOfficial": {
+        "title": "Biểu tượng kiến trúc Azure chính thức",
+        "description": "Có 29 danh mục biểu tượng dịch vụ Microsoft Azure, gồm điện toán, mạng, cơ sở dữ liệu, AI, bảo mật và các nhóm khác.",
+        "cta": "Xem tất cả",
+        "ctaSecondary": "Xem giấy phép",
+        "badge": "Phát hành Quý 1/2026"
+      },
+      "gcp": {
+        "title": "214 biểu tượng dịch vụ GCP",
+        "description": "Bộ biểu tượng sơ đồ kiến trúc có đủ các dịch vụ Google Cloud Platform, gồm Compute Engine, BigQuery, Cloud Run và GKE.",
+        "cta": "Khám phá dịch vụ",
+        "ctaSecondary": "Tất cả danh mục",
+        "badge": "Google Cloud"
+      },
+      "gcpOfficial": {
+        "title": "Biểu tượng Google Cloud chính thức",
+        "description": "Bộ biểu tượng GCP miễn phí theo Apache 2.0. Biểu tượng được tự động xếp vào các nhóm như điện toán, lưu trữ, AI và mạng.",
+        "cta": "Xem tất cả",
+        "ctaSecondary": "Xem giấy phép",
+        "badge": "Giấy phép Apache 2.0"
+      },
+      "k8s": {
+        "title": "38 biểu tượng Kubernetes chính thức",
+        "description": "Bộ biểu tượng CNCF Kubernetes cho sơ đồ kiến trúc, gồm Pods, Deployments, Services, Ingress, ConfigMaps và các tài nguyên khác.",
+        "cta": "Khám phá biểu tượng",
+        "ctaSecondary": "Tất cả tài nguyên",
+        "badge": "Kubernetes"
+      },
+      "k8sOfficial": {
+        "title": "Biểu tượng kiến trúc CNCF Kubernetes",
+        "description": "Biểu tượng chính thức từ dự án Kubernetes. Miễn phí theo Apache 2.0. Dùng trong tài liệu, sơ đồ và bài thuyết trình.",
+        "cta": "Xem tất cả",
+        "ctaSecondary": "Xem giấy phép",
+        "badge": "Giấy phép Apache 2.0"
+      },
+      "flags": {
+        "title": "263 lá cờ quốc gia và vùng lãnh thổ",
+        "description": "Có cờ của mọi quốc gia theo ISO 3166-1, cùng với Anh, Scotland, Wales, Catalonia, quần đảo Canary, EU và Liên Hợp Quốc. Mỗi lá cờ có bản 4x3, bản vuông và bản tròn.",
+        "cta": "Khám phá cờ",
+        "ctaSecondary": "Cách sử dụng",
+        "badge": "Mới: Cờ"
+      },
+      "community": {
+        "title": "256 biểu tượng do cộng đồng tuyển chọn",
+        "description": "Công cụ phát triển, cơ sở dữ liệu, framework và nền tảng từ cộng đồng mã nguồn mở. Miễn phí và không ngừng phát triển.",
+        "cta": "Khám phá biểu tượng",
+        "ctaSecondary": "Đóng góp biểu tượng",
+        "badge": "Cộng đồng"
+      },
+      "auth": {
+        "title": "858 huy hiệu xác thực",
+        "description": "Huy hiệu hình tròn cho màn hình thiết lập 2FA và trang bảo mật tài khoản, gồm các dịch vụ như sàn giao dịch, VPN, lưu trữ và trò chơi.",
+        "cta": "Khám phá huy hiệu",
+        "ctaSecondary": "Tất cả danh mục",
+        "badge": "CC0, không cần ghi nguồn"
+      }
+    }
+  },
+  "pages": {
+    "common": {
+      "extensions": "Tiện ích mở rộng",
+      "opensInNewTab": "(mở trong thẻ mới)"
+    },
+    "notFound": {
+      "title": "Không tìm thấy biểu tượng",
+      "body": "Biểu tượng có thể đã được chuyển, đổi tên hoặc chưa được thêm vào thư viện.",
+      "count": "Hãy thử tìm trong hơn {{count}} biểu tượng thương hiệu, AWS, Azure và GCP.",
+      "browse": "Khám phá biểu tượng",
+      "aws": "Biểu tượng AWS",
+      "azure": "Biểu tượng Azure",
+      "gcp": "Biểu tượng GCP",
+      "back": "Về trang chủ"
+    },
+    "error": {
+      "title": "Đã xảy ra lỗi",
+      "body": "Hãy tải lại trang hoặc quay về trang chủ.",
+      "retry": "Thử lại",
+      "home": "Về trang chủ"
+    },
+    "categories": {
+      "badge": "{{count}} danh mục",
+      "title": "Tất cả danh mục",
+      "intro": "Khám phá mọi danh mục biểu tượng trong các bộ sưu tập thương hiệu và kiến trúc AWS.",
+      "brand": "Danh mục biểu tượng thương hiệu",
+      "aws": "Danh mục kiến trúc AWS"
+    },
+    "packages": {
+      "title": "Gói npm",
+      "intro": "Đây là danh sách các gói theSVG trên npm. Biểu tượng thương hiệu, biểu tượng giao diện và cờ nằm trong các gói riêng để bạn chỉ cần cài bộ mình dùng. Mọi gói đều hỗ trợ tree-shaking và dùng cùng phiên bản trong từng nhóm.",
+      "groups": {
+        "brand": "Biểu tượng thương hiệu",
+        "ui": "Biểu tượng giao diện",
+        "flags": "Cờ",
+        "tools": "Công cụ"
+      }
+    },
+    "contact": {
+      "title": "Liên hệ",
+      "intro": "Bạn có câu hỏi, muốn báo lỗi hoặc cần liên hệ về nhãn hiệu? Hãy chọn một kênh bên dưới.",
+      "email": {
+        "title": "Email",
+        "description": "Dành cho yêu cầu về nhãn hiệu, thông báo DMCA hoặc câu hỏi chung.",
+        "note": "Chúng tôi phản hồi trong vòng 48 giờ"
+      },
+      "emails": {
+        "supportSite": "Hỗ trợ dùng biểu tượng, tải tệp, cài gói và xử lý lỗi trên thesvg.",
+        "helloSite": "Câu hỏi chung, hợp tác và báo chí.",
+        "supportStudio": "Yêu cầu về nhãn hiệu, DMCA và chủ sở hữu thương hiệu.",
+        "helloStudio": "GLINR Studios, đội ngũ phát triển thesvg."
+      },
+      "issues": {
+        "description": "Báo lỗi, đề xuất tính năng hoặc gửi chỉnh sửa biểu tượng.",
+        "action": "Mở issue",
+        "note": "Phù hợp nhất cho vấn đề kỹ thuật",
+        "title": "GitHub Issues"
+      },
+      "discussions": {
+        "description": "Đặt câu hỏi, chia sẻ ý tưởng hoặc kết nối với cộng đồng.",
+        "action": "Bắt đầu thảo luận",
+        "note": "Phù hợp nhất cho câu hỏi chung",
+        "title": "GitHub Discussions"
+      },
+      "trademark": {
+        "title": "Yêu cầu về nhãn hiệu",
+        "description": "Bạn sở hữu thương hiệu? Yêu cầu gỡ bỏ, cập nhật biểu tượng hoặc thêm hướng dẫn sử dụng.",
+        "action": "Gửi yêu cầu",
+        "note": "Yêu cầu gỡ bỏ được xử lý trong vòng 24 giờ"
+      },
+      "policy": {
+        "title": "Chính sách nhãn hiệu",
+        "p1": "Logo và nhãn hiệu trên thesvg.org thuộc về các chủ sở hữu tương ứng. Chúng tôi cung cấp biểu tượng để nhận diện thương hiệu và hỗ trợ phát triển phần mềm. Chúng tôi không liên kết với các thương hiệu được liệt kê và cũng không nhận bảo trợ từ họ.",
+        "p2": "Nếu bạn là chủ sở hữu thương hiệu và muốn gỡ hoặc cập nhật biểu tượng, hãy {{email}}. Bạn có thể đọc thêm tại {{policy}}. Chúng tôi xử lý yêu cầu gỡ bỏ trong vòng 24 giờ.",
+        "emailLink": "gửi email cho chúng tôi",
+        "policyLink": "Chính sách nhãn hiệu"
+      }
+    },
+    "compare": {
+      "badge": "So sánh trung thực",
+      "title": "So sánh thư viện biểu tượng thương hiệu",
+      "intro": "So sánh bảy thư viện biểu tượng phổ biến theo tính năng, công cụ và hệ sinh thái. Chúng tôi trình bày điểm mạnh của từng thư viện để bạn chọn theo nhu cầu dự án.",
+      "milestone": {
+        "badge": "Cột mốc 2026",
+        "title": "{{count}} biểu tượng thương hiệu trong ba tháng",
+        "cta": "Đọc bài viết về cột mốc"
+      },
+      "table": {
+        "feature": "Tính năng"
+      },
+      "sections": {
+        "coverage": "Phạm vi biểu tượng thương hiệu",
+        "tooling": "Công cụ cho lập trình viên",
+        "ecosystem": "Hệ sinh thái & plugin",
+        "governance": "Quản trị & chất lượng"
+      },
+      "when": "Nên dùng thư viện nào?",
+      "faq": "Câu hỏi thường gặp",
+      "note": "Cách chúng tôi so sánh",
+      "browse": "Khám phá {{count}} biểu tượng"
+    },
+    "extensions": {
+      "title": "Tiện ích & tích hợp",
+      "subtitle": "Dùng biểu tượng theSVG trong các công cụ thiết kế, lập trình và phát hành bạn đang dùng.",
+      "newBadge": "Mới",
+      "mentionsLink": "Xem những nơi nhắc đến thesvg",
+      "jump": "Chuyển đến danh mục",
+      "build": {
+        "title": "Tự xây dựng tiện ích",
+        "body": "API và CDN mở cho mọi người, không cần xác thực. Nếu bạn tạo plugin, tiện ích hoặc quy trình tích hợp, hãy mở PR để bổ sung vào danh sách.",
+        "github": "Xem trên GitHub",
+        "cdn": "Tài liệu CDN"
+      },
+      "cat": {
+        "npm": {
+          "label": "Thư viện & SDK",
+          "description": "Cài gói và import biểu tượng thương hiệu vào dự án"
+        },
+        "editors": {
+          "label": "Tiện ích trình soạn thảo",
+          "description": "Tìm và chèn biểu tượng ngay trong trình soạn thảo"
+        },
+        "design": {
+          "label": "Công cụ thiết kế",
+          "description": "Kéo thả biểu tượng thương hiệu vào thiết kế"
+        },
+        "developer": {
+          "label": "Công cụ phát triển",
+          "description": "Truy cập biểu tượng qua CLI, CDN hoặc API"
+        },
+        "ai": {
+          "label": "AI & tự động hóa",
+          "description": "Dùng biểu tượng thương hiệu từ agent AI hoặc trình khởi chạy ứng dụng"
+        },
+        "integrations": {
+          "label": "Tích hợp",
+          "description": "Dùng theSVG trong công cụ no-code và sáng tạo"
+        },
+        "frameworks": {
+          "label": "Component theo framework",
+          "description": "Component viết riêng cho từng framework"
+        },
+        "mobile-native": {
+          "label": "Ứng dụng di động và native",
+          "description": "Dùng biểu tượng trong ứng dụng iOS, Android hoặc đa nền tảng"
+        }
+      },
+      "cta": {
+        "install": "Cài đặt",
+        "buildThis": "Tự xây dựng",
+        "docs": "Tài liệu",
+        "browseLibraries": "Khám phá thư viện",
+        "browseSets": "Xem các bộ biểu tượng",
+        "comingSoon": "Sắp ra mắt",
+        "viewSkills": "Xem trên skills.sh",
+        "viewSource": "Xem mã nguồn",
+        "trackProgress": "Theo dõi tiến độ"
+      }
+    },
+    "mentions": {
+      "title": "Ai đang dùng hoặc giới thiệu thesvg?",
+      "intro": "Các dự án dùng thesvg, danh sách tuyển chọn và bài viết về thư viện.",
+      "total": "{{count}} lượt nhắc đến",
+      "groups": {
+        "code": {
+          "label": "Dùng trong mã",
+          "blurb": "Các dự án tải biểu tượng từ thesvg, cài gói hoặc lưu tệp trong kho mã."
+        },
+        "list": {
+          "label": "Có trong danh sách tuyển chọn",
+          "blurb": "Danh bạ và danh sách awesome có liên kết đến thesvg."
+        },
+        "editorial": {
+          "label": "Bài viết giới thiệu",
+          "blurb": "Đánh giá và bài viết."
+        },
+        "more": {
+          "label": "Lượt nhắc đến khác"
+        }
+      },
+      "summary": {
+        "code": "{{count}} lượt dùng trong mã",
+        "list": "{{count}} lượt có trong danh sách tuyển chọn",
+        "editorial": "{{count}} bài viết giới thiệu"
+      },
+      "evidence": {
+        "pr": "PR",
+        "commit": "Commit",
+        "sr": "đã thêm thesvg (mở trong thẻ mới)"
+      },
+      "invite": {
+        "title": "Bạn biết trang nào nhắc đến thesvg?",
+        "body": "Mở issue kèm liên kết, chúng tôi sẽ thêm vào đây.",
+        "cta": "Mở issue"
+      }
+    },
+    "integrations": {
+      "drawio": {
+        "title": "Thư viện biểu tượng cho draw.io / diagrams.net",
+        "subtitle": "Kéo biểu tượng thương hiệu và công cụ phát triển vào sơ đồ.",
+        "howTitle": "Cách nhập thư viện",
+        "step1": "Mở sơ đồ bạn đang làm trong draw.io (hoặc diagrams.net).",
+        "step2": "Ở cuối bảng Shapes bên trái, nhấn biểu tượng lưới có nhãn “More Shapes”.",
+        "step3": "Trong hộp thoại mở ra, cuộn xuống và chọn “Open Library from Device...”.",
+        "step4": "Chọn tệp .xml đã tải cho danh mục bạn muốn.",
+        "step5": "Khi biểu tượng hiện trong bảng mới ở thanh bên trái, bạn có thể kéo vào vùng vẽ.",
+        "libraries": "{{count}} thư viện theo danh mục",
+        "cardBlurb": "Kéo logo thương hiệu và biểu tượng công cụ thuộc {{label}} vào sơ đồ.",
+        "download": "Tải .xml"
+      },
+      "iconCount": "{{count}} biểu tượng",
+      "excalidraw": {
+        "title": "Thư viện biểu tượng cho Excalidraw",
+        "intro": "Tải thư viện Excalidraw theo danh mục để dùng biểu tượng thương hiệu và công cụ phát triển trong sơ đồ kiến trúc hoặc sản phẩm.",
+        "howTitle": "Cách nhập",
+        "step1": "Mở Excalidraw và mở rộng bảng thư viện hình dạng bên phải thanh công cụ.",
+        "step2": "Nhấn menu “...” ở đầu bảng thư viện và chọn “Open”.",
+        "step3": "Chọn tệp .excalidrawlib đã tải.",
+        "step4": "Sau khi nhập, biểu tượng sẽ xuất hiện trong thư viện cá nhân. Bạn có thể kéo chúng vào vùng vẽ.",
+        "libraries": "{{count}} thư viện",
+        "librariesNote": "Mỗi tệp .excalidrawlib là một thư viện độc lập có thể tải riêng.",
+        "download": "Tải xuống"
+      },
+      "mermaid": {
+        "title": "Biểu tượng thương hiệu cho Mermaid",
+        "subtitle": "Chèn logo thương hiệu vào sơ đồ kiến trúc mà không cần tự lưu trữ ảnh.",
+        "packs": "Gói biểu tượng",
+        "packMono": "Biểu tượng đơn sắc dùng currentColor để lấy màu theo chủ đề của sơ đồ.",
+        "packColor": "Dùng bản có màu để giữ nguyên màu thương hiệu.",
+        "step1": "1. Đăng ký các gói",
+        "step2": "2. Dùng biểu tượng trong sơ đồ",
+        "footer": "Tên biểu tượng khớp với slug trên theSVG. Tìm trong {{library}} để chọn biểu tượng bạn cần.",
+        "libraryLink": "thư viện"
+      }
+    },
+    "submit": {
+      "title": "Đóng góp biểu tượng",
+      "intro": "Để thêm một biểu tượng thương hiệu, hãy tải SVG, điền thông tin rồi gửi qua GitHub.",
+      "how": "Cách đóng góp",
+      "steps": {
+        "fork": {
+          "title": "Fork kho mã",
+          "description": "Fork github.com/GLINCKER/thesvg rồi clone về máy."
+        },
+        "add": {
+          "title": "Thêm tệp SVG",
+          "description": "Đặt tệp trong public/icons/{slug}/ với tên đúng quy ước."
+        },
+        "json": {
+          "title": "Cập nhật icons.json",
+          "description": "Thêm mục vào src/data/icons.json."
+        },
+        "pr": {
+          "title": "Mở PR",
+          "description": "Mở pull request. CI sẽ kiểm tra SVG."
+        }
+      },
+      "requirements": {
+        "title": "Yêu cầu SVG",
+        "valid": "Mã SVG/XML hợp lệ",
+        "size": "Dung lượng tệp dưới {{limit}}KB",
+        "scripts": "Không nhúng script hoặc tham chiếu bên ngoài",
+        "viewBox": "Có thuộc tính viewBox",
+        "gradients": "Chấp nhận SVG chuyển sắc và nhiều màu",
+        "rights": "Bạn có quyền phân phối lại biểu tượng"
+      },
+      "viewRepo": "Xem kho mã",
+      "openIssues": "Issue đang mở",
+      "schemaTitle": "Cấu trúc dữ liệu của biểu tượng",
+      "form": {
+        "validation": {
+          "pass": "SVG đạt tất cả yêu cầu",
+          "fail": "SVG còn lỗi cần sửa"
+        },
+        "preview": {
+          "title": "Xem trước",
+          "light": "Sáng",
+          "dark": "Tối",
+          "empty": "Biểu tượng của bạn sẽ hiển thị ở đây."
+        },
+        "license": {
+          "label": "Giấy phép",
+          "helpOpen": "Hướng dẫn chọn giấy phép",
+          "helpHide": "Ẩn",
+          "guide": "Cách chọn giấy phép",
+          "pick": "Chọn phương án phù hợp:",
+          "own": {
+            "title": "Tôi tự vẽ",
+            "hint": "→ CC0 1.0"
+          },
+          "oss": {
+            "title": "Logo của dự án mã nguồn mở MIT / Apache / BSD",
+            "hint": "→ dùng giấy phép của dự án"
+          },
+          "ccby": {
+            "title": "Bộ nhận diện thương hiệu có ghi rõ giấy phép CC BY",
+            "hint": "→ CC BY 4.0 (hoặc CC BY-SA / CC BY-ND)"
+          },
+          "other": {
+            "title": "Logo công ty, giấy phép tùy chỉnh hoặc chưa rõ",
+            "hint": "→ Khác / tùy chỉnh (chúng tôi sẽ xác minh)"
+          },
+          "select": "Chọn giấy phép...",
+          "otherLabel": "Mô tả giấy phép",
+          "otherPlaceholder": "VD: Hướng dẫn thương hiệu Acme v2: chỉ dùng phi thương mại",
+          "otherEmpty": "Hãy mô tả ngắn giấy phép nếu chọn Khác.",
+          "otherTooLong": "Mô tả phải dưới {{max}} ký tự.",
+          "autoLabel": "Issue sẽ tự động mang nhãn {{label}} để người bảo trì xem xét trước khi hợp nhất."
+        },
+        "categories": {
+          "label": "Danh mục",
+          "search": "Tìm hoặc thêm danh mục",
+          "remove": "Xóa {{name}}",
+          "addCustom": "Thêm “{{name}}” làm danh mục mới"
+        },
+        "file": {
+          "dropActive": "Thả SVG vào đây",
+          "drop": "Kéo thả SVG của bạn",
+          "hint": "hoặc nhấn để chọn. Chỉ tệp .svg, tối đa {{limit}}KB",
+          "remove": "Xóa",
+          "replace": "Thay thế",
+          "pasteLabel": "Hoặc dán mã SVG",
+          "usePaste": "Dùng SVG đã dán",
+          "pastedName": "Mã đã dán"
+        },
+        "name": "Tên biểu tượng",
+        "namePlaceholder": "VD: Vercel",
+        "slug": "Slug (kebab-case)",
+        "slugPlaceholder": "VD: vercel",
+        "website": "URL trang web",
+        "guidelines": "URL hướng dẫn thương hiệu",
+        "hex": "Mã hex của màu thương hiệu",
+        "submit": "Gửi qua GitHub",
+        "copied": "Đã sao chép!",
+        "copy": "Sao chép nội dung đóng góp",
+        "steps": {
+          "svg": "Thả hoặc dán SVG",
+          "brand": "Thương hiệu"
+        },
+        "errors": {
+          "type": "Không thể thêm {{name}}. Chỉ hỗ trợ tệp .svg.",
+          "empty": "Tệp {{name}} không có nội dung.",
+          "tooBig": "Không thể tải {{name}} vì tệp vượt quá giới hạn dung lượng.",
+          "notSvg": "{{name}} không chứa phần tử <svg>.",
+          "read": "Không thể đọc {{name}}."
+        },
+        "hexPicker": "Chọn màu",
+        "checks": {
+          "title": "Kiểm tra",
+          "empty": "Thêm SVG để chạy kiểm tra."
+        },
+        "large": {
+          "title": "SVG quá lớn để điền vào issue",
+          "body": "Biểu mẫu issue sẽ mở mà chưa có SVG. Hãy kéo tệp .svg vào biểu mẫu trước khi gửi.",
+          "copySvg": "Sao chép SVG",
+          "download": "Tải SVG"
+        },
+        "copyFailed": "Trình duyệt đang chặn quyền truy cập bộ nhớ tạm. Hãy cấp quyền rồi thử sao chép lại.",
+        "blocked": {
+          "title": "Trước khi gửi:",
+          "svg": "Thêm SVG.",
+          "checks": "Các mục cần sửa trước khi gửi ({{names}})",
+          "name": "Nhập tên biểu tượng.",
+          "license": "Chọn giấy phép. Nếu chọn Khác, hãy thêm mô tả."
+        },
+        "draft": {
+          "saved": "Bản nháp đã lưu trong trình duyệt này.",
+          "clear": "Xóa bản nháp"
+        }
+      },
+      "openGithub": "Mở trên GitHub",
+      "pr": "Xem các bước, yêu cầu và cấu trúc dữ liệu để gửi pull request",
+      "other": {
+        "title": "Yêu cầu khác",
+        "update": "Cập nhật biểu tượng",
+        "removal": "Yêu cầu gỡ bỏ",
+        "flag": "Báo lỗi về cờ",
+        "ui": "Yêu cầu biểu tượng giao diện",
+        "owner": "Bạn sở hữu thương hiệu? Gửi email đến {{email}}."
+      }
+    }
+  },
+  "icon": {
+    "about": {
+      "brandColor": "Màu thương hiệu",
+      "collection": "Thuộc bộ sưu tập {{name}}.",
+      "colorName": "màu",
+      "filed": "Thuộc các danh mục {{categories}}.",
+      "flagNote": "Lá cờ {{title}} là biểu tượng công cộng của quốc gia hoặc vùng lãnh thổ đó. Việc hiển thị không thể hiện quan điểm về chủ quyền hay biên giới.",
+      "free": "Bạn có thể tải miễn phí biểu tượng SVG {{title}} trên theSVG.",
+      "heading": "Về biểu tượng {{title}}",
+      "noModify": "Không chỉnh sửa nhãn hiệu hoặc ngụ ý được bảo trợ.",
+      "officialAssets": "Tài nguyên thương hiệu chính thức:",
+      "restricted": "Việc sử dụng bị giới hạn theo điều khoản của chủ sở hữu: {{license}}",
+      "serviceNote": "Biểu tượng dịch vụ dùng trong sơ đồ kiến trúc và tài liệu.",
+      "trademark": "“{{title}}” là nhãn hiệu của chủ sở hữu tương ứng và chỉ được hiển thị để nhận diện.",
+      "use": "Bạn có thể dùng với React, Vue, Svelte hoặc HTML thuần qua npm, CLI hay CDN.",
+      "useLabel": "Phạm vi sử dụng",
+      "usePersonal": "Cá nhân và thương mại",
+      "useRestricted": "Chỉ nhận diện thương hiệu, không chỉnh sửa",
+      "useTrademark": "Nhận diện và tham chiếu",
+      "variantsLine": "Có {{count}} phiên bản: {{names}}."
+    },
+    "card": {
+      "copiedAria": "Đã sao chép {{title}} dưới dạng {{format}}",
+      "copiedToast": "Đã sao chép {{format}}!",
+      "copyAria": "Sao chép {{title}} dưới dạng {{format}}",
+      "downloadSvg": "Tải SVG",
+      "favAdd": "Thêm {{title}} vào danh sách yêu thích",
+      "favRemove": "Xóa {{title}} khỏi danh sách yêu thích",
+      "quickPreview": "Xem nhanh",
+      "quickPreviewAria": "Xem nhanh {{title}}",
+      "view": "Xem chi tiết biểu tượng {{title}}"
+    },
+    "common": {
+      "beta": "Beta",
+      "copied": "Đã sao chép",
+      "copy": "Sao chép",
+      "download": "Tải xuống"
+    },
+    "contribute": {
+      "issue": "Yêu cầu qua issue",
+      "missingBetter": "Bạn có phiên bản tốt hơn?",
+      "missingBetterGuidelines": "Bạn có phiên bản tốt hơn hoặc liên kết đến hướng dẫn thương hiệu?",
+      "missingVariant": "Bạn có phiên bản còn thiếu?",
+      "missingVariantGuidelines": "Bạn có phiên bản còn thiếu hoặc liên kết đến hướng dẫn thương hiệu?",
+      "note": "Bản sửa từ cộng đồng sẽ có trong bản build tiếp theo",
+      "pr": "Gửi PR"
+    },
+    "detail": {
+      "addFavorite": "Thêm vào danh sách yêu thích",
+      "alsoAvailableAs": "Các định dạng khác",
+      "alsoKnownAs": "Tên gọi khác",
+      "alsoUiIcon": "Xem bản giao diện",
+      "authBadge": "Huy hiệu xác thực",
+      "brandGuidelines": "Hướng dẫn thương hiệu",
+      "brandLogo": "Logo thương hiệu",
+      "breadcrumb": "Đường dẫn điều hướng",
+      "categories": "Danh mục",
+      "category": "Danh mục",
+      "compareOriginal": "So sánh với bản gốc",
+      "currentVersion": "Phiên bản hiện tại",
+      "familyOf": "Nhóm thương hiệu {{title}}",
+      "glassMark": "Logo dạng kính cho giao diện",
+      "home": "Trang chủ",
+      "license": "Giấy phép",
+      "partOf": "Thuộc {{title}}",
+      "partOfGoogle": "Thuộc Google 2026",
+      "previousVersion": "Phiên bản trước",
+      "refresh": "Xem diện mạo {{year}}",
+      "relatedIn": "Biểu tượng liên quan trong {{category}}",
+      "removeFavorite": "Xóa khỏi danh sách yêu thích",
+      "variants": "Các phiên bản",
+      "viewAll": "Xem tất cả"
+    },
+    "download": {
+      "aria": "Tải SVG {{title}}",
+      "copyLabel": "sao chép",
+      "dataUri": "URI dữ liệu",
+      "done": "Xong",
+      "downloadLabel": "tải xuống",
+      "errCopy": "Không thể sao chép. Hãy thử lại.",
+      "errExport": "Không thể xuất {{format}}. Hãy thử lại.",
+      "export": "Xuất {{title}}",
+      "more": "Định dạng tải xuống khác",
+      "raster": "Ảnh raster",
+      "vector": "Vector"
+    },
+    "family": {
+      "allCategory": "Tất cả {{category}}",
+      "allFamilies": "Tất cả nhóm thương hiệu",
+      "allIcons": "Tất cả biểu tượng {{title}}",
+      "allLogos": "Tất cả logo {{title}}",
+      "badge": "{{title}} · Nhóm thương hiệu",
+      "brandFamilies": "Nhóm thương hiệu",
+      "flagshipProducts": "Sản phẩm chủ lực",
+      "flagships": "Chủ lực",
+      "fullSet": "Trọn bộ",
+      "iconsCount": "{{count}} biểu tượng",
+      "indexIntro": "Có {{count}} nhóm thương hiệu. Mỗi nhóm tập hợp logo chính thức và các phiên bản của toàn bộ dòng sản phẩm, chẳng hạn của Amazon, Google hoặc Microsoft.",
+      "indexTitle": "Logo sản phẩm từ các thương hiệu bạn dùng để lập trình",
+      "jump": "Chuyển đến nhóm",
+      "logosCount": "{{count}} logo",
+      "mainLogo": "Logo chính của {{title}}",
+      "moreFamilies": "Nhóm thương hiệu khác",
+      "moreFrom": "Thêm từ {{title}}",
+      "nVariants": "Các phiên bản: {{count}}",
+      "oneVariant": "1 phiên bản",
+      "open": "Mở",
+      "showMore": "Hiện thêm {{count}} mục",
+      "statCategories": "danh mục",
+      "statLogos": "logo",
+      "statVariants": "các phiên bản",
+      "submitMissing": "Đóng góp logo {{title}} còn thiếu",
+      "viewAllN": "Xem tất cả {{count}}"
+    },
+    "feedback": {
+      "helpful": "Biểu tượng này có hữu ích không?",
+      "no": "Biểu tượng này không hữu ích",
+      "reason": {
+        "missingVariant": "Thiếu phiên bản",
+        "other": "Khác",
+        "outdated": "Logo lỗi thời",
+        "wrongColors": "Sai màu"
+      },
+      "reset": "Đặt lại phản hồi",
+      "review": "Nếu biểu tượng hữu ích, bạn có thể để lại đánh giá.",
+      "thanks": "Cảm ơn!",
+      "thanksIssue": "Cảm ơn bạn đã mở issue.",
+      "whatsWrong": "Biểu tượng có vấn đề gì?",
+      "yes": "Biểu tượng này hữu ích"
+    },
+    "glow": {
+      "hint": "Bật/tắt ánh sáng nền",
+      "off": "Đã tắt ánh sáng nền",
+      "on": "Đã bật ánh sáng nền",
+      "turnOff": "Tắt ánh sáng nền",
+      "turnOn": "Bật ánh sáng nền"
+    },
+    "grid": {
+      "none": "Không tìm thấy biểu tượng",
+      "submit": "Đóng góp biểu tượng này",
+      "tryDifferent": "Thử từ khóa hoặc danh mục khác"
+    },
+    "import": {
+      "loading": "Đang tải thư viện biểu tượng…",
+      "placeholder": "Tìm trong thư viện, ví dụ “gmail 2026” hoặc “github”…",
+      "try": "Thử"
+    },
+    "inspector": {
+      "aria": "Phóng to {{title}} để kiểm tra",
+      "background": "Nền {{name}}",
+      "description": "Phóng to để xem cạnh và đường cong trên lưới thiết kế biểu tượng tiêu chuẩn. Trình kiểm tra phóng trực tiếp hình vector nên đường nét vẫn rõ ở mọi kích thước.",
+      "grid": "Lưới",
+      "title": "Kiểm tra điểm ảnh của {{title}}",
+      "transparent": "Trong suốt",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ"
+    },
+    "jsdelivr": {
+      "title": "Sao chép URL CDN jsDelivr"
+    },
+    "links": {
+      "official": "Liên kết chính thức"
+    },
+    "modal": {
+      "cliCommand": "Lệnh CLI",
+      "copiedStatus": "Đã sao chép {{what}}",
+      "guidelines": "Hướng dẫn",
+      "viewFull": "Xem chi tiết"
+    },
+    "newBadge": {
+      "refresh": "Diện mạo {{year}}"
+    },
+    "openIn": {
+      "aria": "Mở SVG trong trình chỉnh sửa",
+      "copyFor": "Sao chép cho {{app}}",
+      "couldNot": "Không thể mở.",
+      "downloadFor": "Tải xuống cho {{app}}",
+      "hint": {
+        "codepen": "Tạo pen với HTML đã điền sẵn",
+        "figma": "Sao chép rồi dán vào vùng vẽ trong Figma",
+        "filagram": "Chỉnh sửa, tối ưu hoặc chuyển đổi trong trình xem của đối tác",
+        "illustrator": "Tải .svg, rồi chọn File → Open trong Illustrator hoặc Photoshop",
+        "jsfiddle": "Mở fiddle mới với HTML điền sẵn",
+        "sketch": "Sao chép rồi dán vào artboard trong Sketch"
+      },
+      "inspect": "Kiểm tra trong trình xem SVG",
+      "open": "Mở bằng",
+      "opened": "Đã mở trong thẻ mới.",
+      "targets": "{{count}} ứng dụng"
+    },
+    "png": {
+      "error": "Không thể chuyển SVG này sang PNG. Hãy thử phiên bản khác.",
+      "title": "Xuất PNG"
+    },
+    "preview": {
+      "ariaCopied": "Đã sao chép mã SVG",
+      "ariaCopy": "Sao chép mã SVG {{title}}",
+      "copied": "Đã sao chép!",
+      "copy": "Nhấn để sao chép SVG",
+      "failed": "Không thể sao chép"
+    },
+    "quality": {
+      "footnote": "Điểm này chỉ xét mức độ đầy đủ của tài nguyên đi kèm biểu tượng. Bạn có thể bổ sung phần còn thiếu qua các liên kết bên dưới.",
+      "hint": {
+        "licenseMissing": "Chưa có thông tin giấy phép",
+        "linked": "Đã liên kết",
+        "meta": "Danh mục: {{count}}",
+        "metaAliases": "Tên gọi khác, danh mục: {{count}}",
+        "noGuidelines": "Chưa có liên kết hướng dẫn",
+        "onlyDefault": "Chỉ có phiên bản mặc định",
+        "variantsCount": "Các phiên bản: {{count}}"
+      },
+      "row": {
+        "guidelines": "Hướng dẫn",
+        "license": "Giấy phép",
+        "metadata": "Siêu dữ liệu",
+        "variants": "Các phiên bản"
+      },
+      "title": "Mức độ đầy đủ"
+    },
+    "quick": {
+      "copyCommand": "Sao chép lệnh {{name}}",
+      "label": "Cách dùng biểu tượng này",
+      "notOnNpm": "{{name}} chưa có trên npm. Hãy dùng CLI hoặc CDN.",
+      "packageManager": "Trình quản lý gói",
+      "title": "Cách sử dụng"
+    },
+    "variant": {
+      "dark": "Tối",
+      "default": "Mặc định",
+      "light": "Sáng",
+      "lockup": "Logo kết hợp",
+      "lockupDark": "Logo kết hợp tối",
+      "mono": "Đơn sắc",
+      "suffix": "Phiên bản {{name}}",
+      "wordmark": "Logo chữ",
+      "wordmarkDark": "Chữ tối",
+      "wordmarkLight": "Chữ sáng"
+    },
+    "viewer": {
+      "addSvg": "Thêm SVG để xem thông tin tệp.",
+      "bgChecker": "Nền ô bàn cờ",
+      "bgDark": "Nền tối",
+      "bgLight": "Nền sáng",
+      "cannotRender": "Không thể hiển thị. Hãy kiểm tra cú pháp SVG ở trên.",
+      "chars": "ký tự",
+      "clear": "Xóa",
+      "copySvg": "Sao chép SVG",
+      "downloadSvg": "Tải SVG",
+      "elements": "Phần tử",
+      "empty": "trống",
+      "errAutoload": "Không thể tự tải biểu tượng này.",
+      "errClipboard": "Không thể sao chép vào bộ nhớ tạm.",
+      "errNoIcon": "Không có biểu tượng với slug “{{slug}}” trong thư viện.",
+      "errNotSvg": "Có vẻ đây không phải tệp SVG hợp lệ.",
+      "errRead": "Không thể đọc tệp đó.",
+      "errTooLarge": "Tệp lớn hơn 2 MB. Vui lòng dùng SVG nhỏ hơn.",
+      "fileInfo": "Thông tin tệp",
+      "format": "Định dạng",
+      "formatHint": "định dạng",
+      "gradients": "Chuyển sắc",
+      "height": "Chiều cao",
+      "indent": "thụt lề",
+      "invalid": "không hợp lệ",
+      "lines": "dòng",
+      "loading": "Đang tải {{slug}} từ thư viện…",
+      "masks": "Mặt nạ/vùng cắt",
+      "minify": "Rút gọn",
+      "no": "Không",
+      "openInEditor": "Mở trong trình chỉnh sửa",
+      "pageIntro": "Dán mã, thả tệp hoặc chọn SVG từ thư viện. Bạn có thể định dạng XML, thử các màu nền, kiểm tra viewBox và kích thước rồi mở SVG trong trình chỉnh sửa. Mọi thao tác diễn ra ngay trong trình duyệt, không gửi dữ liệu lên máy chủ.",
+      "pageTitle": "Trình xem SVG",
+      "partnerText": "Filagram có công cụ chỉnh sửa, tối ưu SVG và chuyển sang PNG, JPG, PDF hoặc WebP.",
+      "pasteHint": "Dán, thả hoặc nhập SVG để xem trước",
+      "poweredBy": "Được hỗ trợ bởi Filagram",
+      "preview": "Xem trước",
+      "size": "Dung lượng",
+      "upload": "Tải lên",
+      "valid": "SVG hợp lệ",
+      "visit": "Truy cập Filagram",
+      "width": "Chiều rộng",
+      "yes": "Có"
+    }
+  },
+  "docs": {
+    "ui": {
+      "navLabel": "Điều hướng tài liệu",
+      "onThisPage": "Trên trang này",
+      "askAi": "Hỏi AI",
+      "openIn": "Mở bằng {{name}}",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "copyFailed": "Không thể sao chép",
+      "copyLinkTo": "Sao chép liên kết đến {{title}}",
+      "editOnGithub": "Sửa trang này trên GitHub",
+      "thanks": "Cảm ơn bạn đã góp ý",
+      "wasHelpful": "Trang này có hữu ích không?",
+      "helpfulYes": "Có, trang này hữu ích",
+      "helpfulNo": "Không, trang này không hữu ích",
+      "docsBadge": "Tài liệu",
+      "source": "Mã nguồn",
+      "relatedQuestions": "Câu hỏi liên quan",
+      "seeAllFaq": "Xem tất cả câu hỏi thường gặp"
+    },
+    "nav": {
+      "groups": {
+        "getting-started": "Bắt đầu",
+        "frameworks-tools": "Framework & công cụ",
+        "guides": "Hướng dẫn",
+        "reference": "Tham khảo"
+      },
+      "items": {
+        "overview": "Tổng quan",
+        "cdn": "CDN / HTML",
+        "react": "React",
+        "vue": "Vue",
+        "svelte": "Svelte",
+        "react-native": "React Native",
+        "cli": "CLI",
+        "api": "REST API",
+        "mcp": "Trợ lý AI (MCP)",
+        "recipes": "Ví dụ thực hành",
+        "best-practices": "Cách dùng khuyến nghị",
+        "flags": "Cờ",
+        "tricks": "Mẹo",
+        "migration": "Chuyển từ thư viện khác",
+        "faq": "Câu hỏi thường gặp"
+      }
+    },
+    "home": {
+      "heading": "Tài liệu và hướng dẫn",
+      "intro": "Hướng dẫn sử dụng hơn {{total}} biểu tượng thương hiệu, từ cách tích hợp với từng framework đến ví dụ thực hành, mẹo sử dụng và cách chuyển từ thư viện khác. Các câu hỏi thường gặp cũng có ở đây.",
+      "gettingStartedTitle": "Bắt đầu",
+      "gettingStartedBody": "Nếu ứng dụng React, Vue hoặc Svelte chỉ dùng vài biểu tượng cố định, hãy cài gói tương ứng. Với bộ chọn hoặc danh bạ có nhiều biểu tượng hay thay đổi, dùng CDN để dung lượng bundle không tăng theo số lượng biểu tượng. Bạn có thể dùng CLI để lưu tệp vào kho mã hoặc MCP để kết nối trợ lý AI.",
+      "cards": {
+        "flags": "Cách chọn hình dạng và kích thước, hỗ trợ trình đọc màn hình, tra cờ theo locale và tìm cờ trong bộ sưu tập.",
+        "recipes": "Ví dụ về huy hiệu công nghệ, bộ chọn biểu tượng và nút dùng được với trình đọc màn hình.",
+        "best-practices": "Cách đặt kích thước, chọn phiên bản, ghim phiên bản CDN và hỗ trợ giao diện tối.",
+        "tricks": "Hiển thị biểu tượng theo slug, đổi màu bằng mặt nạ CSS và gợi ý trình duyệt tải trước.",
+        "migration": "Cách chuyển từ Simple Icons hoặc svgl, cùng gợi ý chọn giữa theSVG, Iconify và Lucide.",
+        "faq": "Giấy phép, các phiên bản còn thiếu, giới hạn truy cập và các câu hỏi thường gặp khác."
+      }
+    },
+    "guides": {
+      "cdn": {
+        "label": "CDN / HTML thuần",
+        "summary": "Đặt URL CDN vào thẻ <img> là dùng được. Cách này không cần cài gói, chạy build hay dùng JavaScript."
+      },
+      "react": {
+        "label": "React",
+        "summary": "Các component có sẵn kiểu dữ liệu và hỗ trợ tree-shaking. Bạn có thể dùng trực tiếp như Server Component mà không cần “use client”."
+      },
+      "vue": {
+        "label": "Vue",
+        "summary": "Các component Vue 3 có sẵn kiểu dữ liệu và dùng hàm render, nên không cần trình biên dịch SFC."
+      },
+      "svelte": {
+        "label": "Svelte",
+        "summary": "Các component cho Svelte 4 và 5 có sẵn kiểu dữ liệu. Chúng chỉ tạo mã đánh dấu và không dùng API riêng của trình duyệt, nên cho kết quả giống nhau khi SSR với SvelteKit và khi render phía client. Bạn không cần kiểm tra onMount hay bọc trong component chỉ chạy phía client."
+      },
+      "react-native": {
+        "label": "React Native",
+        "summary": "Biểu tượng hiển thị qua react-native-svg và chạy trong Expo Go mà không cần config plugin hay thiết lập native."
+      },
+      "cli": {
+        "label": "CLI (lưu vào kho mã của bạn)",
+        "summary": "CLI chép tệp biểu tượng thẳng vào dự án theo cách của shadcn. Ứng dụng không cần thêm dependency khi chạy."
+      },
+      "api": {
+        "label": "REST API",
+        "summary": "API cung cấp JSON tĩnh qua bộ nhớ đệm của CDN và không yêu cầu xác thực. Để tìm kiếm, tải manifest một lần rồi lọc phía client. API không có endpoint tìm kiếm động."
+      },
+      "mcp": {
+        "label": "Trợ lý AI (MCP)",
+        "summary": "Máy chủ MCP cục bộ (stdio) cho phép trợ lý AI tìm và tải biểu tượng. Bạn có thể dùng cùng khối mcpServers trong tệp cấu hình JSON của Claude Desktop, Claude Code, Cursor, Windsurf hoặc ứng dụng khác có hỗ trợ MCP. Vị trí tệp tùy ứng dụng, xem trong tài liệu tương ứng."
+      }
+    },
+    "snippets": {
+      "basic-usage": "Cách dùng cơ bản",
+      "automatic-dark-mode-no-js": "Tự đổi theo chế độ sáng/tối (không cần JS)",
+      "install": "Cài đặt",
+      "usage": "Sử dụng",
+      "variants": "Các phiên bản",
+      "individual-import-smallest-bundle": "Import riêng lẻ (bundle nhỏ nhất)",
+      "nuxt-3-explicit-import-no-auto-import-config-needed": "Nuxt 3 (import tường minh, không cần cấu hình auto-import)",
+      "expo-router-screen": "Màn hình Expo Router",
+      "add-one-icon": "Thêm một biểu tượng",
+      "add-several-as-typed-jsx": "Thêm nhiều biểu tượng dưới dạng JSX có kiểu dữ liệu",
+      "search-the-catalog": "Tìm trong danh mục",
+      "in-a-dockerfile-ci-build-step": "Trong bước build Dockerfile / CI",
+      "full-icon-manifest": "Manifest biểu tượng đầy đủ",
+      "categories-with-counts": "Danh mục và số lượng biểu tượng",
+      "direct-svg": "SVG trực tiếp",
+      "jsdelivr-mirror-recommended-for-high-traffic": "Bản sao jsDelivr (khuyến nghị khi lưu lượng cao)",
+      "mcp-config-claude-desktop-cursor-etc": "Cấu hình MCP (Claude Desktop, Cursor, v.v.)",
+      "dynamic-icon": "Biểu tượng động",
+      "onerror-fallback": "Biểu tượng dự phòng qua onError",
+      "css-mask-recolor": "Đổi màu bằng mặt nạ CSS",
+      "bulk-add": "Thêm hàng loạt",
+      "preload-hint": "Gợi ý tải trước",
+      "client-side-filter": "Lọc phía client",
+      "html-jsx": "HTML / JSX",
+      "markdown-readme": "Markdown (README)",
+      "react": "React",
+      "option-a-skip-optimization-for-this-image": "Cách A: bỏ qua tối ưu cho ảnh này",
+      "option-b-allow-svgs-from-the-icon-domain": "Cách B: cho phép SVG từ tên miền biểu tượng",
+      "package-json-script": "Script package.json",
+      "dockerfile": "Dockerfile",
+      "before-after": "Trước / sau"
+    },
+    "bestPractices": {
+      "intro": "Cách đặt kích thước, chọn phiên bản, ghim phiên bản CDN và hỗ trợ giao diện tối.",
+      "cdn-vs-components": {
+        "title": "Dùng <img> qua CDN cho lưới, dùng component cho bộ biểu tượng cố định",
+        "body": "Với bộ chọn hoặc danh bạ có hàng trăm hay hàng nghìn biểu tượng, hãy đặt URL CDN vào thẻ <img>. Số biểu tượng tăng cũng không làm bundle lớn thêm. Nếu mã nguồn chỉ dùng một nhóm nhỏ, cố định, hãy dùng named import từ @thesvg/react, @thesvg/vue hoặc @thesvg/svelte để tree-shaking giữ lại đúng phần bạn dùng."
+      },
+      "set-dimensions": {
+        "title": "Luôn đặt chiều rộng và chiều cao",
+        "body": "Trước khi ảnh tải xong, trình duyệt cần width/height hoặc aspect-ratio để chừa chỗ cho <img>. Thiếu thông tin này có thể khiến bố cục xê dịch khi ảnh xuất hiện. Hãy đặt cả chiều rộng và chiều cao cho mọi biểu tượng, kể cả khi bạn đã chỉnh kích thước bằng CSS."
+      },
+      "recolor-mono": {
+        "title": "Đổi màu qua phiên bản mono thay vì bộ lọc CSS",
+        "body": "Để biểu tượng lấy màu chữ, hãy dùng phiên bản mono dưới dạng component nội tuyến. Biểu tượng sẽ kế thừa currentColor. CSS filter: invert() chỉ cho màu gần đúng và không tạo được mọi mã hex bạn muốn."
+      },
+      "pin-jsdelivr": {
+        "title": "Ghim bản sao jsDelivr vào phiên bản phát hành thay vì @main",
+        "body": "URL cdn.jsdelivr.net/gh/glincker/thesvg@main/... lấy tệp từ nhánh main, nên nội dung có thể thay đổi. Với production, hãy ghim vào Git tag đã phát hành, chẳng hạn @{{ref}} (phiên bản hiện tại), để việc đổi tên hoặc xóa tệp ở nguồn không ảnh hưởng đến nội dung đang hiển thị."
+      },
+      "picture-dark-mode": {
+        "title": "Dùng <picture> cho giao diện tối thay vì JS",
+        "body": "Nếu biểu tượng có cả light và dark, hãy dùng media query với <picture> để trình duyệt tự chọn phiên bản. Bạn không cần JavaScript để phát hiện chế độ sáng/tối và tránh được việc hiện nhầm phiên bản trong lúc hydration."
+      },
+      "high-traffic": {
+        "title": "Dùng bản sao CDN hoặc tự lưu trữ khi lưu lượng cao",
+        "body": "Các tệp ở /icons/* trên thesvg.org được lưu đệm qua CDN và vẫn miễn phí ở quy mô lớn. Với ứng dụng production có lưu lượng rất cao, nên dùng bản sao jsDelivr hoặc clone kho mã để tự lưu trữ. Như vậy, khi lượt truy cập tăng đột biến, ứng dụng không phụ thuộc vào việc thesvg.org có đang hoạt động hay không."
+      }
+    },
+    "tricks": {
+      "intro": "Các mẹo để tải, hiển thị và tìm biểu tượng.",
+      "dynamic-slug": {
+        "title": "Hiển thị mọi biểu tượng theo slug mà không cần import",
+        "body": "Nếu chỉ biết slug khi ứng dụng đang chạy, chẳng hạn từ tích hợp của người dùng hoặc trường CMS, hãy tạo URL CDN từ slug. Cách này dùng được với hơn 6.500 biểu tượng mà không cần barrel import hay tăng khối lượng xử lý cho bundler."
+      },
+      "fallback-slug": {
+        "title": "Dùng biểu tượng dự phòng khi không biết slug",
+        "body": "Nếu slug do người dùng nhập hoặc có thể chưa có trong danh mục, hãy hiện một biểu tượng dự phòng khi tải lỗi để tránh ảnh hỏng."
+      },
+      "css-mask": {
+        "title": "Đổi màu biểu tượng thẻ <img> bằng mặt nạ CSS",
+        "body": "Component SVG nội tuyến có thể kế thừa currentColor. Với thẻ <img>, bạn có thể dùng tệp SVG làm mặt nạ CSS rồi tô màu qua CSS."
+      },
+      "bulk-add": {
+        "title": "Lưu hàng loạt biểu tượng vào dự án bằng một lệnh",
+        "body": "Bạn có thể thêm nhiều biểu tượng vào kho mã bằng một lệnh. Cách này phù hợp khi CI không có kết nối mạng hoặc khi bạn muốn lưu biểu tượng cùng mã nguồn."
+      },
+      "preload": {
+        "title": "Tải trước logo chính để tránh nháy khi tải",
+        "body": "Với logo hoặc huy hiệu cần hiện ngay khi mở trang, hãy gợi ý trình duyệt tải trước. Trình duyệt có thể bắt đầu tải sớm mà không phải chờ đến lúc gặp thẻ <img> khi dựng bố cục."
+      },
+      "client-search": {
+        "title": "Tìm trong danh mục phía client mà không cần cài thêm gói",
+        "body": "Nếu đang làm bộ chọn biểu tượng, hãy tải manifest một lần rồi lọc trong bộ nhớ theo từ khóa. Bạn không cần thư viện tìm kiếm hay gửi yêu cầu mạng mỗi lần người dùng gõ."
+      }
+    },
+    "recipes": {
+      "intro": "Các ví dụ tích hợp biểu tượng vào ứng dụng và tài liệu.",
+      "tech-stack-badges": {
+        "title": "Hàng logo công nghệ dùng trong dự án",
+        "description": "Thêm một hàng logo vào trang giới thiệu hoặc README để cho biết dự án dùng công nghệ nào. Chỉ cần thẻ <img> trỏ đến CDN, không cần cài gói."
+      },
+      "icon-picker": {
+        "title": "Bộ chọn biểu tượng có ô tìm kiếm",
+        "description": "Tải manifest một lần khi component mount. Sau đó lọc phía client theo nội dung người dùng gõ và hiển thị kết quả bằng URL CDN. Bạn không cần thư viện tìm kiếm hay gửi yêu cầu mạng sau mỗi lần gõ."
+      },
+      "nextjs-image": {
+        "title": "Dùng biểu tượng với thành phần <Image> của Next.js",
+        "description": "Mặc định, trình tối ưu ảnh của Next.js không chuyển SVG thành ảnh raster. Bạn có thể tắt tối ưu cho từng ảnh hoặc cho phép SVG từ tên miền chứa biểu tượng. Đa số trường hợp có thể dùng thẻ <img> để bỏ qua bước cấu hình này."
+      },
+      "accessible-icon-button": {
+        "title": "Đặt tên cho nút chỉ có biểu tượng",
+        "description": "Nếu nút chỉ có biểu tượng, hãy đặt tên để trình đọc màn hình đọc được. Bạn có thể dùng aria-label cùng role hoặc dùng văn bản ẩn trên giao diện."
+      },
+      "logo-strip-fallback": {
+        "title": "Dãy logo tích hợp hoặc đối tác có biểu tượng dự phòng",
+        "description": "Trong danh bạ tích hợp, slug có thể sai chính tả, đã đổi theo tên thương hiệu hoặc chưa có trong thư viện. Hãy hiện biểu tượng dự phòng nếu không tải được logo."
+      },
+      "cli-in-ci": {
+        "title": "Thêm biểu tượng ở bước CI hoặc build",
+        "description": "Hãy chạy CLI ở bước build nếu môi trường build bị cách ly mạng hoặc nếu bạn muốn đóng gói sẵn biểu tượng để ứng dụng không phải tải khi có yêu cầu."
+      }
+    },
+    "migration": {
+      "title": "Chuyển từ thư viện khác",
+      "intro": "Dưới đây là các bước chuyển thư viện thường gặp. Xem bảng đối chiếu từng tính năng ở [/compare](/compare).",
+      "from-simple-icons": {
+        "title": "Chuyển từ Simple Icons",
+        "summary": "Simple Icons là bộ đơn sắc, không có các phiên bản light/dark/wordmark. Cộng đồng đã dùng bộ này nhiều năm và có nhiều công cụ hỗ trợ. Khi chuyển sang theSVG, bạn có thể giữ hầu hết slug và chủ yếu cần chọn phiên bản.",
+        "p1": "Nếu ứng dụng React dùng component có tiền tố Si từ react-icons (SiGithub, SiVercel), hãy chuyển sang named export tương ứng của @thesvg/react (Github, Vercel).",
+        "p2": "Simple Icons có một logo cho mỗi thương hiệu. default là phiên bản tương đương nhất trên theSVG. Nếu bạn cần logo một màu, hãy chọn rõ phiên bản mono.",
+        "p3": "Hai thư viện có danh sách thương hiệu khác nhau. Nếu không thấy slug trong theSVG, bạn có thể gửi yêu cầu tại /submit."
+      },
+      "from-svgl": {
+        "title": "Chuyển từ svgl",
+        "summary": "svgl là thư viện SVG thương hiệu viết bằng SvelteKit. Có logo màu và logo chữ, bạn sao chép mã SVG trực tiếp vì svgl không có gói npm. Nếu bạn không dùng Svelte hoặc muốn cài biểu tượng qua gói, theSVG có các gói cho framework, CLI và REST API.",
+        "p1": "Thay mã SVG dán thủ công bằng URL CDN hoặc import từ gói để khỏi phải sao chép lại khi logo gốc thay đổi.",
+        "p2": "color và wordmark của svgl lần lượt tương ứng với default và wordmark trên theSVG. Một số biểu tượng còn có mono, light và dark.",
+        "p3": "Nếu vẫn dùng Svelte, bạn có thể chuyển sang component từ @thesvg/svelte để có sẵn kiểu dữ liệu và nhận các bản cập nhật miễn phí. Xem hướng dẫn Svelte ở trên."
+      },
+      "theSVG-vs-iconify-lucide": {
+        "title": "Chọn giữa theSVG, Iconify và Lucide",
+        "summary": "Mỗi thư viện phục vụ một nhu cầu riêng. Nhiều dự án dùng kết hợp nhiều bộ. Xem bảng so sánh đầy đủ ở /compare.",
+        "p1": "Dùng theSVG cho logo thương hiệu như GitHub, Stripe và AWS trong danh sách tích hợp. Đây là bộ chuyên về thương hiệu lớn nhất và có nhiều phiên bản.",
+        "p2": "Dùng Lucide cho các biểu tượng giao diện như mũi tên, menu, cài đặt và chevron. Bộ này tập trung vào giao diện.",
+        "p3": "Dùng Iconify nếu bạn muốn truy cập cả biểu tượng thương hiệu lẫn biểu tượng giao diện qua cùng một API và chấp nhận bộ tổng hợp lớn hơn.",
+        "p4": "Nhiều ứng dụng dùng theSVG cho logo thương hiệu và Lucide cho giao diện. thesvg.org cũng kết hợp theo cách này."
+      }
+    },
+    "faq": {
+      "intro": "Câu hỏi thường gặp về theSVG.",
+      "licensed": {
+        "q": "Các logo này có được từng thương hiệu cấp phép chính thức không?",
+        "a": "Không. Biểu tượng được cung cấp theo nguyên tắc sử dụng hợp lý để nhận diện nhãn hiệu (nominative fair use); nhãn hiệu vẫn thuộc chủ sở hữu tương ứng. Việc dùng logo không ngụ ý bảo trợ hay hợp tác. Xem /legal và TRADEMARK.md trong kho mã để biết chi tiết."
+      },
+      "commercial": {
+        "q": "Tôi có thể dùng biểu tượng cho mục đích thương mại không?",
+        "a": "Có, cho mục đích nhận diện (VD: “chúng tôi tích hợp với X”, huy hiệu công nghệ, danh sách phương thức thanh toán), đây là sử dụng hợp lý để nhận diện nhãn hiệu thông thường. Không dùng nhãn hiệu theo cách ngụ ý quan hệ hợp tác hoặc bảo trợ không tồn tại. Khi chưa rõ, xem hướng dẫn của thương hiệu qua liên kết trên từng biểu tượng nếu có."
+      },
+      "missing-variant": {
+        "q": "Tại sao biểu tượng thiếu phiên bản tối, sáng hoặc logo chữ?",
+        "a": "Mỗi thương hiệu luôn có phiên bản default. Các phiên bản còn lại phụ thuộc vào nguồn thiết kế tại thời điểm thêm biểu tượng, nên có thương hiệu chưa đủ 7 phiên bản. Nếu bạn có bản rõ nét của phiên bản còn thiếu, hãy gửi đóng góp."
+      },
+      "request-brand": {
+        "q": "Làm sao để đề xuất logo mới hoặc báo logo lỗi thời?",
+        "a": "Gửi icon-request hoặc icon-update tại /submit. SVG bạn dán phải dưới 50KB, có viewBox hợp lệ và không chứa thẻ <script> hay ảnh raster nhúng. Biểu mẫu và bot phân loại sẽ báo nếu phát hiện lỗi."
+      },
+      "rate-limit": {
+        "q": "API có giới hạn tần suất truy cập không?",
+        "a": "CDN lưu đệm hai tệp tĩnh /api/registry.json và /api/categories.json. Chúng không truy vấn cơ sở dữ liệu nên hiện gần như không có giới hạn tần suất. Nếu gửi rất nhiều yêu cầu, hãy dùng bản sao jsDelivr. API có kiểm soát truy cập, tìm kiếm thời gian thực và webhook đang trong lộ trình tại api.thesvg.org."
+      },
+      "ai-assistants": {
+        "q": "Trợ lý AI có thể dùng theSVG trực tiếp không?",
+        "a": "Có. Thêm máy chủ MCP cục bộ @thesvg/mcp-server vào cấu hình MCP của Claude Desktop, Claude Code hoặc Cursor. Máy chủ dùng cùng dữ liệu với trang web để tìm, tải biểu tượng và liệt kê danh mục. Xem hướng dẫn Trợ lý AI ở trên để biết cách cài."
+      },
+      "which-package": {
+        "q": "Tôi nên cài gói nào?",
+        "a": "Nếu ứng dụng React, Vue hoặc Svelte chỉ dùng vài biểu tượng cố định, hãy cài gói tương ứng để có kiểu dữ liệu và tree-shaking. Với bộ chọn hoặc danh bạ có nhiều biểu tượng thường xuyên thay đổi, dùng thẻ <img> qua CDN để dung lượng bundle không tăng theo số lượng. Nếu muốn lưu biểu tượng trong kho mã riêng, hãy dùng CLI."
+      },
+      "broken-image": {
+        "q": "Vì sao biểu tượng không hiển thị hoặc trả về lỗi 404?",
+        "a": "Nguyên nhân thường là slug trong URL không khớp với /api/registry.json. Tên hiển thị có thể khác slug vì hệ thống chuẩn hóa khoảng trắng, dấu chấm và chữ hoa, chữ thường. Tìm biểu tượng trên trang hoặc tra registry để lấy đúng slug."
+      },
+      "nextjs-image": {
+        "q": "theSVG có hoạt động với thành phần <Image> của Next.js không?",
+        "a": "Dùng được sau khi cấu hình thêm. Mặc định, trình tối ưu ảnh của Next không chuyển SVG thành ảnh raster. Với <Image>, hãy đặt prop unoptimized cho ảnh hoặc dùng dangerouslyAllowSVG cho tên miền trong next.config. Với hầu hết nhu cầu, bạn có thể dùng thẻ <img> hoặc component từ gói framework để bỏ qua trình tối ưu."
+      },
+      "typescript-slugs": {
+        "q": "Có kiểu TypeScript liệt kê mọi slug biểu tượng không?",
+        "a": "theSVG không xuất union type chứa mọi slug. Mỗi biểu tượng có một named export riêng, ví dụ Github hoặc Figma. Khi build, việc import một biểu tượng không tồn tại sẽ báo module-not-found. Nếu dùng slug làm dữ liệu, chẳng hạn lấy từ API, trường slug trong registry.json có kiểu chuỗi thông thường."
+      },
+      "vs-alternatives": {
+        "q": "theSVG khác Simple Icons, svgl hoặc Iconify như thế nào?",
+        "a": "theSVG có nhiều biểu tượng thương hiệu hơn, cùng biểu tượng nhà cung cấp đám mây (AWS, Azure, GCP) mà các thư viện kia không bao phủ, tối đa 7 phiên bản mỗi biểu tượng (color, mono, light, dark, wordmark) và bộ công cụ rộng hơn (gói framework, CLI, REST API, máy chủ MCP cho tác tử AI). Simple Icons chỉ có đơn sắc; svgl tập trung vào Svelte, không có gói npm; Iconify tổng hợp hơn 150 bộ nhưng không tập trung vào thương hiệu. So sánh đầy đủ tại /compare."
+      },
+      "ssr": {
+        "q": "Các gói framework có hỗ trợ render phía máy chủ (SSR) không?",
+        "a": "Có. @thesvg/react, @thesvg/vue và @thesvg/svelte chỉ render mã đánh dấu và không gọi API riêng của trình duyệt. Bạn có thể dùng chúng khi SSR mà không cần component bọc chỉ chạy phía client hay bước kiểm tra hydration. Component của @thesvg/react cũng dùng được như React Server Components mà không cần “use client”."
+      },
+      "self-host": {
+        "q": "Tôi có thể tự lưu trữ biểu tượng mà không ghi nguồn theSVG không?",
+        "a": "Thư viện biểu tượng và công cụ dùng giấy phép MIT nên pháp lý không yêu cầu ghi nguồn khi tự lưu trữ biểu tượng. Thiết kế, mã nguồn trang web và biểu tượng giao diện có giấy phép riêng: được dùng tự do và được phép tạo bản sao nếu ghi nguồn thesvg rõ ràng bằng logo trên thanh điều hướng kèm liên kết trở lại, xem /legal. Bản thân nhãn hiệu vẫn thuộc chủ sở hữu tương ứng dù tệp được lưu ở đâu, xem /legal. Chúng tôi trân trọng liên kết trở lại nhưng không bắt buộc đối với biểu tượng thương hiệu."
+      },
+      "dark-mode-differs": {
+        "q": "Tại sao cùng biểu tượng lại khác trong giao diện tối?",
+        "a": "Phiên bản default luôn giữ màu thương hiệu và không tự đổi theo giao diện. Để biểu tượng đổi theo nền sáng hoặc tối, hãy dùng light/dark với <picture> (xem mục Cách dùng khuyến nghị) hoặc dùng phiên bản mono dưới dạng component nội tuyến để kế thừa currentColor."
+      }
+    },
+    "flags": {
+      "intro": "{{total}} lá cờ quốc gia và vùng lãnh thổ với ba hình dạng. Cài bằng `npm i @thesvg/flags` ([trên npm](https://www.npmjs.com/package/@thesvg/flags)).",
+      "usageTitle": "Hướng dẫn sử dụng",
+      "browse": "Bạn có thể thử hình dạng, kích thước và màu sắc trong [bộ sưu tập cờ](/collection/flags).",
+      "creditsTitle": "Ghi nguồn và giấy phép",
+      "creditsBody": "Hình vẽ cờ đến từ flag-icons (4x3 và vuông) và circle-flags (tròn), đều có giấy phép MIT. Bản thân tệp không chứa chữ ghi nguồn; thông báo đầy đủ và ánh xạ nguồn từng tệp nằm trong THIRD_PARTY_NOTICES.md và packages/flags/src/data/licenses.json trong kho mã. Cờ là biểu tượng công cộng của một quốc gia hoặc tổ chức, và việc đưa vào không thể hiện quan điểm về chủ quyền.",
+      "fullGuide": "Hướng dẫn đầy đủ với props, bảng locale, ví dụ Vue, Svelte và SVG thuần: [docs/flags.md](https://github.com/glincker/thesvg/blob/main/docs/flags.md).",
+      "sections": {
+        "naming": {
+          "title": "Đặt tên",
+          "body": "Slug bắt đầu bằng flag-, theo sau là mã ISO 3166-1 alpha-2 viết thường (flag-us, flag-de) hoặc mã vùng (flag-gb-eng, flag-es-ct, flag-eu, flag-un). Có ba phiên bản trong danh mục Flags. default là hình chữ nhật 4x3, square là hình vuông 1x1 và circle là hình tròn."
+        },
+        "search": {
+          "title": "Tìm kiếm",
+          "body": "Bạn có thể tìm theo tên tiếng Anh, tên bản địa, tên chính thức, tên cũ, emoji, locale hoặc mã ISO (alpha-2, alpha-3 hay mã số). Thử deutschland, DEU, 276, holland, england, catalunya hoặc pt-BR."
+        },
+        "shape": {
+          "title": "Chọn hình dạng",
+          "body": "Dùng 4x3 khi cần giữ tỷ lệ của lá cờ, dùng hình vuông cho ô vuông cố định, hoặc hình tròn cho bộ chọn và thẻ nhỏ. Kiểu hình tròn cắt bớt hai bên của cờ rộng, nên luôn hiển thị tên cờ bên cạnh."
+        },
+        "accessibility": {
+          "title": "Khả năng tiếp cận",
+          "body": "Với cờ dùng để trang trí, hãy đặt aria-hidden và dùng chữ hiển thị để truyền tải ý nghĩa. Nếu lá cờ đứng riêng, hãy đặt title để cờ có role=img và có tên cho trình đọc màn hình."
+        },
+        "language": {
+          "title": "Cờ đại diện quốc gia, không phải ngôn ngữ",
+          "body": "Khi làm bộ chọn ngôn ngữ, luôn hiển thị tên ngôn ngữ bằng chính ngôn ngữ đó. Bạn có thể dùng getFlagForLocale để thêm lá cờ trang trí bên cạnh tên."
+        },
+        "legal": {
+          "title": "Pháp lý",
+          "body": "Cờ là biểu tượng công cộng của một quốc gia hoặc tổ chức. Việc đưa vào không thể hiện quan điểm về chủ quyền hay biên giới. Xem thông báo pháp lý và tuyên bố miễn trừ trách nhiệm."
+        }
+      },
+      "steps": {
+        "pick": {
+          "head": "1. Chọn lá cờ.",
+          "body": "Tìm theo tên, mã ISO, emoji hoặc locale trong [bộ sưu tập cờ](/collection/flags). Mỗi lá cờ có trang riêng với nút sao chép và tải xuống."
+        },
+        "cdn": {
+          "head": "2. Dùng mà không cần cài đặt.",
+          "body": "Liên kết đến tệp trên CDN: `https://cdn.jsdelivr.net/npm/@thesvg/flags/dist/svg/4x3/us.svg`, hoặc thay `4x3` bằng `1x1` hay `circle` để dùng hình dạng khác."
+        },
+        "install": {
+          "head": "3. Hoặc cài gói.",
+          "body": "`npm i @thesvg/flags` ([trang npm](https://www.npmjs.com/package/@thesvg/flags)), rồi import riêng một lá cờ từ `@thesvg/flags/react/us` để chỉ đưa lá cờ đó vào bundle."
+        },
+        "locale": {
+          "head": "4. Chọn cờ theo locale.",
+          "body": "`getFlagForLocale(\"pt-BR\")` trả về Brazil để trang trí. Luôn hiển thị tên ngôn ngữ bên cạnh."
+        }
+      }
+    }
+  }
+}
