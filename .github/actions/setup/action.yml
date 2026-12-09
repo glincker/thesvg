@@ -4,7 +4,7 @@ description: Installs pnpm and Node with the pnpm cache, then installs dependenc
 inputs:
   node-version:
     description: Node.js version
-    default: "20"
+    default: "^22.22.2"
   pnpm-version:
     description: pnpm version
     default: "9"
