@@ -47,9 +47,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build all packages
+      - name: Build and validate @thesvg/icons
+        working-directory: packages/icons
         run: |
-          cd packages/icons && npm run build && cd ../..
+          npm run build
+          npm run validate
+
+      - name: Build remaining packages
+        run: |
           cd packages/thesvg && node scripts/build-reexports.mjs && cd ../..
           cd packages/cli && npm run build && cd ../..
           cd packages/mcp && npm run build && cd ../..
