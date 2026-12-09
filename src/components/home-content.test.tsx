@@ -38,7 +38,7 @@ it("renders hero collections before fetching the catalog when the browse grid ne
   const popular = screen.getByRole("heading", { name: "Popular" }).closest("section")!;
   expect(popular.querySelector("a[href='/icon/github']")).toBeTruthy();
 
-  fireEvent.click(screen.getByRole("tab", { name: /^AWS / }));
+  fireEvent.click(screen.getByRole("tab", { name: /^AWS\s*\d/ }));
   const awsPopular = screen.getByRole("heading", { name: /popular.*AWS/i }).closest("section")!;
   expect(awsPopular.querySelector("a[href='/icon/aws-aws-lambda']")).toBeTruthy();
   expect(fetch).not.toHaveBeenCalledWith("/api/icons-full.json", expect.anything());
