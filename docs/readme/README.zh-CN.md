@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>浏览图标</b></a> · <a href="https://thesvg.org/docs">文档</a> · <a href="https://thesvg.org/collection/flags">国旗</a> · <a href="https://thesvg.org/blog/country-flags">新增: 国旗</a> · <a href="#快速开始">快速开始</a> · <a href="#安装">安装</a> · <a href="#扩展">扩展</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#软件包">软件包</a> · <a href="https://thesvg.org/compare">对比</a> · <a href="#社区">社区</a> · <a href="#参与贡献">参与贡献</a></sub></p>
 
-<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <b>简体中文</b> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <b>简体中文</b> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.vi.md">Tiếng Việt</a><br />网站支持 12 种语言。</sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>

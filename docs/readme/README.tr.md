@@ -18,7 +18,7 @@
 
 <p align="center"><sub><a href="https://thesvg.org"><b>Simgelere göz at</b></a> · <a href="https://thesvg.org/docs">Belgeler</a> · <a href="https://thesvg.org/collection/flags">Bayraklar</a> · <a href="https://thesvg.org/blog/country-flags">Yeni: bayraklar</a> · <a href="#hızlı-başlangıç">Hızlı başlangıç</a> · <a href="#kurulum">Kurulum</a> · <a href="#eklentiler">Eklentiler</a> · <a href="#cdn">CDN</a> · <a href="#api">API</a> · <a href="#paketler">Paketler</a> · <a href="https://thesvg.org/compare">Karşılaştır</a> · <a href="#topluluk">Topluluk</a> · <a href="#katkıda-bulunma">Katkıda bulun</a></sub></p>
 
-<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <b>Türkçe</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.vi.md">Tiếng Việt</a></sub></p>
+<p align="center"><sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <b>Türkçe</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.vi.md">Tiếng Việt</a><br />Web sitesi 12 dilde kullanılabilir.</sub></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
