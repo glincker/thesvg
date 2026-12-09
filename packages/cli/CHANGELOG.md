@@ -1,5 +1,11 @@
 # @thesvg/cli
 
+## 0.8.5
+
+### Patch Changes
+
+- [#1711](https://github.com/glincker/thesvg/pull/1711) [`0e453cb`](https://github.com/glincker/thesvg/commit/0e453cb325f05340d8ee4d604f83ad0e511f94ef) Thanks [@OmShiv](https://github.com/OmShiv)! - Report the installed package version in `thesvg --version` and `thesvg --help`.
+
 ## 0.8.4
 
 ### Patch Changes
