@@ -304,7 +304,7 @@ React, Vue, Svelte và từng phiên bản: [docs/usage.md](../../docs/usage.md)
 
 ## Các gói
 
-Mọi gói đều hỗ trợ tree-shaking, có đầy đủ kiểu dữ liệu và cung cấp cả ESM lẫn CJS. Chọn gói phù hợp với công nghệ bạn dùng. Biểu tượng thương hiệu và giao diện nằm trong các gói riêng (`@thesvg/ui*`), nên thêm bộ này không làm bộ kia nặng hơn.
+Mọi gói đều hỗ trợ tree-shaking và có đầy đủ kiểu dữ liệu. Các gói `thesvg`, `@thesvg/icons`, `@thesvg/react`, `@thesvg/vue` và `@thesvg/react-native` cung cấp cả ESM lẫn CJS; `@thesvg/svelte` xuất ESM và các tệp Svelte, không có bản build CJS. Chọn gói phù hợp với công nghệ bạn dùng. Biểu tượng thương hiệu và giao diện nằm trong các gói riêng (`@thesvg/ui*`), nên thêm bộ này không làm bộ kia nặng hơn.
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Gói | Phiên bản | Lượt tải | Nội dung | Cài đặt |
 | --- | --- | --- | --- | --- | --- |
@@ -379,7 +379,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 <BellIcon size={24} aria-label="Notifications" />
 ```
 
-URL, phong cách và CLI: [docs/ui-icons.md](../../docs/ui-icons.md). Biểu tượng giao diện sử dụng [thesvg UI Icons License](../../licenses/thesvg-ui-icons-license.md): được dùng miễn phí và được phép tạo bản sao có ghi nguồn.
+URL, giao diện và CLI: [docs/ui-icons.md](../../docs/ui-icons.md). Biểu tượng giao diện sử dụng [thesvg UI Icons License](../../licenses/thesvg-ui-icons-license.md): được dùng miễn phí trong dự án; việc tái xuất bản hoặc cung cấp bản sao công khai phải đáp ứng đầy đủ [các điều kiện ghi nguồn tại mục 4](../../licenses/thesvg-ui-icons-license.md#4-credit-conditions), bao gồm logo thesvg hiển thị trong thanh điều hướng chính hoặc phần đầu trang, liên kết đến https://thesvg.org. Chỉ ghi nguồn là chưa đủ.
 
 <a id="cdn-and-api"></a>
 
