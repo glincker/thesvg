@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: "20"
+  NODE_VERSION: "^22.22.2"
 
 jobs:
   # Works out which parts of the repo the PR touches, so each job below only runs when it can be affected.
