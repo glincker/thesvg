@@ -103,7 +103,7 @@ Logo thương hiệu thường nằm rải rác trong bộ tài liệu báo chí
 | [Google Cloud](https://thesvg.org/collection/gcp) | 214 | Biểu tượng Google Cloud Platform |
 | [Kubernetes](https://thesvg.org/collection/k8s) | 38 | Biểu tượng kiến trúc CNCF chính thức |
 | [Cờ](https://thesvg.org/collection/flags) | <!-- flags:count -->263<!-- /flags:count --> | Cờ quốc gia và vùng lãnh thổ với hình chữ nhật 4x3, hình vuông và hình tròn |
-| [Biểu tượng giao diện](https://thesvg.org/ui) | 1,195 | Biểu tượng giao diện do chúng tôi tự thiết kế với bảy phong cách |
+| [Biểu tượng giao diện](https://thesvg.org/ui) | 1,243 | Biểu tượng giao diện do chúng tôi tự thiết kế với bảy phong cách |
 
 Cài riêng bộ cờ bằng `npm i @thesvg/flags` (hướng dẫn tại [docs/flags.md](../../docs/flags.md), câu chuyện trong [bài viết ra mắt](https://thesvg.org/blog/country-flags)). Thông tin nhóm thương hiệu, danh mục và ghi chú cho từng bộ sưu tập nằm tại [docs/collections.md](../../docs/collections.md).
 
@@ -379,7 +379,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 <BellIcon size={24} aria-label="Notifications" />
 ```
 
-URL, giao diện và CLI: [docs/ui-icons.md](../../docs/ui-icons.md). Biểu tượng giao diện sử dụng [thesvg UI Icons License](../../licenses/thesvg-ui-icons-license.md): được dùng miễn phí trong dự án; việc tái xuất bản hoặc cung cấp bản sao công khai phải đáp ứng đầy đủ [các điều kiện ghi nguồn tại mục 4](../../licenses/thesvg-ui-icons-license.md#4-credit-conditions), bao gồm logo thesvg hiển thị trong thanh điều hướng chính hoặc phần đầu trang, liên kết đến https://thesvg.org. Chỉ ghi nguồn là chưa đủ.
+URL, giao diện và CLI: [docs/ui-icons.md](../../docs/ui-icons.md). Biểu tượng giao diện dùng giấy phép [CC BY 4.0](../../licenses/thesvg-ui-icons-license.md): được dùng và chia sẻ miễn phí, cần ghi công thesvg.
 
 <a id="cdn-and-api"></a>
 
@@ -436,7 +436,7 @@ Nếu bạn sở hữu thương hiệu và muốn cập nhật hoặc gỡ bỏ 
 
 ## Giấy phép
 
-Thư viện biểu tượng, các gói và công cụ sử dụng giấy phép [MIT](../../LICENSE). Biểu tượng giao diện dùng [thesvg UI Icons License](../../licenses/thesvg-ui-icons-license.md), còn trang web dùng [thesvg Site License](../../licenses/thesvg-site-license.md). Mỗi biểu tượng thương hiệu vẫn là tài sản trí tuệ của chủ sở hữu nhãn hiệu tương ứng.
+Thư viện biểu tượng, các gói và công cụ sử dụng giấy phép [MIT](../../LICENSE). Biểu tượng giao diện dùng [CC BY 4.0](../../licenses/thesvg-ui-icons-license.md), còn trang web dùng [thesvg Site License](../../licenses/thesvg-site-license.md). Mỗi biểu tượng thương hiệu vẫn là tài sản trí tuệ của chủ sở hữu nhãn hiệu tương ứng.
 
 ---
 
