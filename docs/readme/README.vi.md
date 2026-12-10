@@ -379,7 +379,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 <BellIcon size={24} aria-label="Notifications" />
 ```
 
-URL, giao diện và CLI: [docs/ui-icons.md](../../docs/ui-icons.md). Biểu tượng giao diện sử dụng [thesvg UI Icons License](../../licenses/thesvg-ui-icons-license.md): được dùng miễn phí trong dự án; việc tái xuất bản hoặc cung cấp bản sao công khai phải đáp ứng đầy đủ [các điều kiện ghi nguồn tại mục 4](../../licenses/thesvg-ui-icons-license.md#4-credit-conditions), bao gồm logo thesvg hiển thị trong thanh điều hướng chính hoặc phần đầu trang, liên kết đến https://thesvg.org. Chỉ ghi nguồn là chưa đủ.
+URL, giao diện và CLI: [docs/ui-icons.md](../../docs/ui-icons.md). Biểu tượng giao diện dùng giấy phép [CC BY 4.0](../../licenses/thesvg-ui-icons-license.md): được dùng và chia sẻ miễn phí, cần ghi công thesvg.
 
 <a id="cdn-and-api"></a>
 
@@ -436,7 +436,7 @@ Nếu bạn sở hữu thương hiệu và muốn cập nhật hoặc gỡ bỏ 
 
 ## Giấy phép
 
-Thư viện biểu tượng, các gói và công cụ sử dụng giấy phép [MIT](../../LICENSE). Biểu tượng giao diện dùng [thesvg UI Icons License](../../licenses/thesvg-ui-icons-license.md), còn trang web dùng [thesvg Site License](../../licenses/thesvg-site-license.md). Mỗi biểu tượng thương hiệu vẫn là tài sản trí tuệ của chủ sở hữu nhãn hiệu tương ứng.
+Thư viện biểu tượng, các gói và công cụ sử dụng giấy phép [MIT](../../LICENSE). Biểu tượng giao diện dùng [CC BY 4.0](../../licenses/thesvg-ui-icons-license.md), còn trang web dùng [thesvg Site License](../../licenses/thesvg-site-license.md). Mỗi biểu tượng thương hiệu vẫn là tài sản trí tuệ của chủ sở hữu nhãn hiệu tương ứng.
 
 ---
 

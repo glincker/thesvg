@@ -12,7 +12,7 @@ let n = 0;
 
 // "<!--!" marks a legal comment, which SVGO and most minifiers keep.
 function credit(svg, slug) {
-  const note = `<!--! thesvg UI icons by GLINR Studios | https://thesvg.org/ui/${slug} | License: https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md -->`;
+  const note = `<!--! thesvg UI icons by GLINR Studios | https://thesvg.org/ui/${slug} | CC BY 4.0 | https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md -->`;
   return svg.replace(/^<svg[^>]*>/, (open) => `${open}${note}`);
 }
 for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {

@@ -281,9 +281,10 @@ If a brand owner requests removal, we comply within 24 hours. See our
 
 By contributing, you agree that your contributions will be licensed under the
 project's [MIT License](./LICENSE). The exception is UI icons: a UI icon you
-contribute is licensed under the
-[thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md), and you grant
-GLINR Studios the rights described in its Contributions section.
+contribute is licensed under
+[CC BY 4.0](./licenses/thesvg-ui-icons-license.md). By contributing it you confirm that you drew it
+yourself and you grant GLINR Studios a perpetual, worldwide, irrevocable license
+to use, modify, sublicense and distribute it under this or any other license.
 
 All brand icons remain the property of their respective owners. Icons are
 provided for identification and development purposes only, consistent with

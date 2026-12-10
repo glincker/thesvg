@@ -347,7 +347,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 <BellIcon size={24} aria-label="Notifications" />
 ```
 
-URLs, looks and the CLI: [docs/ui-icons.md](./docs/ui-icons.md). The UI icons use the [thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md): free to use, and a credited mirror is allowed.
+URLs, looks and the CLI: [docs/ui-icons.md](./docs/ui-icons.md). The UI icons are [CC BY 4.0](./licenses/thesvg-ui-icons-license.md): free to use and share with credit.
 
 ## CDN and API
 
@@ -394,7 +394,7 @@ If you are a brand owner and would like an icon updated or removed, please [open
 
 ## License
 
-[MIT](./LICENSE) for the icon library, packages and tooling. The UI icons use the [thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md) and the website uses the [thesvg Site License](./licenses/thesvg-site-license.md). Individual brand icons remain the intellectual property of their respective trademark holders.
+[MIT](./LICENSE) for the icon library, packages and tooling. The UI icons are [CC BY 4.0](./licenses/thesvg-ui-icons-license.md) and the website uses the [thesvg Site License](./licenses/thesvg-site-license.md). Individual brand icons remain the intellectual property of their respective trademark holders.
 
 ---
 

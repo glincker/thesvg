@@ -95,4 +95,4 @@ Search by name or tag at [thesvg.org/ui](https://thesvg.org/ui). Missing an icon
 
 ## License
 
-[thesvg UI Icons License](https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md) by [GLINR Studios](https://thesvg.org). Use the icons freely in your projects and products. A mirror or republication is allowed without asking if the thesvg logo stays visible in your main navigation and links to thesvg.org. Versions published before 2 December 2026 stay under the MIT license they shipped with.
+Icons: [CC BY 4.0](https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md) by [GLINR Studios](https://thesvg.org). Free to use, change and share, including commercially, with credit: `Icons by thesvg (https://thesvg.org), CC BY 4.0`. Component code: MIT.
