@@ -11,6 +11,7 @@ Usage (from Alfred Script Filter):
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -126,6 +127,20 @@ def icon_cdn_url(slug: str, variant: str = "default") -> str:
     return f"{CDN_BASE}/{slug}/{variant}.svg"
 
 
+def variant_file_stem(icon: dict[str, Any], variant: str) -> str:
+    """File name (no .svg) for a variant key, read from the variants map.
+
+    The action script builds its URL from this stem, so it must be the real
+    file name (default can be color.svg, wordmarkDark is wordmark-dark.svg).
+    """
+    variants = icon.get("variants")
+    if isinstance(variants, dict):
+        path = variants.get(variant)
+        if isinstance(path, str) and path.endswith(".svg"):
+            return path.rsplit("/", 1)[-1][: -len(".svg")]
+    return re.sub(r"([a-z])([A-Z])", r"\1-\2", variant).lower()
+
+
 def build_subtitle(icon: dict[str, Any]) -> str:
     parts: list[str] = []
     slug = icon.get("slug", "")
@@ -159,7 +174,7 @@ def pick_default_variant(icon: dict[str, Any]) -> str:
 def build_alfred_item(icon: dict[str, Any]) -> dict[str, Any]:
     slug = icon.get("slug", "")
     title = icon.get("title", slug)
-    variant = pick_default_variant(icon)
+    variant = variant_file_stem(icon, pick_default_variant(icon))
     cdn_url = icon_cdn_url(slug, variant)
     subtitle = build_subtitle(icon)
 
@@ -225,7 +240,7 @@ def main() -> None:
                     "title": "No icons found",
                     "subtitle": (
                         f'No results for "{query}"' if query
-                        else "Type to search 7,600+ brand icons"
+                        else "Type to search 8,000+ brand icons and flags"
                     ),
                     "arg": "",
                     "valid": False,

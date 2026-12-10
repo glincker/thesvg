@@ -1,7 +1,7 @@
 {
   "name": "@thesvg/icons",
-  "version": "4.0.6",
-  "description": "Tree-shakeable SVG icon components and raw SVG strings from thesvg.org - 7,600+ brand icons",
+  "version": "4.1.2",
+  "description": "Tree-shakeable SVG icon components and raw SVG strings from thesvg.org - 8,000+ brand icons and flags",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",

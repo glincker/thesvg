@@ -1,7 +1,7 @@
 {
   "name": "@thesvg/vue",
-  "version": "4.0.6",
-  "description": "Typed Vue 3 SVG components for all 7,600+ brand icons from thesvg.org",
+  "version": "4.1.2",
+  "description": "Typed Vue 3 SVG components for all 8,000+ brand icons and flags from thesvg.org",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",

@@ -7,6 +7,7 @@ import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import path from "path";
 import { DEFAULT_LOOK } from "./ui.js";
+import { flagHintLines } from "./flag-hint.js";
 import { uiCategories, uiGet, uiLooks, uiSearch, uiUrl } from "./ui-tools.js";
 
 // --- Constants ---
@@ -32,17 +33,23 @@ interface RawIcon {
   dateAdded: string;
   collection: string;
   guidelines?: string;
+  collectionMeta?: { colors?: string[]; colorNames?: string[] };
 }
 
 interface IconEntry {
   slug: string;
   name: string;
   variants: string[];
+  /** Variant key to file path, e.g. wordmarkDark to /icons/x/wordmark-dark.svg. */
+  variantPaths: Record<string, string>;
   categories: string[];
   hex: string;
   license: string;
   url?: string;
   aliases: string[];
+  /** Flags only: palette as "hex:share" entries and color families. */
+  colors?: string[];
+  colorNames?: string[];
 }
 
 interface SearchResult {
@@ -74,11 +81,13 @@ function loadIndex(): IconEntry[] {
     slug: icon.slug,
     name: icon.title,
     variants: Object.keys(icon.variants),
+    variantPaths: icon.variants,
     categories: icon.categories ?? [],
     hex: icon.hex,
     license: icon.license,
     url: icon.url,
     aliases: icon.aliases ?? [],
+    ...(icon.collectionMeta?.colors ? { colors: icon.collectionMeta.colors, colorNames: icon.collectionMeta.colorNames ?? [] } : {}),
   }));
 
   return indexCache;
@@ -103,8 +112,12 @@ function getFuse(): Fuse<IconEntry> {
 
 // --- Helpers ---
 
-function buildCdnUrl(slug: string, variant: string): string {
-  return `${CDN_BASE}/${encodeURIComponent(slug)}/${encodeURIComponent(variant)}.svg`;
+// The mapped path is the real file name; kebab-case is only a last-resort guess.
+function buildCdnUrl(icon: IconEntry, variant: string): string {
+  const mapped = icon.variantPaths[variant];
+  if (mapped && mapped.startsWith("/icons/")) return `${CDN_BASE}${mapped.slice("/icons".length)}`;
+  const file = variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+  return `${CDN_BASE}/${encodeURIComponent(icon.slug)}/${encodeURIComponent(file)}.svg`;
 }
 
 function findIcon(slug: string): IconEntry | undefined {
@@ -114,13 +127,21 @@ function findIcon(slug: string): IconEntry | undefined {
 // --- Search ---
 
 export function searchIcons(query: string, limit = 20): SearchResult[] {
+  query = query.trim().replace(/^#(?=[0-9a-f]{3,6}$)/i, "");
   const fuse = getFuse();
   const results = fuse.search(query, { limit });
-  return results.map((r) => ({
-    slug: r.item.slug,
-    name: r.item.name,
-    variants: r.item.variants,
-    categories: r.item.categories,
+  const ordered = results.map((r) => r.item);
+  // Codes, numbers and emoji (DEU, 276, a flag emoji) are exact identifiers:
+  // fuzzy scoring buries them, so exact alias and slug hits go first.
+  const q = query.trim().toLowerCase();
+  const COLOR_WORDS = ["red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "black", "white", "gray", "gold", "tricolor", "tricolour"];
+  const exact = q && !COLOR_WORDS.includes(q) ? loadIndex().filter((i) => i.slug === q || i.aliases.some((a) => a.toLowerCase() === q)) : [];
+  const merged = [...exact, ...ordered.filter((i) => !exact.includes(i))].slice(0, limit);
+  return merged.map((item) => ({
+    slug: item.slug,
+    name: item.name,
+    variants: item.variants,
+    categories: item.categories,
   }));
 }
 
@@ -194,7 +215,7 @@ server.tool(
       ];
 
       return {
-        content: [{ type: "text", text: lines.join("\n") }],
+        content: [{ type: "text", text: [...lines, ...flagHintLines(results.map((r) => r.slug))].join("\n") }],
       };
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
@@ -243,7 +264,7 @@ server.tool(
       }
 
       const resolvedVariant = variant ?? "default";
-      const cdnUrl = buildCdnUrl(slug, resolvedVariant);
+      const cdnUrl = buildCdnUrl(icon, resolvedVariant);
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -277,6 +298,8 @@ server.tool(
           ? `**Categories**: ${icon.categories.join(", ")}`
           : null,
         `**Brand color**: #${icon.hex}`,
+        icon.colors ? `**Palette**: ${icon.colors.map((c) => c.replace(":", " (") + "%)").join(", ")}` : null,
+        icon.colorNames && icon.colorNames.length > 0 ? `**Color families**: ${icon.colorNames.join(", ")}` : null,
         `**Available variants**: ${icon.variants.join(", ")}`,
         icon.url ? `**Website**: ${icon.url}` : null,
         "",
@@ -286,7 +309,7 @@ server.tool(
       ].filter((line): line is string => line !== null);
 
       return {
-        content: [{ type: "text", text: lines.join("\n") }],
+        content: [{ type: "text", text: [...lines, ...flagHintLines([slug])].join("\n") }],
       };
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
@@ -301,7 +324,7 @@ server.tool(
 // Tool: list_variants
 server.tool(
   "list_variants",
-  "List all available variants for a specific brand icon. Variants may include: default, mono, light, dark, wordmark, wordmarkLight, wordmarkDark, color.",
+  "List all available variants for a specific brand icon. Variants may include: default, mono, light, dark, wordmark, wordmarkLight, wordmarkDark, lockup, lockupDark, color.",
   {
     slug: z
       .string()
@@ -330,7 +353,7 @@ server.tool(
         `**${icon.name}** (\`${icon.slug}\`) has ${icon.variants.length} variant${icon.variants.length === 1 ? "" : "s"}:`,
         "",
         ...icon.variants.map(
-          (v) => `- \`${v}\` -- ${buildCdnUrl(slug, v)}`
+          (v) => `- \`${v}\` -- ${buildCdnUrl(icon, v)}`
         ),
       ];
 
@@ -398,7 +421,7 @@ server.tool(
         };
       }
 
-      const url = buildCdnUrl(slug, resolvedVariant);
+      const url = buildCdnUrl(icon, resolvedVariant);
       const name = icon.name;
 
       return {
@@ -418,6 +441,7 @@ server.tool(
               "```markdown",
               `![${name}](${url})`,
               "```",
+              ...flagHintLines([slug]),
             ].join("\n"),
           },
         ],

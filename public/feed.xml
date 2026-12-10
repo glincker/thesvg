@@ -5,8 +5,45 @@
     <link>https://thesvg.org/blog</link>
     <description>Announcements, releases, and updates from theSVG - the open SVG brand library</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 02 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://thesvg.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>One app, three clouds: drawing architecture diagrams with real service icons</title>
+      <link>https://thesvg.org/blog/cloud-architecture-diagrams</link>
+      <guid isPermaLink="true">https://thesvg.org/blog/cloud-architecture-diagrams</guid>
+      <description>The same photo-sharing app drawn on AWS, Azure and Google Cloud, with the icon slug for every box.</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <enclosure url="https://thesvg.org/blog/cloud-architecture-diagrams-og.png" length="84848" type="image/png"/>
+      <media:content url="https://thesvg.org/blog/cloud-architecture-diagrams-og.png" medium="image" type="image/png" width="1200" height="630"/>
+      <media:thumbnail url="https://thesvg.org/blog/cloud-architecture-diagrams-og.png" width="1200" height="630"/>
+            <author>team@thesvg.org (theSVG Team)</author>
+      <category>guide</category>
+      <category>cloud</category>
+    </item>
+    <item>
+      <title>thesvg passes 8,000 icons: brand logos, cloud diagrams, flags and UI icons</title>
+      <link>https://thesvg.org/blog/8000-icons</link>
+      <guid isPermaLink="true">https://thesvg.org/blog/8000-icons</guid>
+      <description>thesvg is now an open catalog of 8,000+ icons and flags with 14,900+ SVG variants across 150+ categories, free to use as SVG, React, Vue, Svelte, CDN, CLI or MCP.</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+            <author>team@thesvg.org (theSVG Team)</author>
+      <category>release</category>
+      <category>milestone</category>
+      <category>open-source</category>
+    </item>
+    <item>
+      <title>Country flags in thesvg: 263 flags, three variants, one package</title>
+      <link>https://thesvg.org/blog/country-flags</link>
+      <guid isPermaLink="true">https://thesvg.org/blog/country-flags</guid>
+      <description>Every ISO country plus regional flags like England, Catalonia and the EU, each as 4x3, square and circle SVG, in a separate @thesvg/flags package with a locale helper, color search and a browser built for finding the right one.</description>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <enclosure url="https://thesvg.org/blog/country-flags-cover.png" length="144360" type="image/png"/>
+      <media:content url="https://thesvg.org/blog/country-flags-cover.png" medium="image" type="image/png" width="1200" height="630"/>
+      <media:thumbnail url="https://thesvg.org/blog/country-flags-cover.png" width="1200" height="630"/>
+            <author>team@thesvg.org (theSVG Team)</author>
+      <category>release</category>
+      <category>launch</category>
+    </item>
     <item>
       <title>Your logos folder is already out of date</title>
       <link>https://thesvg.org/blog/logos-folder-out-of-date</link>

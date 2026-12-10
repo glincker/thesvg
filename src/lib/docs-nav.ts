@@ -1,4 +1,4 @@
-import { Rocket, Server, Bot, Wrench, Lightbulb, Sparkles, ArrowLeftRight, HelpCircle, type OwnIcon } from "@/components/own-icons";
+import { Rocket, Server, Bot, Wrench, Lightbulb, Sparkles, ArrowLeftRight, HelpCircle, Layers, type OwnIcon } from "@/components/own-icons";
 
 /**
  * Central docs navigation registry, used by the left sidebar and the
@@ -44,8 +44,10 @@ export const DOCS_NAV: DocsNavGroup[] = [
     items: [
       { href: "/docs/recipes", label: "Recipes", icon: { kind: "own", Icon: Wrench } },
       { href: "/docs/best-practices", label: "Best Practices", icon: { kind: "own", Icon: Lightbulb } },
+      { href: "/docs/flags", label: "Flags", icon: { kind: "brand", slug: "flag-un" } },
       { href: "/docs/tricks", label: "Tricks", icon: { kind: "own", Icon: Sparkles } },
       { href: "/docs/migration", label: "Migrating", icon: { kind: "own", Icon: ArrowLeftRight } },
+      { href: "/stack", label: "Stack finder", icon: { kind: "own", Icon: Layers } },
     ],
   },
   {
@@ -61,4 +63,18 @@ export function slugifyHeading(label: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+/, "")
     .replace(/-+$/, "");
+}
+
+/** Locale key helpers: URLs and anchor ids stay English, only labels are looked up. */
+export function docsNavItemKey(href: string): string {
+  const seg = href.replace(/^\/(docs\/?)?/, "");
+  return `docs.nav.items.${seg || "overview"}`;
+}
+
+export function docsNavGroupKey(title: string): string {
+  return `docs.nav.groups.${slugifyHeading(title)}`;
+}
+
+export function docsSnippetKey(label: string): string {
+  return `docs.snippets.${slugifyHeading(label)}`;
 }

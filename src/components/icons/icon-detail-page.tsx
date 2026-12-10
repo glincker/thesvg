@@ -2,9 +2,10 @@
 
 import { uiMarkForBrand } from "@/lib/brand-ui-links";
 import { UiGlyph } from "@/components/ui-glyph";
+import { requiresUnmodifiedSvg } from "@/lib/license-terms.mjs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import posthog from "posthog-js";
+import { capture } from "@/lib/analytics";
 import Link from "next/link";
 import { useSearchParams, usePathname } from "next/navigation";
 import {
@@ -33,7 +34,10 @@ import { withUtm } from "@/lib/external-link";
 import { IconLinksRow } from "@/components/icons/detail/icon-links-row";
 import { FamilyStrip } from "@/components/icons/detail/family-strip";
 import { useRecentsStore } from "@/lib/stores/recents-store";
+import { useT } from "@/i18n/use-t";
 import { IconFeedback } from "@/components/icons/detail/icon-feedback";
+import iconTones from "@/data/icon-tones.json";
+import type { IconTone } from "@/lib/icon-tone";
 
 // The preview already invites interaction with hover:scale-105, so a click
 // must do something: copy the SVG markup with a visible confirmation. Kept as
@@ -44,13 +48,17 @@ function PreviewCopyButton({
   svgContent,
   slug,
   activeVariant,
+  themeSrcs,
 }: {
   src: string;
   title: string;
   svgContent: string;
   slug: string;
   activeVariant: string;
+  /** Artwork made for each theme; when set, the preview shows the one that matches the current theme. */
+  themeSrcs?: { light: string; dark: string };
 }) {
+  const { t } = useT();
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
   const recordCopy = useRecentsStore((s) => s.recordCopy);
 
@@ -60,7 +68,7 @@ function PreviewCopyButton({
       await navigator.clipboard.writeText(svgContent);
       recordCopy(slug, "svg");
       setState("copied");
-      posthog.capture("icon_svg_copied", {
+      capture("icon_svg_copied", {
         slug,
         variant: activeVariant,
         source: "preview",
@@ -73,10 +81,10 @@ function PreviewCopyButton({
 
   const label =
     state === "copied"
-      ? "Copied!"
+      ? t("icon.preview.copied")
       : state === "error"
-        ? "Couldn't copy"
-        : "Click to copy SVG";
+        ? t("icon.preview.failed")
+        : t("icon.preview.copy");
 
   return (
     <button
@@ -84,15 +92,22 @@ function PreviewCopyButton({
       onClick={handleCopy}
       disabled={!svgContent}
       aria-label={
-        state === "copied" ? "Copied SVG markup" : `Copy ${title} SVG markup`
+        state === "copied" ? t("icon.preview.ariaCopied") : t("icon.preview.ariaCopy", { title })
       }
       className="group/preview relative flex items-center justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
     >
-      <img
-        src={src}
-        alt={title}
-        className="h-40 w-40 object-contain drop-shadow-md transition-transform duration-300 group-hover/preview:scale-105"
-      />
+      {themeSrcs ? (
+        <>
+          <img src={themeSrcs.light} alt={title} className="h-40 w-40 object-contain drop-shadow-md transition-transform duration-300 group-hover/preview:scale-105 dark:hidden" />
+          <img src={themeSrcs.dark} alt={title} className="hidden h-40 w-40 object-contain drop-shadow-md transition-transform duration-300 group-hover/preview:scale-105 dark:block" />
+        </>
+      ) : (
+        <img
+          src={src}
+          alt={title}
+          className="h-40 w-40 object-contain drop-shadow-md transition-transform duration-300 group-hover/preview:scale-105"
+        />
+      )}
       <span
         className={cn(
           "pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-medium shadow-md transition-opacity duration-200",
@@ -131,6 +146,8 @@ interface IconDetailPageProps {
   lineageIcon?: IconEntry | null;
   /** Brand <-> auth-badge counterpart, resolved server-side. */
   badgeCounterpart?: IconEntry | null;
+  /** Extra content under the title and slug (the flag palette on flag pages). */
+  headerExtra?: React.ReactNode;
 }
 
 export function IconDetailPage({
@@ -142,9 +159,12 @@ export function IconDetailPage({
   versionCounterpartIsNewer,
   lineageIcon = null,
   badgeCounterpart = null,
+  headerExtra,
 }: IconDetailPageProps) {
+  const { t } = useT();
   const searchParams = useSearchParams();
   const pathname = usePathname();
+  const restricted = requiresUnmodifiedSvg(icon.license);
 
   // Read variant from URL param, fallback to "default"
   const variantParam = searchParams.get("variant");
@@ -163,7 +183,7 @@ export function IconDetailPage({
   const handleVariantSelect = useCallback(
     (variant: string) => {
       setActiveVariant(variant);
-      posthog.capture("icon_variant_selected", {
+      capture("icon_variant_selected", {
         slug: icon.slug,
         variant,
         source: "detail_page",
@@ -205,7 +225,7 @@ export function IconDetailPage({
   useEffect(() => {
     if (tracked.current) return;
     tracked.current = true;
-    posthog.capture("icon_page_viewed", {
+    capture("icon_page_viewed", {
       slug: icon.slug,
       title: icon.title,
       collection: icon.collection,
@@ -245,6 +265,13 @@ export function IconDetailPage({
   }, [currentPath]);
 
   const primaryCategory = icon.categories[0] ?? null;
+  // Near-black and near-white marks get a plate so they stay visible. The tile shows the default artwork, so the
+  // tone applies whenever that variant is selected; the Light and Dark variants are made for their own surface.
+  // Icons that ship their own light and dark artwork show the one made for the current theme, so they need no plate.
+  const lightArt = icon.variants.light || icon.variants.default;
+  const darkArt = icon.variants.dark || icon.variants.default;
+  const themeSwap = activeVariant === "default" && Boolean(lightArt) && Boolean(darkArt) && lightArt !== darkArt;
+  const previewTone: IconTone = activeVariant === "default" && !themeSwap ? ((iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral") : "neutral";
   const previewTint = useMemo(() => brandGlowColor(icon.hex), [icon.hex]);
 
   return (
@@ -252,15 +279,16 @@ export function IconDetailPage({
       <BrandGlow hex={icon.hex} />
       {/* Breadcrumb */}
       <nav
-        aria-label="Breadcrumb"
+        aria-label={t("icon.detail.breadcrumb")}
         className="mb-6 flex min-w-0 items-center gap-2 text-sm text-muted-foreground"
       >
         <Link
           href="/"
+          aria-label={t("icon.detail.home")}
           className="flex items-center gap-1 transition-colors hover:text-foreground"
         >
           <Home className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Home</span>
+          <span className="hidden sm:inline">{t("icon.detail.home")}</span>
         </Link>
         {primaryCategory && (
           <>
@@ -288,8 +316,10 @@ export function IconDetailPage({
               runtime from each icon's own hex, one of thousands of distinct
               values, so it cannot be expressed as a static utility class. */}
           <div
+            data-tone={previewTone}
+            data-size="lg"
             className={cn(
-              "icon-preview-bg relative flex items-center justify-center rounded-2xl p-16 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
+              "icon-preview-bg relative isolate flex items-center justify-center rounded-2xl p-16 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
               previewTint && "icon-preview-bg--tinted"
             )}
             style={
@@ -304,6 +334,7 @@ export function IconDetailPage({
               svgContent={svgContent}
               slug={icon.slug}
               activeVariant={activeVariant}
+              themeSrcs={themeSwap ? { light: lightArt, dark: darkArt } : undefined}
             />
             {icon.hex && icon.hex !== "000000" && (
               <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-border/40 bg-background/70 px-2.5 py-1 backdrop-blur-sm">
@@ -326,7 +357,7 @@ export function IconDetailPage({
                   : "text-muted-foreground hover:text-red-500",
               )}
               aria-label={
-                isFavorite ? "Remove from favorites" : "Add to favorites"
+                isFavorite ? t("icon.detail.removeFavorite") : t("icon.detail.addFavorite")
               }
             >
               <Heart className={cn("h-4 w-4", isFavorite && "fill-current")} />
@@ -340,11 +371,11 @@ export function IconDetailPage({
           {/* Quick metadata */}
           <div className="rounded-xl border border-border/60 bg-card p-3 shadow-sm space-y-2.5">
             {icon.license && (
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  License
+              <div className="flex items-start justify-between gap-3">
+                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t("icon.detail.license")}
                 </span>
-                <span className="text-xs text-muted-foreground">
+                <span className="min-w-0 text-right text-xs text-muted-foreground [overflow-wrap:anywhere]">
                   {icon.license}
                 </span>
               </div>
@@ -352,7 +383,7 @@ export function IconDetailPage({
             {variants.length > 1 && (
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Variants
+                  {t("icon.detail.variants")}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {variants.length}
@@ -362,7 +393,7 @@ export function IconDetailPage({
             {icon.categories.length > 0 && (
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Category
+                  {t("icon.detail.category")}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {icon.categories[0]}
@@ -375,7 +406,7 @@ export function IconDetailPage({
           {icon.categories.length > 0 && (
             <div className="rounded-xl border border-border/60 bg-card p-3 shadow-sm">
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Categories
+                {t("icon.detail.categories")}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {icon.categories.map((cat) => (
@@ -399,7 +430,7 @@ export function IconDetailPage({
           {icon.aliases.length > 0 && (
             <div className="rounded-xl border border-border/60 bg-card p-3 shadow-sm">
               <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Also known as
+                {t("icon.detail.alsoKnownAs")}
               </p>
               <p className="text-xs text-muted-foreground">
                 {icon.aliases.join(", ")}
@@ -424,7 +455,7 @@ export function IconDetailPage({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[10px] font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400">
-                    {isOlder ? "Current version" : "Previous version"}
+                    {isOlder ? t("icon.detail.currentVersion") : t("icon.detail.previousVersion")}
                   </span>
                   <span className="block truncate text-sm font-medium text-foreground">
                     {lineageIcon.title}
@@ -452,10 +483,10 @@ export function IconDetailPage({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                    {isBadge ? "Brand logo" : "Also available as"}
+                    {isBadge ? t("icon.detail.brandLogo") : t("icon.detail.alsoAvailableAs")}
                   </span>
                   <span className="block truncate text-sm font-medium text-foreground">
-                    {isBadge ? badgeCounterpart.title : "Auth Badge"}
+                    {isBadge ? badgeCounterpart.title : t("icon.detail.authBadge")}
                   </span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-emerald-600 transition-transform group-hover/badge-link:translate-x-0.5 group-hover/badge-link:-translate-y-0.5 dark:text-emerald-400" />
@@ -472,8 +503,8 @@ export function IconDetailPage({
                 <UiGlyph name={uiMarkForBrand(icon.slug) ?? ""} className="size-6" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400">Also as a UI icon</span>
-                <span className="block truncate text-sm font-medium text-foreground">Glass mark for interfaces</span>
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-orange-600 dark:text-orange-400">{t("icon.detail.alsoUiIcon")}</span>
+                <span className="block truncate text-sm font-medium text-foreground">{t("icon.detail.glassMark")}</span>
               </span>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" />
             </Link>
@@ -512,7 +543,7 @@ export function IconDetailPage({
                 className="flex items-center gap-2 rounded-lg border border-violet-500/25 bg-violet-500/[0.06] px-3 py-2 text-xs text-violet-600 shadow-sm transition-colors hover:bg-violet-500/[0.12] dark:text-violet-400"
               >
                 <UiGlyph name="book-open-text" look="fill" className="h-3.5 w-3.5 opacity-80" />
-                <span className="flex-1 truncate">Brand guidelines</span>
+                <span className="flex-1 truncate">{t("icon.detail.brandGuidelines")}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-50" />
               </a>
             )}
@@ -541,6 +572,7 @@ export function IconDetailPage({
               <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                 {icon.slug}
               </p>
+              {headerExtra}
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 {versionCounterpartSlug && versionCounterpartYear && (
                   <Link
@@ -553,13 +585,13 @@ export function IconDetailPage({
                         <span className="rounded-full bg-gradient-to-r from-fuchsia-500/90 via-orange-500/90 to-amber-400/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase leading-none tracking-wider text-white">
                           {versionCounterpartYear}
                         </span>
-                        <span>See the {versionCounterpartYear} refresh</span>
+                        <span>{t("icon.detail.refresh", { year: versionCounterpartYear })}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 opacity-50" />
                       </>
                     ) : (
                       <>
                         <ArrowUpRight className="h-3.5 w-3.5 rotate-180 opacity-50" />
-                        <span>Compare with original</span>
+                        <span>{t("icon.detail.compareOriginal")}</span>
                       </>
                     )}
                   </Link>
@@ -577,8 +609,8 @@ export function IconDetailPage({
                     />
                     <span>
                       {icon.slug === family.slug
-                        ? `${family.title} family`
-                        : `Part of ${family.title}`}
+                        ? t("icon.detail.familyOf", { title: family.title })
+                        : t("icon.detail.partOf", { title: family.title })}
                     </span>
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-50" />
                   </Link>
@@ -593,14 +625,14 @@ export function IconDetailPage({
                       className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#4285f4] via-[#34a853] to-[#ea4335]"
                       aria-hidden
                     />
-                    <span>Part of Google 2026</span>
+                    <span>{t("icon.detail.partOfGoogle")}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 opacity-50" />
                   </Link>
                 )}
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-              <JsDelivrButton slug={icon.slug} activeVariant={activeVariant} />
+              <JsDelivrButton slug={icon.slug} activeVariant={activeVariant} variants={icon.variants} />
               <OpenInEditorMenu
                 svg={svgContent}
                 title={icon.title}
@@ -638,7 +670,7 @@ export function IconDetailPage({
           />
 
           {/* Quick Commands - CLI + CDN (variant-aware) */}
-          <QuickCommands slug={icon.slug} activeVariant={activeVariant} />
+          <QuickCommands slug={icon.slug} activeVariant={activeVariant} variants={icon.variants} />
 
           {/* Unified code block: Usage (React/Vue/HTML/Next.js/CSS) + Copy (SVG/JSX/CDN/URI) */}
           <CodeBlock
@@ -646,6 +678,7 @@ export function IconDetailPage({
             slug={icon.slug}
             title={icon.title}
             activeVariant={activeVariant}
+            variants={icon.variants}
           />
 
           {/* Export PNG with visual cards */}
@@ -672,13 +705,13 @@ export function IconDetailPage({
             <div>
               <div className="mb-3 flex items-center justify-between">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Related in {primaryCategory}
+                  {t("icon.detail.relatedIn", { category: primaryCategory })}
                 </p>
                 <Link
                   href={categoryUrl(primaryCategory)}
                   className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  View all
+                  {t("icon.detail.viewAll")}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -708,116 +741,85 @@ export function IconDetailPage({
         </div>
       </div>
 
-      {/* SEO content section - server-rendered unique text for Google */}
-      <section className="mt-10 rounded-xl border border-border/40 bg-card/30 p-6 dark:border-white/[0.04] dark:bg-white/[0.01]">
-        <h2 className="mb-3 text-sm font-semibold text-foreground">
-          About {icon.title} Icon
-        </h2>
-        <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">
-          <p>
-            The {icon.title} SVG icon is available for free download on theSVG.
-            {variants.length > 1
-              ? ` This icon comes in ${variants.length} variants: ${variants.map(([name]) => (name === "default" ? "color" : name)).join(", ")}.`
-              : ""}
-            {icon.categories.length > 0
-              ? ` Categorized under ${icon.categories.join(", ")}.`
-              : ""}
-          </p>
-          <p>
-            Use this icon in your projects with React, Vue, Svelte, or plain
-            HTML. Available via npm (
-            <code className="rounded bg-muted px-1 py-0.5 font-mono text-[10px]">
-              @thesvg/react
-            </code>
-            ), CLI (
-            <code className="rounded bg-muted px-1 py-0.5 font-mono text-[10px]">
-              npx @thesvg/cli add {icon.slug}
-            </code>
-            ), or CDN (
-            <code className="rounded bg-muted px-1 py-0.5 font-mono text-[10px]">
-              cdn.jsdelivr.net/npm/@thesvg/icons/icons/{icon.slug}.svg
-            </code>
-            ).
-          </p>
-          {icon.collection !== "brands" && (
-            <p>
-              Part of the{" "}
-              {icon.collection === "aws"
-                ? "AWS Architecture"
-                : icon.collection === "azure"
-                  ? "Microsoft Azure"
-                  : icon.collection === "gcp"
-                    ? "Google Cloud Platform"
-                    : icon.collection}{" "}
-              icon collection on theSVG.
-              {icon.collectionMeta?.type === "service"
-                ? " This is a service-level icon used in architecture diagrams and documentation."
-                : ""}
-            </p>
-          )}
-          <p>
-            License: {icon.license}.{" "}
-            {icon.license === "Trademark"
-              ? "Provided for identification, editorial, and reference use. Do not modify the mark or imply endorsement. See the brand owner's guidelines before use."
-              : "Free for personal and commercial use."}
-            {icon.hex && icon.hex !== "000"
-              ? ` Brand color: #${icon.hex}.`
-              : ""}
-          </p>
-        </div>
-
-        {/* Quick usage reference - crawlable text */}
-        <details className="mt-4">
-          <summary className="cursor-pointer text-xs font-medium text-muted-foreground hover:text-foreground">
-            Quick usage reference
-          </summary>
-          <div className="mt-2 space-y-1.5 text-[11px] text-muted-foreground">
-            <p>
-              <strong>React:</strong>{" "}
-              <code className="rounded bg-muted px-1 py-0.5 font-mono">{`import { ${icon.title.replace(/[^a-zA-Z0-9]/g, "")}Icon } from "@thesvg/react"`}</code>
-            </p>
-            <p>
-              <strong>HTML:</strong>{" "}
-              <code className="rounded bg-muted px-1 py-0.5 font-mono">{`<img src="https://cdn.jsdelivr.net/npm/@thesvg/icons/icons/${icon.slug}.svg" alt="${icon.title}" />`}</code>
-            </p>
-            <p>
-              <strong>CLI:</strong>{" "}
-              <code className="rounded bg-muted px-1 py-0.5 font-mono">{`npx @thesvg/cli add ${icon.slug}`}</code>
-            </p>
+      {/* About: crawlable text, a compact facts list and a quiet trademark note, all in one card */}
+      <section className="mt-10 rounded-2xl border border-border/40 bg-card/30 dark:border-white/[0.06] dark:bg-white/[0.02]">
+        <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_16rem]">
+          <div>
+            <h2 className="mb-2 text-sm font-semibold text-foreground">{t("icon.about.heading", { title: icon.title })}</h2>
+            <div className="space-y-2 text-sm leading-relaxed text-muted-foreground">
+              <p>
+                {t("icon.about.free", { title: icon.title })}
+                {variants.length > 1
+                  ? ` ${t("icon.about.variantsLine", { count: variants.length, names: variants.map(([name]) => (name === "default" ? t("icon.about.colorName") : t(`icon.variant.${name}`, { defaultValue: name }))).join(", ") })}`
+                  : ""}
+                {icon.categories.length > 0 ? ` ${t("icon.about.filed", { categories: icon.categories.join(", ") })}` : ""}
+              </p>
+              <p>
+                {t("icon.about.use")}{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">@thesvg/react</code>{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">npx @thesvg/cli add {icon.slug}</code>
+              </p>
+              {icon.collection !== "brands" && (
+                <p>
+                  {t("icon.about.collection", {
+                    name:
+                      icon.collection === "aws"
+                        ? "AWS Architecture"
+                        : icon.collection === "azure"
+                          ? "Microsoft Azure"
+                          : icon.collection === "gcp"
+                            ? "Google Cloud Platform"
+                            : icon.collection,
+                  })}
+                  {icon.collectionMeta?.type === "service" ? ` ${t("icon.about.serviceNote")}` : ""}
+                </p>
+              )}
+            </div>
           </div>
-        </details>
-      </section>
-
-      {/* Trademark disclaimer */}
-      <p className="mt-8 text-center text-xs leading-relaxed text-muted-foreground">
-        &ldquo;{icon.title}&rdquo; is a trademark of its respective owner. This
-        icon is provided for identification purposes only.{" "}
-        {icon.url &&
-          (() => {
-            try {
-              const urlObj = new URL(icon.url);
-              if (urlObj.protocol !== "http:" && urlObj.protocol !== "https:") {
+          <dl className="grid h-fit grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-border/40 bg-background/40 p-4 text-xs dark:border-white/[0.06]">
+            <dt className="text-muted-foreground">{t("icon.detail.license")}</dt>
+            <dd className="text-right font-medium text-foreground">{icon.license}</dd>
+            <dt className="text-muted-foreground">{t("icon.detail.variants")}</dt>
+            <dd className="text-right font-medium text-foreground">{variants.length}</dd>
+            {icon.hex && icon.hex !== "000" ? (
+              <>
+                <dt className="text-muted-foreground">{t("icon.about.brandColor")}</dt>
+                <dd className="flex items-center justify-end gap-1.5 font-mono font-medium text-foreground">
+                  <span className="size-3 rounded-full ring-1 ring-border/40" style={{ backgroundColor: `#${icon.hex}` }} />
+                  #{icon.hex}
+                </dd>
+              </>
+            ) : null}
+            <dt className="text-muted-foreground">{t("icon.about.useLabel")}</dt>
+            <dd className="text-right text-foreground">
+              {restricted ? t("icon.about.useRestricted") : icon.license === "Trademark" ? t("icon.about.useTrademark") : t("icon.about.usePersonal")}
+            </dd>
+          </dl>
+        </div>
+        <p className="border-t border-border/40 px-5 py-3 text-xs leading-relaxed text-muted-foreground dark:border-white/[0.06] sm:px-6">
+          {icon.collection === "flags"
+            ? t("icon.about.flagNote", { title: icon.title })
+            : `${t("icon.about.trademark", { title: icon.title })}${icon.license === "Trademark" || restricted ? ` ${t("icon.about.noModify")}` : ""}${restricted ? ` ${t("icon.about.restricted", { license: icon.license })}` : ""}`}{" "}
+          {icon.url &&
+            (() => {
+              try {
+                const urlObj = new URL(icon.url);
+                if (urlObj.protocol !== "http:" && urlObj.protocol !== "https:") return null;
+                return (
+                  <>
+                    {t("icon.about.officialAssets")}{" "}
+                    <a href={withUtm(urlObj.toString(), "icon_detail")} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+                      {urlObj.hostname.replace(/^www\./, "")}
+                    </a>
+                    .
+                  </>
+                );
+              } catch {
                 return null;
               }
-              return (
-                <>
-                  For official brand assets, visit{" "}
-                  <a
-                    href={withUtm(urlObj.toString(), "icon_detail")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2 hover:text-muted-foreground"
-                  >
-                    {urlObj.hostname.replace(/^www\./, "")}
-                  </a>
-                  .
-                </>
-              );
-            } catch {
-              return null;
-            }
-          })()}
-      </p>
+            })()}
+        </p>
+      </section>
     </div>
   );
 }

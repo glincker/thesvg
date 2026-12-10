@@ -1,3 +1,5 @@
+import { guessVariantPath, type VariantMap } from "@/lib/variant-url";
+
 export type CopyFormat = "svg" | "jsx" | "vue" | "cdn" | "data-uri";
 
 function svgToJsx(svg: string): string {
@@ -22,12 +24,8 @@ function svgToVue(svg: string): string {
   return `<template>\n  ${svg}\n</template>`;
 }
 
-function variantToFilename(variant: string): string {
-  return variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
-}
-
-function getCdnUrl(slug: string, variant: string): string {
-  return `https://thesvg.org/icons/${slug}/${variantToFilename(variant)}.svg`;
+function getCdnUrl(slug: string, variant: string, variants?: VariantMap): string {
+  return `https://thesvg.org${variants?.[variant] ?? guessVariantPath(slug, variant)}`;
 }
 
 function svgToDataUri(svg: string): string {
@@ -41,7 +39,8 @@ export function formatSvg(
   svgContent: string,
   format: CopyFormat,
   slug: string,
-  variant: string
+  variant: string,
+  variants?: VariantMap
 ): string {
   switch (format) {
     case "svg":
@@ -51,7 +50,7 @@ export function formatSvg(
     case "vue":
       return svgToVue(svgContent);
     case "cdn":
-      return getCdnUrl(slug, variant);
+      return getCdnUrl(slug, variant, variants);
     case "data-uri":
       return svgToDataUri(svgContent);
     default:

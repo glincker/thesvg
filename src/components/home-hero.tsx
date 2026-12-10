@@ -1,12 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Anchor, ArrowRight, Check, ChevronRight, Clock, Cloud, Copy, Flame, Package, ShieldCheck, Sparkles, Users, X, Zap } from "@/components/own-icons";
 import Link from "next/link";
-import posthog from "posthog-js";
-import { compareDateDesc } from "@/lib/icon-dates";
+import { capture } from "@/lib/analytics";
 import type { Collection, IconEntry } from "@/lib/icons";
 import { COLLECTIONS_META } from "@/lib/collections-meta";
+import { IconRowsVisual } from "@/components/home-icon-rows";
+import { FlagsHeroVisual } from "@/components/flags/flags-hero-visual";
+import { DEV_FLOAT_SLUGS, HERO_ROW_ICON_LIMIT, type HeroVisualIcon, type HomeHeroData } from "@/lib/home-hero-data";
 import { getIconsBySlugMap, loadIconsManifest } from "@/lib/icons-manifest";
 import { IconCard } from "@/components/icons/icon-card";
 import { IconGrid } from "@/components/icons/icon-grid";
@@ -17,10 +19,14 @@ import { useCompactHeroStore } from "@/lib/stores/compact-hero-store";
 import { useHomePrefsStore } from "@/lib/stores/home-prefs-store";
 import { cn } from "@/lib/utils";
 import { withUtm } from "@/lib/external-link";
-import { UiHeroPreview } from "@/components/ui-icons/hero-preview";
-import { MENTIONS } from "@/lib/mentions";
+import dynamic from "next/dynamic";
+import { useT } from "@/i18n/use-t";
+import { IconGridSkeleton } from "@/components/skeletons";
 
 import { getPopularSlugs } from "@/lib/popular-icons";
+
+// Decorative and desktop-only, so its glyph data loads after the page instead of with it.
+const UiHeroPreview = dynamic(() => import("@/components/ui-icons/hero-preview").then((m) => m.UiHeroPreview), { ssr: false });
 
 // Local aliases so ALL_SLIDES below (byte-identical to before this file
 // started sharing the curated lists with home-content.tsx) doesn't need
@@ -33,17 +39,28 @@ const POPULAR_K8S_SLUGS = getPopularSlugs("k8s");
 const POPULAR_COMMUNITY_SLUGS = getPopularSlugs("community");
 const POPULAR_AUTH_BADGES_SLUGS = getPopularSlugs("auth-badges");
 
-// Adopters come from the mentions data (entries that carry a logo slug) so the
-// slide cannot drift from /extensions/mentions. Slugs missing from the icons
-// manifest are skipped at render time.
-const ADOPTERS: { slug: string; label: string; href: string }[] = [];
-for (const m of [...MENTIONS].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))) {
-  if (m.logo && m.kind === "code" && !ADOPTERS.some((a) => a.slug === m.logo)) {
-    ADOPTERS.push({ slug: m.logo, label: `${m.source}, opens ${m.title}`, href: m.url });
-  }
-}
+// Tile surface per collection, so each banner picks up its own brand colour.
+const ROW_TILE: Record<string, string> = {
+  brands: "border-border/40 bg-background/70 dark:border-white/10 dark:bg-white/[0.06]",
+  aws: "border-[#ff9900]/25 bg-[#ff9900]/10 dark:border-[#ff9900]/20 dark:bg-[#ff9900]/[0.07]",
+  azure: "border-[#0078d4]/25 bg-[#0078d4]/10 dark:border-[#0078d4]/20 dark:bg-[#0078d4]/[0.08]",
+  gcp: "border-[#4285f4]/25 bg-[#4285f4]/10 dark:border-[#4285f4]/20 dark:bg-[#4285f4]/[0.08]",
+  k8s: "border-[#326ce5]/25 bg-[#326ce5]/10 dark:border-[#326ce5]/20 dark:bg-[#326ce5]/[0.08]",
+  community: "border-violet-400/25 bg-violet-400/10 dark:border-violet-400/20 dark:bg-violet-400/[0.07]",
+  "auth-badges": "border-emerald-400/25 bg-emerald-400/10 dark:border-emerald-400/20 dark:bg-emerald-400/[0.07]",
+};
+
+
+// Short names so the whole collection row fits next to the sidebar without scrolling.
+const TAB_LABELS: Partial<Record<Collection, string>> = {
+  aws: "AWS",
+  azure: "Azure",
+  flags: "Flags",
+};
 
 interface Slide {
+  /** Key under home.slides in the locale files; the English strings below stay as the fallback. */
+  id: string;
   badge: string;
   badgeIcon: React.ComponentType<{ className?: string }>;
   title: string;
@@ -58,29 +75,13 @@ interface Slide {
   collection: Collection;
   floatSlugs: string[];
   ui?: boolean;
+  /** Show the angled rows of flags on the right instead of scattered icons. */
+  flags?: boolean;
 }
-
-const PROOF_SLIDES: Slide[] = ADOPTERS.length
-  ? [
-      {
-        badge: "In the wild",
-        badgeIcon: Users,
-        title: "Used in real projects",
-        description: "Open source projects that pull their brand logos from thesvg.",
-        adopters: ADOPTERS,
-        cta: { label: "See all mentions", href: "/extensions/mentions" },
-        ctaSecondary: { label: "Browse Icons", href: "/" },
-        gradient: "from-violet-50/50 via-background to-violet-50/30 dark:from-violet-950/20 dark:via-background dark:to-violet-950/10",
-        accent: "border-violet-200/50 bg-violet-50/80 text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300",
-        blob: "bg-violet-400/10 dark:bg-violet-500/5",
-        collection: "brands" as const,
-        floatSlugs: ADOPTERS.map((a) => a.slug),
-      },
-    ]
-  : [];
 
 const ALL_SLIDES: Slide[] = [
   {
+    id: "open",
     badge: "Open Source",
     badgeIcon: Sparkles,
     title: "SVG Icons. Search. Copy. Ship.",
@@ -94,8 +95,8 @@ const ALL_SLIDES: Slide[] = [
     collection: "brands" as const,
     floatSlugs: POPULAR_SLUGS,
   },
-  ...PROOF_SLIDES,
   {
+    id: "ui",
     badge: "theSVG 4.0",
     badgeIcon: Sparkles,
     title: "UI icons are here, in seven looks",
@@ -110,6 +111,7 @@ const ALL_SLIDES: Slide[] = [
     ui: true as const,
   },
   {
+    id: "npm",
     badge: "npm install thesvg",
     badgeIcon: Package,
     title: "One Package, Every Brand",
@@ -120,9 +122,10 @@ const ALL_SLIDES: Slide[] = [
     accent: "border-blue-200/50 bg-blue-50/80 text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400",
     blob: "bg-blue-400/10 dark:bg-blue-500/5",
     collection: "brands" as const,
-    floatSlugs: POPULAR_SLUGS,
+    floatSlugs: DEV_FLOAT_SLUGS,
   },
   {
+    id: "copy",
     badge: "Copy & Ship",
     badgeIcon: Zap,
     title: "SVG, JSX, CDN, or Download",
@@ -133,9 +136,25 @@ const ALL_SLIDES: Slide[] = [
     accent: "border-emerald-200/50 bg-emerald-50/80 text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400",
     blob: "bg-emerald-400/10 dark:bg-emerald-500/5",
     collection: "brands" as const,
-    floatSlugs: POPULAR_SLUGS,
+    floatSlugs: DEV_FLOAT_SLUGS,
   },
   {
+    id: "flagsNew",
+    badge: "New: Flags",
+    badgeIcon: Sparkles,
+    title: "Flags are here: 263 countries and regions",
+    description: "Every country plus England, Scotland, Catalonia and more. Three shapes each, one small package.",
+    cta: { label: "Browse flags", href: "/collection/flags" },
+    ctaSecondary: { label: "How to use", href: "/docs/flags" },
+    gradient: "from-sky-50/50 via-background to-orange-50/30 dark:from-sky-950/25 dark:via-background dark:to-orange-950/10",
+    accent: "border-sky-200/50 bg-sky-50/80 text-sky-700 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-400",
+    blob: "bg-sky-400/10 dark:bg-sky-500/5",
+    collection: "brands" as const,
+    floatSlugs: [] as string[],
+    flags: true as const,
+  },
+  {
+    id: "aws",
     badge: "AWS Architecture",
     badgeIcon: Cloud,
     title: "Every AWS Icon for Your Diagrams",
@@ -149,6 +168,7 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_AWS_SLUGS,
   },
   {
+    id: "awsOfficial",
     badge: "2026-Q1 Release",
     badgeIcon: Package,
     title: "Official AWS Architecture Icons",
@@ -162,6 +182,7 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_AWS_SLUGS,
   },
   {
+    id: "azure",
     badge: "Microsoft Azure",
     badgeIcon: Cloud,
     title: "626 Azure Service Icons",
@@ -175,6 +196,7 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_AZURE_SLUGS,
   },
   {
+    id: "azureOfficial",
     badge: "2026-Q1 Release",
     badgeIcon: Package,
     title: "Official Azure Architecture Icons",
@@ -188,6 +210,7 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_AZURE_SLUGS,
   },
   {
+    id: "gcp",
     badge: "Google Cloud",
     badgeIcon: Cloud,
     title: "214 GCP Service Icons",
@@ -201,6 +224,7 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_GCP_SLUGS,
   },
   {
+    id: "gcpOfficial",
     badge: "Apache 2.0 License",
     badgeIcon: Package,
     title: "Official Google Cloud Icons",
@@ -214,6 +238,7 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_GCP_SLUGS,
   },
   {
+    id: "k8s",
     badge: "Kubernetes",
     badgeIcon: Anchor,
     title: "38 Official Kubernetes Icons",
@@ -227,6 +252,7 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_K8S_SLUGS,
   },
   {
+    id: "k8sOfficial",
     badge: "Apache 2.0 License",
     badgeIcon: Package,
     title: "CNCF Kubernetes Architecture Icons",
@@ -240,6 +266,22 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_K8S_SLUGS,
   },
   {
+    id: "flags",
+    badge: "New: Flags",
+    badgeIcon: Package,
+    title: "263 Country and Region Flags",
+    description: "Every ISO 3166-1 country plus England, Scotland, Wales, Catalonia, the Canary Islands, the EU and the UN. Three shapes each: 4x3, square and circle.",
+    cta: { label: "Browse Flags", href: "#popular" },
+    ctaSecondary: { label: "How to use", href: "/docs/flags" },
+    gradient: "from-sky-50/50 via-background to-sky-50/30 dark:from-sky-950/20 dark:via-background dark:to-sky-950/10",
+    accent: "border-sky-200/50 bg-sky-50/80 text-sky-700 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-400",
+    blob: "bg-sky-400/10 dark:bg-sky-500/5",
+    collection: "flags" as const,
+    floatSlugs: [] as string[],
+    flags: true as const,
+  },
+  {
+    id: "community",
     badge: "Community",
     badgeIcon: Users,
     title: "256 Community-Curated Icons",
@@ -253,6 +295,7 @@ const ALL_SLIDES: Slide[] = [
     floatSlugs: POPULAR_COMMUNITY_SLUGS,
   },
   {
+    id: "auth",
     badge: "CC0, No Attribution",
     badgeIcon: ShieldCheck,
     title: "858 Auth Badge Icons",
@@ -267,18 +310,11 @@ const ALL_SLIDES: Slide[] = [
   },
 ];
 
-// Kept as a static Tailwind arbitrary-value class (`[animation-duration:6000ms]`)
-// on the progress-dot fill below rather than an inline style; if this changes,
-// update that class to match.
-const SLIDE_DURATION = 6000;
-
 interface HomeHeroProps {
-  categoryCounts: { name: string; count: number }[];
+  data: HomeHeroData;
   count: number;
-  recentIcons: IconEntry[];
   collections: { name: Collection; count: number }[];
   defaultCollection?: Collection;
-  onSelectIcon: (icon: IconEntry) => void;
   onCategorySelect: (category: string) => void;
   onCollectionSelect: (collection: string) => void;
 }
@@ -292,12 +328,13 @@ function InstallBadge({
   accent: string;
   Icon: React.ComponentType<{ className?: string }>;
 }) {
+  const { t } = useT();
   const [copied, setCopied] = useState(false);
   const onCopy = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(command);
       setCopied(true);
-      posthog.capture("hero_install_command_copied", { command });
+      capture("hero_install_command_copied", { command });
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
       /* clipboard blocked; user can still triple-click the text */
@@ -307,7 +344,7 @@ function InstallBadge({
     <button
       type="button"
       onClick={onCopy}
-      aria-label={`Copy command: ${command}`}
+      aria-label={t("home.copyCommand", { command })}
       className={`group mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 ${accent}`}
     >
       <Icon className="h-3 w-3 shrink-0" />
@@ -323,38 +360,42 @@ function InstallBadge({
 }
 
 export function HomeHero({
-  categoryCounts: _categoryCounts,
+  data,
   count,
-  recentIcons,
   collections,
   defaultCollection,
   onCategorySelect,
   onCollectionSelect,
 }: HomeHeroProps) {
-  // Lazy-load the full icons manifest for decorative elements (floating icons,
-  // popular grids, category rows). The hero carousel content renders immediately;
-  // icons appear progressively as the manifest loads.
-  const [icons, setIcons] = useState<IconEntry[]>([]);
-  const iconsBySlug = useMemo(() => {
-    // ⚡ Bolt: Reuse the centrally cached map instead of re-allocating a new Map per consumer.
-    return icons.length > 0 ? getIconsBySlugMap() : new Map<string, IconEntry>();
-  }, [icons]);
-  useEffect(() => {
-    loadIconsManifest()
-      .then(setIcons)
-      .catch(() => {
-        // Decorative elements are non-critical; silently ignore load failures
-      });
-  }, []);
+  const { t } = useT();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  // Off screen or in a hidden tab the banner stops rotating (no re-render of the page below) and its animations pause.
+  const heroRef = useRef<HTMLDivElement>(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    let inView = true;
+    const apply = (): void => setHeroVisible(inView && !document.hidden);
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      apply();
+    }, { threshold: 0.1 });
+    io.observe(el);
+    document.addEventListener("visibilitychange", apply);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", apply);
+    };
+  }, []);
   const [selectedIcon, setSelectedIcon] = useState<IconEntry | null>(null);
   const [activeCollection, setActiveCollection] = useState<Collection>(defaultCollection ?? "brands");
 
   // Filter slides by active collection
   const collectionSlides = useMemo(
     () => ALL_SLIDES.filter((s) => s.collection === activeCollection),
-    [activeCollection]
+    [activeCollection],
   );
 
   // Reset slide when collection changes
@@ -362,23 +403,17 @@ export function HomeHero({
     setCurrentSlide(0);
   }, [activeCollection]);
 
-  // Auto-rotate carousel through collection slides
-  useEffect(() => {
-    if (isPaused || collectionSlides.length <= 1) return;
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % collectionSlides.length);
-    }, SLIDE_DURATION);
-    return () => clearInterval(timer);
-  }, [isPaused, collectionSlides.length]);
+  // The progress fill's own animation drives rotation (see its onAnimationEnd),
+  // so the bar and the slide can never drift apart. Pausing or going off screen
+  // freezes the animation, which freezes the rotation with it.
+  const advanceSlide = useCallback(() => {
+    if (collectionSlides.length > 1) setCurrentSlide((prev) => (prev + 1) % collectionSlides.length);
+  }, [collectionSlides.length]);
 
   const handleSelectIcon = useCallback((icon: IconEntry) => {
     setSelectedIcon(icon);
   }, []);
 
-  // Returning-visitor rail: resolve recently viewed slugs to icons. Only
-  // renders when the user actually has history, so first-time visitors see
-  // no change. Bounded to 8 to keep the rail compact above the fold.
-  // Reuses the `iconsBySlug` map declared above (already O(1) lookups).
   const recentViewed = useRecentsStore((s) => s.viewed);
   const clearViewed = useRecentsStore((s) => s.clearViewed);
   const compactHeroDismissed = useCompactHeroStore((s) => s.dismissed);
@@ -387,8 +422,44 @@ export function HomeHero({
   const setSectionOrder = useHomePrefsStore((s) => s.setSectionOrder);
   const continueCollapsed = useHomePrefsStore((s) => s.continueCollapsed);
   const toggleContinueCollapsed = useHomePrefsStore((s) => s.toggleContinueCollapsed);
+  const allIconsRef = useRef<HTMLElement>(null);
+  const [browseVisible, setBrowseVisible] = useState(false);
+  const [manifest, setManifest] = useState<IconEntry[] | "error" | null>(null);
+  const hasRecentViews = recentViewed.length > 0;
+  useEffect(() => {
+    const section = allIconsRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setBrowseVisible(true);
+      observer.disconnect();
+    }, { rootMargin: "400px 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // The grid and stored history can reference any icon in the catalog.
+  useEffect(() => {
+    if (!browseVisible && !hasRecentViews) return;
+    let active = true;
+    loadIconsManifest()
+      .then((icons) => {
+        if (active) setManifest(icons);
+      })
+      .catch(() => {
+        if (active) setManifest("error");
+      });
+    return () => { active = false; };
+  }, [browseVisible, hasRecentViews]);
+
+  const collectionIcons = useMemo(
+    () => browseVisible && Array.isArray(manifest) ? manifest.filter((icon) => icon.collection === activeCollection) : null,
+    [activeCollection, browseVisible, manifest],
+  );
+
   const recentViewedIcons = useMemo(() => {
-    if (recentViewed.length === 0 || icons.length === 0) return [];
+    if (!Array.isArray(manifest) || recentViewed.length === 0) return [];
+    const iconsBySlug = getIconsBySlugMap();
     const result: { entry: IconEntry; ts: number }[] = [];
     for (let i = 0; i < recentViewed.length; i++) {
       const r = recentViewed[i];
@@ -399,14 +470,13 @@ export function HomeHero({
       }
     }
     return result;
-  }, [recentViewed, icons, iconsBySlug]);
+  }, [recentViewed, manifest]);
 
   // First-time visitors (nothing viewed yet) see universally-recognizable
   // Popular icons first; returning visitors see Recently Added first, since
   // that's the part most likely to have genuinely new content on a repeat
   // visit. An explicit toggle overrides this and sticks once set.
-  const isReturningVisitor = recentViewed.length > 0;
-  let effectiveOrder: "popular" | "recent" = isReturningVisitor ? "recent" : "popular";
+  let effectiveOrder: "popular" | "recent" = hasRecentViews ? "recent" : "popular";
   if (sectionOrder === "recent-first") effectiveOrder = "recent";
   if (sectionOrder === "popular-first") effectiveOrder = "popular";
 
@@ -418,64 +488,39 @@ export function HomeHero({
 
   function shortAgo(ts: number): string {
     const s = Math.max(0, Math.floor((now - ts) / 1000));
-    if (s < 60) return "now";
+    if (s < 60) return t("home.ago.now");
     const m = Math.floor(s / 60);
-    if (m < 60) return `${m}m`;
+    if (m < 60) return t("home.ago.minutes", { count: m });
     const h = Math.floor(m / 60);
-    if (h < 24) return `${h}h`;
+    if (h < 24) return t("home.ago.hours", { count: h });
     const d = Math.floor(h / 24);
-    if (d < 30) return `${d}d`;
-    return `${Math.floor(d / 30)}mo`;
+    if (d < 30) return t("home.ago.days", { count: d });
+    return t("home.ago.months", { count: Math.floor(d / 30) });
   }
 
-  // Filter icons by active collection
-  const collectionIcons = useMemo(
-    () => icons.filter((i) => i.collection === activeCollection),
-    [icons, activeCollection]
-  );
-
-  // Popular icons per collection
-  const popularIcons = useMemo(() => {
-    const slugs = getPopularSlugs(activeCollection);
-    const result: IconEntry[] = [];
-    for (let i = 0; i < slugs.length; i++) {
-      const entry = iconsBySlug.get(slugs[i]);
-      if (entry) result.push(entry);
-    }
-    return result;
-  }, [activeCollection, iconsBySlug]);
-
-  // Categories for active collection
-  const topCategories = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const icon of collectionIcons) {
-      for (const c of icon.categories) {
-        counts.set(c, (counts.get(c) || 0) + 1);
-      }
-    }
-    // ⚡ Bolt: Use Array.from with mapping function instead of [...counts.entries()].map()
-    // to prevent intermediate tuple array allocations.
-    return Array.from(counts, ([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 8);
-  }, [collectionIcons]);
-
-  // Recently added for active collection
-  const collectionRecentIcons = useMemo(() => {
-    if (activeCollection === "brands") return recentIcons;
-    return collectionIcons
-      .filter((i) => i.dateAdded)
-      .sort((a, b) => compareDateDesc(a.dateAdded, b.dateAdded))
-      .slice(0, 12);
-  }, [activeCollection, collectionIcons, recentIcons]);
+  const { popularIcons, recentIcons: collectionRecentIcons, topCategories } = data.collections[activeCollection];
 
   const fallbackSlide = ALL_SLIDES.find((s) => s.dynamicCount) ?? ALL_SLIDES[0];
   const slide = collectionSlides.length > 0
     ? collectionSlides[currentSlide % collectionSlides.length]
     : fallbackSlide;
   const BadgeIcon = slide.badgeIcon;
+  const countText = count.toLocaleString();
+  // English literals on each slide are the fallback when a key is missing.
+  const slideText = (sl: Slide) => {
+    const k = `home.slides.${sl.id}`;
+    const title = sl.dynamicCount ? `${countText}+ ${sl.title}` : sl.title;
+    return {
+      badge: sl.badge.startsWith("npm install") ? sl.badge : t(`${k}.badge`, { count, defaultValue: sl.badge === "Open Source" ? `${countText}+ icons` : sl.badge }),
+      title: t(`${k}.title`, { count, defaultValue: title }),
+      description: t(`${k}.description`, { defaultValue: sl.description }),
+      cta: t(`${k}.cta`, { defaultValue: sl.cta.label }),
+      ctaSecondary: t(`${k}.ctaSecondary`, { defaultValue: sl.ctaSecondary.label }),
+    };
+  };
+  const slideTx = slideText(slide);
   const proofLogos = (slide.adopters ?? []).flatMap((a) => {
-    const icon = iconsBySlug.get(a.slug);
+    const icon = data.slideIcons[a.slug];
     return icon ? [{ a, icon }] : [];
   });
 
@@ -484,6 +529,7 @@ export function HomeHero({
   // dots in the single-row layout, so there's nothing to advance.
   const compactSlide = collectionSlides.length > 0 ? collectionSlides[0] : fallbackSlide;
   const CompactIcon = compactSlide.badgeIcon;
+  const compactTx = slideText(compactSlide);
 
   // Pick up to 6 (8 on the proof slide) floating icons matching the current slide's collection
   const floatingIcons = useMemo(() => {
@@ -491,16 +537,50 @@ export function HomeHero({
       ? collectionSlides[currentSlide % collectionSlides.length]
       : fallbackSlide;
     const MAX_FLOAT = activeSlide.adopters ? 8 : 6;
-    const result: IconEntry[] = [];
+    const result: HeroVisualIcon[] = [];
     for (let i = 0; i < activeSlide.floatSlugs.length; i++) {
-      const entry = iconsBySlug.get(activeSlide.floatSlugs[i]);
+      const entry = data.slideIcons[activeSlide.floatSlugs[i]];
       if (entry) {
         result.push(entry);
         if (result.length >= MAX_FLOAT) break;
       }
     }
     return result;
-  }, [currentSlide, collectionSlides, fallbackSlide, iconsBySlug]);
+  }, [currentSlide, collectionSlides, fallbackSlide, data.slideIcons]);
+
+  // Start the rows with the slide's curated icons and fill the remaining slots in catalog order.
+  const rowIcons = useMemo(() => {
+    const activeSlide = collectionSlides.length > 0
+      ? collectionSlides[currentSlide % collectionSlides.length]
+      : fallbackSlide;
+    const seen = new Set<string>();
+    const out: HeroVisualIcon[] = [];
+    for (const slug of activeSlide.floatSlugs) {
+      const entry = data.slideIcons[slug];
+      if (entry && !seen.has(slug)) { seen.add(slug); out.push(entry); }
+    }
+    for (const entry of data.collections[activeSlide.collection].rowCandidates) {
+      if (out.length >= HERO_ROW_ICON_LIMIT) break;
+      if (!seen.has(entry.slug)) { seen.add(entry.slug); out.push(entry); }
+    }
+    return out;
+  }, [currentSlide, collectionSlides, fallbackSlide, data]);
+
+  // Warm the next slide's first icons while the current one is showing, so the switch does not pop in image by image.
+  useEffect(() => {
+    if (collectionSlides.length <= 1 || !heroVisible) return;
+    const next = collectionSlides[(currentSlide + 1) % collectionSlides.length];
+    if (!next || next.flags || next.ui) return;
+    for (const slug of next.floatSlugs.slice(0, 20)) {
+      const entry = data.slideIcons[slug];
+      if (entry) {
+        const img = new Image();
+        img.src = entry.variants.light || entry.variants.default;
+      }
+    }
+  }, [currentSlide, collectionSlides, heroVisible, data.slideIcons]);
+
+  const rowsMode = !slide.flags && !slide.ui && !slide.adopters && rowIcons.length > 0;
 
   // Predefined positions for floating icons (scattered, not grid). Timings
   // are baked in as Tailwind arbitrary-value classes (not inline styles)
@@ -538,7 +618,7 @@ export function HomeHero({
       type="button"
       role="switch"
       aria-checked={effectiveOrder === "recent"}
-      aria-label={`Showing ${effectiveOrder === "popular" ? "Popular" : "Recently Added"} first`}
+      aria-label={effectiveOrder === "popular" ? t("home.showingPopularFirst") : t("home.showingRecentFirst")}
       onClick={() => setSectionOrder(effectiveOrder === "popular" ? "recent-first" : "popular-first")}
       className="relative inline-flex h-7 w-[132px] shrink-0 items-center rounded-full bg-muted/60 p-0.5 dark:bg-white/[0.06]"
     >
@@ -550,27 +630,29 @@ export function HomeHero({
       />
       <span className={cn("relative z-10 flex w-[64px] items-center justify-center gap-1 text-[10px] font-medium transition-colors", effectiveOrder === "popular" ? "text-background" : "text-muted-foreground")}>
         <Flame className="h-3.5 w-3.5" />
-        Popular
+        {t("home.popular")}
       </span>
       <span className={cn("relative z-10 flex w-[64px] items-center justify-center gap-1 text-[10px] font-medium transition-colors", effectiveOrder === "recent" ? "text-background" : "text-muted-foreground")}>
         <Clock className="h-3.5 w-3.5" />
-        Recent
+        {t("home.recent")}
       </span>
     </button>
   );
+
+  const scopeLabel = activeCollection === "brands" ? null : COLLECTIONS_META[activeCollection]?.heroLabel ?? null;
 
   const recentSection = collectionRecentIcons.length > 0 && (
     <section key="recent">
       <div className="mb-4 flex items-center gap-2">
         <Clock className="h-3.5 w-3.5 text-muted-foreground" />
-        <h2 className="text-sm font-semibold text-foreground">Recently Added</h2>
+        <h2 className="text-sm font-semibold text-foreground">{scopeLabel ? t("home.scopedRecentlyAdded", { scope: scopeLabel }) : t("home.recentlyAdded")}</h2>
         <div className="h-px flex-1 bg-border/40 dark:bg-white/[0.04]" />
         {effectiveOrder === "recent" && orderSwitch}
         <Link
           href="/?sort=recent"
           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
-          View all
+          {t("home.viewAll")}
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
@@ -586,7 +668,7 @@ export function HomeHero({
     <section key="popular">
       <div className="mb-4 flex items-center gap-2">
         <h2 className="text-sm font-semibold text-foreground">
-          {activeCollection === "aws" ? "Popular AWS Services" : activeCollection === "azure" ? "Popular Azure Services" : activeCollection === "gcp" ? "Popular GCP Services" : "Popular"}
+          {activeCollection === "aws" ? t("home.popularAws") : activeCollection === "azure" ? t("home.popularAzure") : activeCollection === "gcp" ? t("home.popularGcp") : scopeLabel ? t("home.scopedPopular", { scope: scopeLabel }) : t("home.popular")}
         </h2>
         <div className="h-px flex-1 bg-border/40 dark:bg-white/[0.04]" />
         {effectiveOrder === "popular" && orderSwitch}
@@ -594,7 +676,7 @@ export function HomeHero({
           href="/?sort=popular"
           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
-          View all
+          {t("home.viewAll")}
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
@@ -618,7 +700,9 @@ export function HomeHero({
         <div className="absolute -bottom-1 left-8 right-8 h-4 rounded-2xl bg-black/[0.03] blur-md dark:bg-black/20" />
 
         <div
-          className={`relative overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-all duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
+          ref={heroRef}
+          data-offscreen={!heroVisible}
+          className={`hero-root @container relative isolate overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -634,7 +718,7 @@ export function HomeHero({
           {/* Min-height reserves space so rotating slide titles/descriptions
               of different lengths don't trigger Cumulative Layout Shift.
               Sized to the longest expected slide content. */}
-          <div className="relative z-10 max-w-2xl min-h-[190px] sm:min-h-[200px]">
+          <div className="relative z-10 max-w-2xl min-h-[190px] sm:min-h-[200px] @5xl:max-w-[min(42rem,calc(100cqw-32rem))]">
             {/* Slide content with fade */}
             <div key={currentSlide} className="animate-fade-in">
               {slide.badge.startsWith("npm install") ? (
@@ -642,16 +726,14 @@ export function HomeHero({
               ) : (
                 <div className={`mb-2 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium shadow-sm sm:mb-3 sm:px-3 sm:py-1 sm:text-xs ${slide.accent}`}>
                   <BadgeIcon className="h-3 w-3" />
-                  {slide.badge === "Open Source"
-                    ? `${count.toLocaleString()}+ icons`
-                    : slide.badge}
+                  {slideTx.badge}
                 </div>
               )}
               <h1 className="mb-1.5 text-lg font-bold tracking-tight sm:mb-2 sm:text-3xl">
-                {slide.dynamicCount ? `${count.toLocaleString()}+ ${slide.title}` : slide.title}
+                {slideTx.title}
               </h1>
               <p className="mb-4 max-w-lg text-[13px] leading-snug text-foreground/75 sm:mb-6 sm:text-base sm:leading-relaxed">
-                {slide.description}
+                {slideTx.description}
               </p>
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 {slide.cta.href.startsWith("http") ? (
@@ -661,7 +743,7 @@ export function HomeHero({
                     rel="noopener noreferrer"
                     className="group/cta inline-flex items-center gap-2 rounded-xl bg-foreground min-h-[40px] px-4 py-2 text-xs font-medium text-background shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 hover:opacity-90 hover:shadow-xl sm:px-5 sm:py-2.5 sm:text-sm dark:shadow-black/30"
                   >
-                    {slide.cta.label}
+                    {slideTx.cta}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
                   </a>
                 ) : (
@@ -669,7 +751,7 @@ export function HomeHero({
                     href={slide.cta.href}
                     className="group/cta inline-flex items-center gap-2 rounded-xl bg-foreground min-h-[40px] px-4 py-2 text-xs font-medium text-background shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 hover:opacity-90 hover:shadow-xl sm:px-5 sm:py-2.5 sm:text-sm dark:shadow-black/30"
                   >
-                    {slide.cta.label}
+                    {slideTx.cta}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
                   </Link>
                 )}
@@ -680,19 +762,19 @@ export function HomeHero({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-xl border border-border/60 bg-background/50 min-h-[40px] px-4 py-2 text-xs font-medium text-foreground shadow-sm backdrop-blur-sm transition-all hover:bg-background/80 hover:shadow-md sm:px-5 sm:py-2.5 sm:text-sm dark:border-white/[0.1] dark:bg-white/[0.05]"
                   >
-                    {slide.ctaSecondary.label}
+                    {slideTx.ctaSecondary}
                   </a>
                 ) : (
                   <Link
                     href={slide.ctaSecondary.href}
                     className="inline-flex items-center gap-2 rounded-xl border border-border/60 bg-background/50 min-h-[40px] px-4 py-2 text-xs font-medium text-foreground shadow-sm backdrop-blur-sm transition-all hover:bg-background/80 hover:shadow-md sm:px-5 sm:py-2.5 sm:text-sm dark:border-white/[0.1] dark:bg-white/[0.05]"
                   >
-                    {slide.ctaSecondary.label}
+                    {slideTx.ctaSecondary}
                   </Link>
                 )}
               </div>
               {proofLogos.length > 0 && (
-                <ul className="mt-4 flex flex-wrap items-center gap-2 lg:hidden">
+                <ul className="mt-4 flex flex-wrap items-center gap-2 @5xl:hidden">
                   {proofLogos.map(({ a, icon }) => (
                     <li key={a.slug}>
                       <a
@@ -722,17 +804,32 @@ export function HomeHero({
               entrance (opacity 0->1) whenever the slide's logo set changes,
               inner div holds the continuous float + resting dim opacity, so
               the two animations don't fight over the same CSS property. */}
-          <div className="pointer-events-none absolute inset-0 hidden lg:block">
+          <div className="pointer-events-none absolute inset-0 hidden @5xl:block">
+            {slide.flags && (
+              <div key={`flags-${currentSlide}`} className="hero-fade-in absolute -right-6 top-1/2 -translate-y-1/2">
+                <FlagsHeroVisual />
+              </div>
+            )}
             {slide.ui && (
-              <div key={`ui-${currentSlide}`} className="animate-float-in absolute right-10 top-1/2 -translate-y-1/2 xl:right-16">
+              <div key={`ui-${currentSlide}`} className="hero-fade-in absolute right-10 top-1/2 -translate-y-1/2 xl:right-16">
                 <UiHeroPreview />
               </div>
             )}
-            {floatingIcons.map((icon, i) => {
+            {rowsMode && (
+              <div key={`rows-${currentSlide}`} className="hero-fade-in absolute -right-6 top-1/2 -translate-y-1/2">
+                <IconRowsVisual
+                  icons={rowIcons}
+                  tilt={currentSlide % 2 === 0 ? "left" : "right"}
+                  tileClass={ROW_TILE[slide.collection] ?? ROW_TILE.brands}
+                  plateClass={logoPlateClass}
+                />
+              </div>
+            )}
+            {(rowsMode ? [] : floatingIcons).map((icon, i) => {
               const pos = (slide.adopters ? PROOF_POSITIONS : FLOAT_POSITIONS)[i];
               const adopter = slide.adopters?.find((a) => a.slug === icon.slug);
               const tile = (
-                <div className={cn(pos.size, "rounded-xl border border-border/40 bg-background/70 p-1.5 shadow-lg shadow-black/5 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.06] dark:shadow-black/20", logoPlateClass(icon.slug))}>
+                <div className={cn(pos.size, "rounded-xl border border-border/40 bg-background/70 p-1.5 shadow-lg shadow-black/5 dark:border-white/10 dark:bg-white/[0.06] dark:shadow-black/20", logoPlateClass(icon.slug))}>
                   <img src={icon.variants.light || icon.variants.default} alt="" className={cn("h-full w-full object-contain dark:hidden", logoImgClass(icon.slug))} />
                   <img src={icon.variants.dark || icon.variants.default} alt="" className={cn("hidden h-full w-full object-contain dark:block", logoImgClass(icon.slug))} />
                 </div>
@@ -763,7 +860,7 @@ export function HomeHero({
                   className={`animate-float-in absolute ${pos.position} ${pos.entranceDelay}`}
                 >
                 <div className={`animate-float ${pos.opacity} ${pos.floatTiming}`}>
-                  <div className={`${pos.size} rounded-xl border border-white/10 ${slide.collection === "aws" ? "bg-[#ff9900]/10 dark:bg-[#ff9900]/5" : slide.collection === "azure" ? "bg-[#0078d4]/10 dark:bg-[#0078d4]/5" : slide.collection === "gcp" ? "bg-[#4285f4]/10 dark:bg-[#4285f4]/5" : "bg-background/30"} p-1.5 shadow-lg shadow-black/5 backdrop-blur-sm dark:border-white/5 dark:shadow-black/20`}>
+                  <div className={`${pos.size} rounded-xl border border-white/10 ${slide.collection === "aws" ? "bg-[#ff9900]/10 dark:bg-[#ff9900]/5" : slide.collection === "azure" ? "bg-[#0078d4]/10 dark:bg-[#0078d4]/5" : slide.collection === "gcp" ? "bg-[#4285f4]/10 dark:bg-[#4285f4]/5" : "bg-background/30"} p-1.5 shadow-lg shadow-black/5 dark:border-white/5 dark:shadow-black/20`}>
                     <img src={icon.variants.light || icon.variants.default} alt="" className="h-full w-full object-contain dark:hidden" />
                     <img src={icon.variants.dark || icon.variants.default} alt="" className="hidden h-full w-full object-contain dark:block" />
                   </div>
@@ -781,10 +878,10 @@ export function HomeHero({
               type="button"
               onClick={() => setCurrentSlide(i)}
               className="group relative rounded-full before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={t("home.goToSlide", { count: i + 1 })}
             >
               <div
-                className={`h-1 rounded-full transition-all duration-300 ${
+                className={`h-1 rounded-full transition-[width,background-color,box-shadow] duration-300 ${
                   i === currentSlide
                     ? "w-10 bg-foreground/50 shadow-[0_0_6px_rgba(255,255,255,0.3)]"
                     : "w-2 bg-foreground/15 hover:bg-foreground/25"
@@ -792,7 +889,7 @@ export function HomeHero({
               />
               {/* Active glow fill */}
               {i === currentSlide && !isPaused && (
-                <div className="animate-progress absolute inset-y-0 left-0 rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] [animation-name:progress] [animation-timing-function:linear]" />
+                <div onAnimationEnd={advanceSlide} className="animate-progress absolute inset-y-0 left-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] [animation-name:progress] [animation-timing-function:linear]" />
               )}
             </button>
           ))}
@@ -813,9 +910,7 @@ export function HomeHero({
             <CompactIcon className="h-4 w-4" />
           </span>
           <p className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
-            {compactSlide.dynamicCount
-              ? `${count.toLocaleString()}+ ${compactSlide.title}`
-              : compactSlide.title}
+            {compactTx.title}
           </p>
           {compactSlide.cta.href.startsWith("http") ? (
             <a
@@ -824,7 +919,7 @@ export function HomeHero({
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-foreground px-3 py-1.5 text-xs font-medium text-background shadow-sm transition-opacity hover:opacity-90"
             >
-              {compactSlide.cta.label}
+              {compactTx.cta}
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           ) : (
@@ -832,15 +927,15 @@ export function HomeHero({
               href={compactSlide.cta.href}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-foreground px-3 py-1.5 text-xs font-medium text-background shadow-sm transition-opacity hover:opacity-90"
             >
-              {compactSlide.cta.label}
+              {compactTx.cta}
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           )}
           <button
             type="button"
             onClick={dismissCompactHero}
-            aria-label="Dismiss banner"
-            title="Dismiss"
+            aria-label={t("home.dismissBanner")}
+            title={t("home.dismiss")}
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground/60 transition-colors hover:bg-foreground/10 hover:text-foreground"
           >
             <X className="h-4 w-4" />
@@ -857,10 +952,10 @@ export function HomeHero({
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-baseline gap-2.5">
               <h2 id="recents-rail-heading" className="text-[15px] font-semibold tracking-tight text-foreground">
-                Continue
+                {t("home.continue")}
               </h2>
               <span className="hidden truncate text-[11px] text-muted-foreground sm:inline">
-                Where you left off
+                {t("home.whereYouLeftOff")}
               </span>
               <span className="rounded-full bg-foreground/[0.06] px-1.5 py-px font-mono text-[10px] tabular-nums text-muted-foreground dark:bg-white/[0.06]">
                 {recentViewedIcons.length}
@@ -871,7 +966,7 @@ export function HomeHero({
                 href="/recents"
                 className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                View all
+                {t("home.viewAll")}
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <button
@@ -880,8 +975,8 @@ export function HomeHero({
                 aria-expanded={!continueCollapsed}
                 aria-controls="continue-rail"
                 className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground/50 transition-colors hover:bg-accent hover:text-foreground"
-                aria-label={continueCollapsed ? "Expand continue section" : "Collapse continue section"}
-                title={continueCollapsed ? "Expand" : "Collapse"}
+                aria-label={continueCollapsed ? t("home.expandContinue") : t("home.collapseContinue")}
+                title={continueCollapsed ? t("home.expand") : t("home.collapse")}
               >
                 <ChevronRight className={cn("h-3.5 w-3.5 transition-transform duration-200", !continueCollapsed && "rotate-90")} />
               </button>
@@ -889,8 +984,8 @@ export function HomeHero({
                 type="button"
                 onClick={() => clearViewed()}
                 className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground/50 transition-colors hover:bg-destructive/10 hover:text-destructive"
-                aria-label="Clear recently viewed"
-                title="Clear recents"
+                aria-label={t("home.clearViewed")}
+                title={t("home.clearRecents")}
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -908,7 +1003,7 @@ export function HomeHero({
                 key={entry.slug}
                 href={`/icon/${entry.slug}`}
                 onClick={() => {
-                  posthog.capture("recents_clicked", {
+                  capture("recents_clicked", {
                     kind: "viewed",
                     slug: entry.slug,
                     source: "home_rail",
@@ -942,7 +1037,7 @@ export function HomeHero({
                     {entry.title}
                   </span>
                   <span className="text-[10px] text-muted-foreground/70 tabular-nums">
-                    {shortAgo(ts)} ago
+                    {shortAgo(ts)}
                   </span>
                 </span>
               </Link>
@@ -951,44 +1046,57 @@ export function HomeHero({
         </section>
       )}
 
-      {/* Collection tabs */}
+      {/* Collection switcher: one scrolling row so no tab ever wraps alone, and the
+          active tab is the strongest accent below the hero. */}
       {collections.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Icon collections">
-          {collections.map((col) => {
-            const meta = COLLECTIONS_META[col.name];
-            const Icon = meta?.icon;
-            const isActive = activeCollection === col.name;
-            return (
-              <button
-                key={col.name}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveCollection(col.name)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-xs ${
-                  isActive
-                    ? "bg-foreground text-background shadow-sm"
-                    : "text-muted-foreground hover:bg-accent hover:text-foreground dark:hover:bg-white/[0.06]"
-                }`}
-              >
-                {Icon && (
-                  <Icon className={cn("h-3.5 w-3.5", isActive ? meta.color : "opacity-60")} />
-                )}
-                {meta?.heroLabel || col.name}
-                <span className={`rounded-full px-1.5 font-mono text-[9px] ${
-                  isActive
-                    ? "bg-background/20 text-background/70"
-                    : "bg-muted/60 text-muted-foreground dark:bg-white/[0.06]"
-                }`}>
-                  {col.count.toLocaleString()}
-                </span>
-              </button>
-            );
-          })}
+        <div className="relative">
+          <div
+            className="scrollbar-none flex snap-x items-center gap-0.5 overflow-x-auto rounded-2xl border border-border/50 bg-muted/30 p-1 pr-8 dark:border-white/[0.08] dark:bg-white/[0.03]"
+            role="tablist"
+            aria-label={t("home.iconCollections")}
+          >
+            {collections.map((col) => {
+              const meta = COLLECTIONS_META[col.name];
+              const Icon = meta?.icon;
+              const isActive = activeCollection === col.name;
+              return (
+                <button
+                  key={col.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCollection(col.name)}
+                  className={cn(
+                    "inline-flex h-9 shrink-0 snap-start items-center gap-1.5 rounded-xl px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    isActive
+                      ? "bg-orange-500/15 text-foreground ring-1 ring-orange-500/40 dark:bg-orange-500/20"
+                      : "text-muted-foreground hover:bg-accent hover:text-foreground dark:hover:bg-white/[0.06]",
+                  )}
+                >
+                  {Icon && <Icon className={cn("h-4 w-4", isActive ? meta.color : "opacity-70")} />}
+                  {col.name === "flags" ? t("nav.flags") : TAB_LABELS[col.name] ?? meta?.heroLabel ?? col.name}
+                  <span
+                    className={cn(
+                      "rounded-full px-1.5 py-0.5 font-mono text-[11px] leading-none",
+                      isActive
+                        ? "bg-orange-500/25 text-foreground/80"
+                        : "bg-muted/70 text-muted-foreground/80 dark:bg-white/[0.06]",
+                    )}
+                  >
+                    {col.count.toLocaleString()}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-2xl bg-gradient-to-l from-background to-transparent"
+          />
         </div>
       )}
 
-      {/* Popular / Recently Added - order depends on isReturningVisitor
+      {/* Popular / Recently Added - order depends on hasRecentViews
           (first-time sees universally-recognizable Popular first) unless
           overridden by the switch embedded in whichever section is
           currently first, which then sticks. */}
@@ -1007,7 +1115,7 @@ export function HomeHero({
       {/* Browse by category */}
       <section>
         <div className="mb-4 flex items-center gap-2">
-          <h2 className="text-sm font-semibold text-foreground">Browse by Category</h2>
+          <h2 className="text-sm font-semibold text-foreground">{t("home.browseByCategory")}</h2>
           <div className="h-px flex-1 bg-border/40 dark:bg-white/[0.04]" />
         </div>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
@@ -1031,31 +1139,37 @@ export function HomeHero({
       </section>
 
       {/* All Icons - with infinite scroll */}
-      <section>
+      <section ref={allIconsRef}>
         <div className="mb-4 flex items-center gap-2">
           <h2 className="text-sm font-semibold text-foreground">
-            {activeCollection === "brands" ? "All Icons" : `All ${COLLECTIONS_META[activeCollection]?.heroLabel ?? activeCollection} Icons`}
+            {activeCollection === "brands" ? t("home.allIcons") : t("home.allCollectionIcons", { collection: COLLECTIONS_META[activeCollection]?.heroLabel ?? activeCollection })}
           </h2>
-          <span className="text-xs text-muted-foreground">{collectionIcons.length.toLocaleString()}</span>
+          <span className="text-xs text-muted-foreground">{collections.find((entry) => entry.name === activeCollection)?.count.toLocaleString()}</span>
           <div className="h-px flex-1 bg-border/40 dark:bg-white/[0.04]" />
         </div>
-        <IconGrid icons={collectionIcons} />
+        {collectionIcons ? (
+          <IconGrid icons={collectionIcons} />
+        ) : manifest === "error" && browseVisible ? (
+          <p className="py-24 text-center text-sm text-muted-foreground">{t("home.failedToLoadRefresh")}</p>
+        ) : (
+          <IconGridSkeleton />
+        )}
       </section>
 
       {/* Cloud provider attributions */}
       {activeCollection === "aws" && (
         <p className="text-center text-[11px] text-muted-foreground/60">
-          AWS Architecture Icons provided under CC-BY-ND 2.0. Amazon Web Services and all related marks are trademarks of Amazon.com, Inc.
+          {t("home.attribution.aws")}
         </p>
       )}
       {activeCollection === "azure" && (
         <p className="text-center text-[11px] text-muted-foreground/60">
-          Microsoft Azure icons provided under MIT license. Microsoft Azure and all related marks are trademarks of Microsoft Corporation.
+          {t("home.attribution.azure")}
         </p>
       )}
       {activeCollection === "gcp" && (
         <p className="text-center text-[11px] text-muted-foreground/60">
-          Google Cloud icons provided under Apache 2.0 license. Google Cloud and all related marks are trademarks of Google LLC.
+          {t("home.attribution.gcp")}
         </p>
       )}
 

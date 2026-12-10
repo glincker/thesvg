@@ -11,7 +11,7 @@ export interface ValidationResult {
   checks: ValidationCheck[];
 }
 
-const MAX_FILE_SIZE = 50 * 1024; // 50KB
+export const MAX_SVG_BYTES = 50 * 1024;
 
 function hasMaliciousAttributes(doc: Document): {
   hasOnHandlers: boolean;
@@ -66,7 +66,7 @@ export function validateSvg(content: string, fileSize: number): ValidationResult
 
   // Check 1: File size
   const sizeKB = (fileSize / 1024).toFixed(1);
-  const sizeOk = fileSize <= MAX_FILE_SIZE;
+  const sizeOk = fileSize <= MAX_SVG_BYTES;
   checks.push({
     name: "File size",
     passed: sizeOk,
@@ -83,7 +83,8 @@ export function validateSvg(content: string, fileSize: number): ValidationResult
     const parser = new DOMParser();
     doc = parser.parseFromString(content, "image/svg+xml");
     const errorNode = doc.querySelector("parsererror");
-    if (errorNode) {
+    // Well-formed XML with another root is not an icon.
+    if (errorNode || doc.documentElement.localName !== "svg") {
       parseError = true;
     }
   } catch {

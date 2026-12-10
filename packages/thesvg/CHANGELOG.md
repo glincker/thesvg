@@ -1,5 +1,137 @@
 # thesvg
 
+## 4.1.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.1.2
+
+## 4.1.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.1.1
+
+## 4.1.0
+
+### Minor Changes
+
+- [#1654](https://github.com/glincker/thesvg/pull/1654) [`8fc5650`](https://github.com/glincker/thesvg/commit/8fc5650ad4f65d37bd806772dcc617ccc3343ab5) Thanks [@thegdsks](https://github.com/thegdsks)! - Adds more than 120 new brand icons, so the library now has over 8,000 icons. TanStack gets its new mark with light, dark and wordmark variants, and Reddit, Kiro and Attio gain light, dark and wordmark variants. The CLI and MCP server now resolve each variant to its real file, so wordmark and light or dark variants no longer return a 404.
+
+### Patch Changes
+
+- Updated dependencies [[`8fc5650`](https://github.com/glincker/thesvg/commit/8fc5650ad4f65d37bd806772dcc617ccc3343ab5)]:
+  - @thesvg/icons@4.1.0
+
+## 4.0.22
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.22
+
+## 4.0.21
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.21
+
+## 4.0.20
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.20
+
+## 4.0.19
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.19
+
+## 4.0.18
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.18
+
+## 4.0.17
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.17
+
+## 4.0.16
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.16
+
+## 4.0.14
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.14
+
+## 4.0.13
+
+### Patch Changes
+
+- Updated dependencies [[`bec352d`](https://github.com/glincker/thesvg/commit/bec352dd80ed68c597d57f3aa599b40eb9ecd4ee)]:
+  - @thesvg/icons@4.0.13
+
+## 4.0.12
+
+### Patch Changes
+
+- fix: flags banner last in the hero, refresh og images ([#1563](https://github.com/glincker/thesvg/issues/1563))
+- Updated dependencies []:
+  - @thesvg/icons@4.0.12
+
+## 4.0.11
+
+### Patch Changes
+
+- feat: add trendshift badge to readmes and site footer ([#1559](https://github.com/glincker/thesvg/issues/1559))
+- Updated dependencies []:
+  - @thesvg/icons@4.0.11
+
+## 4.0.10
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.10
+
+## 4.0.9
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.9
+
+## 4.0.8
+
+### Patch Changes
+
+- Updated dependencies [[`7cb4ede`](https://github.com/glincker/thesvg/commit/7cb4edeae1fbc56cee103998c35e54458669f296)]:
+  - @thesvg/icons@4.0.8
+
+## 4.0.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @thesvg/icons@4.0.7
+
 ## 4.0.6
 
 ### Patch Changes

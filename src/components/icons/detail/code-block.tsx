@@ -4,15 +4,18 @@ import { useCallback, useMemo, useState } from "react";
 import { Check, Copy } from "@/components/own-icons";
 import type { CopyFormat } from "@/lib/copy-formats";
 import { formatSvg } from "@/lib/copy-formats";
+import type { VariantMap } from "@/lib/variant-url";
 import { generateSnippet, type SnippetFormat } from "@/lib/code-snippets";
 import { colorizeSvgCode, colorizeSnippet } from "@/components/icons/shared/syntax-highlight";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/use-t";
 
 interface CodeBlockProps {
   svgContent: string;
   slug: string;
   title: string;
   activeVariant: string;
+  variants?: VariantMap;
 }
 
 type TabValue = CopyFormat | SnippetFormat;
@@ -46,18 +49,19 @@ function formatSvgCode(raw: string): string {
     .trim();
 }
 
-export function CodeBlock({ svgContent, slug, title, activeVariant }: CodeBlockProps) {
+export function CodeBlock({ svgContent, slug, title, activeVariant, variants }: CodeBlockProps) {
+  const { t } = useT();
   const [activeTab, setActiveTab] = useState<TabValue>("svg");
   const [copied, setCopied] = useState(false);
 
   const output = useMemo(() => {
     if (!svgContent) return "";
     if (SNIPPET_FORMATS.has(activeTab)) {
-      return generateSnippet(slug, title, activeTab as SnippetFormat, activeVariant);
+      return generateSnippet(slug, title, activeTab as SnippetFormat, activeVariant, variants);
     }
-    const raw = formatSvg(svgContent, activeTab as CopyFormat, slug, activeVariant);
+    const raw = formatSvg(svgContent, activeTab as CopyFormat, slug, activeVariant, variants);
     return activeTab === "svg" ? formatSvgCode(raw) : raw;
-  }, [svgContent, activeTab, slug, title, activeVariant]);
+  }, [svgContent, activeTab, slug, title, activeVariant, variants]);
 
   const handleCopy = useCallback(async () => {
     if (!output) return;
@@ -83,8 +87,8 @@ export function CodeBlock({ svgContent, slug, title, activeVariant }: CodeBlockP
 
   if (!svgContent) return null;
 
-  const useTabs = TABS.filter((t) => t.group === "use");
-  const copyTabs = TABS.filter((t) => t.group === "copy");
+  const useTabs = TABS.filter((tab) => tab.group === "use");
+  const copyTabs = TABS.filter((tab) => tab.group === "copy");
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card/30 shadow-sm">
@@ -157,10 +161,10 @@ export function CodeBlock({ svgContent, slug, title, activeVariant }: CodeBlockP
           )}
         >
           {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-          {copied ? "Copied" : "Copy"}
+          {copied ? t("icon.common.copied") : t("icon.common.copy")}
         </button>
         <div className="bg-zinc-950">
-          <pre className="max-h-56 overflow-auto p-4 pr-16 font-mono text-[11px] leading-6 text-zinc-300">
+          <pre className="max-h-36 overflow-auto px-4 py-3 pr-16 font-mono text-[11px] leading-5 text-zinc-300">
             <code className="block whitespace-pre-wrap break-all">
               {renderCode}
             </code>

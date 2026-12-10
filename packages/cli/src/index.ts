@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 
+import { createRequire } from "node:module";
 import { runAdd } from "./commands/add.js";
 import { runList } from "./commands/list.js";
 import { runSearch } from "./commands/search.js";
 import { colorize, dim, header } from "./utils/colors.js";
 
-const VERSION = "0.1.0";
+const { version: VERSION } = createRequire(import.meta.url)("../package.json") as { version: string };
 
 function printHelp(): void {
   console.log(`

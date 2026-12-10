@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import posthog from "posthog-js";
+import Link from "next/link";
+import { capture } from "@/lib/analytics";
 import { Copy, Download, ExternalLink } from "@/components/own-icons";
 import { BottomSheet } from "./bottom-sheet";
 import { useMobileShellStore } from "@/lib/stores/mobile-shell-store";
+import { useT } from "@/i18n/use-t";
 import { useRecentsStore } from "@/lib/stores/recents-store";
 import { getIconBySlugFromManifest, loadIconsManifest } from "@/lib/icons-manifest";
 import type { IconEntry } from "@/lib/icons";
@@ -17,26 +18,30 @@ import type { IconEntry } from "@/lib/icons";
  * navigating away from the grid.
  */
 export function MobileActionSheet() {
-  const router = useRouter();
+  const { t } = useT();
   const sheet = useMobileShellStore((s) => s.sheet);
   const slug = useMobileShellStore((s) => s.actionSlug);
   const openIcon = useMobileShellStore((s) => s.openIcon);
   const closeSheet = useMobileShellStore((s) => s.closeSheet);
   const recordCopy = useRecentsStore((s) => s.recordCopy);
 
-  const [icon, setIcon] = useState<IconEntry | null>(null);
+  const [loadedIcon, setLoadedIcon] = useState<IconEntry | null>(null);
   const open = sheet === "action";
+  const icon = open && loadedIcon?.slug === slug ? loadedIcon : null;
 
   useEffect(() => {
     if (!open || !slug) {
-      setIcon(null);
+      setLoadedIcon(null);
       return;
     }
     let active = true;
-    loadIconsManifest().then(() => {
-      if (!active) return;
-      setIcon(getIconBySlugFromManifest(slug));
-    });
+    loadIconsManifest()
+      .then(() => {
+        if (active) setLoadedIcon(getIconBySlugFromManifest(slug));
+      })
+      .catch(() => {
+        if (active) setLoadedIcon(null);
+      });
     return () => {
       active = false;
     };
@@ -49,7 +54,7 @@ export function MobileActionSheet() {
       const svg = await res.text();
       await navigator.clipboard.writeText(svg);
       recordCopy(icon.slug, "svg");
-      posthog.capture("icon_copied", {
+      capture("icon_copied", {
         icon_slug: icon.slug,
         icon_title: icon.title,
         format: "svg",
@@ -86,18 +91,12 @@ export function MobileActionSheet() {
     openIcon(icon.slug);
   }, [icon, closeSheet, openIcon]);
 
-  const handleOpenFullPage = useCallback(() => {
-    if (!icon) return;
-    closeSheet();
-    router.push(`/icon/${icon.slug}`);
-  }, [icon, closeSheet, router]);
-
   return (
     <BottomSheet
       open={open}
       onClose={closeSheet}
       fixedSnap="peek"
-      label={icon?.title ?? "Actions"}
+      label={icon?.title ?? t("mobile.action.title")}
     >
       <div className="px-4 pb-4">
         <ul className="divide-y divide-border/40">
@@ -105,13 +104,14 @@ export function MobileActionSheet() {
             <button
               type="button"
               onClick={handleCopySvg}
-              className="flex w-full items-center gap-3 py-3 text-left"
+              disabled={!icon}
+              className="flex w-full items-center gap-3 py-3 text-left disabled:opacity-50"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
                 <Copy className="h-4 w-4" />
               </span>
               <span className="text-sm font-medium text-foreground">
-                Copy SVG
+                {t("mobile.action.copySvg")}
               </span>
             </button>
           </li>
@@ -119,13 +119,14 @@ export function MobileActionSheet() {
             <button
               type="button"
               onClick={handleDownload}
-              className="flex w-full items-center gap-3 py-3 text-left"
+              disabled={!icon}
+              className="flex w-full items-center gap-3 py-3 text-left disabled:opacity-50"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
                 <Download className="h-4 w-4" />
               </span>
               <span className="text-sm font-medium text-foreground">
-                Download SVG
+                {t("mobile.action.downloadSvg")}
               </span>
             </button>
           </li>
@@ -133,30 +134,34 @@ export function MobileActionSheet() {
             <button
               type="button"
               onClick={handleOpenDetail}
-              className="flex w-full items-center gap-3 py-3 text-left"
+              disabled={!icon}
+              className="flex w-full items-center gap-3 py-3 text-left disabled:opacity-50"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
                 <ExternalLink className="h-4 w-4" />
               </span>
               <span className="text-sm font-medium text-foreground">
-                Open quick view
+                {t("mobile.action.openQuickView")}
               </span>
             </button>
           </li>
-          <li>
-            <button
-              type="button"
-              onClick={handleOpenFullPage}
-              className="flex w-full items-center gap-3 py-3 text-left"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
-                <ExternalLink className="h-4 w-4" />
-              </span>
-              <span className="text-sm font-medium text-foreground">
-                Open full page
-              </span>
-            </button>
-          </li>
+          {slug && (
+            <li>
+              <Link
+                href={`/icon/${slug}`}
+                prefetch={false}
+                onClick={closeSheet}
+                className="flex w-full items-center gap-3 py-3 text-left"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
+                  <ExternalLink className="h-4 w-4" />
+                </span>
+                <span className="text-sm font-medium text-foreground">
+                  {t("mobile.action.openFullPage")}
+                </span>
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </BottomSheet>

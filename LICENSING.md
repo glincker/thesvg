@@ -32,7 +32,7 @@ A logo can have a **permissive license** (the SVG is free to copy) **and** still
 
 **The submission form is only asking about the *license* of the SVG file itself, not whether you have permission to use the brand commercially.**
 
-> **UI icons are different.** The interface icons at thesvg.org/ui are original drawings made for theSVG, not brand marks, so there is no trademark to consider. They are released under the [MIT license](./LICENSE) like the rest of the repository. Only contribute a UI icon you drew yourself, and never trace, convert or adapt an icon from another set. See [CONTRIBUTING.md](./CONTRIBUTING.md#ui-icons).
+> **UI icons are different.** The interface icons at thesvg.org/ui are original drawings made for theSVG, not brand marks, so there is no trademark to consider. From 2 December 2026 they are released under the [thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md): free to use in your projects and products. You may also mirror or republish them without asking, as long as the thesvg logo is visible in your main navigation and links to https://thesvg.org. Versions published before that date stay under the MIT license they shipped with. The website's code, design and copy fall under the [thesvg Site License](./licenses/thesvg-site-license.md): read it, run it, self-host it for internal use. A public mirror or fork is allowed only with the thesvg logo visible in the main navigation, linked to https://thesvg.org, and a "Based on thesvg" footer credit. The icon library, packages, tooling and brand registry stay under the [MIT license](./LICENSE). Only contribute a UI icon you drew yourself, and never trace, convert or adapt an icon from another set. See [CONTRIBUTING.md](./CONTRIBUTING.md#ui-icons).
 
 ---
 

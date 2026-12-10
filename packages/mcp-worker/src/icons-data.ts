@@ -33,6 +33,8 @@ export interface IconEntry {
   slug: string;
   name: string;
   variants: string[];
+  /** Variant key to file path, e.g. wordmarkDark to /icons/x/wordmark-dark.svg. */
+  variantPaths: Record<string, string>;
   categories: string[];
   hex: string;
   license: string;
@@ -57,6 +59,7 @@ function toIconEntry(icon: RawIcon): IconEntry {
     slug: icon.slug,
     name: icon.title,
     variants: Object.keys(icon.variants ?? {}),
+    variantPaths: icon.variants ?? {},
     categories: icon.categories ?? [],
     hex: icon.hex,
     license: icon.license,
@@ -118,6 +121,9 @@ export function findIcon(slug: string): IconEntry | undefined {
 
 /** Builds the public CDN URL for a given icon slug + variant. */
 export function buildIconUrl(slug: string, variant: string): string {
+  // The mapped path is the real file name; unknown slugs or keys keep the plain pattern.
+  const mapped = findIcon(slug)?.variantPaths[variant];
+  if (mapped?.startsWith("/icons/")) return `${ICON_CDN_BASE}${mapped.slice("/icons".length)}`;
   return `${ICON_CDN_BASE}/${encodeURIComponent(slug)}/${encodeURIComponent(variant)}.svg`;
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { BookOpen, Clock, Copy, Folder, Plug, Upload } from "@/components/own-icons";
 import {
   Command,
@@ -19,6 +19,7 @@ import { formatSvg } from "@/lib/copy-formats";
 import { useIconSearch } from "@/lib/hooks/use-icon-search";
 import { useCommandPaletteStore } from "@/lib/stores/command-palette-store";
 import { useRecentsStore } from "@/lib/stores/recents-store";
+import { useT } from "@/i18n/use-t";
 import { categoryUrl } from "@/lib/categories";
 import {
   PALETTE_ICON_LIMIT,
@@ -45,11 +46,10 @@ function actionIcon(action: PaletteAction) {
 }
 
 export function CommandPalette() {
+  const { t } = useT();
   const router = useRouter();
-  const pathname = usePathname();
   const open = useCommandPaletteStore((s) => s.open);
   const setOpen = useCommandPaletteStore((s) => s.setOpen);
-  const toggle = useCommandPaletteStore((s) => s.toggle);
   const viewed = useRecentsStore((s) => s.viewed);
   const searched = useRecentsStore((s) => s.searched);
   const copied = useRecentsStore((s) => s.copied);
@@ -58,17 +58,6 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [manifest, setManifest] = useState<IconEntry[]>([]);
   const [notice, setNotice] = useState("");
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        toggle();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [toggle]);
 
   useEffect(() => {
     if (!open || manifest.length > 0) return;
@@ -99,11 +88,6 @@ export function CommandPalette() {
     [setOpen],
   );
 
-  // Close on any route change so the dialog never lingers over the next page.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname, setOpen]);
-
   const { results: iconResults, isLoading: iconsLoading } = useIconSearch({
     query: open ? query : "",
     source: "command_palette",
@@ -126,6 +110,20 @@ export function CommandPalette() {
     [lastCopied, query],
   );
 
+  // Action labels are built in lib in English; ids map to locale keys here.
+  const actionLabel = (action: PaletteAction): string => {
+    const keys: Record<string, string> = {
+      submit: "submit",
+      docs: "docs",
+      integrations: "integrations",
+      "copy-svg": "copySvg",
+      "copy-jsx": "copyJsx",
+    };
+    const key = keys[action.id];
+    if (!key) return action.label;
+    return t(`chrome.palette.action.${key}`, { title: lastCopied?.title ?? "" });
+  };
+
   const goTo = useCallback(
     (href: string) => {
       handleOpenChange(false);
@@ -146,35 +144,35 @@ export function CommandPalette() {
         const res = await fetch(icon.variants.default);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const svg = await res.text();
-        await navigator.clipboard.writeText(formatSvg(svg, action.format, icon.slug, "default"));
+        await navigator.clipboard.writeText(formatSvg(svg, action.format, icon.slug, "default", icon.variants));
         recordCopy(icon.slug, action.format);
-        setNotice(`Copied ${icon.title} as ${action.format.toUpperCase()}`);
+        setNotice(t("chrome.palette.copied", { title: icon.title, format: action.format.toUpperCase() }));
       } catch {
-        setNotice("Could not copy. Try again.");
+        setNotice(t("chrome.palette.copyFailed"));
       }
     },
-    [bySlug, goTo, recordCopy],
+    [bySlug, goTo, recordCopy, t],
   );
 
   return (
     <CommandDialog
       open={open}
       onOpenChange={handleOpenChange}
-      title="Command palette"
-      description="Search icons, jump to a category, or run a quick action"
+      title={t("chrome.palette.title")}
+      description={t("chrome.palette.description")}
       className="motion-reduce:animate-none motion-reduce:transition-none sm:max-w-lg"
     >
       <Command shouldFilter={false} className="rounded-none! bg-transparent p-0">
         <CommandInput
           value={query}
           onValueChange={setQuery}
-          placeholder="Search icons, categories, actions..."
+          placeholder={t("chrome.palette.placeholder")}
         />
         <CommandList className="max-h-80">
-          {!iconsLoading && <CommandEmpty>No results found.</CommandEmpty>}
+          {!iconsLoading && <CommandEmpty>{t("chrome.palette.empty")}</CommandEmpty>}
 
           {isSearching && iconResults.length > 0 && (
-            <CommandGroup heading="Icons">
+            <CommandGroup heading={t("chrome.palette.icons")}>
               {iconResults.map((icon) => (
                 <CommandItem
                   key={icon.slug}
@@ -192,7 +190,7 @@ export function CommandPalette() {
           )}
 
           {!isSearching && (recentIcons.length > 0 || recentQueries.length > 0) && (
-            <CommandGroup heading="Recent">
+            <CommandGroup heading={t("chrome.palette.recent")}>
               {recentIcons.map((icon) => (
                 <CommandItem
                   key={`recent-${icon.slug}`}
@@ -219,7 +217,7 @@ export function CommandPalette() {
           {matchedCategories.length > 0 && (
             <>
               <CommandSeparator />
-              <CommandGroup heading="Categories">
+              <CommandGroup heading={t("chrome.palette.categories")}>
                 {matchedCategories.map((category) => (
                   <CommandItem
                     key={category.name}
@@ -238,7 +236,7 @@ export function CommandPalette() {
           {actions.length > 0 && (
             <>
               <CommandSeparator />
-              <CommandGroup heading="Quick actions">
+              <CommandGroup heading={t("chrome.palette.quickActions")}>
                 {actions.map((action) => (
                   <CommandItem
                     key={action.id}
@@ -246,7 +244,7 @@ export function CommandPalette() {
                     onSelect={() => void runAction(action)}
                   >
                     {actionIcon(action)}
-                    <span className="truncate">{action.label}</span>
+                    <span className="truncate">{actionLabel(action)}</span>
                   </CommandItem>
                 ))}
               </CommandGroup>
@@ -257,13 +255,13 @@ export function CommandPalette() {
           <span aria-live="polite">{notice}</span>
           <span className="hidden gap-3 sm:flex">
             <span>
-              <kbd className="font-mono">&uarr;&darr;</kbd> navigate
+              <kbd className="font-mono">&uarr;&darr;</kbd> {t("chrome.palette.navigate")}
             </span>
             <span>
-              <kbd className="font-mono">&crarr;</kbd> select
+              <kbd className="font-mono">&crarr;</kbd> {t("chrome.palette.select")}
             </span>
             <span>
-              <kbd className="font-mono">esc</kbd> close
+              <kbd className="font-mono">esc</kbd> {t("chrome.palette.close")}
             </span>
           </span>
         </div>

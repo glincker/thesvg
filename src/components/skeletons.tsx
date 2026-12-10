@@ -46,9 +46,9 @@ export function HeaderSkeleton() {
   return (
     <div
       aria-hidden
-      className="sticky top-[var(--banner-h,0px)] z-50 hidden w-full px-2 pt-2 pb-0 sm:px-3 sm:pt-2.5 lg:block"
+      className="sticky top-[var(--banner-h,0px)] z-50 hidden w-full px-2 pt-2 pb-0 sm:px-3 sm:pt-2.5 md:block"
     >
-      <div className="mx-auto flex h-12 max-w-[1800px] items-center gap-3 rounded-2xl border border-black/[0.06] bg-background/90 px-4 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-black/60">
+      <div className="mx-auto flex h-12 max-w-[1800px] items-center gap-3 rounded-2xl border border-black/[0.06] bg-background/97 px-4 dark:border-white/[0.08] dark:bg-black/90">
         <TheSVGMark className="h-9 w-9 rounded-lg" />
         <Pulse className="h-4 w-16 bg-muted-foreground/15" />
         <Pulse className="h-8 flex-1 rounded-lg" />
@@ -58,26 +58,7 @@ export function HeaderSkeleton() {
   );
 }
 
-/** Mobile floating top-bar shell, mirrors the real mobile bar. */
-export function MobileHeaderSkeleton() {
-  return (
-    <div
-      aria-hidden
-      className="surface-glass fixed inset-x-3 top-[max(12px,calc(var(--safe-top)+12px))] z-30 mx-auto max-w-md rounded-[24px] border border-border/40 lg:hidden dark:border-white/[0.08]"
-    >
-      <div className="flex h-12 items-center gap-2 px-2">
-        <TheSVGMark className="h-8 w-8 rounded-lg" />
-        <Pulse className="h-8 flex-1 rounded-lg" />
-      </div>
-    </div>
-  );
-}
-
-/**
- * Route-agnostic content shell for the layout-level boundary, which wraps every
- * page. It reserves the content height so the chrome stays put during hydration
- * without implying a specific page layout.
- */
+/** Reserves space while the UI catalog hydrates. */
 export function ContentSkeleton() {
   return (
     <div aria-hidden className="mx-auto min-h-[60vh] max-w-7xl px-3 py-6 sm:px-4">

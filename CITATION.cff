@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use thesvg in research or a publication, please cite it as below."
+title: "thesvg: The Open SVG Brand Library"
+type: software
+authors:
+  - name: "thesvg contributors"
+repository-code: "https://github.com/glincker/thesvg"
+url: "https://thesvg.org"
+license: MIT
+abstract: "An open library of more than 8,000 brand logos and country flags as SVG, with npm packages, a CLI, a REST API, a CDN and an MCP server."
+keywords:
+  - svg
+  - icons
+  - brand logos
+  - open source

@@ -3,6 +3,8 @@ import { Mail, MessageSquare, Shield } from "@/components/own-icons";
 import { Github } from "@/components/own-icons";
 import { TRADEMARK_POLICY_URL } from "@/lib/constants";
 import { withUtm } from "@/lib/external-link";
+import { T } from "@/components/t";
+import { RichT } from "./rich-t";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -33,16 +35,32 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://thesvg.org/contact" },
 };
 
-const CONTACT_CHANNELS = [
+const CONTACT_EMAILS = [
   {
-    icon: Mail,
-    title: "Email",
-    description: "For trademark requests, DMCA notices, or general inquiries.",
-    action: "support@glinr.com",
-    href: "mailto:support@glinr.com",
-    note: "We respond within 48 hours",
+    id: "supportSite",
+    address: "support@thesvg.org",
+    purpose: "Help using thesvg: icons, downloads, packages and bugs.",
   },
   {
+    id: "helloSite",
+    address: "hello@thesvg.org",
+    purpose: "General questions, partnerships and press.",
+  },
+  {
+    id: "supportStudio",
+    address: "support@glinr.com",
+    purpose: "Trademark, DMCA and brand owner requests.",
+  },
+  {
+    id: "helloStudio",
+    address: "hello@glinr.com",
+    purpose: "GLINR Studios, the team behind thesvg.",
+  },
+] as const;
+
+const CONTACT_CHANNELS = [
+  {
+    id: "issues",
     icon: Github,
     title: "GitHub Issues",
     description: "Report bugs, request features, or submit icon corrections.",
@@ -51,6 +69,7 @@ const CONTACT_CHANNELS = [
     note: "Best for technical issues",
   },
   {
+    id: "discussions",
     icon: MessageSquare,
     title: "GitHub Discussions",
     description: "Ask questions, share ideas, or connect with the community.",
@@ -59,6 +78,7 @@ const CONTACT_CHANNELS = [
     note: "Best for general questions",
   },
   {
+    id: "trademark",
     icon: Shield,
     title: "Trademark Request",
     description:
@@ -74,24 +94,56 @@ export default function ContactPage() {
     <div className="md:pl-58">
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <div className="mb-10">
-          <h1 className="mb-2 text-2xl font-bold tracking-tight">Contact</h1>
+          <h1 className="mb-2 text-2xl font-bold tracking-tight"><T k="pages.contact.title" fallback="Contact" /></h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Have a question, found a bug, or need to report a trademark issue?
-            Reach out through any of the channels below.
+            <T k="pages.contact.intro" fallback="Have a question, found a bug, or need to report a trademark issue? Reach out through any of the channels below." />
           </p>
         </div>
+
+        <section
+          aria-labelledby="contact-email"
+          className="mb-4 rounded-xl border border-border/50 bg-card/50 p-5 dark:border-white/[0.06] dark:bg-white/[0.02]"
+        >
+          <div className="mb-4 flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 dark:bg-white/[0.04]">
+              <Mail className="h-4 w-4 text-muted-foreground" />
+            </div>
+            <div>
+              <h2 id="contact-email" className="text-sm font-semibold text-foreground">
+                <T k="pages.contact.email.title" fallback="Email" />
+              </h2>
+              <p className="text-[11px] text-muted-foreground/60">
+                <T k="pages.contact.email.note" fallback="We respond within 48 hours" />
+              </p>
+            </div>
+          </div>
+          <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
+            <T k="pages.contact.email.description" fallback="For trademark requests, DMCA notices, or general inquiries." />
+          </p>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {CONTACT_EMAILS.map((email) => (
+              <li key={email.id}>
+                <a
+                  href={`mailto:${email.address}`}
+                  className="group flex h-full flex-col gap-1 rounded-lg border border-border/40 px-3.5 py-3 transition-colors hover:border-border hover:bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 dark:border-white/[0.06] dark:hover:border-white/[0.1] dark:hover:bg-white/[0.04]"
+                >
+                  <span className="text-sm font-medium text-foreground">{email.address}</span>
+                  <span className="text-xs leading-relaxed text-muted-foreground">
+                    <T k={`pages.contact.emails.${email.id}`} fallback={email.purpose} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <div className="grid gap-4 sm:grid-cols-2">
           {CONTACT_CHANNELS.map((channel) => (
             <a
               key={channel.title}
               href={withUtm(channel.href, "contact_page")}
-              target={channel.href.startsWith("mailto") ? undefined : "_blank"}
-              rel={
-                channel.href.startsWith("mailto")
-                  ? undefined
-                  : "noopener noreferrer"
-              }
+              target="_blank"
+              rel="noopener noreferrer"
               className="group flex flex-col gap-3 rounded-xl border border-border/50 bg-card/50 p-5 transition-all hover:border-border hover:bg-card hover:shadow-md dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/[0.1] dark:hover:bg-white/[0.04]"
             >
               <div className="flex items-center gap-3">
@@ -100,18 +152,18 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h2 className="text-sm font-semibold text-foreground">
-                    {channel.title}
+                    <T k={`pages.contact.${channel.id}.title`} fallback={channel.title} />
                   </h2>
                   <p className="text-[11px] text-muted-foreground/60">
-                    {channel.note}
+                    <T k={`pages.contact.${channel.id}.note`} fallback={channel.note} />
                   </p>
                 </div>
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                {channel.description}
+                <T k={`pages.contact.${channel.id}.description`} fallback={channel.description} />
               </p>
               <span className="mt-auto text-xs font-medium text-foreground/70 transition-colors group-hover:text-foreground">
-                {channel.action} &rarr;
+                <T k={`pages.contact.${channel.id}.action`} fallback={channel.action} /> &rarr;
               </span>
             </a>
           ))}
@@ -119,33 +171,36 @@ export default function ContactPage() {
 
         <div className="mt-10 rounded-xl border border-border/30 bg-muted/20 p-5 dark:border-white/[0.04] dark:bg-white/[0.01]">
           <h3 className="mb-2 text-sm font-semibold text-foreground">
-            Trademark Policy
+            <T k="pages.contact.policy.title" fallback="Trademark Policy" />
           </h3>
           <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
-            All brand logos and trademarks on thesvg.org are the property of
-            their respective owners. Icons are provided for identification and
-            development purposes only. We are not affiliated with or endorsed by
-            any listed brand.
+            <T k="pages.contact.policy.p1" fallback="All brand logos and trademarks on thesvg.org are the property of their respective owners. Icons are provided for identification and development purposes only. We are not affiliated with or endorsed by any listed brand." />
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            If you are a brand owner and would like your icon removed or updated,
-            please{" "}
-            <a
-              href="mailto:support@glinr.com"
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              email us
-            </a>{" "}
-            or read our full{" "}
-            <a
-              href={withUtm(TRADEMARK_POLICY_URL, "contact_page")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              Trademark Policy
-            </a>
-            . Removal requests are honored within 24 hours.
+            <RichT
+              k="pages.contact.policy.p2"
+              fallback="If you are a brand owner and would like your icon removed or updated, please {{email}} or read our full {{policy}}. Removal requests are honored within 24 hours."
+              slots={{
+                email: (
+                  <a
+                    href="mailto:support@glinr.com"
+                    className="font-medium text-foreground underline underline-offset-2"
+                  >
+                    <T k="pages.contact.policy.emailLink" fallback="email us" />
+                  </a>
+                ),
+                policy: (
+                  <a
+                    href={withUtm(TRADEMARK_POLICY_URL, "contact_page")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-foreground underline underline-offset-2"
+                  >
+                    <T k="pages.contact.policy.policyLink" fallback="Trademark Policy" />
+                  </a>
+                ),
+              }}
+            />
           </p>
         </div>
       </div>

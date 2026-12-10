@@ -48,6 +48,8 @@ You have two options:
 - One valid category from the [issue template's dropdown](.github/ISSUE_TEMPLATE/icon_request.yml)
 - Preferably optimized with [SVGO](https://github.com/svg/svgo)
 
+You can add a reviewed variant to [`src/data/variant-artwork-types.ts`](src/data/variant-artwork-types.ts). Use its slug and variant key from `icons.json`. Review the actual SVG to choose `symbol`, `wordmark`, or `combination`. Update the classification if you replace the artwork.
+
 ### Report an Issue
 
 - **Incorrect icon data** - wrong brand name, color, category, or URL
@@ -143,6 +145,10 @@ Every icon is scored out of 100 when the set is built: grid fit (inside the live
 - UI code (`src/lib/ui-icons`, `src/components/ui-icons`, `src/app/ui`) does not import brand code, and brand code does not import UI code. ESLint enforces both directions. The few shared building blocks and the files allowed to cross are listed at the top of `eslint.config.mjs`. Do not widen those lists to silence an error.
 - The npm packages `@thesvg/ui-react`, `-vue`, `-svelte` and `-react-native` are built by one shared builder in `scripts/ui`. Do not copy a generator into a package.
 - Icons in site chrome use our own UI icons: `<UiGlyph name="arrow-right" />` from `@/components/ui-glyph`. Do not add Lucide or Phosphor imports. If an icon you need is missing, add it to a set file.
+
+## Flags
+
+Country and region flags are generated, not hand-edited. To add a missing flag or fix a wrong one, open a [missing or wrong flag issue](https://github.com/glincker/thesvg/issues/new?template=flag_fix.yml) with the source and its license, or send a PR that edits the source mapping in `scripts/flags/generate-flags.mjs` and reruns the generator. Accepted licenses are MIT, CC0, public domain with proof and Apache 2.0. The full guide, checklist and the rules about attribution (kept at package level, never inside the SVG files) are in [docs/flags-contributing.md](./docs/flags-contributing.md).
 
 ## Commit Convention
 
@@ -274,7 +280,10 @@ If a brand owner requests removal, we comply within 24 hours. See our
 ## Legal
 
 By contributing, you agree that your contributions will be licensed under the
-project's [MIT License](./LICENSE).
+project's [MIT License](./LICENSE). The exception is UI icons: a UI icon you
+contribute is licensed under the
+[thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md), and you grant
+GLINR Studios the rights described in its Contributions section.
 
 All brand icons remain the property of their respective owners. Icons are
 provided for identification and development purposes only, consistent with

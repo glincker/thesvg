@@ -12,7 +12,7 @@
  *     name against react-native-svg's exports and renders it.
  *
  * This keeps per-icon modules tiny (data only, no repeated render logic),
- * which matters at 7,600+ icons — the React DOM package's one-component-per-
+ * which matters at 8,000+ icons — the React DOM package's one-component-per-
  * file approach doesn't scale to React Native's bundle/startup constraints.
  *
  * Run with:
@@ -39,6 +39,7 @@ import { fileURLToPath } from "node:url";
 
 import { publicSvgReader } from "../../icons/scripts/lib/public-svg.ts";
 import { primarySvg, readIconSvg } from "../../icons/scripts/lib/variants.ts";
+import { filterPackaged } from "../../icons/scripts/lib/catalog.ts";
 
 // ---------------------------------------------------------------------------
 // Paths
@@ -69,6 +70,8 @@ interface RawIconVariants {
   wordmark?: string;
   wordmarkLight?: string;
   wordmarkDark?: string;
+  lockup?: string;
+  lockupDark?: string;
   color?: string;
   [key: string]: string | undefined;
 }
@@ -829,7 +832,7 @@ function validateOutput(): boolean {
 
 function main(): void {
   console.log("Reading icons.json…");
-  const rawIcons: RawIcon[] = JSON.parse(readFileSync(ICONS_JSON, "utf8")) as RawIcon[];
+  const rawIcons: RawIcon[] = filterPackaged(JSON.parse(readFileSync(ICONS_JSON, "utf8")) as RawIcon[]);
   console.log(`Found ${rawIcons.length} icons.`);
 
   // Clean stale output first so components for removed/renamed slugs (orphans)

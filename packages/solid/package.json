@@ -1,7 +1,7 @@
 {
   "name": "@thesvg/solid",
-  "version": "4.0.6",
-  "description": "Typed Solid SVG components for all 7,600+ brand icons from thesvg.org",
+  "version": "4.1.2",
+  "description": "Typed Solid SVG components for all 8,000+ brand icons and flags from thesvg.org",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",
@@ -57,7 +57,7 @@
     "solid-js": ">=1.8"
   },
   "devDependencies": {
-    "solid-js": "^1.9.18",
+    "solid-js": "^1.9.19",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   },

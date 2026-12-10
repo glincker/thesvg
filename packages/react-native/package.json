@@ -1,7 +1,7 @@
 {
   "name": "@thesvg/react-native",
-  "version": "4.0.2",
-  "description": "Typed React Native SVG components for all 7,600+ brand icons from thesvg.org",
+  "version": "4.1.0",
+  "description": "Typed React Native SVG components for all 8,000+ brand icons and flags from thesvg.org",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",
@@ -65,9 +65,9 @@
     "react-native-svg": ">=13"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "react-native": "^0.88.1",
-    "react-native-svg": "^15.16.0",
+    "react-native-svg": "^15.16.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"
   },

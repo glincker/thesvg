@@ -35,7 +35,7 @@ jobs:
         with:
           version: 9
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           registry-url: 'https://registry.npmjs.org'
@@ -47,9 +47,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build all packages
+      - name: Build and validate @thesvg/icons
+        working-directory: packages/icons
         run: |
-          cd packages/icons && npm run build && cd ../..
+          npm run build
+          npm run validate
+
+      - name: Build remaining packages
+        run: |
           cd packages/thesvg && node scripts/build-reexports.mjs && cd ../..
           cd packages/cli && npm run build && cd ../..
           cd packages/mcp && npm run build && cd ../..
@@ -67,6 +72,7 @@ jobs:
           cd packages/ui-vue && npm run build && cd ../..
           cd packages/ui-svelte && npm run build && cd ../..
           cd packages/ui-react-native && npm run build && cd ../..
+          cd packages/flags && npm run build && cd ../..
 
       - name: Publish to npm
         id: publish

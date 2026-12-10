@@ -3,6 +3,9 @@
 import { UiGlyph } from "@/components/ui-glyph";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useT } from "@/i18n/use-t";
+import { useConsentBanner } from "@/components/consent/use-consent-banner";
 
 interface LatestPost {
   slug: string;
@@ -13,13 +16,19 @@ interface LatestPost {
 const STORAGE_KEY = "thesvg-last-seen-post-date";
 const SHOW_DELAY_MS = 1500;
 const AUTO_DISMISS_MS = 8000;
+// The popup would cover the submit buttons on these pages.
+const HIDDEN_PREFIXES = ["/submit"];
 
 export function NewPostToast({ post }: { post: LatestPost | undefined }) {
+  const { t } = useT();
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const pathname = usePathname();
+  const consentOpen = useConsentBanner() !== "hidden";
+  const hidden = consentOpen || HIDDEN_PREFIXES.some((prefix) => pathname?.startsWith(prefix));
 
   useEffect(() => {
-    if (!post) return;
+    if (!post || hidden) return;
 
     let lastSeen: string | null = null;
     try {
@@ -31,14 +40,14 @@ export function NewPostToast({ post }: { post: LatestPost | undefined }) {
       const timer = setTimeout(() => setVisible(true), SHOW_DELAY_MS);
       return () => clearTimeout(timer);
     }
-  }, [post]);
+  }, [post, hidden]);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || hidden) return;
     const timer = setTimeout(dismiss, AUTO_DISMISS_MS);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible]);
+  }, [visible, hidden]);
 
   function dismiss() {
     setDismissed(true);
@@ -50,7 +59,7 @@ export function NewPostToast({ post }: { post: LatestPost | undefined }) {
     }
   }
 
-  if (!post || !visible || dismissed) return null;
+  if (!post || hidden || !visible || dismissed) return null;
 
   return (
     <div
@@ -61,7 +70,7 @@ export function NewPostToast({ post }: { post: LatestPost | undefined }) {
         <UiGlyph name="newspaper" className="h-4 w-4 text-orange-500" />
       </div>
       <div className="min-w-0 flex-1 space-y-1">
-        <p className="text-xs font-medium text-muted-foreground">New post</p>
+        <p className="text-xs font-medium text-muted-foreground">{t("chrome.post.label")}</p>
         <p className="line-clamp-2 text-sm font-medium leading-snug text-foreground">
           {post.title}
         </p>
@@ -70,12 +79,12 @@ export function NewPostToast({ post }: { post: LatestPost | undefined }) {
           onClick={dismiss}
           className="inline-block text-xs font-medium text-orange-500 transition-opacity hover:opacity-70"
         >
-          Read
+          {t("chrome.post.read")}
         </Link>
       </div>
       <button
         onClick={dismiss}
-        aria-label="Dismiss"
+        aria-label={t("chrome.common.dismiss")}
         className="shrink-0 rounded-full p-1 text-muted-foreground transition-colors hover:bg-foreground/[0.06] dark:hover:bg-white/[0.06]"
       >
         <UiGlyph name="x" className="h-3.5 w-3.5" />

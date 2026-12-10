@@ -46,7 +46,7 @@ export default function SearchIcons() {
       isLoading={isLoading}
       searchText={searchText}
       onSearchTextChange={setSearchText}
-      searchBarPlaceholder="Search 7,600+ brand icons..."
+      searchBarPlaceholder="Search 8,000+ brand icons and flags..."
       filtering={false}
       searchBarAccessory={
         <List.Dropdown
@@ -255,7 +255,7 @@ ${svgPreview}
 
 ## Variants (${variantKeys.length})
 
-${variantKeys.map((v) => `- \`${escapeMarkdown(v)}\` - [Preview](${getIconUrl(encodeURIComponent(slug), encodeURIComponent(v))})`).join("\n")}
+${variantKeys.map((v) => `- \`${escapeMarkdown(v)}\` - [Preview](${getIconUrl(slug, v)})`).join("\n")}
 
 ## SVG Source
 

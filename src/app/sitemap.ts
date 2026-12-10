@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { variantCdnUrl } from "@/lib/variant-url";
 import { getAllCategories, getAllIcons } from "@/lib/icons";
 import { slugifyCategory } from "@/lib/categories";
 import { getFamilySlugs } from "@/lib/families";
@@ -9,8 +10,6 @@ import postsData from "@/data/posts.json";
 export const dynamic = "force-static";
 
 const BASE_URL = "https://thesvg.org";
-const CDN_BASE =
-  "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons";
 
 // Single sitemap output at /sitemap.xml. We previously used generateSitemaps
 // to shard by collection, but that path doesn't export cleanly with
@@ -49,6 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/submit`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/legal`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE_URL}/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 
@@ -58,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/collection/azure`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/collection/gcp`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE_URL}/collection/k8s`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE_URL}/collection/flags`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
   ];
 
   const categorySlugs = new Set<string>();
@@ -102,7 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // high-search-volume queries ("gmail new logo svg") where we want to
     // outrank simpleicons/svgl.
     priority: icon.categories.includes("Google 2026") ? 0.95 : 0.8,
-    images: [`${CDN_BASE}/${icon.slug}/default.svg`],
+    images: [variantCdnUrl(icon, "default")],
   }));
 
   return [

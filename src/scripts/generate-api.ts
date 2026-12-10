@@ -8,6 +8,7 @@
  *   public/api/registry.json      - all icons (slug, title, aliases, categories, hex, url, variant keys)
  *   public/api/categories.json    - category list with counts
  *   public/api/icons-full.json    - slim, minified browse index for client-side lazy loading
+ *   public/api/variant-meta.json  - per-variant dimensions and curated artwork type
  *
  * Note: Individual per-icon detail files are NOT generated to stay within
  * Cloudflare Pages' 20,000 file deployment limit. Extensions should fetch
@@ -17,6 +18,17 @@
 import { currentOnly } from "../lib/family-current";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "fs";
 import { join } from "path";
+import {
+  CANARY_SECRET_ENV,
+  SIGNING_KEY_ENV,
+  applyCanaries,
+  canaryCount,
+  parsePrivateKey,
+  signBytes,
+} from "../lib/registry-provenance";
+import { applyVariantArtworkTypes, buildVariantMeta, type VariantMeta } from "../lib/variant-meta";
+import { variantArtworkTypes } from "../data/variant-artwork-types";
+import versionInfo from "../data/thesvg-version.json";
 
 const ROOT = join(__dirname, "../..");
 const ICONS_JSON = join(ROOT, "src/data/icons.json");
@@ -42,8 +54,19 @@ interface IconEntry {
   supersededBy?: string;
 }
 
+// Detached base64 Ed25519 signature over the exact bytes written; skipped without a key.
+function signFile(path: string) {
+  const raw = process.env[SIGNING_KEY_ENV];
+  if (!raw) return;
+  writeFileSync(`${path}.sig`, signBytes(readFileSync(path), parsePrivateKey(raw)) + "\n");
+}
+
 function main() {
-  const icons: IconEntry[] = JSON.parse(readFileSync(ICONS_JSON, "utf-8"));
+  const sourceIcons: IconEntry[] = JSON.parse(readFileSync(ICONS_JSON, "utf-8"));
+  // Canaries only touch the published registry files, never the source data.
+  const canarySecret = process.env[CANARY_SECRET_ENV];
+  const icons = applyCanaries(sourceIcons, canarySecret, versionInfo.version, canaryCount());
+  if (!process.env[SIGNING_KEY_ENV]) console.log(`  signing skipped (${SIGNING_KEY_ENV} not set)`);
 
   // Clean previous output and ensure directory
   if (existsSync(PUBLIC_API)) {
@@ -68,6 +91,7 @@ function main() {
     })),
   };
   writeFileSync(join(PUBLIC_API, "registry.json"), JSON.stringify(registryList));
+  signFile(join(PUBLIC_API, "registry.json"));
   console.log(`  registry.json: ${icons.length} icons`);
 
   // --- categories.json ---
@@ -134,7 +158,37 @@ function main() {
     ({ collectionVersion, collectionMeta, supersedes, supersededBy, ...browse }) => browse,
   );
   writeFileSync(join(PUBLIC_API, "icons-full.json"), JSON.stringify(browseIndex));
+  signFile(join(PUBLIC_API, "icons-full.json"));
   console.log(`  icons-full.json: ${icons.length} icons (slim browse index)`);
+
+  // --- variant-meta.json (its own file so page loads of the browse index never pay for it) ---
+  // Sizes come from each SVG's own viewBox; reads are cached per path.
+  const svgCache = new Map<string, string | null>();
+  const readSvg = (path: string): string | null => {
+    if (!svgCache.has(path)) {
+      const file = join(ROOT, "public", path);
+      svgCache.set(path, existsSync(file) ? readFileSync(file, "utf-8") : null);
+    }
+    return svgCache.get(path) ?? null;
+  };
+  const skippedVariants: string[] = [];
+  const variantMeta: Record<string, Record<string, VariantMeta>> = {};
+  for (const icon of icons) {
+    const { meta, skipped } = buildVariantMeta(icon.variants, readSvg);
+    skippedVariants.push(...skipped);
+    if (Object.keys(meta).length > 0) variantMeta[icon.slug] = meta;
+  }
+  applyVariantArtworkTypes(variantMeta, variantArtworkTypes);
+  const metaCount = Object.keys(variantMeta).length;
+  writeFileSync(
+    join(PUBLIC_API, "variant-meta.json"),
+    JSON.stringify({ total: metaCount, icons: variantMeta }),
+  );
+  signFile(join(PUBLIC_API, "variant-meta.json"));
+  console.log(
+    `  variant-meta.json: ${metaCount} icons` +
+      (skippedVariants.length ? `, ${skippedVariants.length} variants skipped (first: ${skippedVariants[0]})` : ""),
+  );
 
   // --- ui-icons.json (UI icon manifest, a separate file so the brand index never grows with it) ---
   const uiManifest = join(ROOT, "src/data/ui-icons.json");

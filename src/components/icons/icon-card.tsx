@@ -4,7 +4,7 @@ import { memo, useCallback, useRef, useState, type CSSProperties } from "react";
 import { Check, Copy, Download, Eye, Heart } from "@/components/own-icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import posthog from "posthog-js";
+import { capture } from "@/lib/analytics";
 import type { IconEntry } from "@/lib/icons";
 import { useFavoritesStore } from "@/lib/stores/favorites-store";
 import { useSettingsStore } from "@/lib/stores/settings-store";
@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { NewBadge } from "@/components/icons/new-badge";
 import { Busy } from "@/components/skeletons";
+import { useT } from "@/i18n/use-t";
 
 interface IconCardProps {
   icon: IconEntry;
@@ -35,6 +36,7 @@ export const IconCard = memo(function IconCard({
   compact = false,
   entranceDelay,
 }: IconCardProps) {
+  const { t } = useT();
   const [copied, setCopied] = useState(false);
   const [isCopying, setIsCopying] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -61,7 +63,7 @@ export const IconCard = memo(function IconCard({
       try {
         const res = await fetch(icon.variants.default);
         const svg = await res.text();
-        const formatted = formatSvg(svg, defaultCopyFormat, icon.slug, "default");
+        const formatted = formatSvg(svg, defaultCopyFormat, icon.slug, "default", icon.variants);
         await navigator.clipboard.writeText(formatted);
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
@@ -75,7 +77,7 @@ export const IconCard = memo(function IconCard({
         setIsCopying(false);
       }
       recordCopy(icon.slug, defaultCopyFormat);
-      posthog.capture("icon_copied", {
+      capture("icon_copied", {
         icon_slug: icon.slug,
         icon_title: icon.title,
         format: defaultCopyFormat,
@@ -106,7 +108,7 @@ export const IconCard = memo(function IconCard({
       } finally {
         setIsDownloading(false);
       }
-      posthog.capture("icon_downloaded", {
+      capture("icon_downloaded", {
         icon_slug: icon.slug,
         icon_title: icon.title,
         variant: "default",
@@ -133,6 +135,7 @@ export const IconCard = memo(function IconCard({
   );
 
   const primaryCategory = icon.categories[0];
+  const formatLabel = FORMAT_LABELS.get(defaultCopyFormat) || defaultCopyFormat.toUpperCase();
 
   // Theme-aware variant: `light` is for light backgrounds, `dark` for dark backgrounds
   const lightSrc = icon.variants.light || icon.variants.default;
@@ -172,7 +175,7 @@ export const IconCard = memo(function IconCard({
         <button
           type="button"
           onClick={handleFavorite}
-          aria-label={isFavorite ? `Remove ${icon.title} from favorites` : `Add ${icon.title} to favorites`}
+          aria-label={isFavorite ? t("icon.card.favRemove", { title: icon.title }) : t("icon.card.favAdd", { title: icon.title })}
           aria-pressed={isFavorite}
           className={cn(
             "absolute top-1.5 right-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
@@ -216,7 +219,7 @@ export const IconCard = memo(function IconCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full min-w-0 flex-col items-center rounded-xl border border-border/40 bg-card/80 shadow-sm shadow-black/[0.02] transition-all duration-200 hover:-translate-y-0.5 hover:border-border hover:bg-card hover:shadow-lg hover:shadow-black/5 dark:shadow-black/10 dark:hover:shadow-black/20",
+        "group relative flex h-full min-w-0 flex-col items-center rounded-2xl border border-border/50 bg-card/80 shadow-sm shadow-black/[0.02] transition-all duration-200 hover:-translate-y-1 hover:border-orange-500/30 hover:bg-card hover:shadow-xl hover:shadow-orange-500/[0.07] dark:border-white/[0.08] dark:shadow-black/10 dark:hover:border-orange-500/35 dark:hover:shadow-black/30",
         entranceDelay != null && "animate-in fade-in slide-in-from-bottom-1 duration-300"
       )}
       onMouseEnter={handleHoverPrefetch}
@@ -228,7 +231,7 @@ export const IconCard = memo(function IconCard({
       <button
         type="button"
         onClick={handleFavorite}
-        aria-label={isFavorite ? `Remove ${icon.title} from favorites` : `Add ${icon.title} to favorites`}
+        aria-label={isFavorite ? t("icon.card.favRemove", { title: icon.title }) : t("icon.card.favAdd", { title: icon.title })}
         aria-pressed={isFavorite}
         className={cn(
           "absolute top-2.5 right-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
@@ -249,7 +252,7 @@ export const IconCard = memo(function IconCard({
       >
         {copied && (
           <span className="animate-fade-in-up rounded-lg bg-foreground/90 px-3 py-1.5 text-xs font-medium text-background shadow-lg backdrop-blur-sm">
-            {FORMAT_LABELS.get(defaultCopyFormat) || defaultCopyFormat.toUpperCase()} copied!
+            {t("icon.card.copiedToast", { format: formatLabel })}
           </span>
         )}
       </div>
@@ -260,11 +263,11 @@ export const IconCard = memo(function IconCard({
         prefetch={false}
         onMouseEnter={handleHoverPrefetch}
         onTouchStart={handleHoverPrefetch}
-        className="flex w-full flex-1 flex-col items-center rounded-t-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        aria-label={`View ${icon.title} icon details`}
+        className="flex w-full flex-1 flex-col items-center rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        aria-label={t("icon.card.view", { title: icon.title })}
       >
         <div
-          className="icon-preview-bg relative flex w-full flex-1 items-center justify-center rounded-t-xl px-4 py-5 sm:px-5 sm:py-6"
+          className="icon-preview-bg relative mx-1.5 mt-1.5 flex w-[calc(100%-0.75rem)] flex-1 items-center justify-center rounded-xl px-4 py-7 ring-1 ring-black/[0.05] ring-inset sm:px-5 sm:py-8 dark:ring-white/[0.06]"
           data-preview={previewBackground}
           data-tone={tileTone}
         >
@@ -274,14 +277,14 @@ export const IconCard = memo(function IconCard({
               <img
                 src={lightSrc}
                 alt=""
-                className="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-110 dark:hidden sm:h-10 sm:w-10"
+                className="h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-110 dark:hidden sm:h-12 sm:w-12"
                 loading="lazy"
                 decoding="async"
               />
               <img
                 src={darkSrc}
                 alt=""
-                className="hidden h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-110 dark:block sm:h-10 sm:w-10"
+                className="hidden h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-110 dark:block sm:h-12 sm:w-12"
                 loading="lazy"
                 decoding="async"
               />
@@ -290,7 +293,7 @@ export const IconCard = memo(function IconCard({
             <img
               src={forcedVariantSrc ?? icon.variants.default}
               alt=""
-              className="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-110 sm:h-10 sm:w-10"
+              className="h-11 w-11 object-contain transition-transform duration-200 group-hover:scale-110 sm:h-12 sm:w-12"
               loading="lazy"
               decoding="async"
             />
@@ -298,24 +301,24 @@ export const IconCard = memo(function IconCard({
         </div>
 
         {/* Info section */}
-        <div className="flex w-full flex-col items-center gap-0.5 px-2 pt-2 pb-1.5 sm:px-3">
-          <span className="w-full truncate text-center text-[13px] font-medium text-foreground">
+        <div className="flex w-full flex-col items-center gap-1 px-2 pt-2.5 pb-2 sm:px-3">
+          <span className="w-full truncate text-center text-[13px] font-semibold text-foreground">
             {icon.title}
           </span>
-          <span className="text-[10px] text-muted-foreground/70">
+          <span className="max-w-full truncate rounded-full bg-muted/60 px-2 py-0.5 text-[10px] font-medium text-muted-foreground dark:bg-white/[0.05]">
             {primaryCategory || icon.slug}
           </span>
         </div>
       </Link>
 
       {/* Action bar - real buttons, keyboard reachable */}
-      <div className="flex w-full items-center justify-center gap-0.5 border-t border-border/20 px-1.5 py-1 sm:gap-1 sm:px-2 sm:py-1.5 dark:border-white/[0.04]">
+      <div className="flex w-full items-center justify-center gap-0.5 border-t border-border/30 px-1.5 py-1.5 sm:gap-1 sm:px-2 dark:border-white/[0.06]">
         <button
           type="button"
           onClick={handleCopy}
           disabled={isCopying}
-          aria-label={copied ? `${icon.title} ${FORMAT_LABELS.get(defaultCopyFormat) || defaultCopyFormat.toUpperCase()} copied` : `Copy ${icon.title} ${FORMAT_LABELS.get(defaultCopyFormat) || defaultCopyFormat.toUpperCase()}`}
-          className="flex h-7 flex-1 items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
+          aria-label={copied ? t("icon.card.copiedAria", { title: icon.title, format: formatLabel }) : t("icon.card.copyAria", { title: icon.title, format: formatLabel })}
+          className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg bg-foreground/[0.04] text-muted-foreground transition-colors hover:bg-orange-500/15 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
         >
           {isCopying ? (
             <Busy className="h-3.5 w-3.5" />
@@ -324,7 +327,7 @@ export const IconCard = memo(function IconCard({
           ) : (
             <Copy className="h-3.5 w-3.5" />
           )}
-          <span className="hidden text-[11px] font-medium sm:inline">Copy</span>
+          <span className="hidden text-[11px] font-medium sm:inline">{t("icon.common.copy")}</span>
         </button>
         <Tooltip>
           <TooltipTrigger
@@ -333,7 +336,7 @@ export const IconCard = memo(function IconCard({
                 type="button"
                 onClick={handleDownload}
                 disabled={isDownloading}
-                aria-label={`Download ${icon.title} SVG`}
+                aria-label={t("icon.download.aria", { title: icon.title })}
                 className="flex h-7 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50"
               />
             }
@@ -344,7 +347,7 @@ export const IconCard = memo(function IconCard({
               <Download className="h-3.5 w-3.5" />
             )}
           </TooltipTrigger>
-          <TooltipContent>Download SVG</TooltipContent>
+          <TooltipContent>{t("icon.card.downloadSvg")}</TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger
@@ -352,14 +355,14 @@ export const IconCard = memo(function IconCard({
               <button
                 type="button"
                 onClick={handlePreview}
-                aria-label={`Quick preview ${icon.title}`}
+                aria-label={t("icon.card.quickPreviewAria", { title: icon.title })}
                 className="flex h-7 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               />
             }
           >
             <Eye className="h-3.5 w-3.5" />
           </TooltipTrigger>
-          <TooltipContent>Quick preview</TooltipContent>
+          <TooltipContent>{t("icon.card.quickPreview")}</TooltipContent>
         </Tooltip>
       </div>
     </article>

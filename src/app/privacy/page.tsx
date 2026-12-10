@@ -5,41 +5,17 @@ import { Shield, Database, Globe, Clipboard, BarChart3, Mail } from "@/component
 import { getCategoryCounts } from "@/lib/icons";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { withUtm } from "@/lib/external-link";
+import { ConsentSettingsButton } from "@/components/consent/consent-settings-button";
+import { ExternalPolicyLink, Section } from "@/components/legal/policy";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - thesvg Browser Extension",
+  title: "Privacy Policy",
   description:
-    "Privacy policy for the thesvg browser extension. No personal data collected, no tracking, no analytics. Local-only preferences and public CDN requests.",
+    "How thesvg.org handles personal data, and the privacy policy for the thesvg browser extension.",
   alternates: {
     canonical: "https://thesvg.org/privacy",
   },
 };
-
-function Section({
-  id,
-  icon: Icon,
-  title,
-  children,
-}: {
-  id: string;
-  icon: React.ElementType;
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} className="scroll-mt-20">
-      <div className="mb-4 flex items-center gap-2.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted/50 dark:bg-white/[0.04]">
-          <Icon className="h-4 w-4 text-muted-foreground" />
-        </div>
-        <h2 className="text-lg font-semibold">{title}</h2>
-      </div>
-      <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
-        {children}
-      </div>
-    </section>
-  );
-}
 
 export default function PrivacyPage() {
   const categoryCounts = getCategoryCounts();
@@ -55,15 +31,110 @@ export default function PrivacyPage() {
             </div>
             <h1 className="mb-2 text-2xl font-bold sm:text-3xl">Privacy Policy</h1>
             <p className="text-muted-foreground">
-              Applies to the thesvg browser extension for Chrome, Firefox, and Edge.
+              Covers the thesvg.org website and the thesvg browser extension.
             </p>
             <p className="mt-2 text-xs text-muted-foreground/70">
-              Effective date: 2026-06-12
+              Effective date: 2026-12-05
             </p>
           </div>
 
           <div className="space-y-10">
-            <Section id="summary" icon={Shield} title="Summary">
+            <Section id="who-we-are" icon={Shield} title="Who we are">
+              <p>
+                thesvg.org is published by GLINR Studios, which is responsible for
+                the personal data described here. Contact us at{" "}
+                <a href="mailto:support@glinr.com" className="text-foreground underline underline-offset-2">
+                  support@glinr.com
+                </a>
+                .
+              </p>
+            </Section>
+
+            <Section id="website" icon={BarChart3} title="Website analytics">
+              <p>
+                We use Google Analytics and PostHog to understand how the site is
+                used and to fix errors. They collect pages viewed, actions such as
+                searches (including the search text), copies, downloads and
+                feedback, device and browser details, approximate location,
+                referring page and error reports.
+              </p>
+              <p>
+                Analytics cookies are set when you visit the site. If you decline, we
+                stop setting them, and PostHog and Google Analytics still receive
+                anonymous usage data without cookies. See the{" "}
+                <Link href="/cookies" className="text-foreground underline underline-offset-2">
+                  Cookie Policy
+                </Link>
+                .
+              </p>
+              <p>
+                We have enabled Google signals and user-provided data features. Unless
+                you decline, Google may associate visit data with signed-in Google
+                users who have consented to this, and may receive contact details
+                you enter on the site in hashed form for measurement and
+                advertising features.
+              </p>
+              <ConsentSettingsButton />
+            </Section>
+
+            <Section id="you-send" icon={Mail} title="Information you send us">
+              <p>
+                If you email us, we receive your address and message and use them to
+                reply. Icons, issues and comments you submit through GitHub are
+                public and handled under GitHub&apos;s terms.
+              </p>
+            </Section>
+
+            <Section id="legal-basis" icon={Shield} title="Why we may process it">
+              <ul className="list-inside list-disc space-y-1">
+                <li>Legitimate interests, for analytics, advertising measurement, serving and securing the site and answering you</li>
+                <li>Legal obligations, such as handling takedown and data requests</li>
+              </ul>
+              <p>You can decline analytics cookies and advertising features at any time. We do not sell personal data for money.</p>
+            </Section>
+
+            <Section id="providers" icon={Globe} title="Service providers">
+              <ul className="list-inside list-disc space-y-1">
+                <li>
+                  <ExternalPolicyLink href="https://policies.google.com/privacy">Google</ExternalPolicyLink>: analytics
+                </li>
+                <li>
+                  <ExternalPolicyLink href="https://posthog.com/privacy">PostHog</ExternalPolicyLink>: product analytics and error reports
+                </li>
+                <li>
+                  <ExternalPolicyLink href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</ExternalPolicyLink>: website hosting, which logs visitor IP addresses
+                </li>
+                <li>
+                  <ExternalPolicyLink href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net">jsDelivr</ExternalPolicyLink>: icon delivery
+                </li>
+              </ul>
+              <p>
+                These providers may process data in the United States and other
+                countries, under their own transfer safeguards. Data is kept for the
+                retention period set with each provider, or as long as needed for the
+                purpose above.
+              </p>
+            </Section>
+
+            <Section id="rights" icon={Shield} title="Your rights">
+              <p>
+                Depending on where you live, you can ask to access, correct, delete
+                or export your data, object to or limit its use, and complain to your
+                data protection authority. Email{" "}
+                <a href="mailto:support@glinr.com" className="text-foreground underline underline-offset-2">
+                  support@glinr.com
+                </a>{" "}
+                to make a request. Declining under the cookie settings removes analytics
+                cookies and keeps what we collect anonymous. To block Google Analytics
+                entirely you can also use the{" "}
+                <ExternalPolicyLink href="https://tools.google.com/dlpage/gaoptout">
+                  Google Analytics opt-out add-on
+                </ExternalPolicyLink>
+                .
+              </p>
+            </Section>
+
+            <Section id="summary" icon={Shield} title="Browser extension">
               <p>
                 The thesvg browser extension collects no personal data. It does not
                 track you, does not phone home, and does not share anything with
@@ -81,14 +152,14 @@ export default function PrivacyPage() {
               </p>
             </Section>
 
-            <Section id="data-collected" icon={Database} title="Data collected">
+            <Section id="data-collected" icon={Database} title="Extension: data collected">
               <p>
                 <strong>None.</strong> The extension does not collect, store
                 remotely, or transmit any personally identifiable information.
               </p>
             </Section>
 
-            <Section id="local-storage" icon={Database} title="Local storage">
+            <Section id="local-storage" icon={Database} title="Extension: local storage">
               <p>
                 The extension uses the browser&apos;s built-in{" "}
                 <code className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.04]">
@@ -108,7 +179,7 @@ export default function PrivacyPage() {
               </p>
             </Section>
 
-            <Section id="network" icon={Globe} title="Network requests">
+            <Section id="network" icon={Globe} title="Extension: network requests">
               <p>
                 The extension fetches SVG files from the jsDelivr public CDN (
                 <code className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.04]">
@@ -134,7 +205,7 @@ export default function PrivacyPage() {
               <p>The extension makes no other network requests.</p>
             </Section>
 
-            <Section id="clipboard" icon={Clipboard} title="Clipboard access">
+            <Section id="clipboard" icon={Clipboard} title="Extension: clipboard access">
               <p>
                 The extension uses the browser{" "}
                 <code className="rounded bg-muted/50 px-1.5 py-0.5 font-mono text-[11px] dark:bg-white/[0.04]">
@@ -145,14 +216,14 @@ export default function PrivacyPage() {
               </p>
             </Section>
 
-            <Section id="analytics" icon={BarChart3} title="Analytics and tracking">
+            <Section id="analytics" icon={BarChart3} title="Extension: analytics and tracking">
               <p>
                 None. The extension contains no analytics SDK, no error reporting
                 service, no tracking pixels, and no remote logging.
               </p>
             </Section>
 
-            <Section id="remote-code" icon={Shield} title="Remote code">
+            <Section id="remote-code" icon={Shield} title="Extension: remote code">
               <p>
                 None. All extension logic is bundled locally and reviewed as part of
                 the open-source codebase at{" "}
@@ -169,7 +240,7 @@ export default function PrivacyPage() {
               </p>
             </Section>
 
-            <Section id="third-parties" icon={Globe} title="Third-party services">
+            <Section id="third-parties" icon={Globe} title="Extension: third-party services">
               <p>
                 The only third-party service the extension interacts with is the
                 jsDelivr CDN for fetching SVG files, as described above.
@@ -178,16 +249,15 @@ export default function PrivacyPage() {
 
             <Section id="children" icon={Shield} title="Children's privacy">
               <p>
-                The extension is a developer tool and is not directed at children
-                under 13. It collects no data from any user.
+                thesvg is a developer tool and is not directed at children under
+                13.
               </p>
             </Section>
 
             <Section id="changes" icon={Shield} title="Changes to this policy">
               <p>
                 If this policy changes materially, the updated version will be
-                published at this URL and the extension listing will be updated
-                accordingly.
+                published at this URL with a new effective date.
               </p>
             </Section>
 
@@ -217,6 +287,13 @@ export default function PrivacyPage() {
               className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
             >
               Legal Notice
+            </Link>
+            <span className="text-muted-foreground/30">|</span>
+            <Link
+              href="/cookies"
+              className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+            >
+              Cookie Policy
             </Link>
             <span className="text-muted-foreground/30">|</span>
             <a

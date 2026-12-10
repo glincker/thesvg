@@ -15,6 +15,7 @@ interface RecentEntry {
   slug: string;
   title: string;
   variant: string;
+  path?: string;
   at: number;
 }
 
@@ -62,7 +63,7 @@ function postToSandbox(message: unknown) {
 }
 
 // Build a preview URL using the actual variant path from icons.json.
-// Falls back to a guessed path when we don't have variantPaths (recents).
+// Without variantPaths (old recents) it guesses a kebab-case file name, wrong for a few icons.
 function previewUrl(
   slug: string,
   variant = "default",
@@ -72,7 +73,8 @@ function previewUrl(
     const rel = paths[variant] || paths.default;
     if (rel) return `${CDN_ROOT}${rel}`;
   }
-  return `${CDN_ROOT}/icons/${encodeURIComponent(slug)}/${encodeURIComponent(variant)}.svg`;
+  const file = variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+  return `${CDN_ROOT}/icons/${encodeURIComponent(slug)}/${encodeURIComponent(file)}.svg`;
 }
 
 // ---- Insert flow ----
@@ -178,7 +180,7 @@ function renderRecents(recents: RecentEntry[]) {
     const card = document.createElement("button");
     card.className = "recent-card";
     card.title = `Reinsert ${r.title}${r.variant !== "default" ? " (" + r.variant + ")" : ""}`;
-    card.innerHTML = `<img src="${previewUrl(r.slug, r.variant)}" alt="${escapeHtml(r.title)}" />`;
+    card.innerHTML = `<img src="${previewUrl(r.slug, r.variant, r.path ? { [r.variant]: r.path } : undefined)}" alt="${escapeHtml(r.title)}" />`;
     card.addEventListener("click", () => insertIcon(r.slug, r.title, r.variant));
     recentsRow.appendChild(card);
   }

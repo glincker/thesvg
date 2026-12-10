@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { variantCdnUrl } from "@/lib/variant-url";
 import { JsonLd } from "@/components/json-ld";
 import { notFound } from "next/navigation";
 import { getAllIcons, getIconBySlug, getIconsByCategory, getCategoryCounts } from "@/lib/icons";
@@ -6,6 +7,11 @@ import { IconPageClient } from "@/components/icons/icon-page-client";
 import { categoryUrl } from "@/lib/categories";
 import { getFamilyMembers, getFamilySlugFor, pickFamilySiblings } from "@/lib/families";
 import type { Metadata } from "next";
+import IconLoading from "./loading";
+import { ProvenancePanel } from "@/components/icons/detail/provenance-panel";
+import { FlagFacts } from "@/components/flags/flag-facts";
+import { FlagPalette } from "@/components/flags/flag-palette";
+import { flagSeo, getFlagBySlug } from "@/lib/flag-seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -18,7 +24,6 @@ export async function generateStaticParams() {
 
 export const dynamicParams = false;
 
-const CDN_BASE = "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons";
 
 // Map our string licenses to canonical URLs so structured data passes
 // Google's "Invalid URL in field 'license'" check.
@@ -74,6 +79,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const icon = getIconBySlug(slug);
   if (!icon) return {};
+  const flag = icon.collection === "flags" ? getFlagBySlug(slug) : undefined;
 
   const variantCount = Object.values(icon.variants).filter(Boolean).length;
   const variantNames = Object.keys(icon.variants)
@@ -98,12 +104,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     `Use the ${icon.title} logo in React, Vue, or via jsDelivr CDN. Open-source brand icon library.` +
     collectionText;
 
-  const title = `${icon.title} SVG Icon - Free Download | Official Logo SVG | theSVG`;
+  const seo = flag ? flagSeo(flag) : null;
+  const title = seo?.title ?? `${icon.title} SVG Icon - Free Download | Official Logo SVG | theSVG`;
+
+  // One shared card: a rendered image per icon pushed the export past the Pages size limit.
+  const previewImage = { url: "/og-icon.png", width: 1200, height: 630, alt: "theSVG, free brand SVG icons" };
 
   return {
     title,
-    description,
-    keywords: [
+    description: seo?.description ?? description,
+    keywords: seo ? seo.keywords : [
       icon.title,
       icon.slug,
       ...icon.aliases,
@@ -125,15 +135,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ],
     openGraph: {
       title,
-      description,
+      description: seo?.description ?? description,
       url: `https://thesvg.org/icon/${slug}`,
       type: "website",
       siteName: "theSVG",
+      images: [previewImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: seo?.description ?? description,
+      images: [previewImage],
     },
     alternates: {
       canonical: `https://thesvg.org/icon/${slug}`,
@@ -265,8 +277,8 @@ export default async function IconPage({ params }: PageProps) {
         "@id": `https://thesvg.org/icon/${slug}#image`,
         name: `${icon.title} SVG Icon`,
         description: `Free ${icon.title} SVG brand icon. ${variantCount} variants available. Download as SVG, JSX, Vue, CDN URL, or Data URI. Export PNG at multiple sizes.`,
-        contentUrl: `${CDN_BASE}/${slug}/default.svg`,
-        thumbnailUrl: `${CDN_BASE}/${slug}/default.svg`,
+        contentUrl: variantCdnUrl(icon, "default"),
+        thumbnailUrl: variantCdnUrl(icon, "default"),
         url: `https://thesvg.org/icon/${slug}`,
         encodingFormat: "image/svg+xml",
         license: licenseUrl,
@@ -290,7 +302,7 @@ export default async function IconPage({ params }: PageProps) {
                 associatedMedia: extraVariants.map((v) => ({
                   "@type": "ImageObject",
                   name: `${icon.title} ${v} SVG icon`,
-                  contentUrl: `${CDN_BASE}/${slug}/${v}.svg`,
+                  contentUrl: variantCdnUrl(icon, v),
                   encodingFormat: "image/svg+xml",
                   license: licenseUrl,
                   isAccessibleForFree: true,
@@ -387,7 +399,7 @@ export default async function IconPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Suspense>
+      <Suspense fallback={<IconLoading />}>
         <IconPageClient
           icon={icon}
           categoryCounts={categoryCounts}
@@ -398,7 +410,10 @@ export default async function IconPage({ params }: PageProps) {
           versionCounterpartIsNewer={versionCounterpartIsNewer}
           lineageIcon={lineageIcon}
           badgeCounterpart={badgeCounterpart}
+          headerExtra={icon.collection === "flags" && getFlagBySlug(slug) ? <FlagPalette colors={getFlagBySlug(slug)!.colors} name={icon.title} /> : undefined}
+          footer={<ProvenancePanel icon={icon} />}
         />
+        {icon.collection === "flags" && getFlagBySlug(slug) ? <FlagFacts flag={getFlagBySlug(slug)!} /> : null}
       </Suspense>
     </>
   );

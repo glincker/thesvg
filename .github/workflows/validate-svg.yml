@@ -68,6 +68,20 @@ jobs:
             echo "::group::$f"
             size=$(wc -c < "$f")
             echo "size: $size bytes"
+            # Exact exemptions, same list as EXEMPT.size in scripts/validate-icons.ts. Bolivia and Serbia carry
+            # detailed official coats of arms; the flag generator already compacts them as far as its pixel
+            # fidelity check allows (bo about 52 to 53 KB, rs about 61 KB). Do not add files here without review.
+            case "$f" in
+              public/icons/flag-bo/default.svg|public/icons/flag-bo/square.svg|public/icons/flag-rs/default.svg|public/icons/flag-rs/square.svg)
+                echo "size exemption: $f"; size=0 ;;
+            esac
+            # Exact exemptions, same list as EXEMPT.raster in scripts/validate-icons.ts. The archived glincker
+            # wordmarks embed the owner's own brand PNGs and were moved here unchanged.
+            raster_ok=0
+            case "$f" in
+              public/icons/glincker-legacy/wordmark.svg|public/icons/glincker-legacy/wordmark-dark.svg|public/icons/glincker-legacy/wordmark-light.svg)
+                echo "raster exemption: $f"; raster_ok=1 ;;
+            esac
             if [ "$size" -gt "$max_bytes" ]; then
               echo "::error file=$f::SVG is $size bytes (limit is $max_bytes)"
               fail=1
@@ -95,7 +109,7 @@ jobs:
               echo "::error file=$f::contains inline event handler"
               fail=1
             fi
-            if grep -q 'data:image/' "$f"; then
+            if [ "$raster_ok" -eq 0 ] && grep -q 'data:image/' "$f"; then
               echo "::error file=$f::contains embedded raster (data:image)"
               fail=1
             fi
@@ -106,7 +120,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         if: steps.diff.outputs.changed != ''
         with:
           # Node 22.18+ runs .ts files directly, no tsx install needed

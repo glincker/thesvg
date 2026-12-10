@@ -31,7 +31,7 @@ export const MENTIONS: readonly Mention[] = [
       "Listed as a brand-asset retrieval skill for named brands, frameworks and cloud services (their wording: not for designing new logos or picking generic UI icons).",
   },
   {
-    title: "7,600+ Brand SVG Icons for Developers",
+    title: "8,000+ Brand SVG Icons for Developers",
     url: "https://www.cssscript.com/brand-svg-icons/",
     source: "CSS Script",
     homepageUrl: "https://www.cssscript.com",

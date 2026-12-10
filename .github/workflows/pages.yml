@@ -39,7 +39,7 @@ jobs:
         with:
           version: 9
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
@@ -65,7 +65,13 @@ jobs:
         env:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
+          # Sign the registry and embed copy-detection markers in the published build.
+          THESVG_REGISTRY_SIGNING_KEY: ${{ secrets.THESVG_REGISTRY_SIGNING_KEY }}
+          THESVG_CANARY_SECRET: ${{ secrets.THESVG_CANARY_SECRET }}
         run: pnpm build
+
+      - name: Prune unrequested page data
+        run: node scripts/prune-export.mjs
 
       - name: Disable Jekyll on Pages
         run: touch out/.nojekyll

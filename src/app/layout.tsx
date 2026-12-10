@@ -3,21 +3,24 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { I18nProvider } from "@/i18n/provider";
 import { Header } from "@/components/header";
 import { fetchRepoStars } from "@/lib/github-stars";
 import { Footer } from "@/components/footer";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { MobileShell } from "@/components/mobile/mobile-shell";
 import { NotificationToasts } from "@/components/notification-toasts";
-import { CommandPalette } from "@/components/command-palette";
+import { CommandPaletteLoader } from "@/components/command-palette-loader";
 import { StarPrompt } from "@/components/star-prompt";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { StoreHydration } from "@/components/store-hydration";
 import { InterfaceSizeSync } from "@/components/interface-size-sync";
 import { INTERFACE_SIZE_SCRIPT } from "@/lib/interface-size";
-import { HeaderSkeleton, MobileHeaderSkeleton, ContentSkeleton } from "@/components/skeletons";
+import { HeaderSkeleton } from "@/components/skeletons";
 import { getFormattedIconCount, getCollections } from "@/lib/icons";
 import postsData from "@/data/posts.json";
+import { ConsentBanner } from "@/components/consent/consent-banner";
+import { CONSENT_DEFAULT_SCRIPT } from "@/lib/consent";
 import "./globals.css";
 
 interface Post {
@@ -147,6 +150,7 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTERFACE_SIZE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
         <link rel="search" type="application/opensearchdescription+xml" title="theSVG" href="/opensearch.xml" />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-1VSDVTDKDR"
@@ -168,6 +172,7 @@ export default async function RootLayout({
           storageKey="thesvg-theme"
           disableTransitionOnChange
         >
+          <I18nProvider>
           <TooltipProvider delay={300}>
           <StoreHydration />
           <InterfaceSizeSync />
@@ -180,25 +185,17 @@ export default async function RootLayout({
           <Suspense fallback={<HeaderSkeleton />}>
             <Header collectionCounts={collectionCounts} githubStars={githubStars} />
           </Suspense>
-          <Suspense
-            fallback={
-              <>
-                <MobileHeaderSkeleton />
-                <ContentSkeleton />
-              </>
-            }
-          >
-            <MobileShell>
-              <main className="min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.75rem)]">
-                {children}
-              </main>
-              <Footer />
-            </MobileShell>
-          </Suspense>
+          <MobileShell footer={<Footer />}>
+            <main className="min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.75rem)]">
+              {children}
+            </main>
+          </MobileShell>
           <NotificationToasts post={latestPost} />
-          <CommandPalette />
+          <CommandPaletteLoader />
           <StarPrompt />
+          <ConsentBanner />
           </TooltipProvider>
+          </I18nProvider>
         </ThemeProvider>
       </body>
     </html>

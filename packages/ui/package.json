@@ -1,10 +1,10 @@
 {
   "name": "@thesvg/ui",
-  "version": "4.4.0",
-  "description": "UI icons from thesvg.org: raw SVG files in seven looks plus a JSON manifest",
+  "version": "5.0.0",
+  "description": "UI icons from thesvg.org: raw SVG files in seven looks plus a JSON manifest. Free for commercial use, no attribution",
   "type": "module",
   "sideEffects": false,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "thesvg.org",
   "homepage": "https://thesvg.org/ui",
   "repository": {

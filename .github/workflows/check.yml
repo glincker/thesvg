@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: "20"
+  NODE_VERSION: "^22.22.2"
 
 jobs:
   # Works out which parts of the repo the PR touches, so each job below only runs when it can be affected.
@@ -128,6 +128,21 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Check prerendered content
+        run: node scripts/check-prerender.mjs
+
+      - name: Prune unrequested page data
+        run: node scripts/prune-export.mjs
+
+      # Pages documents a 1 GB site limit and a 10 minute deploy timeout. The export is already past the first,
+      # so these are ceilings against further growth: lower them whenever the export shrinks.
+      - name: Check export size
+        env:
+          EXPORT_MAX_COMPRESSED_MB: "700"
+          EXPORT_MAX_UNPACKED_MB: "3000"
+          FIRST_LOAD_JS_MAX_GZIP_KB: "500"
+        run: node scripts/check-export-size.mjs
 
   # One stable check to require in branch protection. A job that was skipped on purpose counts as passing.
   lint-and-build:

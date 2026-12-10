@@ -47,7 +47,7 @@ jobs:
           fi
 
           if [ "$FORCE" != "true" ]; then
-            if gh pr view "$PR" --json labels --jq '.labels[].name' | grep -qx "hold-release"; then
+            if grep -qx "hold-release" <<<"$(gh pr view "$PR" --json labels --jq '.labels[].name')"; then
               echo "Version PR #$PR has hold-release, skipping"
               exit 0
             fi

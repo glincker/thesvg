@@ -1,10 +1,10 @@
 import * as vscode from "vscode";
 
 const BASE_URL = "https://thesvg.org";
-const REGISTRY_URL = `${BASE_URL}/api/registry.json`;
+// icons-full.json maps each variant key to its real file path; registry.json has keys only.
+const REGISTRY_URL = `${BASE_URL}/api/icons-full.json`;
 // Single jsDelivr root for every CDN path (brand icons, UI icons, UI index).
 const CDN = "https://cdn.jsdelivr.net/gh/glincker/thesvg@main";
-const JSDELIVR_BASE = `${CDN}/public/icons`;
 const UI_INDEX_URL = `${CDN}/src/data/ui-icons.json`;
 const UI_DEFAULT_LOOK = "outline";
 
@@ -18,10 +18,13 @@ interface IconEntry {
   url: string | null;
 }
 
-interface RegistryResponse {
-  total: number;
-  icons: IconEntry[];
+interface FullRow extends Omit<IconEntry, "variants" | "url"> {
+  url?: string | null;
+  variants: Record<string, string>;
 }
+
+// slug -> variant key -> file path (e.g. wordmarkDark -> /icons/x/wordmark-dark.svg)
+const variantPaths = new Map<string, Record<string, string>>();
 
 interface UiIconEntry {
   slug: string;
@@ -92,8 +95,17 @@ async function fetchIcons(token?: vscode.CancellationToken): Promise<IconEntry[]
   if (!response.ok) {
     throw new Error(`Failed to fetch icons: ${response.status}`);
   }
-  const data = (await response.json()) as RegistryResponse;
-  iconsCache = data.icons;
+  const rows = (await response.json()) as FullRow[];
+  for (const row of rows) variantPaths.set(row.slug, row.variants);
+  iconsCache = rows.map((row) => ({
+    slug: row.slug,
+    title: row.title,
+    aliases: row.aliases,
+    hex: row.hex,
+    categories: row.categories,
+    variants: Object.keys(row.variants),
+    url: row.url ?? null,
+  }));
   return iconsCache;
 }
 
@@ -152,12 +164,19 @@ function uiTarget(icon: UiIconEntry, looks: string[]): Target {
   };
 }
 
+// Mapped path when loaded, else a kebab-case guess (wrong for a few icons).
+function variantFilePath(slug: string, variant: string): string {
+  const mapped = variantPaths.get(slug)?.[variant];
+  if (mapped) return mapped;
+  return `/icons/${slug}/${variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}.svg`;
+}
+
 function getIconUrl(slug: string, variant: string = "default"): string {
-  return `${BASE_URL}/icons/${slug}/${variant}.svg`;
+  return `${BASE_URL}${variantFilePath(slug, variant)}`;
 }
 
 function getCdnUrl(slug: string, variant: string = "default"): string {
-  return `${JSDELIVR_BASE}/${slug}/${variant}.svg`;
+  return `${CDN}/public${variantFilePath(slug, variant)}`;
 }
 
 async function fetchSvgContent(target: Target, variant: string): Promise<string> {

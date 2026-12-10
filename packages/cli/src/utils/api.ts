@@ -3,6 +3,8 @@
 
 const BASE_URL = "https://thesvg.org";
 const REGISTRY_PATH = "/api/registry.json";
+// registry.json only lists variant keys; icons-full.json maps each key to its real file path.
+const FULL_PATH = "/api/icons-full.json";
 
 export interface IconVariants {
   default: string;
@@ -12,6 +14,8 @@ export interface IconVariants {
   wordmark?: string;
   wordmarkLight?: string;
   wordmarkDark?: string;
+  lockup?: string;
+  lockupDark?: string;
 }
 
 export interface IconEntry {
@@ -85,8 +89,40 @@ export class ApiError extends Error {
 
 let cachedRegistry: RegistryDocument | null = null;
 
+let cachedPaths: Map<string, Record<string, string>> | null | undefined;
+
 export function __resetCachedRegistryForTest() {
   cachedRegistry = null;
+  cachedPaths = undefined;
+}
+
+// Best effort and tried once: null means callers fall back to a kebab-case file name guess.
+async function loadVariantPaths(): Promise<Map<string, Record<string, string>> | null> {
+  if (cachedPaths !== undefined) return cachedPaths;
+  cachedPaths = null;
+  try {
+    const response = await fetch(`${BASE_URL}${FULL_PATH}`);
+    if (!response.ok) return null;
+    const rows: unknown = await response.json();
+    if (!Array.isArray(rows)) return null;
+    const map = new Map<string, Record<string, string>>();
+    for (const row of rows) {
+      if (typeof row !== "object" || row === null) continue;
+      const r = row as Record<string, unknown>;
+      if (typeof r["slug"] !== "string" || typeof r["variants"] !== "object" || r["variants"] === null) continue;
+      map.set(r["slug"], r["variants"] as Record<string, string>);
+    }
+    cachedPaths = map;
+  } catch {
+    cachedPaths = null;
+  }
+  return cachedPaths;
+}
+
+async function resolveVariantPath(slug: string, variant: string): Promise<string> {
+  const mapped = (await loadVariantPaths())?.get(slug)?.[variant];
+  if (mapped) return mapped;
+  return `/icons/${encodeURIComponent(slug)}/${variantToFilename(variant)}.svg`;
 }
 
 async function fetchRegistry(): Promise<RegistryDocument> {
@@ -124,26 +160,29 @@ async function fetchRegistry(): Promise<RegistryDocument> {
   return json;
 }
 
-function variantsArrayToObject(slug: string, variants: string[]): IconVariants {
+function variantsArrayToObject(
+  slug: string,
+  variants: string[],
+  paths?: Record<string, string>
+): IconVariants {
   const result: Record<string, string> = {
-    default: `/icons/${slug}/default.svg`,
+    default: paths?.["default"] ?? `/icons/${slug}/default.svg`,
   };
   for (const variant of variants) {
     if (variant === "default") continue;
-    const filename = variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
-    result[variant] = `/icons/${slug}/${filename}.svg`;
+    result[variant] = paths?.[variant] ?? `/icons/${slug}/${variantToFilename(variant)}.svg`;
   }
   return result as unknown as IconVariants;
 }
 
-function toIconEntry(icon: RegistryIcon): IconEntry {
+function toIconEntry(icon: RegistryIcon, paths?: Record<string, string>): IconEntry {
   const entry: IconEntry = {
     slug: icon.slug,
     title: icon.title,
     aliases: icon.aliases,
     hex: icon.hex,
     categories: icon.categories,
-    variants: variantsArrayToObject(icon.slug, icon.variants),
+    variants: variantsArrayToObject(icon.slug, icon.variants, paths),
     license: icon.license,
   };
   if (icon.url) entry.url = icon.url;
@@ -159,7 +198,7 @@ export async function fetchIcon(slug: string): Promise<IconEntry> {
   if (!found) {
     throw new ApiError(`Not found: ${slug}`, 404);
   }
-  return toIconEntry(found);
+  return toIconEntry(found, (await loadVariantPaths())?.get(slug));
 }
 
 /**
@@ -192,7 +231,7 @@ export async function fetchIconList(options?: {
   }
 
   if (options?.query) {
-    const q = options.query.toLowerCase();
+    const q = options.query.toLowerCase().replace(/^#/, "");
     const filtered: RegistryIcon[] = [];
     for (let i = 0; i < icons.length; i++) {
       const icon = icons[i];
@@ -225,7 +264,7 @@ export async function fetchIconList(options?: {
     total,
     offset: 0,
     limit: limit ?? total,
-    icons: limited.map(toIconEntry),
+    icons: limited.map((i) => toIconEntry(i)),
   };
 }
 
@@ -236,8 +275,7 @@ export async function fetchSvgContent(
   slug: string,
   variant: string = "default"
 ): Promise<string> {
-  const filename = variantToFilename(variant);
-  const url = `${BASE_URL}/icons/${encodeURIComponent(slug)}/${filename}.svg`;
+  const url = `${BASE_URL}${await resolveVariantPath(slug, variant)}`;
 
   let response: Response;
   try {
