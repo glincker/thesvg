@@ -1,5 +1,5 @@
 // Builds the brand kit download so no opaque archive lives in git.
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const FILES = [
   "icon.svg", "icon-dark.svg", "logo-transparent.svg", "logo.svg", "marketplace-icon.svg",
@@ -37,4 +37,6 @@ for (const name of FILES) {
 const size = central.reduce((n, b) => n + b.length, 0);
 const end = record([[4, 0x06054b50], [2, 0], [2, 0], [2, FILES.length], [2, FILES.length], [4, size], [4, offset], [2, 0]]);
 
+// The folder holds only this generated file, so a clean checkout lacks it.
+mkdirSync(new URL("../public/brand/", import.meta.url), { recursive: true });
 writeFileSync(new URL("../public/brand/thesvg-brand-kit.zip", import.meta.url), Buffer.concat([...local, ...central, end]));
