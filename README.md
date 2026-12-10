@@ -81,7 +81,7 @@ Brand logos are scattered across press kits, Figma files and random repos. **the
 <table>
   <tr>
     <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />icons</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />variants</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->15,000+<!-- /flags:total-variants --></strong><br />variants</td>
     <td align="center" width="25%"><strong>150+</strong><br />categories</td>
     <td align="center" width="25%"><strong>21</strong><br />brand families</td>
   </tr>
@@ -99,7 +99,7 @@ Brand logos are scattered across press kits, Figma files and random repos. **the
 | [Google Cloud](https://thesvg.org/collection/gcp) | 214 | Google Cloud Platform icons |
 | [Kubernetes](https://thesvg.org/collection/k8s) | 38 | Official CNCF architecture icons |
 | [Flags](https://thesvg.org/collection/flags) | <!-- flags:count -->263<!-- /flags:count --> | Country and region flags in 4x3, square and circle |
-| [UI icons](https://thesvg.org/ui) | 1,195 | Interface icons we draw ourselves, in seven looks |
+| [UI icons](https://thesvg.org/ui) | 1,243 | Interface icons we draw ourselves, in seven looks |
 
 Flags install on their own: `npm i @thesvg/flags` (guide in [docs/flags.md](./docs/flags.md), story in the [launch post](https://thesvg.org/blog/country-flags)). Families, categories and per collection notes live in [docs/collections.md](./docs/collections.md).
 
@@ -135,7 +135,7 @@ If that is the logo library you wished existed, the single most useful thing you
 - **256 community-curated icons** - dev tools, databases, frameworks
 - **214 Google Cloud icons** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count --> country and region flags** - ISO 3166-1 plus England, Scotland, Wales, Catalonia and more, in 4x3, square and circle
-- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> SVG variants** - color, mono, light, dark, wordmark, flag shapes
+- **<!-- flags:total-variants -->15,000+<!-- /flags:total-variants --> SVG variants** - color, mono, light, dark, wordmark, flag shapes
 - **Tree-shakeable** - import one icon, ship only that icon
 - **TypeScript-first** - fully typed, dual ESM/CJS
 - **Framework-agnostic** - React, Vue, Svelte, plain HTML, or CDN

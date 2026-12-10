@@ -4,13 +4,13 @@
 [![downloads](https://img.shields.io/npm/dm/@thesvg/ui?color=F97316&label=downloads)](https://www.npmjs.com/package/@thesvg/ui)
 [![license](https://img.shields.io/npm/l/@thesvg/ui?color=F97316)](https://github.com/glincker/thesvg/blob/main/LICENSE)
 
-The theSVG UI icons as raw SVG files: 1,195 own icons in seven looks (outline, glass, duotone, offset, fill, glass outline, depth), plus a JSON manifest. Every icon uses `currentColor`, so it follows your theme.
+The theSVG UI icons as raw SVG files: 1,243 own icons in seven looks (outline, glass, duotone, offset, fill, glass outline, depth), plus a JSON manifest. Every icon uses `currentColor`, so it follows your theme.
 
 Part of [thesvg.org/ui](https://thesvg.org/ui), the open UI icon set. Use it for build pipelines, icon fonts, design tools and anything that wants plain SVG.
 
 ## Features
 
-- 1,195 own UI icons in nine sets (core interface, waves 2 to 4, AI agents, space and robotics, robot bench, social, theme), more every release
+- 1,243 own UI icons in ten sets (core interface, waves 2 to 5, AI agents, space and robotics, robot bench, social, theme), more every release
 - Seven looks for every icon, so one drawing serves outline, glass, duotone, offset, fill, glass outline and depth designs
 - `currentColor` everywhere: icons follow your text color and work in light and dark themes with no extra files
 - One file per icon and look, plus a JSON manifest with names, tags and sets
@@ -94,6 +94,7 @@ Looks in file names are `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-
 | Wave 2 | 171 | The next most used icons: charts, devices, layout, nature, tools |
 | Wave 3 | 495 | Space, robotics, agents, infrastructure and interface staples |
 | Wave 4 | 265 | Interface patterns, developer workflow, cloud, data and agents |
+| Wave 5 | 48 | Text editing, AI input, health, travel, commerce, finance and delivery |
 | Social | 56 | Network marks and social interactions |
 | Agents | 40 | Agent runs, tools, memory, guardrails and evals |
 | Space and robotics | 40 | Telemetry, orbit, actuators and sensors |

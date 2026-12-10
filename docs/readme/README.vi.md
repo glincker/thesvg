@@ -103,7 +103,7 @@ Logo thương hiệu thường nằm rải rác trong bộ tài liệu báo chí
 | [Google Cloud](https://thesvg.org/collection/gcp) | 214 | Biểu tượng Google Cloud Platform |
 | [Kubernetes](https://thesvg.org/collection/k8s) | 38 | Biểu tượng kiến trúc CNCF chính thức |
 | [Cờ](https://thesvg.org/collection/flags) | <!-- flags:count -->263<!-- /flags:count --> | Cờ quốc gia và vùng lãnh thổ với hình chữ nhật 4x3, hình vuông và hình tròn |
-| [Biểu tượng giao diện](https://thesvg.org/ui) | 1,195 | Biểu tượng giao diện do chúng tôi tự thiết kế với bảy phong cách |
+| [Biểu tượng giao diện](https://thesvg.org/ui) | 1,243 | Biểu tượng giao diện do chúng tôi tự thiết kế với bảy phong cách |
 
 Cài riêng bộ cờ bằng `npm i @thesvg/flags` (hướng dẫn tại [docs/flags.md](../../docs/flags.md), câu chuyện trong [bài viết ra mắt](https://thesvg.org/blog/country-flags)). Thông tin nhóm thương hiệu, danh mục và ghi chú cho từng bộ sưu tập nằm tại [docs/collections.md](../../docs/collections.md).
 

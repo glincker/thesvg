@@ -4,13 +4,13 @@
 [![downloads](https://img.shields.io/npm/dm/@thesvg/ui-vue?color=F97316&label=downloads)](https://www.npmjs.com/package/@thesvg/ui-vue)
 [![license](https://img.shields.io/npm/l/@thesvg/ui-vue?color=F97316)](https://github.com/glincker/thesvg/blob/main/LICENSE)
 
-Vue 3 components for the theSVG UI icons: 1,195 own icons in seven looks (outline, glass, duotone, offset, fill, glass outline, depth), typed, tree-shakeable and themeable with `currentColor`.
+Vue 3 components for the theSVG UI icons: 1,243 own icons in seven looks (outline, glass, duotone, offset, fill, glass outline, depth), typed, tree-shakeable and themeable with `currentColor`.
 
 Part of [thesvg.org/ui](https://thesvg.org/ui), the open UI icon set for Vue and Nuxt apps.
 
 ## Features
 
-- 1,195 own UI icons in nine sets (core interface, waves 2 to 4, AI agents, space and robotics, robot bench, social, theme), more every release
+- 1,243 own UI icons in ten sets (core interface, waves 2 to 5, AI agents, space and robotics, robot bench, social, theme), more every release
 - Seven looks for every icon, so one drawing serves outline, glass, duotone, offset, fill, glass outline and depth designs
 - `currentColor` everywhere: icons follow your text color and work in light and dark themes with no extra files
 - Optional soft `shadow` that lifts any look
@@ -115,6 +115,7 @@ Add `shadow` to lift any look off the page with a soft shadow that follows the i
 | Wave 2 | 171 | The next most used icons: charts, devices, layout, nature, tools |
 | Wave 3 | 495 | Space, robotics, agents, infrastructure and interface staples |
 | Wave 4 | 265 | Interface patterns, developer workflow, cloud, data and agents |
+| Wave 5 | 48 | Text editing, AI input, health, travel, commerce, finance and delivery |
 | Social | 56 | Network marks and social interactions |
 | Agents | 40 | Agent runs, tools, memory, guardrails and evals |
 | Space and robotics | 40 | Telemetry, orbit, actuators and sensors |
