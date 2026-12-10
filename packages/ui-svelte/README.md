@@ -4,13 +4,13 @@
 [![downloads](https://img.shields.io/npm/dm/@thesvg/ui-svelte?color=F97316&label=downloads)](https://www.npmjs.com/package/@thesvg/ui-svelte)
 [![license](https://img.shields.io/npm/l/@thesvg/ui-svelte?color=F97316)](https://github.com/glincker/thesvg/blob/main/LICENSE)
 
-Svelte components for the theSVG UI icons: 373 own icons in seven looks (outline, glass, duotone, offset, fill, glass outline, depth), typed, tree-shakeable and themeable with `currentColor`.
+Svelte components for the theSVG UI icons: 1,195 own icons in seven looks (outline, glass, duotone, offset, fill, glass outline, depth), typed, tree-shakeable and themeable with `currentColor`.
 
 Part of [thesvg.org/ui](https://thesvg.org/ui), the open UI icon set for Svelte and SvelteKit apps.
 
 ## Features
 
-- 373 own UI icons in five sets (core interface, space, wave 2, AI agents, theme), more every release
+- 1,195 own UI icons in nine sets (core interface, waves 2 to 4, AI agents, space and robotics, robot bench, social, theme), more every release
 - Seven looks for every icon, so one drawing serves outline, glass, duotone, offset, fill, glass outline and depth designs
 - `currentColor` everywhere: icons follow your text color and work in light and dark themes with no extra files
 - Optional soft `shadow` that lifts any look
@@ -114,8 +114,12 @@ Add `shadow` to lift any look off the page with a soft shadow that follows the i
 | --- | --- | --- |
 | Launch | 121 | The most used interface icons: arrows, status, files, search, settings |
 | Wave 2 | 171 | The next most used icons: charts, devices, layout, nature, tools |
+| Wave 3 | 495 | Space, robotics, agents, infrastructure and interface staples |
+| Wave 4 | 265 | Interface patterns, developer workflow, cloud, data and agents |
+| Social | 56 | Network marks and social interactions |
 | Agents | 40 | Agent runs, tools, memory, guardrails and evals |
-| Space | 40 | Telemetry, orbit, actuators and sensors |
+| Space and robotics | 40 | Telemetry, orbit, actuators and sensors |
+| Robot bench | 6 | Servos, driver boards, dev boards and signals |
 | Theme | 1 | The system icon, next to sun and moon, with motion |
 
 Search by name or tag at [thesvg.org/ui](https://thesvg.org/ui). Missing an icon? [Submit one](https://thesvg.org/submit).
