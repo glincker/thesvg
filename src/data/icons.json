@@ -7345,6 +7345,23 @@
     "collection": "brands"
   },
   {
+    "slug": "astro-engine",
+    "title": "Astro Engine",
+    "aliases": [],
+    "hex": "62F9A4",
+    "categories": [
+      "Finance",
+      "Payment"
+    ],
+    "variants": {
+      "default": "/icons/astro-engine/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://astroengine.com.br/",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
+  },
+  {
     "slug": "astronomer",
     "title": "Astronomer",
     "aliases": [],
@@ -45844,6 +45861,23 @@
     "collection": "brands"
   },
   {
+    "slug": "cider",
+    "title": "Cider",
+    "aliases": [],
+    "hex": "FF2654",
+    "categories": [
+      "Music",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/cider/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://cider.sh",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
+  },
+  {
     "slug": "cilium",
     "title": "Cilium",
     "aliases": [],
@@ -52001,6 +52035,23 @@
     "collection": "brands"
   },
   {
+    "slug": "darwinbox",
+    "title": "Darwinbox",
+    "aliases": [],
+    "hex": "0282FC",
+    "categories": [
+      "HR",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/darwinbox/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://darwinbox.com",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
+  },
+  {
     "slug": "das-erste",
     "title": "Das Erste",
     "aliases": [],
@@ -54997,7 +55048,8 @@
       "light": "/icons/docker-new/light.svg",
       "dark": "/icons/docker-new/dark.svg",
       "wordmarkLight": "/icons/docker-new/wordmark-light.svg",
-      "wordmarkDark": "/icons/docker-new/wordmark-dark.svg"
+      "wordmarkDark": "/icons/docker-new/wordmark-dark.svg",
+      "mono": "/icons/docker-new/mono.svg"
     },
     "license": "Trademark",
     "url": "https://www.docker.com/",
@@ -105459,6 +105511,23 @@
     "collection": "brands"
   },
   {
+    "slug": "lleve-cargas",
+    "title": "lLeve cargas",
+    "aliases": [],
+    "hex": "444749",
+    "categories": [
+      "Logistics",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/lleve-cargas/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://levecargas.com.br",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
+  },
+  {
     "slug": "llvm",
     "title": "LLVM",
     "aliases": [],
@@ -122168,7 +122237,8 @@
     ],
     "variants": {
       "default": "/icons/ordertracker/default.svg",
-      "color": "/icons/ordertracker/color.svg"
+      "color": "/icons/ordertracker/color.svg",
+      "dark": "/icons/ordertracker/dark.svg"
     },
     "license": "Trademark",
     "url": "https://www.ordertracker.com",
