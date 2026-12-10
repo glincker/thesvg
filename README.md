@@ -363,6 +363,7 @@ Every brand deserves a place. No gatekeeping.
 
 - **Submit an icon:** [thesvg.org/submit](https://thesvg.org/submit) or open a [pull request](https://github.com/glincker/thesvg/pulls).
 - **Run it locally:** Node 20 or newer and pnpm, then `pnpm install && pnpm dev` (port 3333). Commands, the icon checklist and the UI icons flow are in [docs/development.md](./docs/development.md).
+- **Repositories:** this one, plus the [Homebrew tap](https://github.com/glincker/homebrew-thesvg).
 - **Guidelines:** [CONTRIBUTING.md](./CONTRIBUTING.md), [Code of Conduct](./CODE_OF_CONDUCT.md), [governance](./.github/GOVERNANCE.md).
 
 <a href="https://github.com/glincker/thesvg/graphs/contributors">

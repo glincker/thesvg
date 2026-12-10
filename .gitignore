@@ -68,3 +68,4 @@ posthog-setup-report.md
 
 # UI icon SVG files are build artifacts, generated from src/data/ui/looks by pnpm ui:svgs
 /public/ui/
+/public/brand/thesvg-brand-kit.zip
