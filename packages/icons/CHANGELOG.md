@@ -1,5 +1,11 @@
 # @thesvg/icons
 
+## 4.1.3
+
+### Patch Changes
+
+- [#1725](https://github.com/glincker/thesvg/pull/1725) [`afde1cd`](https://github.com/glincker/thesvg/commit/afde1cdd7abefa983008173a33bebc868aa422d6) Thanks [@OmShiv](https://github.com/OmShiv)! - Reduce the size of the icons distribution by sharing identical per-icon type declarations.
+
 ## 4.1.2
 
 ### Patch Changes
