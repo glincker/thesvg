@@ -16,7 +16,7 @@ export interface VariantMeta {
 }
 
 const SVG_TAG = /^\s*<svg(?=[\s/>])(?:[^"'<>]|"[^"]*"|'[^']*')*>/i;
-const COMMENTS_AND_PROLOG = /<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE[^>]*>/gi;
+const COMMENTS_AND_PROLOG = /<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE[^>[]*(?:\[[\s\S]*?\]\s*)?>/gi;
 const ATTRIBUTE = /\s([^\s=/<>"']+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
 const SVG_NUMBER = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 
