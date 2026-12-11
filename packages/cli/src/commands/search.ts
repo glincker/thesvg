@@ -1,6 +1,7 @@
 import { fetchIconList, ApiError, type IconEntry } from "../utils/api.js";
 import { error, info, header, dim, colorize, warn } from "../utils/colors.js";
 import { flagHint } from "../utils/flag-hint.js";
+import { parseResultLimit } from "../utils/result-limit.js";
 import { fetchUiIconList } from "../utils/ui.js";
 
 interface SearchOptions {
@@ -21,11 +22,13 @@ export function parseSearchArgs(args: string[]): SearchOptions {
     if (arg === "--ui") {
       ui = true;
     } else if (arg === "--limit" || arg === "-l") {
-      const val = parseInt(args[++i] ?? "20", 10);
-      if (!isNaN(val) && val > 0) limit = val;
+      const value = args[i + 1];
+      if (value !== undefined && !value.startsWith("-")) {
+        limit = parseResultLimit(value, limit);
+        i++;
+      }
     } else if (arg?.startsWith("--limit=")) {
-      const val = parseInt(arg.slice("--limit=".length), 10);
-      if (!isNaN(val) && val > 0) limit = val;
+      limit = parseResultLimit(arg.slice("--limit=".length), limit);
     } else if (arg && !arg.startsWith("-")) {
       // Collect all non-flag arguments as the query
       query = query ? `${query} ${arg}` : arg;
