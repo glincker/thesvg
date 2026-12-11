@@ -77,19 +77,23 @@ function suffixVariants(name: string): string[] {
   return out;
 }
 
+function getOverride(overrides: Readonly<Record<string, string>>, key: string): string | undefined {
+  return Object.hasOwn(overrides, key) ? overrides[key] : undefined;
+}
+
 /** Ordered lookup keys for one dependency name, most specific first. */
 function candidateKeys(raw: string): string[] {
   const name = raw.toLowerCase();
   const keys: string[] = [];
-  const override = NAME_OVERRIDES[name];
+  const override = getOverride(NAME_OVERRIDES, name);
   if (override) keys.push(override);
 
   if (name.startsWith("@") && name.includes("/")) {
     const [scope, pkg] = [name.slice(1, name.indexOf("/")), name.slice(name.indexOf("/") + 1)];
     if (PASSTHROUGH_SCOPES.has(scope)) {
-      keys.push(NAME_OVERRIDES[pkg] ?? pkg, ...suffixVariants(pkg));
+      keys.push(getOverride(NAME_OVERRIDES, pkg) ?? pkg, ...suffixVariants(pkg));
     } else {
-      keys.push(SCOPE_OVERRIDES[scope] ?? scope, `${scope}-${pkg}`);
+      keys.push(getOverride(SCOPE_OVERRIDES, scope) ?? scope, `${scope}-${pkg}`);
     }
     return keys;
   }

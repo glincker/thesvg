@@ -110,6 +110,13 @@ describe("matchStack", () => {
     expect(matchStack(index, ["react-badge"]).unmatched).toEqual(["react-badge"]);
   });
 
+  it("treats inherited override keys as ordinary unmatched names", () => {
+    const unknown = ["constructor", "__proto__", "@types/constructor", "@constructor/package"];
+    const result = matchStack(index, [...unknown, "react"]);
+    expect(result.unmatched).toEqual(unknown);
+    expect(result.matches.map((match) => match.icon.slug)).toEqual(["react"]);
+  });
+
   it("lists unknown names as unmatched", () => {
     const parsed = parseStackInput(PACKAGE_JSON);
     const result = matchStack(index, parsed.names);
