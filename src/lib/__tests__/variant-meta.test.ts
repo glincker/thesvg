@@ -34,6 +34,19 @@ describe("parseSvgMeta", () => {
     });
   });
 
+  it("accepts scientific notation in viewBox and explicit dimensions", () => {
+    expect(parseSvgMeta(svg('viewBox="0 -1e1 5.12e2 1.39e2"'))).toMatchObject({
+      width: 512,
+      height: 139,
+      viewBox: "0 -1e1 5.12e2 1.39e2",
+    });
+    expect(parseSvgMeta(svg('width="5.12e2" height="1.39e2px"'))).toMatchObject({
+      width: 512,
+      height: 139,
+      viewBox: "0 0 512 139",
+    });
+  });
+
   it("rejects zero, negative, short and non-numeric viewBoxes", () => {
     expect(parseSvgMeta(svg('viewBox="0 0 0 10"'))).toBeNull();
     expect(parseSvgMeta(svg('viewBox="0 0 -4 10"'))).toBeNull();
@@ -58,8 +71,23 @@ describe("parseSvgMeta", () => {
     expect(parseSvgMeta(svg('data-viewBox="0 0 5 5"'))).toBeNull();
   });
 
+  it("reads a viewBox after a quoted greater-than sign", () => {
+    expect(parseSvgMeta(svg('aria-label="width > height" viewBox="0 0 12 6"')))
+      .toMatchObject({ width: 12, height: 6 });
+  });
+
+  it("ignores viewBox text inside another attribute", () => {
+    expect(parseSvgMeta(svg(`data-example='viewBox="0 0 1 1"' viewBox="0 0 12 6"`)))
+      .toMatchObject({ width: 12, height: 6 });
+  });
+
+  it.each(["0,,0,24,24", "0 0 0x18 24"])("rejects invalid SVG viewBox %s", (viewBox) => {
+    expect(parseSvgMeta(svg(`viewBox="${viewBox}"`))).toBeNull();
+  });
+
   it("returns null for non-svg input", () => {
     expect(parseSvgMeta("<html></html>")).toBeNull();
+    expect(parseSvgMeta(`<html>${svg('viewBox="0 0 24 24"')}</html>`)).toBeNull();
   });
 
   it("rounds aspectRatio to 3 decimals", () => {
