@@ -76,8 +76,8 @@ describe("parseSvgMeta", () => {
       .toMatchObject({ width: 12, height: 6 });
   });
 
-  it("ignores viewBox text inside another attribute", () => {
-    expect(parseSvgMeta(svg(`data-example='viewBox="0 0 1 1"' viewBox="0 0 12 6"`)))
+  it.each(["data-example", "données"])("ignores viewBox text inside %s", (name) => {
+    expect(parseSvgMeta(svg(`${name}='example viewBox="0 0 1 1"' viewBox="0 0 12 6"`)))
       .toMatchObject({ width: 12, height: 6 });
   });
 
