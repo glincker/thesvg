@@ -56,8 +56,12 @@ export function parseSvgMeta(svg: string): VariantMeta | null {
 }
 
 export interface VariantMetaResult {
-  meta: Record<string, VariantMeta>;
+  meta: Record<string, VariantFileMeta>;
   skipped: string[];
+}
+
+export interface VariantFileMeta extends VariantMeta {
+  path: string;
 }
 
 /** Keys follow the order of `variants`; unreadable or unparsable variants are skipped. */
@@ -65,14 +69,14 @@ export function buildVariantMeta(
   variants: Record<string, string | undefined>,
   read: (path: string) => string | null,
 ): VariantMetaResult {
-  const meta: Record<string, VariantMeta> = {};
+  const meta: Record<string, VariantFileMeta> = {};
   const skipped: string[] = [];
   for (const key of Object.keys(variants)) {
     const path = variants[key];
     if (!path) continue;
     const svg = read(path);
     const parsed = svg === null ? null : parseSvgMeta(svg);
-    if (parsed) meta[key] = parsed;
+    if (parsed) meta[key] = { ...parsed, path };
     else skipped.push(path);
   }
   return { meta, skipped };

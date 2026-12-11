@@ -92,6 +92,11 @@ describe("buildVariantMeta", () => {
     expect(Object.keys(r.meta)).toEqual(["default"]);
     expect(r.skipped).toEqual(["/a/bad.svg", "/a/none.svg"]);
   });
+
+  it("publishes mapped paths when variant keys differ from filenames", () => {
+    const { meta } = buildVariantMeta({ default: "/a/wordmark.svg" }, read);
+    expect(meta.default).toMatchObject({ path: "/a/wordmark.svg", width: 30, height: 10 });
+  });
 });
 
 describe("applyVariantArtworkTypes", () => {
@@ -127,6 +132,9 @@ describe("real registry", () => {
         const f = join(root, p);
         return existsSync(f) ? readFileSync(f, "utf-8") : null;
       });
+      for (const [key, variant] of Object.entries(r.meta)) {
+        expect(variant.path).toBe(icon.variants[key]);
+      }
       meta[icon.slug] = r.meta;
       total += Object.keys(r.meta).length;
       skipped.push(...r.skipped);
@@ -138,6 +146,7 @@ describe("real registry", () => {
     applyVariantArtworkTypes(meta, variantArtworkTypes);
     expect(meta.coinbase.default.artworkType).toBe("symbol");
     expect(meta.coinbase.wordmark).toEqual({
+      path: "/icons/coinbase/wordmark.svg",
       width: 24,
       height: 24,
       viewBox: "0 0 24 24",
