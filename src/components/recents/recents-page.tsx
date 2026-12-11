@@ -165,8 +165,9 @@ export function RecentsPage() {
     async (entry: IconEntry, format: "svg" | "url") => {
       try {
         if (format === "svg") {
-          const r = await fetch(entry.variants.default);
-          const svg = await r.text();
+          const response = await fetch(entry.variants.default);
+          if (!response.ok) throw new Error(`Could not load SVG (${response.status})`);
+          const svg = await response.text();
           await navigator.clipboard.writeText(svg);
         } else {
           await navigator.clipboard.writeText(
