@@ -26,16 +26,20 @@ afterEach(() => {
 
 it("loads the latest source link, ignores stale responses, and leaves the editor empty after Clear", async () => {
   const github = Promise.withResolvers<Response>();
-  const fetch = vi.fn()
+  const fetch = vi.fn<typeof globalThis.fetch>()
     .mockReturnValueOnce(github.promise)
     .mockResolvedValueOnce(new Response(appleSvg));
   vi.stubGlobal("fetch", fetch);
   query = new URLSearchParams("from=github");
   const { rerender } = render(<StrictMode><SvgViewer /></StrictMode>);
   await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+  const githubSignal = fetch.mock.calls[0][1]?.signal;
+  expect(githubSignal).toBeInstanceOf(AbortSignal);
+  expect(githubSignal?.aborted).toBe(false);
 
   query = new URLSearchParams("from=apple");
   rerender(<StrictMode><SvgViewer /></StrictMode>);
+  expect(githubSignal?.aborted).toBe(true);
   await screen.findByDisplayValue(appleSvg);
   await act(async () => { github.resolve(new Response(githubSvg)); });
   expect(screen.getByDisplayValue(appleSvg)).toBeTruthy();
@@ -50,7 +54,7 @@ it("loads the latest source link, ignores stale responses, and leaves the editor
 
 it("can remove a pending source and retry a failed source by restoring the query", async () => {
   const pending = Promise.withResolvers<Response>();
-  const fetch = vi.fn()
+  const fetch = vi.fn<typeof globalThis.fetch>()
     .mockResolvedValueOnce(new Response("Unavailable", { status: 503 }))
     .mockReturnValueOnce(pending.promise)
     .mockResolvedValueOnce(new Response(githubSvg));
@@ -66,9 +70,13 @@ it("can remove a pending source and retry a failed source by restoring the query
   rerender(<SvgViewer />);
   await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
   expect(screen.getByText(/^Loading .*from library/)).toBeTruthy();
+  const pendingSignal = fetch.mock.calls[1][1]?.signal;
+  expect(pendingSignal).toBeInstanceOf(AbortSignal);
+  expect(pendingSignal?.aborted).toBe(false);
 
   query = new URLSearchParams();
   rerender(<SvgViewer />);
+  expect(pendingSignal?.aborted).toBe(true);
   await act(async () => { pending.resolve(new Response(githubSvg)); });
   expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("");
   expect(screen.queryByText(/^Loading .*from library/)).toBeNull();
