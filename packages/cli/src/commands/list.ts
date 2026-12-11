@@ -1,5 +1,6 @@
 import { fetchIconList, ApiError } from "../utils/api.js";
 import { error, info, header, dim, colorize } from "../utils/colors.js";
+import { parseResultLimit } from "../utils/result-limit.js";
 import { fetchUiIconList } from "../utils/ui.js";
 
 interface ListOptions {
@@ -20,15 +21,21 @@ export function parseListArgs(args: string[]): ListOptions {
     if (arg === "--ui") {
       ui = true;
     } else if (arg === "--category" || arg === "-c") {
-      category = args[++i];
+      const value = args[i + 1];
+      if (value !== undefined && !value.startsWith("-")) {
+        category = value;
+        i++;
+      }
     } else if (arg?.startsWith("--category=")) {
       category = arg.slice("--category=".length);
     } else if (arg === "--limit" || arg === "-l") {
-      const val = parseInt(args[++i] ?? "50", 10);
-      if (!isNaN(val) && val > 0) limit = val;
+      const value = args[i + 1];
+      if (value !== undefined && !value.startsWith("-")) {
+        limit = parseResultLimit(value, limit);
+        i++;
+      }
     } else if (arg?.startsWith("--limit=")) {
-      const val = parseInt(arg.slice("--limit=".length), 10);
-      if (!isNaN(val) && val > 0) limit = val;
+      limit = parseResultLimit(arg.slice("--limit=".length), limit);
     }
   }
 
