@@ -195,8 +195,10 @@ function main(): void {
     let svg: string;
     try {
       svg = readFileSync(abs, "utf8");
-    } catch {
-      continue; // deleted file in a diff
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      problems.push({ file: rel, rule: "read-error", detail });
+      continue;
     }
     problems.push(...validateSvg(rel, svg, Buffer.byteLength(svg)));
   }
