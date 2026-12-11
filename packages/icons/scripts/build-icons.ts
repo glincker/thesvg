@@ -28,7 +28,9 @@ import {
   generateDtsBarrel,
   generateEsm,
   generateEsmBarrel,
+  generateSharedIconDeclaration,
   generateTypesDeclaration,
+  SHARED_ICON_DECLARATION,
   type RawIcon,
 } from "./lib/codegen.ts";
 import { publicSvgReader } from "./lib/public-svg.ts";
@@ -85,7 +87,7 @@ function main(): void {
     // Write CJS module
     writeFileSync(join(DIST, `${icon.slug}.cjs`), generateCjs(icon, allVariants, primary) + "\n");
     // Write type declaration
-    writeFileSync(join(DIST, `${icon.slug}.d.ts`), generateDts(icon) + "\n");
+    writeFileSync(join(DIST, `${icon.slug}.d.ts`), generateDts() + "\n");
 
     processedSlugs.push(icon.slug);
 
@@ -100,6 +102,7 @@ function main(): void {
 
   // Shared types declaration
   writeFileSync(join(DIST, "types.d.ts"), generateTypesDeclaration() + "\n");
+  writeFileSync(join(DIST, `${SHARED_ICON_DECLARATION}.d.ts`), generateSharedIconDeclaration() + "\n");
   // A minimal types.js so the ESM barrel can import from it at runtime if needed
   writeFileSync(
     join(DIST, "types.js"),
