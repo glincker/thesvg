@@ -8,6 +8,11 @@ import { variantArtworkTypes } from "../../data/variant-artwork-types";
 const svg = (attrs: string) => `<svg xmlns="http://www.w3.org/2000/svg" ${attrs}><path d="M0 0"/></svg>`;
 
 describe("parseSvgMeta", () => {
+  it("reads the root svg after a DOCTYPE with an internal subset", () => {
+    const doc = '<!DOCTYPE svg [<!ELEMENT svg ANY>]><svg viewBox="0 0 24 24"></svg>';
+    expect(parseSvgMeta(doc)).toMatchObject({ width: 24, height: 24 });
+  });
+
   it("parses a plain viewBox", () => {
     expect(parseSvgMeta(svg('viewBox="0 0 24 24"'))).toEqual({
       width: 24,

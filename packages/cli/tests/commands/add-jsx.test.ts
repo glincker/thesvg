@@ -44,3 +44,11 @@ test("JSX passes custom props to the SVG and keeps existing named exports", asyn
   assert.equal(props.className, "logo");
   assert.equal(props["aria-hidden"], "true");
 });
+
+test("JSX passes props to the root of a normal svg and keeps its children", async (t) => {
+  const component = await generatedComponent(t, '<svg viewBox="0 0 24 24"><path d="M0 0h2v2H0Z"/></svg>', "github");
+  const { tag, props } = component.default({ className: "logo" });
+  assert.equal(tag, "svg");
+  assert.equal(props.className, "logo");
+  assert.equal(props.viewBox, "0 0 24 24");
+});
