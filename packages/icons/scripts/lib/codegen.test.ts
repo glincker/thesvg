@@ -13,7 +13,9 @@ import {
   generateDtsBarrel,
   generateEsm,
   generateEsmBarrel,
+  generateSharedIconDeclaration,
   generateTypesDeclaration,
+  SHARED_ICON_DECLARATION,
   type RawIcon,
 } from "./codegen.ts";
 
@@ -80,6 +82,13 @@ test("type barrel still re-exports the shared IconModule and IconVariants types"
   );
 });
 
+test("per-icon declarations reference the same definition across icon slugs", () => {
+  assert.equal(
+    generateDts(),
+    `export * from "./${SHARED_ICON_DECLARATION}.js";\nexport { default } from "./${SHARED_ICON_DECLARATION}.js";`,
+  );
+});
+
 test("per-icon ESM modules import even when the slug matches one of their export names", () => {
   const slugs = [...EXPORT_NAMES, "github"];
   const files: Record<string, string> = {};
@@ -106,13 +115,14 @@ test("per-icon ESM modules import even when the slug matches one of their export
 test("per-icon type declarations type-check even when the slug matches one of their export names", () => {
   const slugs = [...EXPORT_NAMES, "github"];
   const files: Record<string, string> = {
+    [`${SHARED_ICON_DECLARATION}.d.ts`]: generateSharedIconDeclaration(),
     "types.d.ts": generateTypesDeclaration(),
     "index.d.ts": generateDtsBarrel(slugs),
     "consumer.ts": slugs
       .map((slug, i) => `import icon${i}, { svg as svg${i} } from "./${slug}.js";\nexport const t${i}: string = icon${i}.title + svg${i};`)
       .join("\n"),
   };
-  for (const slug of slugs) files[`${slug}.d.ts`] = generateDts(fixtureIcon(slug));
+  for (const slug of slugs) files[`${slug}.d.ts`] = generateDts();
   const dir = writeDist(files);
 
   const program = ts.createProgram([join(dir, "consumer.ts")], {

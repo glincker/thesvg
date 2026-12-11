@@ -145,13 +145,20 @@ export function generateCjs(
   ].join("\n");
 }
 
+export const SHARED_ICON_DECLARATION = "_icon";
+
 /** Type declarations for one icon module. */
-export function generateDts(icon: RawIcon): string {
+export function generateDts(): string {
+  const shared = `"./${SHARED_ICON_DECLARATION}.js"`;
+  return `export * from ${shared};\nexport { default } from ${shared};`;
+}
+
+/** Exports shared by every icon module. */
+export function generateSharedIconDeclaration(): string {
   return [
-    `// @thesvg/icons - ${icon.title}`,
     `// Auto-generated. Do not edit.`,
     ``,
-    `import type { IconModule } from "./index.js";`,
+    `import type { IconModule } from "./types.js";`,
     ``,
     `export declare const slug: string;`,
     `export declare const title: string;`,
