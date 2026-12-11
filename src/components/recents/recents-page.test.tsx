@@ -26,7 +26,7 @@ it("leaves clipboard and history alone on an SVG request failure and can retry",
   useRecentsStore.getState().recordView("github");
 
   render(<RecentsPage />);
-  const copy = await screen.findByRole("button", { name: "Copy SVG", exact: true });
+  const copy = await screen.findByRole("button", { name: "Copy SVG" });
   await user.click(copy);
   await screen.findByText("Copy failed");
   expect(writeText).not.toHaveBeenCalled();
