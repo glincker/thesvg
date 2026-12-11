@@ -15,12 +15,17 @@ export interface VariantMeta {
   artworkType?: ArtworkType;
 }
 
-const SVG_TAG = /<svg\b[^>]*>/i;
+const SVG_TAG = /^\s*<svg(?=[\s/>])(?:[^"'<>]|"[^"]*"|'[^']*')*>/i;
 const COMMENTS_AND_PROLOG = /<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!DOCTYPE[^>]*>/gi;
+const ATTRIBUTE = /\s([^\s=/<>"']+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+const SVG_NUMBER = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 
 function attr(tag: string, name: string): string | null {
-  const m = tag.match(new RegExp(`(?:^|[\\s"'])${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i"));
-  return m ? (m[1] ?? m[2] ?? "").trim() : null;
+  const target = name.toLowerCase();
+  for (const [, key, doubleQuoted, singleQuoted] of tag.matchAll(ATTRIBUTE)) {
+    if (key.toLowerCase() === target) return (doubleQuoted ?? singleQuoted).trim();
+  }
+  return null;
 }
 
 function toMeta(width: number, height: number, viewBox: string): VariantMeta | null {
@@ -30,8 +35,8 @@ function toMeta(width: number, height: number, viewBox: string): VariantMeta | n
 
 /** Plain numeric length only; percentages and units are not trustworthy sizes. */
 function plainNumber(value: string | null): number {
-  if (value === null || !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:px)?$/i.test(value)) return NaN;
-  return Number.parseFloat(value);
+  const number = value?.replace(/px$/i, "");
+  return number && SVG_NUMBER.test(number) ? Number(number) : NaN;
 }
 
 export function parseSvgMeta(svg: string): VariantMeta | null {
@@ -40,8 +45,8 @@ export function parseSvgMeta(svg: string): VariantMeta | null {
 
   const viewBox = attr(tag, "viewBox");
   if (viewBox) {
-    const parts = viewBox.trim().split(/[\s,]+/);
-    if (parts.length === 4) {
+    const parts = viewBox.split(/\s*,\s*|\s+/);
+    if (parts.length === 4 && parts.every((part) => SVG_NUMBER.test(part))) {
       const nums = parts.map(Number);
       if (nums.every(Number.isFinite)) {
         const meta = toMeta(nums[2], nums[3], parts.join(" "));
