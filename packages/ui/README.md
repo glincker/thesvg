@@ -14,7 +14,7 @@ Part of [thesvg.org/ui](https://thesvg.org/ui), the open UI icon set. Use it for
 - Seven looks for every icon, so one drawing serves outline, glass, duotone, offset, fill, glass outline and depth designs
 - `currentColor` everywhere: icons follow your text color and work in light and dark themes with no extra files
 - One file per icon and look, plus a JSON manifest with names, tags and sets
-- Free for personal and commercial use, no attribution needed. Mirroring them is allowed if the thesvg logo is visible in your navigation and links to thesvg.org, see the license and the [FAQ](https://thesvg.org/legal#ui-license)
+- Free for personal and commercial use under CC BY 4.0, with credit to thesvg. See the license and the [FAQ](https://thesvg.org/legal#ui-license)
 
 ## Install
 

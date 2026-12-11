@@ -15,7 +15,7 @@ Part of [thesvg.org/ui](https://thesvg.org/ui), the open UI icon set for React, 
 - `currentColor` everywhere: icons follow your text color and work in light and dark themes with no extra files
 - Optional soft `shadow` that lifts any look
 - Tree-shakeable, one file per icon, typed
-- Free for personal and commercial use, no attribution needed. Mirroring them is allowed if the thesvg logo is visible in your navigation and links to thesvg.org, see the license and the [FAQ](https://thesvg.org/legal#ui-license)
+- Free for personal and commercial use under CC BY 4.0, with credit to thesvg. See the license and the [FAQ](https://thesvg.org/legal#ui-license)
 
 ## Install
 
