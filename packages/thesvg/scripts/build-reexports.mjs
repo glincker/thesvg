@@ -6,18 +6,19 @@
  * from `@thesvg/icons/github`.
  */
 
-import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const DIST = join(ROOT, "dist");
 const ICONS_DIST = resolve(ROOT, "../icons/dist");
 
-mkdirSync(DIST, { recursive: true });
-
 // Get all icon slugs from the @thesvg/icons dist
 const jsFiles = readdirSync(ICONS_DIST)
   .filter((f) => f.endsWith(".js") && f !== "index.js" && f !== "types.js");
+
+rmSync(DIST, { recursive: true, force: true });
+mkdirSync(DIST, { recursive: true });
 
 let count = 0;
 
