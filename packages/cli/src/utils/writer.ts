@@ -43,29 +43,28 @@ export function svgToJsx(svg: string): string {
  * E.g. "github" + "wordmarkDark" -> "GithubWordmarkDarkIcon"
  */
 function toComponentName(slug: string, variant: string): string {
-  const base = slug
-    .split(/[-_]/)
+  const label = variant === "default" ? slug : `${slug}-${variant}`;
+  const name = label
+    .split(/[^a-z0-9]+/i)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join("");
-
-  if (variant === "default") {
-    return `${base}Icon`;
-  }
-
-  const variantPart = variant.charAt(0).toUpperCase() + variant.slice(1);
-  return `${base}${variantPart}Icon`;
+  const prefix = /^\d/.test(name) ? "Svg" : "";
+  return `${prefix}${name}Icon`;
 }
 
 /**
  * Wrap JSX in a full React functional component file.
  */
 function wrapJsxComponent(jsxSvg: string, componentName: string): string {
+  const withProps = jsxSvg.replace(/<svg(?=[\s/>])(?:[^>"']|"[^"]*"|'[^']*')*>/, (tag) =>
+    tag.replace(/\s*(\/?)>$/, (_end, slash: string) => slash ? " {...props} />" : " {...props}>"),
+  );
   return [
     `import type { SVGProps } from "react";`,
     ``,
     `export function ${componentName}(props: SVGProps<SVGSVGElement>) {`,
     `  return (`,
-    `    ${jsxSvg.replace(/\n/g, "\n    ")}`,
+    `    ${withProps.replace(/\n/g, "\n    ")}`,
     `  );`,
     `}`,
     ``,
