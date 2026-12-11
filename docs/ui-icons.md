@@ -23,7 +23,7 @@ One export per look means a look you do not import never reaches your bundle. Vu
 | Manifest (slugs, tags, categories, quality) | `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json` |
 | CLI | `npx @thesvg/cli add ui:bell --look glass` |
 
-Looks: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. The UI icons are original drawings released under the [thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md): free to use, and a mirror or republication is allowed if the thesvg logo stays visible in your main navigation and links back to thesvg.org. To add or change icons, see [Contributing to UI icons](./CONTRIBUTING.md#ui-icons).
+Looks: `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`. The UI icons are original drawings released under [CC BY 4.0](../licenses/thesvg-ui-icons-license.md): free to use and republish with credit to thesvg. To add or change icons, see [Contributing to UI icons](./CONTRIBUTING.md#ui-icons).
 
 
 Back to the [README](../README.md).

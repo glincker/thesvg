@@ -1,5 +1,13 @@
 # @thesvg/ui-react
 
+## 5.1.0
+
+### Minor Changes
+
+- [#1721](https://github.com/glincker/thesvg/pull/1721) [`e69fd49`](https://github.com/glincker/thesvg/commit/e69fd49035e8fac45cc0878a45e169d1b78c8f5e) Thanks [@thegdsks](https://github.com/thegdsks)! - The UI icons are now licensed under CC BY 4.0. Component code stays MIT.
+
+- [#1721](https://github.com/glincker/thesvg/pull/1721) [`e69fd49`](https://github.com/glincker/thesvg/commit/e69fd49035e8fac45cc0878a45e169d1b78c8f5e) Thanks [@thegdsks](https://github.com/thegdsks)! - Wave 5: 48 new icons for text editing, AI input, health, travel, commerce, finance and delivery.
+
 ## 5.0.0
 
 ### Major Changes

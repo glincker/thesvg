@@ -4,17 +4,17 @@
 [![downloads](https://img.shields.io/npm/dm/@thesvg/ui?color=F97316&label=downloads)](https://www.npmjs.com/package/@thesvg/ui)
 [![license](https://img.shields.io/npm/l/@thesvg/ui?color=F97316)](https://github.com/glincker/thesvg/blob/main/LICENSE)
 
-The theSVG UI icons as raw SVG files: 373 own icons in seven looks (outline, glass, duotone, offset, fill, glass outline, depth), plus a JSON manifest. Every icon uses `currentColor`, so it follows your theme.
+The theSVG UI icons as raw SVG files: 1,243 own icons in seven looks (outline, glass, duotone, offset, fill, glass outline, depth), plus a JSON manifest. Every icon uses `currentColor`, so it follows your theme.
 
 Part of [thesvg.org/ui](https://thesvg.org/ui), the open UI icon set. Use it for build pipelines, icon fonts, design tools and anything that wants plain SVG.
 
 ## Features
 
-- 373 own UI icons in five sets (core interface, space, wave 2, AI agents, theme), more every release
+- 1,243 own UI icons in ten sets (core interface, waves 2 to 5, AI agents, space and robotics, robot bench, social, theme), more every release
 - Seven looks for every icon, so one drawing serves outline, glass, duotone, offset, fill, glass outline and depth designs
 - `currentColor` everywhere: icons follow your text color and work in light and dark themes with no extra files
 - One file per icon and look, plus a JSON manifest with names, tags and sets
-- Free for personal and commercial use, no attribution needed. Mirroring them is allowed if the thesvg logo is visible in your navigation and links to thesvg.org, see the license and the [FAQ](https://thesvg.org/legal#ui-license)
+- Free for personal and commercial use under CC BY 4.0, with credit to thesvg. See the license and the [FAQ](https://thesvg.org/legal#ui-license)
 
 ## Install
 
@@ -92,8 +92,13 @@ Looks in file names are `outline`, `glass`, `duotone`, `offset`, `fill`, `glass-
 | --- | --- | --- |
 | Launch | 121 | The most used interface icons: arrows, status, files, search, settings |
 | Wave 2 | 171 | The next most used icons: charts, devices, layout, nature, tools |
+| Wave 3 | 495 | Space, robotics, agents, infrastructure and interface staples |
+| Wave 4 | 265 | Interface patterns, developer workflow, cloud, data and agents |
+| Wave 5 | 48 | Text editing, AI input, health, travel, commerce, finance and delivery |
+| Social | 56 | Network marks and social interactions |
 | Agents | 40 | Agent runs, tools, memory, guardrails and evals |
-| Space | 40 | Telemetry, orbit, actuators and sensors |
+| Space and robotics | 40 | Telemetry, orbit, actuators and sensors |
+| Robot bench | 6 | Servos, driver boards, dev boards and signals |
 | Theme | 1 | The system icon, next to sun and moon, with motion |
 
 Search by name or tag at [thesvg.org/ui](https://thesvg.org/ui). Missing an icon? [Submit one](https://thesvg.org/submit).
@@ -106,4 +111,4 @@ Search by name or tag at [thesvg.org/ui](https://thesvg.org/ui). Missing an icon
 
 ## License
 
-[thesvg UI Icons License](https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md) by [GLINR Studios](https://thesvg.org). Use the icons freely in your projects and products. A mirror or republication is allowed without asking if the thesvg logo stays visible in your main navigation and links to thesvg.org. Versions published before 2 December 2026 stay under the MIT license they shipped with.
+Icons: [CC BY 4.0](https://github.com/glincker/thesvg/blob/main/licenses/thesvg-ui-icons-license.md) by [GLINR Studios](https://thesvg.org). Free to use, change and share, including commercially, with credit: `Icons by thesvg (https://thesvg.org), CC BY 4.0`. Component code: MIT.

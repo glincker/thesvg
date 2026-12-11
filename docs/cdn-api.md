@@ -16,7 +16,7 @@ Use any icon directly without installing:
 <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/github/default.svg" width="32" height="32" alt="GitHub" />
 ```
 
-**URL pattern:** `https://thesvg.org/icons/{slug}/{variant}.svg`
+Use the `path` from `/api/variant-meta.json` to build a URL for other variants. A variant key can differ from its filename, as with `wordmarkDark` and `wordmark-dark.svg`.
 
 ## API
 
@@ -28,8 +28,8 @@ Base URL: `https://thesvg.org`
 |----------|-------------|
 | `GET /api/registry.json` | Full icon manifest (slug, title, aliases, categories, hex, url, variant keys) |
 | `GET /api/categories.json` | Category list with counts |
-| `GET /api/variant-meta.json` | Variant dimensions and curated artwork types, keyed by slug and variant |
-| `GET /icons/{slug}/{variant}.svg` | Raw SVG file (e.g. `/icons/openai/default.svg`) |
+| `GET /api/variant-meta.json` | Variant paths, dimensions and curated artwork types, keyed by slug and variant |
+| `GET /icons/{slug}/{filename}.svg` | Raw SVG file (e.g. `/icons/openai/default.svg`) |
 
 ```bash
 # Fetch the manifest once, filter client-side
@@ -45,7 +45,7 @@ For high-traffic apps, use jsDelivr (free, GitHub-backed) instead of hitting `th
 
 ```
 https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/icons.json
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.svg
+https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{filename}.svg
 ```
 
 `src/data/icons.json` is the source-of-truth manifest (the same data that builds `/api/registry.json`, with full per-icon fields including `license` and `dateAdded`).
@@ -56,20 +56,20 @@ You can also clone the repo (~30 MB) and self-host. The codebase is MIT-licensed
 
 ## Variant dimensions
 
-`/api/variant-meta.json` reports each variant's dimensions as `{ width, height, viewBox, aspectRatio }`, keyed by slug and variant under `icons`. `total` counts icons with metadata. Reviewed variants also have an `artworkType` field.
+`/api/variant-meta.json` reports each variant's root-relative SVG `path` and dimensions (`width`, `height`, `viewBox`, `aspectRatio`), keyed by slug and variant under `icons`. `total` counts icons with metadata. Reviewed variants also have an `artworkType` field.
 
 ```bash
 curl -s "https://thesvg.org/api/variant-meta.json" | jq '.icons.vercel.wordmark'
-# { "width": 262, "height": 52, "viewBox": "0 0 262 52", "aspectRatio": 5.038, "artworkType": "combination" }
+# { "width": 262, "height": 52, "viewBox": "0 0 262 52", "aspectRatio": 5.038, "path": "/icons/vercel/wordmark.svg", "artworkType": "combination" }
 ```
 
 Sizes use viewBox units. `artworkType` can be `symbol` for a standalone brand mark (including a monogram), `wordmark` for a text logo, or `combination` for a symbol paired with text. The field is omitted until the variant is reviewed. A variant's label and canvas proportions are independent of its artwork type.
 
-For a square icon slot, this query selects reviewed symbols with equal width and height.
+For a square icon slot, this query returns SVG URLs for reviewed symbols with equal width and height.
 
 ```bash
 curl -s "https://thesvg.org/api/variant-meta.json" \
-  | jq '.icons.coinbase | to_entries[] | select(.value.artworkType == "symbol" and .value.width == .value.height) | .key'
+  | jq -r '.icons.coinbase[] | select(.artworkType == "symbol" and .width == .height) | "https://thesvg.org" + .path'
 ```
 
 

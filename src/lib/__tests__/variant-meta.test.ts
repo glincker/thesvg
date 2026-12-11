@@ -8,6 +8,11 @@ import { variantArtworkTypes } from "../../data/variant-artwork-types";
 const svg = (attrs: string) => `<svg xmlns="http://www.w3.org/2000/svg" ${attrs}><path d="M0 0"/></svg>`;
 
 describe("parseSvgMeta", () => {
+  it("reads the root svg after a DOCTYPE with an internal subset", () => {
+    const doc = '<!DOCTYPE svg [<!ELEMENT svg ANY>]><svg viewBox="0 0 24 24"></svg>';
+    expect(parseSvgMeta(doc)).toMatchObject({ width: 24, height: 24 });
+  });
+
   it("parses a plain viewBox", () => {
     expect(parseSvgMeta(svg('viewBox="0 0 24 24"'))).toEqual({
       width: 24,
@@ -28,6 +33,19 @@ describe("parseSvgMeta", () => {
 
   it("falls back to numeric width/height when viewBox is missing", () => {
     expect(parseSvgMeta(svg('width="512" height="139px"'))).toMatchObject({
+      width: 512,
+      height: 139,
+      viewBox: "0 0 512 139",
+    });
+  });
+
+  it("accepts scientific notation in viewBox and explicit dimensions", () => {
+    expect(parseSvgMeta(svg('viewBox="0 -1e1 5.12e2 1.39e2"'))).toMatchObject({
+      width: 512,
+      height: 139,
+      viewBox: "0 -1e1 5.12e2 1.39e2",
+    });
+    expect(parseSvgMeta(svg('width="5.12e2" height="1.39e2px"'))).toMatchObject({
       width: 512,
       height: 139,
       viewBox: "0 0 512 139",
@@ -58,8 +76,23 @@ describe("parseSvgMeta", () => {
     expect(parseSvgMeta(svg('data-viewBox="0 0 5 5"'))).toBeNull();
   });
 
+  it("reads a viewBox after a quoted greater-than sign", () => {
+    expect(parseSvgMeta(svg('aria-label="width > height" viewBox="0 0 12 6"')))
+      .toMatchObject({ width: 12, height: 6 });
+  });
+
+  it.each(["data-example", "données"])("ignores viewBox text inside %s", (name) => {
+    expect(parseSvgMeta(svg(`${name}='example viewBox="0 0 1 1"' viewBox="0 0 12 6"`)))
+      .toMatchObject({ width: 12, height: 6 });
+  });
+
+  it.each(["0,,0,24,24", "0 0 0x18 24"])("rejects invalid SVG viewBox %s", (viewBox) => {
+    expect(parseSvgMeta(svg(`viewBox="${viewBox}"`))).toBeNull();
+  });
+
   it("returns null for non-svg input", () => {
     expect(parseSvgMeta("<html></html>")).toBeNull();
+    expect(parseSvgMeta(`<html>${svg('viewBox="0 0 24 24"')}</html>`)).toBeNull();
   });
 
   it("rounds aspectRatio to 3 decimals", () => {
@@ -91,6 +124,11 @@ describe("buildVariantMeta", () => {
     );
     expect(Object.keys(r.meta)).toEqual(["default"]);
     expect(r.skipped).toEqual(["/a/bad.svg", "/a/none.svg"]);
+  });
+
+  it("publishes mapped paths when variant keys differ from filenames", () => {
+    const { meta } = buildVariantMeta({ default: "/a/wordmark.svg" }, read);
+    expect(meta.default).toMatchObject({ path: "/a/wordmark.svg", width: 30, height: 10 });
   });
 });
 
@@ -127,6 +165,9 @@ describe("real registry", () => {
         const f = join(root, p);
         return existsSync(f) ? readFileSync(f, "utf-8") : null;
       });
+      for (const [key, variant] of Object.entries(r.meta)) {
+        expect(variant.path).toBe(icon.variants[key]);
+      }
       meta[icon.slug] = r.meta;
       total += Object.keys(r.meta).length;
       skipped.push(...r.skipped);
@@ -138,6 +179,7 @@ describe("real registry", () => {
     applyVariantArtworkTypes(meta, variantArtworkTypes);
     expect(meta.coinbase.default.artworkType).toBe("symbol");
     expect(meta.coinbase.wordmark).toEqual({
+      path: "/icons/coinbase/wordmark.svg",
       width: 24,
       height: 24,
       viewBox: "0 0 24 24",

@@ -1,5 +1,15 @@
 # @thesvg/cli
 
+## 0.8.6
+
+### Patch Changes
+
+- [#1734](https://github.com/glincker/thesvg/pull/1734) [`b19a3ac`](https://github.com/glincker/thesvg/commit/b19a3acbcef87e22652a1844fa6957726c8b3018) Thanks [@OmShiv](https://github.com/OmShiv)! - Generate valid React component names for icon slugs that start with a number and pass component props to the generated SVG.
+
+- [#1727](https://github.com/glincker/thesvg/pull/1727) [`8bac575`](https://github.com/glincker/thesvg/commit/8bac5759ce2153721eee36aa777b5652b4bca6d1) Thanks [@OmShiv](https://github.com/OmShiv)! - Keep `--ui` and other options active when a list or search option is missing its value. Ignore malformed result limits.
+
+- [#1732](https://github.com/glincker/thesvg/pull/1732) [`4ecc31a`](https://github.com/glincker/thesvg/commit/4ecc31a80a32a267c4b15f79eb2d31f2eb7f2849) Thanks [@OmShiv](https://github.com/OmShiv)! - Search and rank the full brand registry before applying the result limit so that keyword, category, and fuzzy matches can appear.
+
 ## 0.8.5
 
 ### Patch Changes

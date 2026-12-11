@@ -2549,6 +2549,22 @@
     "collection": "brands"
   },
   {
+    "slug": "airchat",
+    "title": "Airchat",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Social"
+    ],
+    "variants": {
+      "default": "/icons/airchat/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.getairchat.com",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
+  },
+  {
     "slug": "airflow",
     "title": "Apache Airflow",
     "aliases": [],
@@ -7326,6 +7342,23 @@
     "url": "https://astro.build",
     "guidelines": "https://astro.build/press",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "astro-engine",
+    "title": "Astro Engine",
+    "aliases": [],
+    "hex": "62F9A4",
+    "categories": [
+      "Finance",
+      "Payment"
+    ],
+    "variants": {
+      "default": "/icons/astro-engine/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://astroengine.com.br/",
+    "dateAdded": "2026-12-10",
     "collection": "brands"
   },
   {
@@ -44485,6 +44518,23 @@
     "dateAdded": "2026-05-16"
   },
   {
+    "slug": "catia",
+    "title": "CATIA",
+    "aliases": [],
+    "hex": "005386",
+    "categories": [
+      "Design",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/catia/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.3ds.com/products/catia",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
+  },
+  {
     "slug": "cbc",
     "title": "CBC",
     "aliases": [
@@ -45808,6 +45858,23 @@
     "license": "CC0-1.0",
     "url": "https://www.chupachups.co.uk",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "cider",
+    "title": "Cider",
+    "aliases": [],
+    "hex": "FF2654",
+    "categories": [
+      "Music",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/cider/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://cider.sh",
+    "dateAdded": "2026-12-10",
     "collection": "brands"
   },
   {
@@ -51968,6 +52035,23 @@
     "collection": "brands"
   },
   {
+    "slug": "darwinbox",
+    "title": "Darwinbox",
+    "aliases": [],
+    "hex": "0282FC",
+    "categories": [
+      "HR",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/darwinbox/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://darwinbox.com",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
+  },
+  {
     "slug": "das-erste",
     "title": "Das Erste",
     "aliases": [],
@@ -54964,7 +55048,8 @@
       "light": "/icons/docker-new/light.svg",
       "dark": "/icons/docker-new/dark.svg",
       "wordmarkLight": "/icons/docker-new/wordmark-light.svg",
-      "wordmarkDark": "/icons/docker-new/wordmark-dark.svg"
+      "wordmarkDark": "/icons/docker-new/wordmark-dark.svg",
+      "mono": "/icons/docker-new/mono.svg"
     },
     "license": "Trademark",
     "url": "https://www.docker.com/",
@@ -105426,6 +105511,23 @@
     "collection": "brands"
   },
   {
+    "slug": "lleve-cargas",
+    "title": "lLeve cargas",
+    "aliases": [],
+    "hex": "444749",
+    "categories": [
+      "Logistics",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/lleve-cargas/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://levecargas.com.br",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
+  },
+  {
     "slug": "llvm",
     "title": "LLVM",
     "aliases": [],
@@ -122123,6 +122225,25 @@
     "url": "https://orcid.figshare.com/articles/figure/ORCID_iD_icon_graphics/5008697",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "ordertracker",
+    "title": "Ordertracker",
+    "aliases": [],
+    "hex": "0F172A",
+    "categories": [
+      "Logistics",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/ordertracker/default.svg",
+      "color": "/icons/ordertracker/color.svg",
+      "dark": "/icons/ordertracker/dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.ordertracker.com",
+    "dateAdded": "2026-12-10",
+    "collection": "brands"
   },
   {
     "slug": "org",

@@ -1,4 +1,4 @@
-Exceptions: (1) the thesvg UI icons (the packages @thesvg/ui, @thesvg/ui-react, @thesvg/ui-vue, @thesvg/ui-svelte and @thesvg/ui-react-native, and the UI icons served at thesvg.org/ui) are licensed under the thesvg UI Icons License, see licenses/thesvg-ui-icons-license.md. (2) The thesvg website (src/app, src/components, src/locales and the site graphics in public/) is licensed under the thesvg Site License, see licenses/thesvg-site-license.md. Both apply from 2 December 2026. Everything else in this repository is under the MIT license below.
+Exceptions: (1) the thesvg UI icons (the packages @thesvg/ui, @thesvg/ui-react, @thesvg/ui-vue, @thesvg/ui-svelte and @thesvg/ui-react-native, and the UI icons served at thesvg.org/ui) are licensed under CC BY 4.0 (their component code stays MIT), see licenses/thesvg-ui-icons-license.md. (2) The thesvg website (src/app, src/components, src/locales and the site graphics in public/) is licensed under the thesvg Site License, see licenses/thesvg-site-license.md. Both apply from 2 December 2026. Everything else in this repository is under the MIT license below.
 
 MIT License
 

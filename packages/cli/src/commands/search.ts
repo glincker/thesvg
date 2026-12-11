@@ -1,6 +1,7 @@
 import { fetchIconList, ApiError, type IconEntry } from "../utils/api.js";
 import { error, info, header, dim, colorize, warn } from "../utils/colors.js";
 import { flagHint } from "../utils/flag-hint.js";
+import { parseResultLimit } from "../utils/result-limit.js";
 import { fetchUiIconList } from "../utils/ui.js";
 
 interface SearchOptions {
@@ -21,11 +22,13 @@ export function parseSearchArgs(args: string[]): SearchOptions {
     if (arg === "--ui") {
       ui = true;
     } else if (arg === "--limit" || arg === "-l") {
-      const val = parseInt(args[++i] ?? "20", 10);
-      if (!isNaN(val) && val > 0) limit = val;
+      const value = args[i + 1];
+      if (value !== undefined && !value.startsWith("-")) {
+        limit = parseResultLimit(value, limit);
+        i++;
+      }
     } else if (arg?.startsWith("--limit=")) {
-      const val = parseInt(arg.slice("--limit=".length), 10);
-      if (!isNaN(val) && val > 0) limit = val;
+      limit = parseResultLimit(arg.slice("--limit=".length), limit);
     } else if (arg && !arg.startsWith("-")) {
       // Collect all non-flag arguments as the query
       query = query ? `${query} ${arg}` : arg;
@@ -89,10 +92,10 @@ function fuzzyMatch(haystack: string, needle: string): boolean {
 
 /**
  * Score a match: lower score = better match.
- * Exact slug match > slug contains > title match > alias match.
+ * Rank slug, title, alias, and category matches before fuzzy matches.
  */
 function scoreMatch(icon: IconEntry, query: string): number {
-  const q = query.toLowerCase().replace(/^#/, "");
+  const q = query.trim().toLowerCase().replace(/^#/, "");
 
   if (icon.slug === q) return 0;
   if (icon.slug.startsWith(q)) return 1;
@@ -102,14 +105,16 @@ function scoreMatch(icon: IconEntry, query: string): number {
   if (icon.title.toLowerCase().includes(q)) return 5;
   if (icon.aliases.some((a) => a.toLowerCase() === q)) return 6;
   if (icon.aliases.some((a) => a.toLowerCase().includes(q))) return 7;
+  if (icon.categories.some((category) => category.toLowerCase() === q)) return 8;
+  if (icon.categories.some((category) => category.toLowerCase().includes(q))) return 9;
 
-  return 8;
+  return 10;
 }
 
 export async function runSearch(args: string[]): Promise<void> {
   const opts = parseSearchArgs(args);
 
-  if (!opts.query) {
+  if (!opts.query.trim()) {
     console.error(error("No search query provided."));
     console.error(dim("Usage: thesvg search <query> [--ui]"));
     console.error(dim("       thesvg search github"));
@@ -122,11 +127,8 @@ export async function runSearch(args: string[]): Promise<void> {
 
   let allIcons: IconEntry[];
   try {
-    // Fetch a large batch server-side filtered by query, then also do client-side fuzzy
-    const result = await fetchIconList({
-      query: opts.query,
-      limit: 200,
-    });
+    // The registry is already downloaded as one document. Search and rank it before limiting the output.
+    const result = await fetchIconList();
     allIcons = result.icons;
   } catch (err) {
     if (err instanceof ApiError) {
@@ -139,7 +141,6 @@ export async function runSearch(args: string[]): Promise<void> {
     process.exit(1);
   }
 
-  // Apply client-side fuzzy filter for more permissive matching
   const queryWords = opts.query
     .toLowerCase()
     .split(/\s+/)
@@ -147,19 +148,13 @@ export async function runSearch(args: string[]): Promise<void> {
     .filter(Boolean);
 
   const matched = allIcons.filter((icon) => {
-    const searchable = [
-      icon.slug,
-      icon.title,
-      ...icon.aliases,
-      ...icon.categories,
-    ]
-      .join(" ")
-      .toLowerCase();
+    const fields = [icon.slug, icon.title, ...icon.aliases, ...icon.categories]
+      .map((field) => field.toLowerCase());
 
-    return queryWords.every(
-      (word) =>
-        searchable.includes(word) || fuzzyMatch(searchable, word)
-    );
+    // Match compound queries across fields. Allow subsequences for single-word queries.
+    return queryWords.every((word) => fields.some((field) =>
+      field.includes(word) || (queryWords.length === 1 && fuzzyMatch(field, word)),
+    ));
   });
 
   // Sort by relevance score

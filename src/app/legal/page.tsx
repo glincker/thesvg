@@ -89,7 +89,7 @@ export default function LegalPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  thesvg UI Icons License
+                  CC BY 4.0
                 </a>
                 ) and the website (
                 <a
@@ -100,29 +100,28 @@ export default function LegalPage() {
                 >
                   thesvg Site License
                 </a>
-                ) are free to use. Mirroring or republishing them is allowed without asking if
-                the thesvg logo stays visible in your main navigation and links to thesvg.org.
+                ) are free to use. The icons can be republished with credit. The website can be
+                mirrored only if the thesvg logo stays visible in your main navigation and links
+                to thesvg.org.
               </p>
               <p>
                 <span className="font-medium text-foreground">Can I use the UI icons in a commercial product?</span>{" "}
-                Yes. No fee and no attribution. Ship them in your app, site or design.
+                Yes, with no fee. Credit thesvg: keeping the comment in the SVG, or one line on your
+                credits page, is enough.
               </p>
               <p>
                 <span className="font-medium text-foreground">Can I install them from npm and bundle them?</span>{" "}
-                Yes. Copies inside your own build output are fine.
+                Yes. Add the credit line to your licenses page.
               </p>
               <p>
-                <span className="font-medium text-foreground">What counts as republishing?</span>{" "}
-                Offering the icons to other people as a collection: a gallery, mirror, package,
-                API, dataset or icon pack. It is allowed without asking, as long as the thesvg
-                logo is visible in your main navigation and links to thesvg.org. Hiding the
-                credit or presenting the icons as your own is not.
+                <span className="font-medium text-foreground">Can I republish the icons?</span>{" "}
+                Yes, including commercially, if you credit thesvg, link to thesvg.org, name CC BY
+                4.0 and say what you changed. Our name and logo are not licensed with the icons.
               </p>
               <p>
                 <span className="font-medium text-foreground">Does my company need a lawyer to approve this?</span>{" "}
-                The license has a plain-language summary at the top. If your policy only
-                accepts standard licenses, email hello@thesvg.org or support@glinr.com and we
-                will confirm your use in writing.
+                CC BY 4.0 is a standard license most policies already cover. Questions go to
+                hello@thesvg.org or support@glinr.com.
               </p>
               <p>
                 <span className="font-medium text-foreground">Were older versions affected?</span>{" "}

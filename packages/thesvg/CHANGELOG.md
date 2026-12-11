@@ -1,5 +1,13 @@
 # thesvg
 
+## 4.1.3
+
+### Patch Changes
+
+- [#1726](https://github.com/glincker/thesvg/pull/1726) [`2b5fb6e`](https://github.com/glincker/thesvg/commit/2b5fb6eff881892aa5e2490d263cc3002022fe27) Thanks [@OmShiv](https://github.com/OmShiv)! - Clear the generated re-export directory on rebuild so retired icons are dropped from the package.
+- Updated dependencies [[`afde1cd`](https://github.com/glincker/thesvg/commit/afde1cdd7abefa983008173a33bebc868aa422d6)]:
+  - @thesvg/icons@4.1.3
+
 ## 4.1.2
 
 ### Patch Changes

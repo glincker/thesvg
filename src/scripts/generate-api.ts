@@ -8,11 +8,11 @@
  *   public/api/registry.json      - all icons (slug, title, aliases, categories, hex, url, variant keys)
  *   public/api/categories.json    - category list with counts
  *   public/api/icons-full.json    - slim, minified browse index for client-side lazy loading
- *   public/api/variant-meta.json  - per-variant dimensions and curated artwork type
+ *   public/api/variant-meta.json  - per-variant file path, dimensions and curated artwork type
  *
  * Note: Individual per-icon detail files are NOT generated to stay within
  * Cloudflare Pages' 20,000 file deployment limit. Extensions should fetch
- * SVG content directly from /icons/{slug}/{variant}.svg.
+ * SVG content directly using the path in variant-meta.json.
  */
 
 import { currentOnly } from "../lib/family-current";
@@ -26,7 +26,7 @@ import {
   parsePrivateKey,
   signBytes,
 } from "../lib/registry-provenance";
-import { applyVariantArtworkTypes, buildVariantMeta, type VariantMeta } from "../lib/variant-meta";
+import { applyVariantArtworkTypes, buildVariantMeta, type VariantFileMeta } from "../lib/variant-meta";
 import { variantArtworkTypes } from "../data/variant-artwork-types";
 import versionInfo from "../data/thesvg-version.json";
 
@@ -172,7 +172,7 @@ function main() {
     return svgCache.get(path) ?? null;
   };
   const skippedVariants: string[] = [];
-  const variantMeta: Record<string, Record<string, VariantMeta>> = {};
+  const variantMeta: Record<string, Record<string, VariantFileMeta>> = {};
   for (const icon of icons) {
     const { meta, skipped } = buildVariantMeta(icon.variants, readSvg);
     skippedVariants.push(...skipped);

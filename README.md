@@ -83,7 +83,7 @@ Brand logos are scattered across press kits, Figma files and random repos. **the
 <table>
   <tr>
     <td align="center" width="25%"><strong><!-- flags:total-icons -->8,000+<!-- /flags:total-icons --></strong><br />icons</td>
-    <td align="center" width="25%"><strong><!-- flags:total-variants -->14,900+<!-- /flags:total-variants --></strong><br />variants</td>
+    <td align="center" width="25%"><strong><!-- flags:total-variants -->15,000+<!-- /flags:total-variants --></strong><br />variants</td>
     <td align="center" width="25%"><strong>150+</strong><br />categories</td>
     <td align="center" width="25%"><strong>21</strong><br />brand families</td>
   </tr>
@@ -101,7 +101,7 @@ Brand logos are scattered across press kits, Figma files and random repos. **the
 | [Google Cloud](https://thesvg.org/collection/gcp) | 214 | Google Cloud Platform icons |
 | [Kubernetes](https://thesvg.org/collection/k8s) | 38 | Official CNCF architecture icons |
 | [Flags](https://thesvg.org/collection/flags) | <!-- flags:count -->263<!-- /flags:count --> | Country and region flags in 4x3, square and circle |
-| [UI icons](https://thesvg.org/ui) | 1,195 | Interface icons we draw ourselves, in seven looks |
+| [UI icons](https://thesvg.org/ui) | 1,243 | Interface icons we draw ourselves, in seven looks |
 
 Flags install on their own: `npm i @thesvg/flags` (guide in [docs/flags.md](./docs/flags.md), story in the [launch post](https://thesvg.org/blog/country-flags)). Families, categories and per collection notes live in [docs/collections.md](./docs/collections.md).
 
@@ -137,7 +137,7 @@ If that is the logo library you wished existed, the single most useful thing you
 - **256 community-curated icons** - dev tools, databases, frameworks
 - **214 Google Cloud icons** (2026-Q1)
 - **<!-- flags:count -->263<!-- /flags:count --> country and region flags** - ISO 3166-1 plus England, Scotland, Wales, Catalonia and more, in 4x3, square and circle
-- **<!-- flags:total-variants -->14,900+<!-- /flags:total-variants --> SVG variants** - color, mono, light, dark, wordmark, flag shapes
+- **<!-- flags:total-variants -->15,000+<!-- /flags:total-variants --> SVG variants** - color, mono, light, dark, wordmark, flag shapes
 - **Tree-shakeable** - import one icon, ship only that icon
 - **TypeScript-first** - fully typed, dual ESM/CJS
 - **Framework-agnostic** - React, Vue, Svelte, plain HTML, or CDN
@@ -349,7 +349,7 @@ import { BellIcon, BellGlassIcon } from "@thesvg/ui-react";
 <BellIcon size={24} aria-label="Notifications" />
 ```
 
-URLs, looks and the CLI: [docs/ui-icons.md](./docs/ui-icons.md). The UI icons use the [thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md): free to use, and a credited mirror is allowed.
+URLs, looks and the CLI: [docs/ui-icons.md](./docs/ui-icons.md). The UI icons are [CC BY 4.0](./licenses/thesvg-ui-icons-license.md): free to use and share with credit.
 
 ## CDN and API
 
@@ -365,6 +365,7 @@ Every brand deserves a place. No gatekeeping.
 
 - **Submit an icon:** [thesvg.org/submit](https://thesvg.org/submit) or open a [pull request](https://github.com/glincker/thesvg/pulls).
 - **Run it locally:** Node 20 or newer and pnpm, then `pnpm install && pnpm dev` (port 3333). Commands, the icon checklist and the UI icons flow are in [docs/development.md](./docs/development.md).
+- **Repositories:** this one, plus the [Homebrew tap](https://github.com/glincker/homebrew-thesvg).
 - **Guidelines:** [CONTRIBUTING.md](./CONTRIBUTING.md), [Code of Conduct](./CODE_OF_CONDUCT.md), [governance](./.github/GOVERNANCE.md).
 
 <a href="https://github.com/glincker/thesvg/graphs/contributors">
@@ -396,7 +397,7 @@ If you are a brand owner and would like an icon updated or removed, please [open
 
 ## License
 
-[MIT](./LICENSE) for the icon library, packages and tooling. The UI icons use the [thesvg UI Icons License](./licenses/thesvg-ui-icons-license.md) and the website uses the [thesvg Site License](./licenses/thesvg-site-license.md). Individual brand icons remain the intellectual property of their respective trademark holders.
+[MIT](./LICENSE) for the icon library, packages and tooling. The UI icons are [CC BY 4.0](./licenses/thesvg-ui-icons-license.md) and the website uses the [thesvg Site License](./licenses/thesvg-site-license.md). Individual brand icons remain the intellectual property of their respective trademark holders.
 
 ---
 

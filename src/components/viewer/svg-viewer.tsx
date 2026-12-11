@@ -58,44 +58,47 @@ export function SvgViewer() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const gutterRef = useRef<HTMLDivElement>(null);
-  // One-shot guard so Clear (which empties `source`) doesn't cause the
-  // auto-load effect to re-fire and silently re-fill the editor.
-  const didAutoLoad = useRef(false);
 
-  // Auto-load icon from ?from=slug query param (set when arriving from
-  // /icon/[slug]'s "Inspect in SVG Viewer" link or the editor menu).
+  // The URL drives loading. Editing or clearing the source does not reload it.
   useEffect(() => {
-    if (!fromSlug || didAutoLoad.current) return;
-    didAutoLoad.current = true;
-    let cancelled = false;
+    if (!fromSlug) {
+      setAutoloading(null);
+      setError((previous) => {
+        if (previous?.key === "icon.viewer.errAutoload" || previous?.key === "icon.viewer.errNoIcon") {
+          return null;
+        }
+        return previous;
+      });
+      return;
+    }
+
+    const controller = new AbortController();
+    const { signal } = controller;
     setAutoloading(fromSlug);
+    setError(null);
     (async () => {
       try {
         await loadIconsManifest();
+        if (signal.aborted) return;
         const icon = getIconBySlugFromManifest(fromSlug);
         if (!icon) {
-          if (!cancelled) {
-            setAutoloading(null);
-            setError({ key: "icon.viewer.errNoIcon", values: { slug: fromSlug } });
-          }
+          setError({ key: "icon.viewer.errNoIcon", values: { slug: fromSlug } });
           return;
         }
-        const res = await fetch(icon.variants.default);
+        const res = await fetch(icon.variants.default, { signal });
         if (!res.ok) throw new Error(`Fetch failed: ${res.status}`);
         const text = await res.text();
-        if (cancelled) return;
+        if (signal.aborted) return;
         setSource(text);
         setTitle(icon.title);
         setError(null);
       } catch {
-        if (!cancelled) setError({ key: "icon.viewer.errAutoload" });
+        if (!signal.aborted) setError({ key: "icon.viewer.errAutoload" });
       } finally {
-        if (!cancelled) setAutoloading(null);
+        if (!signal.aborted) setAutoloading(null);
       }
     })();
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, [fromSlug]);
 
   // The slug is a code span inside the sentence, so split around it.
