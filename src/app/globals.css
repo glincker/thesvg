@@ -1573,3 +1573,44 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .hero-fade-in { animation: none; }
 }
+
+/* Recap page: decorative scroll reveals, progressive enhancement only. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes recap-rise {
+      from {
+        opacity: 0;
+        translate: 0 2.5rem;
+      }
+    }
+    @keyframes recap-grow {
+      from {
+        transform: scaleY(0);
+      }
+    }
+    @keyframes recap-slide {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    .recap-reveal {
+      animation: recap-rise auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .recap-bar {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: recap-grow auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+    .recap-hbar {
+      transform-box: fill-box;
+      transform-origin: left;
+      animation: recap-slide auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+  }
+}
