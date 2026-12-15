@@ -1,6 +1,6 @@
 "use client";
 
-import { BrandName, withBrand } from "@/components/brand-name";
+import { BrandName } from "@/components/brand-name";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createDotField, createOrb, type DotFrame, type DotInput, type Layout } from "@/lib/dots";
@@ -12,7 +12,9 @@ import { usePicks } from "./picks";
 import {
   CalendarPanel,
   CarouselPanel,
+  GrowthPanel,
   NumbersPanel,
+  type GrowthMonth,
   RING_SLOTS,
   ReportPanel,
   SearchPanel,
@@ -74,6 +76,7 @@ export interface FallSceneProps {
   toolSpot: Record<string, SpotlightData>;
   pickIndex: Record<string, number>;
   slams: NumberSlam[];
+  growth: GrowthMonth[];
   ui: UiBurstData;
 }
 
@@ -87,21 +90,35 @@ const R = {
   moves: [0.255, 0.315],
   news: [0.315, 0.385],
   dots: [0.4, 0.5],
-  nums: [0.51, 0.6],
-  ui: [0.61, 0.7],
-  cal: [0.71, 0.76],
-  search: [0.77, 0.82],
-  spot: [0.83, 0.89],
-  report: [0.9, 0.93],
-  ring: [0.94, 1],
+  growth: [0.51, 0.585],
+  nums: [0.595, 0.72],
+  ui: [0.73, 0.8],
+  cal: [0.81, 0.865],
+  search: [0.875, 0.905],
+  spot: [0.91, 0.942],
+  report: [0.947, 0.963],
+  ring: [0.968, 1],
 } as const satisfies Record<string, Range>;
 
 /** Seconds each scene gets in watch mode, so the auto-scroll paces the story like a video. */
 const WATCH_SECONDS: [Range, number][] = [
-  [R.hero, 4], [R.year, 4], [R.chapters, 13], [R.moves, 5], [R.news, 7], [R.dots, 14], [R.nums, 12], [R.ui, 10], [R.cal, 5], [R.search, 8], [R.spot, 7], [R.report, 4], [R.ring, 9],
+  [R.hero, 4], [R.year, 4], [R.chapters, 13], [R.moves, 5], [R.news, 7], [R.dots, 14], [R.growth, 14], [R.nums, 26], [R.ui, 10], [R.cal, 16], [R.search, 8], [R.spot, 7], [R.report, 4], [R.ring, 9],
 ];
 const WATCH_GAP_SECONDS_PER_UNIT = 80;
 const WATCH_START = 0.004;
+/** Background resting places for finished numbers, as fractions of the screen from the centre. Edges and corners, clear of the active figure. */
+const NUMBER_SLOTS: readonly (readonly [number, number])[] = [
+  [-0.37, -0.33], [0.37, -0.33], [-0.41, -0.05], [0.41, -0.05], [-0.37, 0.31], [0.37, 0.31],
+  [-0.2, -0.4], [0.2, -0.4], [-0.43, 0.14], [0.43, 0.14], [-0.15, 0.42], [0.15, 0.42],
+];
+/** Where each figure stands while it is the star of the screen: some centred, some off to a side. */
+const ACTIVE_POSES: readonly (readonly [number, number])[] = [
+  [0, 0], [-0.17, -0.05], [0.17, 0.03], [0, 0.04], [-0.15, 0.06], [0.16, -0.05], [0, -0.03], [-0.17, 0.02], [0.16, 0.05], [0, 0],
+];
+/** The shapes the dot swarm takes through the numbers, one per figure: each holds while it counts, then morphs into the next. */
+const NUMBER_SHAPES: readonly Layout[] = ["sphere", "ring", "spiral", "torus", "wave", "vortex", "cube", "helix", "knot", "star"];
+const PARKED_SCALE = 0.26;
+const PARKED_OPACITY = 0.3;
 /** Keys that scroll the page themselves, so watch mode steps aside when one is pressed. */
 const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown"]);
 /** How far scenes overlap, so one eases out while the next eases in. About a second of scrolling. */
@@ -121,13 +138,14 @@ const SCENES: (SceneMark & { at: number })[] = [
   { label: "Also on the move", at: R.moves[0], pos: "left-[25.5%]" },
   { label: "Around the icon world", at: R.news[0], pos: "left-[31.5%]" },
   { label: "Every icon", at: R.dots[0], pos: "left-[40%]" },
-  { label: "By the numbers", at: R.nums[0], pos: "left-[51%]" },
-  { label: "UI icons", at: R.ui[0], pos: "left-[61%]" },
-  { label: "Every day we shipped", at: R.cal[0], pos: "left-[71%]" },
-  { label: "Search", at: R.search[0], pos: "left-[77%]" },
-  { label: "Documented", at: R.spot[0], pos: "left-[83%]" },
-  { label: "Report a logo", at: R.report[0], pos: "left-[90%]" },
-  { label: "Old to new", at: R.ring[0], pos: "left-[94%]" },
+  { label: "Month by month", at: R.growth[0], pos: "left-[51.0%]" },
+  { label: "By the numbers", at: R.nums[0], pos: "left-[59.5%]" },
+  { label: "UI icons", at: R.ui[0], pos: "left-[73.0%]" },
+  { label: "Every day we shipped", at: R.cal[0], pos: "left-[81.0%]" },
+  { label: "Search", at: R.search[0], pos: "left-[87.5%]" },
+  { label: "Documented", at: R.spot[0], pos: "left-[91.0%]" },
+  { label: "Report a logo", at: R.report[0], pos: "left-[94.7%]" },
+  { label: "Old to new", at: R.ring[0], pos: "left-[96.8%]" },
 ];
 const sceneAt = (p: number): number => {
   let idx = 0;
@@ -195,7 +213,7 @@ const PALETTES: Palette[] = [
   { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
 ];
 /** Scroll positions where the palette hands over to the next one. */
-const PALETTE_EDGES = [0.05, 0.395, 0.505, 0.605, 0.705, 0.765, 0.895, 0.935];
+const PALETTE_EDGES = [0.05, 0.395, 0.505, 0.725, 0.805, 0.87, 0.945, 0.965];
 const PALETTE_BLEND = 0.012;
 
 const clamp = (v: number, lo = 0, hi = 1): number => Math.min(hi, Math.max(lo, v));
@@ -246,7 +264,7 @@ type Flyer = { el: HTMLElement | null; z: number; x: number; y: number; tilt: nu
 type Particle = { x: number; y: number; vx: number; vy: number; rot: number; vr: number; size: number; color: string; life: number };
 
 export function FallScene(props: Readonly<FallSceneProps>) {
-  const { stats, wall, chapters, moves, news, dots, calendar, archive, tools, toolSearch, toolSpot, pickIndex, slams, ui } = props;
+  const { stats, wall, chapters, moves, news, dots, calendar, archive, tools, toolSearch, toolSpot, pickIndex, slams, growth, ui } = props;
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const still = useSyncExternalStore(subscribeMotion, motionReduced, () => false);
@@ -510,9 +528,16 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     const skels = all("[data-skel]");
     const cells = all("[data-cell]");
     const busiest = one("[data-busiest]");
+    const calTotal = one("[data-cal-total]");
+    const calDate = one("[data-cal-date]");
+    const calCum = calendar.counts.reduce<number[]>((acc, n) => [...acc, (acc[acc.length - 1] ?? 0) + n], []);
     const reportCard = one("[data-report-card]");
     const reportTyped = one("[data-r-typed]");
     const numEls = all("[data-num]");
+    const gBars = all("[data-g-bar]");
+    const gMonth = one("[data-g-month]");
+    const gTotal = one("[data-g-total]");
+    const gYear = one("[data-g-year]");
     const utiles = all("[data-utile]");
     const uimgs = all<HTMLImageElement>("[data-uimg]");
     const ugrid = one("[data-ugrid]");
@@ -714,6 +739,46 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       });
     };
 
+    /** Glowing dots swarm around each figure while it counts, then follow it to its resting place in the background. */
+    const drawNumberDots = (p: number, time: number): void => {
+      const a = smooth(ramp(p, R.nums[0] - 0.008, R.nums[0] + 0.008)) * (1 - smooth(ramp(p, R.nums[1] - 0.006, R.nums[1] + 0.012)));
+      if (a <= 0) return;
+      const total = slams.length;
+      const s = clamp(local(p, R.nums)) * total * 0.999;
+      const i = Math.floor(s);
+      const lt = s - i;
+      const count = easeOut(ramp(lt, 0.02, 0.55));
+      const pose = ACTIVE_POSES[i % ACTIVE_POSES.length];
+      const prev = i > 0 ? NUMBER_SLOTS[(i - 1) % NUMBER_SLOTS.length] : pose;
+      const slot = NUMBER_SLOTS[i % NUMBER_SLOTS.length];
+      const arrive = smooth(ramp(lt, 0, 0.28));
+      const park = smooth(ramp(lt, 0.86, 1));
+      const fromX = lerp(prev[0], pose[0], arrive);
+      const fromY = lerp(prev[1], pose[1], arrive);
+      // The swarm sits on the empty side of the screen, holds a shape while the number counts, then melts into the next shape.
+      const orbX = W / 2 - lerp(fromX, slot[0], park) * W * 1.25;
+      const orbY = H / 2 - lerp(fromY, slot[1], park) * H * 0.6;
+      const shapeFrom = NUMBER_SHAPES[i % NUMBER_SHAPES.length];
+      const shapeTo = NUMBER_SHAPES[(i + 1) % NUMBER_SHAPES.length];
+      const radius = Math.min(W, H) * (pose[0] === 0 ? 0.5 : 0.42);
+      const frameState: DotFrame = {
+        time,
+        from: shapeFrom,
+        to: shapeTo,
+        morph: smooth(ramp(lt, 0.55, 0.98)),
+        centerX: orbX,
+        centerY: orbY,
+        radius,
+        alpha: a * (pose[0] === 0 ? 0.55 : 0.95),
+        limit: Math.round(dotField.count * (0.35 + 0.65 * count)),
+        wobble: 0.7,
+        lift: true,
+        pointer: null,
+      };
+      if (!light) dotField.draw(ctx, { ...frameState, time: time - 0.35, alpha: frameState.alpha * 0.28 });
+      dotField.draw(ctx, frameState);
+    };
+
     const drawDots = (p: number, time: number, ink: RGB): void => {
       const a = smooth(ramp(p, R.dots[0] - 0.01, R.dots[0] + 0.006)) * (1 - smooth(ramp(p, R.dots[1] - 0.004, R.dots[1] + 0.01)));
       if (a <= 0) return;
@@ -884,6 +949,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const tunnelA = smooth(ramp(p, 0.045, 0.07)) * (1 - smooth(ramp(p, 0.385, 0.4)));
       if (tunnelA > 0) drawTunnel(p, vel, tunnelA, pal.ink);
       drawDots(p, time, pal.ink);
+      drawNumberDots(p, time);
       if (near(p, R.cal)) drawStars(ramp(local(p, R.cal), 0, 0.1) * (1 - ramp(local(p, R.cal), 0.9, 1)), time, pal.ink);
       if (near(p, R.spot)) drawSpotlight(local(p, R.spot), time, pal.ink);
       if (near(p, R.report)) drawReport(local(p, R.report), time, pal.ink);
@@ -926,17 +992,50 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         }
       });
 
+      // Growth: the months build up bar by bar while the total rolls up, then the year lands as one number.
+      const tg = showPanel("growth", p, R.growth);
+      if (near(p, R.growth)) {
+        const build = ramp(tg, 0.06, 0.82);
+        const reveal = build * growth.length;
+        gBars.forEach((bar, i) => {
+          const f = smooth(clamp(reveal - i));
+          bar.style.transform = `scaleY(${(Number(bar.dataset.h) * f).toFixed(4)})`;
+        });
+        const at = Math.min(growth.length - 1, Math.floor(reveal));
+        const frac = clamp(reveal - at);
+        const prevTotal = at > 0 ? growth[at - 1].total : 0;
+        const rolled = prevTotal + (growth[at].total - prevTotal) * smooth(frac);
+        if (gTotal) gTotal.textContent = Math.round(rolled).toLocaleString("en-US");
+        if (gMonth) gMonth.textContent = growth[at].label;
+        if (gYear) gYear.style.opacity = String(smooth(ramp(tg, 0.84, 0.96)));
+      }
+
       // Numbers: each figure slams in, rolls up to its value and throws confetti.
       const tn = showPanel("nums", p, R.nums);
+      // Zoom out: the numbers pull away into the distance as the dashboard of UI icons rushes up to meet them.
+      const numsOut = smooth(1 - ramp(p, R.nums[1] - 0.012, R.nums[1] + 0.014));
+      if (panels.nums && p > R.nums[1] - 0.02 && p < R.nums[1] + 0.03) panels.nums.style.transform = `scale(${(0.55 + 0.45 * numsOut).toFixed(3)})`;
       if (near(p, R.nums)) {
         numEls.forEach((el, i) => {
           const lt = tn * numEls.length - i;
-          const o = ramp(lt, 0, 0.12) * (1 - ramp(lt, 0.88, 1));
+          // After its moment each figure shrinks and drifts to its own spot in the background, so the screen fills with the year's numbers.
+          const park = smooth(ramp(lt, 0.86, 1.3));
+          const o = ramp(lt, 0, 0.12) * (1 - park * (1 - PARKED_OPACITY));
           el.style.opacity = String(o);
           el.style.visibility = o > 0 ? "visible" : "hidden";
-          el.style.transform = `scale(${1 + 0.35 * (1 - smooth(ramp(lt, 0, 0.18)))})`;
+          const slot = NUMBER_SLOTS[i % NUMBER_SLOTS.length];
+          const floatX = Math.sin(time * 0.45 + i * 1.7) * 9 * park;
+          const floatY = Math.cos(time * 0.38 + i * 2.3) * 11 * park;
+          const enterT = smooth(ramp(lt, 0, 0.18));
+          const enter = 1 + 0.35 * (1 - enterT);
+          const pose = ACTIVE_POSES[i % ACTIVE_POSES.length];
+          // Slide in from the side it will stand on, hold, then glide to its resting spot.
+          const slideX = pose[0] === 0 ? 0 : pose[0] * W * 1.1 * (1 - enterT);
+          const px = pose[0] * W * (1 - park) + slot[0] * W * park + slideX + floatX;
+          const py = pose[1] * H * (1 - park) + slot[1] * H * park + floatY;
+          el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${(enter * (1 - park * (1 - PARKED_SCALE))).toFixed(3)})`;
           const valueEl = el.querySelector<HTMLElement>("[data-num-value]");
-          if (valueEl) valueEl.textContent = Math.round(slams[i].value * easeOut(ramp(lt, 0.02, 0.55))).toLocaleString("en-US");
+          if (valueEl) valueEl.textContent = Math.round(slams[i].value * easeOut(ramp(lt, 0.02, 0.55))).toLocaleString("en-US") + (slams[i].suffix ?? "");
           if (lt > 0.12 && lt < 0.9 && !fired[i]) {
             fired[i] = true;
             burst(W / 2, H * 0.44);
@@ -947,6 +1046,8 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       // UI icons: glyphs snap into a grid of glass tiles, then a wave restyles every tile through the looks.
       const tu = showPanel("ui", p, R.ui);
+      const uiIn = smooth(ramp(p, R.ui[0] - 0.014, R.ui[0] + 0.012));
+      if (panels.ui && p > R.ui[0] - 0.02 && p < R.ui[0] + 0.03) panels.ui.style.transform = `scale(${(1 + 0.7 * (1 - uiIn)).toFixed(3)})`;
       if (p > R.ui[0] - 0.04 && !uPreloaded) {
         uPreloaded = true;
         utiles.forEach((tile) => ui.looks.forEach((look) => {
@@ -985,10 +1086,17 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       // Calendar: squares light up left to right.
       const tc = showPanel("cal", p, R.cal);
       if (near(p, R.cal)) {
-        const reveal = ramp(tc, 0.05, 0.75);
+        // Days light up in a slow sweep, each popping as it arrives, while the date and the running total keep pace.
+        const reveal = ramp(tc, 0.08, 0.8);
+        const lit = reveal * cells.length;
         cells.forEach((c, i) => {
-          c.style.opacity = String(clamp(reveal * cells.length - i, 0, 1));
+          const v = clamp(lit - i, 0, 1);
+          c.style.opacity = String(v);
+          c.style.scale = (0.3 + 0.7 * smooth(v) + (v > 0 && v < 1 ? 0.5 * (1 - v) : 0)).toFixed(3);
         });
+        const head = clamp(Math.floor(lit), 0, calCum.length - 1);
+        if (calTotal) calTotal.textContent = (calCum[head] ?? 0).toLocaleString("en-US");
+        if (calDate) calDate.textContent = new Date(`${calendar.startIso}T00:00:00Z`).getTime() > 0 ? new Date(new Date(`${calendar.startIso}T00:00:00Z`).getTime() + head * 86_400_000).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" }) : "";
         if (busiest) busiest.style.opacity = String(ramp(tc, 0.75, 0.9));
       }
 
@@ -1079,7 +1187,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       window.removeEventListener("pointermove", onPointer);
       cancelAnimationFrame(frame);
     };
-  }, [chapters.length, layout, still, dots, searches, tools, pickIndex, slams, ui.total, ui.looks]);
+  }, [chapters.length, layout, still, dots, searches, tools, pickIndex, slams, growth, calendar.counts, calendar.startIso, ui.total, ui.looks]);
 
   if (still) return <StillStory stats={stats} chapters={chapters} moves={moves} news={news} />;
 
@@ -1096,7 +1204,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
   const chip = (on: boolean): string => `flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm backdrop-blur-md transition ${on ? "border-orange-500 bg-orange-500 text-neutral-950" : "border-[var(--glass-line)] bg-[var(--glass)] text-[var(--ink)] hover:border-orange-400"}`;
 
   return (
-    <div ref={trackRef} className="relative h-[4200vh]">
+    <div ref={trackRef} className="relative h-[5100vh]">
       <div data-tone="dark" className="group/stage sticky top-0 h-dvh w-full overflow-hidden bg-[var(--bg)] [--accent:#fb923c] [--bg:#07080c] [--ink:#fbf8f4] [--muted:#b0aaa2]">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 
@@ -1154,6 +1262,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
         <SpotlightPanel data={spotlight} />
         <SearchPanel searches={searches} />
+        <GrowthPanel months={growth} year={stats.total} />
         <NumbersPanel slams={slams} />
         <UiBurstPanel data={ui} />
         <CalendarPanel data={calendar} />

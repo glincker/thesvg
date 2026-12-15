@@ -1605,6 +1605,15 @@ html {
       animation-timeline: view();
       animation-range: entry 10% entry 100%;
     }
+    @keyframes ui-drift {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
     @keyframes next-line {
       from {
         transform: scaleX(0);

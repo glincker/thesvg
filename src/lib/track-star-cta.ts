@@ -2,7 +2,7 @@
 
 import { capture } from "@/lib/analytics";
 
-export type StarCtaSource = "header" | "star_prompt" | "footer" | "blog_page";
+export type StarCtaSource = "header" | "star_prompt" | "footer" | "blog_page" | "recap";
 export type StarCtaAction = "viewed" | "clicked";
 
 const VIEWED_PREFIX = "thesvg-star-cta-viewed-";

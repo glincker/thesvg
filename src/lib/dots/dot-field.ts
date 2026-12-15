@@ -12,7 +12,7 @@ export interface DotInput {
   collectionCounts: number[];
 }
 
-export type Layout = "cloud" | "mark" | "spiral" | "ring" | "clusters";
+export type Layout = "cloud" | "mark" | "spiral" | "ring" | "clusters" | "sphere" | "helix" | "torus" | "cube" | "star" | "wave" | "vortex" | "knot";
 
 export interface DotFrame {
   time: number;
@@ -283,6 +283,92 @@ export function createDotField(input: DotInput) {
       const r = 0.05 + 0.95 * Math.sqrt(i / count);
       out.x = Math.cos(theta) * r;
       out.y = Math.sin(theta) * r;
+    } else if (kind === "sphere") {
+      // A turning globe: points spread evenly over a shell, tilted and spun, with a slow breath.
+      const lat = Math.acos(1 - 2 * a1[i]);
+      const lon = a2[i] * TAU + time * 0.22;
+      const r = 0.82 + 0.03 * Math.sin(time * 0.9 + a2[i] * 9);
+      const x3 = Math.sin(lat) * Math.cos(lon);
+      const y3 = Math.cos(lat);
+      const z3 = Math.sin(lat) * Math.sin(lon);
+      const tilt = 0.45;
+      out.x = x3 * r;
+      out.y = (y3 * Math.cos(tilt) - z3 * Math.sin(tilt)) * r;
+    } else if (kind === "helix") {
+      // Two interleaved strands climbing a column, like a strand of DNA that slowly turns.
+      const along = (a1[i] - 0.5) * 2;
+      const strand = hash(i + 4001) < 0.5 ? 0 : Math.PI;
+      const ang = along * 7 + strand + time * 0.5;
+      out.x = Math.cos(ang) * 0.34 + (a2[i] - 0.5) * 0.05;
+      out.y = along * 0.95;
+    } else if (kind === "torus") {
+      // A glowing ring with thickness, seen at an angle, spinning like a portal.
+      const u = a1[i] * TAU + time * 0.3;
+      const v = a2[i] * TAU;
+      const R = 0.62;
+      const r = 0.24;
+      const x3 = (R + r * Math.cos(v)) * Math.cos(u);
+      const z3 = (R + r * Math.cos(v)) * Math.sin(u);
+      const y3 = r * Math.sin(v);
+      const tilt = 0.9;
+      out.x = x3;
+      out.y = y3 * Math.cos(tilt) - z3 * Math.sin(tilt) * 0.55;
+    } else if (kind === "cube") {
+      // A package: dots over the six faces of a cube that turns on two axes.
+      const face = Math.floor(hash(i + 5003) * 6);
+      const u = (a1[i] - 0.5) * 2;
+      const v = (a2[i] - 0.5) * 2;
+      const axis = face % 3;
+      const sign = face < 3 ? 1 : -1;
+      const p3: [number, number, number] = axis === 0 ? [sign, u, v] : axis === 1 ? [u, sign, v] : [u, v, sign];
+      const ay = time * 0.4;
+      const ax = 0.55;
+      const xr = p3[0] * Math.cos(ay) + p3[2] * Math.sin(ay);
+      const zr = -p3[0] * Math.sin(ay) + p3[2] * Math.cos(ay);
+      out.x = xr * 0.52;
+      out.y = (p3[1] * Math.cos(ax) - zr * Math.sin(ax)) * 0.52;
+    } else if (kind === "star") {
+      // A five point star that pulses, filled toward the middle.
+      const ang = a2[i] * TAU;
+      const seg = (ang / TAU) * 10;
+      const k = Math.floor(seg);
+      const t = seg - k;
+      const r0 = k % 2 === 0 ? 0.92 : 0.4;
+      const r1 = k % 2 === 0 ? 0.4 : 0.92;
+      const a0 = (k / 10) * TAU;
+      const a1v = ((k + 1) / 10) * TAU;
+      const px = Math.cos(a0) * r0 * (1 - t) + Math.cos(a1v) * r1 * t;
+      const py = Math.sin(a0) * r0 * (1 - t) + Math.sin(a1v) * r1 * t;
+      const fill = Math.sqrt(a1[i]);
+      const spin = time * 0.25;
+      const pulse = 1 + 0.04 * Math.sin(time * 1.6);
+      const sx = px * fill * pulse;
+      const sy = py * fill * pulse;
+      out.x = sx * Math.cos(spin) - sy * Math.sin(spin);
+      out.y = sx * Math.sin(spin) + sy * Math.cos(spin) - 0.04;
+    } else if (kind === "wave") {
+      // A ribbon of light rolling across the screen.
+      const x = (a1[i] - 0.5) * 2.1;
+      out.x = x;
+      out.y = Math.sin(x * 3.4 + time * 1.1) * 0.3 + Math.sin(x * 7 - time * 0.8) * 0.08 + (a2[i] - 0.5) * 0.3 * (0.5 + Math.cos(x * 2.2));
+    } else if (kind === "vortex") {
+      // A funnel of dots spinning down to a point.
+      const t = a1[i];
+      const r = 0.12 + 0.78 * t;
+      const ang = t * 11 + time * 1.2 + a2[i] * 0.5;
+      out.x = Math.cos(ang) * r;
+      out.y = (t - 0.5) * -1.7 + Math.sin(ang) * r * 0.2;
+    } else if (kind === "knot") {
+      // A trefoil knot, tube thick and slowly rotating.
+      const t = a1[i] * TAU;
+      const x3 = Math.sin(t) + 2 * Math.sin(2 * t);
+      const y3 = Math.cos(t) - 2 * Math.cos(2 * t);
+      const z3 = -Math.sin(3 * t);
+      const jx = (a2[i] - 0.5) * 0.35;
+      const ay = time * 0.35;
+      const xr = (x3 + jx) * Math.cos(ay) + z3 * Math.sin(ay);
+      out.x = xr * 0.28;
+      out.y = (y3 + (hash(i + 6007) - 0.5) * 0.35) * 0.28;
     } else if (kind === "ring") {
       if (sat[i] < GRAY_SAT) {
         const r = 0.4 * Math.sqrt(a1[i]);

@@ -6,9 +6,9 @@ import { tileFor } from "@/components/recap/logo-tile";
 import { Finale } from "@/components/recap/finale";
 import { ShareCard } from "@/components/recap/share-card";
 import { Ideas, Next, Sources, YearCharts } from "@/components/recap/story-sections";
-import { fetchRepoStars } from "@/lib/github-stars";
+import { fetchRepoStars, formatStarCount } from "@/lib/github-stars";
 import { getMarkHexes } from "@/lib/mark-sample";
-import { CHAPTERS, MOVES, NEWS, WALL_SLUGS } from "@/data/recap-2026-story";
+import { CHAPTERS, COMMUNITY_MILESTONES, MILESTONES, MOVES, NEWS, PROJECT_FACTS, WALL_SLUGS } from "@/data/recap-2026-story";
 import { getIconBySlug } from "@/lib/icons";
 import { JsonLd } from "@/components/json-ld";
 import { CopySnippet } from "@/components/recap/copy-snippet";
@@ -123,6 +123,8 @@ export default async function Recap2026Page() {
     { value: ui.total, label: "UI icons, drawn in-house", sub: `${ui.looks.length} looks each, so ${(ui.total * ui.looks.length).toLocaleString("en-US")} drawings.` },
     { value: recap.rebrands.length, label: "logos refreshed", sub: "Old artwork kept as legacy entries. Nothing breaks." },
     { value: cal.activeDays, label: "days we shipped", sub: `Across ${facts.collections} collections and ${facts.categories} categories.` },
+    ...MILESTONES,
+    ...COMMUNITY_MILESTONES,
   ];
 
   return (
@@ -156,6 +158,7 @@ export default async function Recap2026Page() {
         toolSpot={toolSpot}
         pickIndex={getDotIndexes(tools.map((t) => t.slug))}
         slams={slams}
+        growth={recap.months.map((m) => ({ label: m.label, added: m.added, total: m.total }))}
         ui={ui}
       />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -201,7 +204,23 @@ export default async function Recap2026Page() {
         <Sources />
 
       </div>
-      <Finale markHexes={getMarkHexes()}>
+      <Finale
+        markHexes={getMarkHexes()}
+        stars={stars}
+        achievements={[
+          { icon: "thesvg", value: recap.total.toLocaleString("en-US"), label: "icons in the library" },
+          { icon: "thesvg", value: recap.variants.toLocaleString("en-US"), label: "variants to pick from" },
+          { icon: "thesvg", value: ui.total.toLocaleString("en-US"), label: "UI icons drawn in-house" },
+          { icon: "jsdelivr", value: `${MILESTONES[0].value}${MILESTONES[0].suffix}`, label: "jsDelivr hits" },
+          { icon: "npm", value: `${MILESTONES[1].value}${MILESTONES[1].suffix}`, label: "npm downloads, all packages" },
+          { icon: "github", value: stars === null ? "3k+" : formatStarCount(stars), label: "GitHub stars" },
+          ...COMMUNITY_MILESTONES.map((m) => ({ icon: m.icon, value: m.value.toLocaleString("en-US"), label: m.label })),
+          { icon: "thesvg", value: String(recap.rebrands.length), label: "logos refreshed, old ones kept" },
+          { icon: "thesvg", value: String(cal.activeDays), label: "days we shipped" },
+          { icon: "npm", value: String(PROJECT_FACTS.packages), label: "packages on npm" },
+          { icon: "thesvg", value: String(PROJECT_FACTS.extensions), label: "editor and app extensions" },
+        ]}
+      >
             <ShareCard
               facts={{
                 total: recap.total,
