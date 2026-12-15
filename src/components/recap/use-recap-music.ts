@@ -158,6 +158,7 @@ export function useRecapMusic(scene: number): RecapMusic {
     const tick = window.setInterval(() => setSecondsLeft((n) => Math.max(0, n - 1)), 1000);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointerdown", onGesture, { passive: true });
+    window.addEventListener("pointerup", onGesture, { passive: true });
     window.addEventListener("keydown", onGesture);
     return () => {
       done = true;
@@ -165,6 +166,7 @@ export function useRecapMusic(scene: number): RecapMusic {
       window.clearInterval(tick);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", onGesture);
+      window.removeEventListener("pointerup", onGesture);
       window.removeEventListener("keydown", onGesture);
     };
   }, [start]);

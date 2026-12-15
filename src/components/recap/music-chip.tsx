@@ -36,7 +36,7 @@ export function MusicChip({ music }: Readonly<{ music: Pick<RecapMusic, "status"
   if (status === "unavailable") return null;
   const playing = status === "playing";
   const line =
-    playing ? "Sound on, tap to pause" : status === "blocked" ? "Tap for sound" : status === "off" ? "Sound off, tap to play" : secondsLeft > 0 ? `Sound in ${secondsLeft}s` : "Sound on";
+    playing ? "Sound on, tap to pause" : status === "blocked" ? "Tap anywhere for sound" : status === "off" ? "Sound off, tap to play" : secondsLeft > 0 ? `Sound in ${secondsLeft}s` : "Sound on";
   const reveal = small ? "max-w-0 opacity-0 group-hover:max-w-52 group-hover:opacity-100 group-focus-visible:max-w-52 group-focus-visible:opacity-100" : "max-w-52 opacity-100";
 
   return (
