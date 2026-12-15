@@ -70,3 +70,89 @@ export function getRecap2026(): Recap {
     rebrands,
   };
 }
+
+export interface DotData {
+  /** Six hex characters per icon, in registry order sorted by date added. */
+  hexes: string;
+  /** One digit per icon: months since March, 0 to 9. */
+  months: string;
+  /** One digit per icon: index into collectionNames. */
+  colls: string;
+  collectionNames: string[];
+  collectionCounts: number[];
+}
+
+const FALLBACK_HEX = "8a8a8a";
+const FIRST_MONTH = 3;
+
+function normalizeHex(hex: string | undefined): string {
+  const h = (hex ?? "").replace("#", "").toLowerCase();
+  if (/^[0-9a-f]{6}$/.test(h)) return h;
+  if (/^[0-9a-f]{3}$/.test(h)) return [...h].map((c) => c + c).join("");
+  return FALLBACK_HEX;
+}
+
+/** One compact record per icon so the client can draw the whole library as dots. */
+export function getDotData(): DotData {
+  const icons = [...getAllIcons()].sort((a, b) => (a.dateAdded ?? "").localeCompare(b.dateAdded ?? "") || a.slug.localeCompare(b.slug));
+  const counts = new Map<string, number>();
+  for (const icon of icons) counts.set(icon.collection, (counts.get(icon.collection) ?? 0) + 1);
+  const collectionNames = [...counts.keys()].sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0));
+  const index = new Map(collectionNames.map((name, i) => [name, i]));
+  return {
+    hexes: icons.map((i) => normalizeHex(i.hex)).join(""),
+    months: icons.map((i) => String(Math.min(9, Math.max(0, Number((i.dateAdded ?? "").slice(5, 7)) - FIRST_MONTH)))).join(""),
+    colls: icons.map((i) => String(index.get(i.collection) ?? 0)).join(""),
+    collectionNames,
+    collectionCounts: collectionNames.map((n) => counts.get(n) ?? 0),
+  };
+}
+
+export interface SearchDemo {
+  query: string;
+  total: number;
+  results: { slug: string; title: string; src: string }[];
+}
+
+const SEARCH_RESULTS_SHOWN = 6;
+
+/** Token match over slug, title and aliases, so "ai" finds AI brands and not every word containing the letters. */
+export function runSearchDemo(query: string): SearchDemo {
+  const q = query.toLowerCase();
+  const hits = getAllIcons().filter((icon) =>
+    [icon.slug, icon.title, ...icon.aliases].some((text) => text.toLowerCase().split(/[^a-z0-9]+/).includes(q)),
+  );
+  return {
+    query,
+    total: hits.length,
+    results: hits.slice(0, SEARCH_RESULTS_SHOWN).map((icon) => ({ slug: icon.slug, title: icon.title, src: icon.variants.default })),
+  };
+}
+
+export interface CalendarData {
+  /** Day counts from the Monday of the launch week, in column-major order (Mon to Sun per week). */
+  counts: number[];
+  startIso: string;
+  busiest: { iso: string; count: number };
+  activeDays: number;
+}
+
+const DAY_MS = 86_400_000;
+
+/** Icons added per day across 2026, for the contribution-style calendar. */
+export function getCalendar(): CalendarData {
+  const perDay = new Map<string, number>();
+  for (const icon of getAllIcons()) {
+    if (icon.dateAdded?.startsWith(YEAR)) perDay.set(icon.dateAdded, (perDay.get(icon.dateAdded) ?? 0) + 1);
+  }
+  const days = [...perDay.keys()].sort();
+  const first = new Date(`${days[0]}T00:00:00Z`);
+  const last = new Date(`${days[days.length - 1]}T00:00:00Z`);
+  const weekday = (first.getUTCDay() + 6) % 7;
+  const start = new Date(first.getTime() - weekday * DAY_MS);
+  const total = Math.ceil((last.getTime() - start.getTime()) / DAY_MS) + 1;
+  const weeks = Math.ceil(total / 7);
+  const counts = Array.from({ length: weeks * 7 }, (_, i) => perDay.get(new Date(start.getTime() + i * DAY_MS).toISOString().slice(0, 10)) ?? 0);
+  const [iso, count] = [...perDay.entries()].sort((a, b) => b[1] - a[1])[0];
+  return { counts, startIso: start.toISOString().slice(0, 10), busiest: { iso, count }, activeDays: perDay.size };
+}

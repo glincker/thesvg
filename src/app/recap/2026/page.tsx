@@ -6,7 +6,8 @@ import { tileFor } from "@/components/recap/logo-tile";
 import { Ideas, Sources } from "@/components/recap/story-sections";
 import { CHAPTERS, MOVES, NEWS, WALL_SLUGS } from "@/data/recap-2026-story";
 import { getIconBySlug } from "@/lib/icons";
-import { getRecap2026 } from "@/lib/recap-2026";
+import { CopySnippet } from "@/components/recap/copy-snippet";
+import { getCalendar, getDotData, getRecap2026, runSearchDemo } from "@/lib/recap-2026";
 
 const TITLE = "2026 in review";
 const DESCRIPTION =
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://thesvg.org/recap/2026" },
 };
 
+const SEARCH_QUERIES = ["docker", "ai", "azure"];
 const CHART_W = 600;
 const CHART_H = 200;
 const BAR_W = 44;
@@ -63,6 +65,29 @@ export default function Recap2026Page() {
   });
   const news = NEWS.map((n) => ({ tag: n.tag, date: n.date, title: n.title, takeaway: n.takeaway }));
 
+  const docker = getIconBySlug("docker");
+  const cal = getCalendar();
+  const busiestDay = Math.round((Date.parse(`${cal.busiest.iso}T00:00:00Z`) - Date.parse(`${cal.startIso}T00:00:00Z`)) / 86_400_000);
+  const busiestLabel = `${new Date(`${cal.busiest.iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}: ${cal.busiest.count.toLocaleString("en-US")} icons, launch day`;
+  const searches = SEARCH_QUERIES.map(runSearchDemo).map((s) => ({
+    query: s.query,
+    total: s.total,
+    results: s.results.map((r) => ({ slug: r.slug, title: r.title, logo: { src: r.src, alt: r.title, tile: tileFor(r.src) } })),
+  }));
+  const archive = recap.rebrands.flatMap(({ current, legacy }) => {
+    const after = logo(current.slug, `${current.title} now`);
+    const before = logo(legacy.slug, `${current.title} before`);
+    return after && before ? [{ title: current.title, before, after }] : [];
+  });
+  const spotlight = {
+    title: docker?.title ?? "Docker",
+    hex: docker?.hex ?? "",
+    license: docker?.license ?? "",
+    variants: Object.keys(docker?.variants ?? {}),
+    supersedes: docker?.supersedes ?? "docker-legacy",
+    cdn: "cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg",
+  };
+
   return (
     <div className="recap-paper min-h-dvh">
       <FallScene
@@ -71,8 +96,21 @@ export default function Recap2026Page() {
         chapters={chapters}
         moves={moves}
         news={news}
+        dots={getDotData()}
+        calendar={{ counts: cal.counts, busiestIndex: busiestDay, busiestLabel, activeDays: cal.activeDays }}
+        searches={searches}
+        spotlight={spotlight}
+        archive={archive}
       />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <section className="py-16" aria-labelledby="use">
+          <h2 id="use" className="text-3xl font-bold tracking-tight">Use the marks you just saw</h2>
+          <p className="mt-2 max-w-xl text-muted-foreground">Every icon in this story is one line away.</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <CopySnippet label="CDN" code={`<img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg" height="32" alt="Docker" />`} />
+            <CopySnippet label="npm" code="npm install @thesvg/icons" />
+          </div>
+        </section>
         <Ideas />
 <section className="recap-reveal py-16" aria-labelledby="growth">
           <h2 id="growth" className="text-3xl font-bold tracking-tight">Our year: month by month</h2>
