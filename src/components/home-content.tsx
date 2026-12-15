@@ -81,6 +81,7 @@ interface HomeContentProps {
   categoryCounts: { name: string; count: number }[];
   count: number;
   heroData?: HomeHeroData;
+  markHexes?: string;
   collections: { name: Collection; count: number }[];
   defaultCollection?: Collection;
   defaultCategory?: string;
@@ -89,7 +90,7 @@ interface HomeContentProps {
   children?: React.ReactNode;
 }
 
-export function HomeContent({ categoryCounts, count, heroData, collections, defaultCollection, defaultCategory, defaultCategorySlug, children }: HomeContentProps) {
+export function HomeContent({ categoryCounts, count, heroData, markHexes, collections, defaultCollection, defaultCategory, defaultCategorySlug, children }: HomeContentProps) {
   const { t } = useT();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -434,6 +435,7 @@ export function HomeContent({ categoryCounts, count, heroData, collections, defa
           <div className="mx-auto max-w-7xl px-3 py-4 sm:px-4">
             <HomeHero
               data={hero}
+              markHexes={markHexes}
               count={count}
               collections={collections}
               defaultCollection={defaultCollection}

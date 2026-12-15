@@ -49,7 +49,7 @@ export function AnnouncementBanner() {
   };
   return (
     <div ref={ref} role="region" aria-label="Announcement" className="sticky top-0 z-[60] flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-orange-500 px-4 py-2 text-center text-sm font-medium text-neutral-950">
-      <span>The theSVG recap 2026 is here. 2027, get ready.</span>
+      <span>The theSVG recap 2026 is here. 2027: visual CSS, a design system, AI readiness.</span>
       <Link href="/recap/2026" className="rounded-full bg-neutral-950 px-3 py-1 text-xs font-semibold text-white hover:bg-neutral-800">Watch the recap</Link>
       <Link href="/recap/2026#2027" className="text-xs underline underline-offset-4">What is next</Link>
       <button type="button" onClick={dismiss} className="text-xs underline underline-offset-4 hover:no-underline">Dismiss</button>

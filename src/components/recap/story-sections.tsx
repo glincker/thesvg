@@ -64,7 +64,7 @@ export function Next() {
     <section id="2027" className="py-24" aria-labelledby="next-title">
       <p className="font-mono text-xs tracking-widest text-orange-600 uppercase">next</p>
       <h2 id="next-title" className="mt-3 text-5xl font-bold tracking-tighter sm:text-7xl">2027, get ready.</h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">Where we are heading. Intent, not dated promises.</p>
+      <p className="mt-4 max-w-xl text-muted-foreground">Starting 2027, theSVG expands from logos and icons into the wider world of design.</p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
         {NEXT_UP.map((item, i) => (
           <li key={item.title} className="recap-reveal rounded-3xl border border-border bg-card p-6">

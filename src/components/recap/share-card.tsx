@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { drawMarkVector, markPoint } from "./dot-field";
 import { usePicks } from "./picks";
 
 export interface ShareFacts {
@@ -24,7 +25,6 @@ const ANIM_MS = 4200;
 const VIDEO_HOLD_MS = 1400;
 const MAX_LOGOS = 8;
 const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
-const TAU = Math.PI * 2;
 const ORANGE = "#f97316";
 const CREAM = "#fbf8f4";
 const SHARE_WIDTH = 640;
@@ -35,7 +35,6 @@ const hash = (n: number): number => {
 };
 const ease = (t: number): number => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
 const clamp01 = (t: number): number => Math.min(1, Math.max(0, t));
-const sgnPow = (v: number): number => Math.sign(v) * Math.abs(v) ** 0.5;
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
@@ -47,7 +46,6 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
 }
 
 interface Assets {
-  mark: HTMLImageElement | null;
   glinr: HTMLImageElement | null;
   logos: Map<string, HTMLImageElement | null>;
 }
@@ -64,28 +62,14 @@ function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets, label
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
-  // The theSVG mark, assembled from brand-coloured dots.
+  // The theSVG mark, assembled from brand-coloured dots over its faint vector outline.
   const markT = ease(t / 0.55);
   const cx = W * 0.8;
   const cy = H * 0.36;
   const radius = 230;
+  drawMarkVector(ctx, cx, cy, radius, 0.3 * markT, "rgba(251, 248, 244, 0.8)");
   f.hueSample.forEach((hex, i) => {
-    const a1 = hash(i);
-    const a2 = hash(i + 7919);
-    const theta = a2 * TAU;
-    const sx = sgnPow(Math.cos(theta));
-    const sy = sgnPow(Math.sin(theta));
-    let tx: number;
-    let ty: number;
-    if (a1 < 0.55) {
-      const rho = Math.sqrt(a1 / 0.55);
-      tx = 0.125 + 0.44 * rho * sx;
-      ty = 0.125 + 0.44 * rho * sy;
-    } else {
-      const rho = 1 - 0.16 * ((a1 - 0.55) / 0.45);
-      tx = -0.125 + 0.44 * rho * sx;
-      ty = -0.125 + 0.44 * rho * sy;
-    }
+    const [tx, ty] = markPoint(hash(i), hash(i + 7919));
     const fx = (hash(i + 31) - 0.5) * 3.2;
     const fy = (hash(i + 77) - 0.5) * 2.2;
     ctx.fillStyle = `#${hex}`;
@@ -93,7 +77,7 @@ function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets, label
   });
 
   // Brand row.
-  if (a.mark) ctx.drawImage(a.mark, 56, 48, 44, 44);
+  drawMarkVector(ctx, 78, 70, 44, 1, CREAM);
   ctx.fillStyle = CREAM;
   ctx.font = `700 30px ${FONT}`;
   ctx.textBaseline = "middle";
@@ -165,7 +149,7 @@ function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets, label
 export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
   const picks = usePicks();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const assets = useRef<Assets>({ mark: null, glinr: null, logos: new Map() });
+  const assets = useRef<Assets>({ glinr: null, logos: new Map() });
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState("");
   const [copied, setCopied] = useState(false);
@@ -184,9 +168,9 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
   useEffect(() => {
     let alive = true;
     const urls = facts.tools.map((t) => t.src);
-    Promise.all([loadImage("/icons/thesvg/default.svg"), loadImage("/icons/glinr/default.svg"), ...urls.map(loadImage)]).then(([mark, glinr, ...logos]) => {
+    Promise.all([loadImage("/icons/glinr/default.svg"), ...urls.map(loadImage)]).then(([glinr, ...logos]) => {
       if (!alive) return;
-      assets.current = { mark, glinr, logos: new Map(facts.tools.map((t, i) => [t.slug, logos[i]])) };
+      assets.current = { glinr, logos: new Map(facts.tools.map((t, i) => [t.slug, logos[i]])) };
       setReady(true);
     });
     return () => {

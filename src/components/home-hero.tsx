@@ -1,5 +1,6 @@
 "use client";
 
+import { MarkField } from "@/components/mark-field";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Anchor, ArrowRight, Check, ChevronRight, Clock, Cloud, Copy, Flame, Package, ShieldCheck, Sparkles, Users, X, Zap } from "@/components/own-icons";
 import Link from "next/link";
@@ -77,9 +78,26 @@ interface Slide {
   ui?: boolean;
   /** Show the angled rows of flags on the right instead of scattered icons. */
   flags?: boolean;
+  /** The 2026 recap slide: the theSVG mark painted from brand-coloured dots that never stop moving. */
+  recap?: boolean;
 }
 
 const ALL_SLIDES: Slide[] = [
+  {
+    id: "recap",
+    badge: "2026 recap",
+    badgeIcon: Sparkles,
+    title: "Year one in review. 2027 starts now.",
+    description: "The year in logos, icons and numbers. Next: visual CSS, our own design system and AI readiness.",
+    cta: { label: "Watch the recap", href: "/recap/2026" },
+    ctaSecondary: { label: "What is next", href: "/recap/2026#2027" },
+    gradient: "from-orange-100/60 via-background to-orange-50/40 dark:from-orange-950/40 dark:via-background dark:to-neutral-950",
+    accent: "border-orange-200/50 bg-orange-50/80 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400",
+    blob: "bg-orange-400/15 dark:bg-orange-500/10",
+    collection: "brands" as const,
+    floatSlugs: [] as string[],
+    recap: true as const,
+  },
   {
     id: "open",
     badge: "Open Source",
@@ -317,6 +335,8 @@ interface HomeHeroProps {
   defaultCollection?: Collection;
   onCategorySelect: (category: string) => void;
   onCollectionSelect: (collection: string) => void;
+  /** Brand colours for the animated mark on the recap slide. */
+  markHexes?: string;
 }
 
 function InstallBadge({
@@ -366,6 +386,7 @@ export function HomeHero({
   defaultCollection,
   onCategorySelect,
   onCollectionSelect,
+  markHexes,
 }: HomeHeroProps) {
   const { t } = useT();
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -570,7 +591,7 @@ export function HomeHero({
   useEffect(() => {
     if (collectionSlides.length <= 1 || !heroVisible) return;
     const next = collectionSlides[(currentSlide + 1) % collectionSlides.length];
-    if (!next || next.flags || next.ui) return;
+    if (!next || next.flags || next.ui || next.recap) return;
     for (const slug of next.floatSlugs.slice(0, 20)) {
       const entry = data.slideIcons[slug];
       if (entry) {
@@ -580,7 +601,7 @@ export function HomeHero({
     }
   }, [currentSlide, collectionSlides, heroVisible, data.slideIcons]);
 
-  const rowsMode = !slide.flags && !slide.ui && !slide.adopters && rowIcons.length > 0;
+  const rowsMode = !slide.flags && !slide.ui && !slide.recap && !slide.adopters && rowIcons.length > 0;
 
   // Predefined positions for floating icons (scattered, not grid). Timings
   // are baked in as Tailwind arbitrary-value classes (not inline styles)
@@ -809,6 +830,9 @@ export function HomeHero({
               <div key={`flags-${currentSlide}`} className="hero-fade-in absolute -right-6 top-1/2 -translate-y-1/2">
                 <FlagsHeroVisual />
               </div>
+            )}
+            {slide.recap && markHexes && (
+              <MarkField key={`recap-${currentSlide}`} hexes={markHexes} className="hero-fade-in pointer-events-auto absolute inset-y-0 right-0 w-[46%]" />
             )}
             {slide.ui && (
               <div key={`ui-${currentSlide}`} className="hero-fade-in absolute right-10 top-1/2 -translate-y-1/2 xl:right-16">

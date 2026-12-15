@@ -24,27 +24,101 @@ export interface DotFrame {
   radius: number;
   alpha: number;
   limit: number;
+  /** 0 holds still, 1 keeps every dot drifting around its home, breathing and shying from the pointer. */
+  wobble: number;
+  /** Pointer in the same unit space as the layouts, or null when there is none. */
+  pointer: { x: number; y: number } | null;
 }
 
 const TAU = Math.PI * 2;
 const BUCKET_BITS = 5;
-const DOT_SIZE = 1.9;
+const DOT_MIN = 1.7;
+const DOT_VARIANCE = 1.7;
+const HALO_SHARE = 0.9;
+const HALO_SCALE = 3.2;
+const BREATH_SECONDS = 6;
+const DRIFT_AMPLITUDE = 0.004;
+const DRIFT_VARIANCE = 0.012;
+const POINTER_RADIUS = 0.2;
+const POINTER_PUSH = 0.1;
 const GRAY_SAT = 0.14;
 const SPIRAL_TURNS = 0.0105;
 /** Near-black brand colours would vanish on a dark stage, so they are drawn as a soft grey. */
 const DARK_LIFT_BELOW = 70;
 const DARK_LIFT_COLOR = "rgb(132, 140, 160)";
-/** The theSVG mark: two rounded squares, a filled one in front of an outlined one. */
-const MARK_HALF = 0.44;
-const MARK_OFFSET = 0.125;
-const MARK_FILL_SHARE = 0.55;
-const MARK_RING_DEPTH = 0.16;
+/**
+ * The current theSVG mark on its 24 unit grid: two rounded squares merged into one outline, with a sharp
+ * orange square where they overlap. Same path as public/icons/thesvg/default.svg.
+ */
+export const MARK_PATH = "M3 5 A2 2 0 0 1 5 3 L15 3 A2 2 0 0 1 17 5 L17 7 L19 7 A2 2 0 0 1 21 9 L21 19 A2 2 0 0 1 19 21 L9 21 A2 2 0 0 1 7 19 L7 17 L5 17 A2 2 0 0 1 3 15 Z";
+const MARK_CENTER = 12;
+const MARK_STROKE = 1.75;
+const MARK_CORE_FROM = 7;
+const MARK_CORE_SIZE = 10;
+const MARK_UNIT = 0.5 / 9;
+const MARK_FILL_SHARE = 0.42;
+const MARK_OUTLINE_POINTS = 720;
+
+type Pt = [number, number];
+const arc = (cx: number, cy: number, from: number, to: number, steps = 8): Pt[] =>
+  Array.from({ length: steps + 1 }, (_, i) => {
+    const a = ((from + ((to - from) * i) / steps) * Math.PI) / 180;
+    return [cx + 2 * Math.cos(a), cy + 2 * Math.sin(a)] as Pt;
+  });
+/** The outline of the mark as a closed polyline, so dots can be spread evenly along it. */
+const OUTLINE: Pt[] = [
+  ...arc(5, 5, 180, 270), [15, 3] as Pt, ...arc(15, 5, 270, 360), [17, 7] as Pt, [19, 7] as Pt,
+  ...arc(19, 9, 270, 360), [21, 19] as Pt, ...arc(19, 19, 0, 90), [9, 21] as Pt, ...arc(9, 19, 90, 180),
+  [7, 17] as Pt, [5, 17] as Pt, ...arc(5, 15, 90, 180),
+];
+const OUTLINE_LENGTHS = OUTLINE.map((p, i) => Math.hypot(OUTLINE[(i + 1) % OUTLINE.length][0] - p[0], OUTLINE[(i + 1) % OUTLINE.length][1] - p[1]));
+const OUTLINE_TOTAL = OUTLINE_LENGTHS.reduce((n, l) => n + l, 0);
+const OUTLINE_EVEN: Pt[] = Array.from({ length: MARK_OUTLINE_POINTS }, (_, k) => {
+  let d = (k / MARK_OUTLINE_POINTS) * OUTLINE_TOTAL;
+  let i = 0;
+  while (d > OUTLINE_LENGTHS[i]) {
+    d -= OUTLINE_LENGTHS[i];
+    i++;
+  }
+  const a = OUTLINE[i];
+  const b = OUTLINE[(i + 1) % OUTLINE.length];
+  const t = OUTLINE_LENGTHS[i] === 0 ? 0 : d / OUTLINE_LENGTHS[i];
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as Pt;
+});
+
+/** A point of the mark in layout units, from two independent random numbers: the core square or the outline band. */
+export function markPoint(r1: number, r2: number): Pt {
+  if (r1 < MARK_FILL_SHARE) {
+    const u = r1 / MARK_FILL_SHARE;
+    return [(MARK_CORE_FROM + MARK_CORE_SIZE * u - MARK_CENTER) * MARK_UNIT, (MARK_CORE_FROM + MARK_CORE_SIZE * r2 - MARK_CENTER) * MARK_UNIT];
+  }
+  const [x, y] = OUTLINE_EVEN[Math.min(MARK_OUTLINE_POINTS - 1, Math.floor(r2 * MARK_OUTLINE_POINTS))];
+  const jitter = (r1 - MARK_FILL_SHARE) / (1 - MARK_FILL_SHARE) - 0.5;
+  const nx = ((r2 * 977) % 1) - 0.5;
+  return [(x - MARK_CENTER + jitter * MARK_STROKE) * MARK_UNIT, (y - MARK_CENTER + nx * MARK_STROKE) * MARK_UNIT];
+}
+
+/** Draws the real vector mark (outline and orange core) centred on cx, cy. `radius` matches the dot layouts. */
+export function drawMarkVector(ctx: CanvasRenderingContext2D, cx: number, cy: number, radius: number, alpha: number, stroke: string): void {
+  const scale = radius * MARK_UNIT;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+  ctx.translate(-MARK_CENTER, -MARK_CENTER);
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = "#f97316";
+  ctx.fillRect(MARK_CORE_FROM, MARK_CORE_FROM, MARK_CORE_SIZE, MARK_CORE_SIZE);
+  ctx.lineWidth = MARK_STROKE;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = stroke;
+  ctx.stroke(new Path2D(MARK_PATH));
+  ctx.restore();
+}
 
 const hash = (n: number): number => {
   const x = Math.sin(n * 91.7 + 17.3) * 43758.5453;
   return x - Math.floor(x);
 };
-const superellipse = (theta: number): [number, number] => [Math.sign(Math.cos(theta)) * Math.abs(Math.cos(theta)) ** 0.5, Math.sign(Math.sin(theta)) * Math.abs(Math.sin(theta)) ** 0.5];
 
 export function createDotField(input: DotInput) {
   const count = input.hexes.length / 6;
@@ -89,18 +163,9 @@ export function createDotField(input: DotInput) {
       out.x = Math.cos(theta) * r * 1.5;
       out.y = Math.sin(theta) * r * 0.9;
     } else if (kind === "mark") {
-      const theta = a2[i] * TAU;
-      const [sx, sy] = superellipse(theta);
-      if (a1[i] < MARK_FILL_SHARE) {
-        const rho = Math.sqrt(a1[i] / MARK_FILL_SHARE);
-        out.x = MARK_OFFSET + MARK_HALF * rho * sx;
-        out.y = MARK_OFFSET + MARK_HALF * rho * sy;
-      } else {
-        const depth = (a1[i] - MARK_FILL_SHARE) / (1 - MARK_FILL_SHARE);
-        const rho = 1 - MARK_RING_DEPTH * depth;
-        out.x = -MARK_OFFSET + MARK_HALF * rho * sx;
-        out.y = -MARK_OFFSET + MARK_HALF * rho * sy;
-      }
+      const [x, y] = markPoint(a1[i], a2[i]);
+      out.x = x;
+      out.y = y;
     } else if (kind === "spiral") {
       const theta = i * SPIRAL_TURNS + time * 0.03;
       const r = 0.05 + 0.95 * Math.sqrt(i / count);
@@ -138,6 +203,24 @@ export function createDotField(input: DotInput) {
       out.x = x + (out.x - x) * f.morph;
       out.y = y + (out.y - y) * f.morph;
     }
+    if (f.wobble <= 0) return;
+    const breath = 1 + 0.014 * f.wobble * Math.sin((f.time / BREATH_SECONDS) * TAU);
+    const speed = 0.35 + a1[i] * 0.9;
+    const phase = a2[i] * TAU;
+    const amp = f.wobble * (DRIFT_AMPLITUDE + DRIFT_VARIANCE * a1[i]);
+    out.x = out.x * breath + Math.cos(f.time * speed + phase) * amp;
+    out.y = out.y * breath + Math.sin(f.time * speed * 1.13 + phase * 1.3) * amp;
+    if (f.pointer) {
+      const dx = out.x - f.pointer.x;
+      const dy = out.y - f.pointer.y;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < POINTER_RADIUS * POINTER_RADIUS) {
+        const d = Math.sqrt(d2) + 1e-4;
+        const push = (1 - d / POINTER_RADIUS) ** 2 * POINTER_PUSH * f.wobble;
+        out.x += (dx / d) * push;
+        out.y += (dy / d) * push;
+      }
+    }
   }
 
   function draw(ctx: CanvasRenderingContext2D, f: DotFrame): void {
@@ -148,7 +231,16 @@ export function createDotField(input: DotInput) {
       for (const i of ids) {
         if (i >= n) continue;
         place(f, i);
-        ctx.fillRect(f.centerX + out.x * f.radius - DOT_SIZE / 2, f.centerY + out.y * f.radius - DOT_SIZE / 2, DOT_SIZE, DOT_SIZE);
+        const size = DOT_MIN + a1[i] * DOT_VARIANCE;
+        const x = f.centerX + out.x * f.radius;
+        const y = f.centerY + out.y * f.radius;
+        ctx.fillRect(x - size / 2, y - size / 2, size, size);
+        if (a2[i] > HALO_SHARE) {
+          const halo = size * HALO_SCALE;
+          ctx.globalAlpha = f.alpha * 0.22;
+          ctx.fillRect(x - halo / 2, y - halo / 2, halo, halo);
+          ctx.globalAlpha = f.alpha;
+        }
       }
     }
     ctx.globalAlpha = 1;

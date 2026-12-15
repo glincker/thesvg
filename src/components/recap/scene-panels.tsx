@@ -61,41 +61,41 @@ export function SpotlightPanel({ data }: { data: SpotlightData }) {
         <div className="mt-2 ml-6 rounded-2xl bg-white/90 px-4 py-2 text-sm text-neutral-700 shadow">Missing variant: light, dark, mono or wordmark</div>
       </RingCard>
       <RingCard index={1} className="w-56">
-        <div className="rounded-xl bg-neutral-900 p-3 text-neutral-100 shadow-lg">
-          <p className={`${MONO} text-orange-400`}>Rule</p>
-          <p className="mt-1 text-sm font-semibold">Old marks stay as legacy entries, never overwritten.</p>
+        <div className="rounded-2xl p-3 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
+          <p className={`${MONO} text-[var(--accent)]`}>Rule</p>
+          <p className="mt-1 text-sm font-semibold text-[var(--ink)]">Old marks stay as legacy entries, never overwritten.</p>
         </div>
       </RingCard>
       <RingCard index={2} className="w-72">
-        <div className="rounded-xl bg-neutral-900 p-4 font-mono text-xs text-neutral-200 shadow-lg">
-          <p className="text-neutral-500">registry · {data.supersedes}</p>
-          <p className="mt-2">&gt; supersededBy <span className="text-orange-400">{data.title.toLowerCase()}</span></p>
-          <p className="mt-1 text-neutral-400">Both sides link, or CI fails.</p>
+        <div className="rounded-2xl p-4 font-mono text-xs text-[var(--ink)] border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
+          <p className="text-[var(--muted)]">registry · {data.supersedes}</p>
+          <p className="mt-2">&gt; supersededBy <span className="text-[var(--accent)]">{data.title.toLowerCase()}</span></p>
+          <p className="mt-1 text-[var(--muted)]">Both sides link, or CI fails.</p>
         </div>
       </RingCard>
       <RingCard index={3} className="w-52">
-        <div className="rounded-xl bg-neutral-900 p-3 text-neutral-100 shadow-lg">
-          <p className={`${MONO} text-orange-400`}>Rule</p>
-          <p className="mt-1 text-sm font-semibold">Brand marks are never recoloured.</p>
+        <div className="rounded-2xl p-3 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
+          <p className={`${MONO} text-[var(--accent)]`}>Rule</p>
+          <p className="mt-1 text-sm font-semibold text-[var(--ink)]">Brand marks are never recoloured.</p>
         </div>
       </RingCard>
       <RingCard index={4} className="w-72">
-        <div className="rounded-xl bg-[#fbfaf7] p-4 text-neutral-900 shadow-lg">
+        <div className="rounded-2xl p-4 text-neutral-900 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
           <p className={`${MONO} text-neutral-500`}>Pull request #1749</p>
           <p className="mt-1 text-base font-semibold">Docker rebrand, new cloud and Kubernetes icons</p>
           <p className="mt-2 text-xs text-neutral-600">Azure +27 · AWS +4 · GCP +7 · Kubernetes +3</p>
         </div>
       </RingCard>
       <RingCard index={5} className="w-60">
-        <div className="rounded-xl bg-neutral-900 p-3 text-neutral-100 shadow-lg">
-          <p className={`${MONO} text-orange-400`}>Rule</p>
-          <p className="mt-1 text-sm font-semibold">Every icon stays under 50 KB.</p>
+        <div className="rounded-2xl p-3 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
+          <p className={`${MONO} text-[var(--accent)]`}>Rule</p>
+          <p className="mt-1 text-sm font-semibold text-[var(--ink)]">Every icon stays under 50 KB.</p>
         </div>
       </RingCard>
       <RingCard index={6} className="w-60">
-        <div className="rounded-xl bg-neutral-900 p-3 text-neutral-100 shadow-lg">
-          <p className={`${MONO} text-orange-400`}>Rule</p>
-          <p className="mt-1 text-sm font-semibold">Variants for light, dark and mono, where the brand allows.</p>
+        <div className="rounded-2xl p-3 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
+          <p className={`${MONO} text-[var(--accent)]`}>Rule</p>
+          <p className="mt-1 text-sm font-semibold text-[var(--ink)]">Variants for light, dark and mono, where the brand allows.</p>
         </div>
       </RingCard>
 
@@ -263,7 +263,7 @@ export function UiBurstPanel({ data }: { data: UiBurstData }) {
     <div data-panel="ui" className="invisible absolute inset-0 opacity-0">
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         {data.burstSlugs.map((slug) => (
-          <img key={slug} data-ub src={`/ui/${slug}/${data.looks[0]}.svg`} alt="" className="absolute top-1/2 left-1/2 h-14 w-14 opacity-0 will-change-transform sm:h-20 sm:w-20" loading="lazy" />
+          <img key={slug} data-ub loading="eager" src={`/ui/${slug}/${data.looks.includes("glass") ? "glass" : data.looks[0]}.svg`} alt="" className="absolute top-1/2 left-1/2 h-14 w-14 opacity-0 will-change-transform sm:h-20 sm:w-20" />
         ))}
       </div>
       <div data-ubnum className="absolute inset-0 flex flex-col items-center justify-center text-center">
@@ -274,8 +274,8 @@ export function UiBurstPanel({ data }: { data: UiBurstData }) {
       <div data-looks className="absolute inset-x-0 bottom-[16%] flex flex-wrap items-end justify-center gap-3 px-4 opacity-0 sm:gap-6">
         {data.looks.map((look) => (
           <figure key={look} data-look className="flex w-20 flex-col items-center gap-2 opacity-0 sm:w-24">
-            <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/80 p-3 shadow-lg ring-1 ring-black/5 sm:h-24 sm:w-24">
-              <img src={`/ui/${data.lookSlug}/${look}.svg`} alt={`${data.lookSlug} in the ${look} look`} className="h-full w-full" loading="lazy" />
+            <div className="flex h-20 w-20 items-center justify-center rounded-3xl p-3 sm:h-24 sm:w-24 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
+              <img src={`/ui/${data.lookSlug}/${look}.svg`} alt={`${data.lookSlug} in the ${look} look`} className="h-full w-full" loading="eager" />
             </div>
             <figcaption className="font-mono text-[10px] tracking-wider text-[var(--muted)] uppercase">{look}</figcaption>
           </figure>

@@ -3,9 +3,11 @@ import Link from "next/link";
 import { LogoTile } from "@/components/recap/logo-tile";
 import { FallScene, type SceneLogo } from "@/components/recap/fall-scene";
 import { tileFor } from "@/components/recap/logo-tile";
+import { Finale } from "@/components/recap/finale";
 import { ShareCard } from "@/components/recap/share-card";
 import { Ideas, Next, Sources } from "@/components/recap/story-sections";
 import { fetchRepoStars } from "@/lib/github-stars";
+import { getMarkHexes } from "@/lib/mark-sample";
 import { CHAPTERS, MOVES, NEWS, WALL_SLUGS } from "@/data/recap-2026-story";
 import { getIconBySlug } from "@/lib/icons";
 import { CopySnippet } from "@/components/recap/copy-snippet";
@@ -144,30 +146,6 @@ export default async function Recap2026Page() {
         ui={ui}
       />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <section id="share" className="py-20" aria-labelledby="share-title">
-          <h2 id="share-title" className="text-4xl font-bold tracking-tight sm:text-5xl">Share your 2026</h2>
-          <p className="mt-3 max-w-xl text-muted-foreground">
-            theSVG went from an empty repo to {recap.total.toLocaleString("en-US")} brand icons, {recap.variants.toLocaleString("en-US")} variants and {ui.total.toLocaleString("en-US")} UI icons in one year. Make a card with your stack and post it.
-          </p>
-          <div className="mt-10">
-            <ShareCard
-              facts={{
-                total: recap.total,
-                variants: recap.variants,
-                uiTotal: ui.total,
-                refreshed: recap.rebrands.length,
-                activeDays: cal.activeDays,
-                collections: facts.collections,
-                stars,
-                launchLabel: launch,
-                hueSample: facts.hueSample,
-                tools: tools.map((t) => ({ slug: t.slug, title: t.title, src: t.logo.src })),
-                defaultTools: ["react", "typescript", "docker", "figma", "github", "vercel", "supabase", "stripe"],
-                url: "https://thesvg.org/recap/2026",
-              }}
-            />
-          </div>
-        </section>
         <section className="py-16" aria-labelledby="use">
           <h2 id="use" className="text-3xl font-bold tracking-tight">Use the marks you just saw</h2>
           <p className="mt-2 max-w-xl text-muted-foreground">Every icon in this story is one line away.</p>
@@ -242,14 +220,24 @@ export default async function Recap2026Page() {
 
                 <Next />
         <Sources />
-<section className="py-24 text-center">
-          <h2 className="text-3xl font-bold tracking-tight">Year two starts now</h2>
-          <p className="mx-auto mt-3 max-w-md text-muted-foreground">Missing a brand or spotted an outdated logo? Tell us and it ships.</p>
-          <div className="mt-8 flex justify-center gap-4">
-            <Link href="/submit" className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">Submit an icon</Link>
-            <Link href="/" className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium">Browse the library</Link>
-          </div>
-        </section>
+<Finale markHexes={getMarkHexes()}>
+            <ShareCard
+              facts={{
+                total: recap.total,
+                variants: recap.variants,
+                uiTotal: ui.total,
+                refreshed: recap.rebrands.length,
+                activeDays: cal.activeDays,
+                collections: facts.collections,
+                stars,
+                launchLabel: launch,
+                hueSample: facts.hueSample,
+                tools: tools.map((t) => ({ slug: t.slug, title: t.title, src: t.logo.src })),
+                defaultTools: ["react", "typescript", "docker", "figma", "github", "vercel", "supabase", "stripe"],
+                url: "https://thesvg.org/recap/2026",
+              }}
+            />
+        </Finale>
       </div>
     </div>
   );

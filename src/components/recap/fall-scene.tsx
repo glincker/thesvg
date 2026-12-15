@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { createDotField, type DotFrame, type DotInput, type Layout } from "./dot-field";
+import { createDotField, drawMarkVector, type DotFrame, type DotInput, type Layout } from "./dot-field";
+import { BrandMark } from "./brand-mark";
 import { usePicks } from "./picks";
 import {
   CalendarPanel,
@@ -126,14 +127,14 @@ interface Palette {
   accent: RGB;
 }
 const PALETTES: Palette[] = [
-  { bg: [245, 243, 239], ink: [10, 10, 10], muted: [107, 103, 96], accent: [234, 88, 12] },
-  { bg: [11, 18, 38], ink: [240, 242, 248], muted: [148, 158, 184], accent: [251, 146, 60] },
-  { bg: [10, 10, 10], ink: [251, 248, 244], muted: [160, 156, 150], accent: [249, 115, 22] },
-  { bg: [255, 250, 243], ink: [10, 10, 10], muted: [120, 110, 98], accent: [234, 88, 12] },
-  { bg: [11, 18, 38], ink: [240, 242, 248], muted: [148, 158, 184], accent: [251, 146, 60] },
-  { bg: [233, 225, 211], ink: [10, 10, 10], muted: [107, 98, 86], accent: [234, 88, 12] },
-  { bg: [249, 140, 60], ink: [26, 16, 8], muted: [92, 46, 10], accent: [26, 16, 8] },
-  { bg: [14, 15, 19], ink: [251, 248, 244], muted: [168, 162, 154], accent: [251, 146, 60] },
+  { bg: [245, 243, 239], ink: [10, 10, 10], muted: [92, 88, 82], accent: [234, 88, 12] },
+  { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
+  { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [249, 115, 22] },
+  { bg: [255, 250, 243], ink: [10, 10, 10], muted: [92, 88, 82], accent: [234, 88, 12] },
+  { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
+  { bg: [245, 243, 239], ink: [10, 10, 10], muted: [92, 88, 82], accent: [234, 88, 12] },
+  { bg: [249, 140, 60], ink: [26, 16, 8], muted: [74, 36, 8], accent: [26, 16, 8] },
+  { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
 ];
 /** Scroll positions where the palette hands over to the next one. */
 const PALETTE_EDGES = [0.395, 0.505, 0.605, 0.705, 0.765, 0.895, 0.935];
@@ -241,7 +242,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         document.getElementById("share")?.scrollIntoView({ behavior: "smooth" });
         return;
       }
-      window.scrollTo(0, window.scrollY + dt * watchSpeed(p) * rate * span);
+      window.scrollTo({ top: window.scrollY + dt * watchSpeed(p) * rate * span, behavior: "instant" });
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -307,6 +308,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     let frame = 0;
     let px = 0;
     let py = 0;
+    let mouse: { x: number; y: number } | null = null;
     let lastTime = performance.now();
     const t0 = performance.now();
 
@@ -324,6 +326,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       return clamp(-rect.top / (rect.height - window.innerHeight));
     };
     const onPointer = (e: PointerEvent): void => {
+      mouse = { x: e.clientX, y: e.clientY };
       px = (e.clientX / window.innerWidth - 0.5) * 2;
       py = (e.clientY / window.innerHeight - 0.5) * 2;
       kick();
@@ -376,7 +379,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       tiles.forEach((tile, k) => {
         const t = (((tile.r + cam * 0.05 * tile.s) % 1) + 1) % 1;
         const r = t ** 2.2 * Rr;
-        const size = (2 + t * 16) * (1 + Math.abs(vel) * 40);
+        const size = (2 + t * 16) * (1 + Math.min(Math.abs(vel) * 40, 0.5));
         ctx.save();
         ctx.translate(Math.cos(tile.a) * r, Math.sin(tile.a) * r);
         ctx.rotate(tile.a + t * 3);
@@ -400,19 +403,8 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const radius = base * (1 + 70 * dive ** 3);
       const alpha = 1 - smooth(ramp(p, 0.026, 0.044));
       if (alpha <= 0) return;
-      const half = 0.44 * radius;
-      const off = 0.125 * radius;
-      const ring = boot * (1 - dive);
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = `rgba(${ORANGE}, ${0.5 * ring})`;
-      squircle(cx - off - half, cy - off - half, half * 2, half * 2);
-      ctx.stroke();
-      squircle(cx + off - half, cy + off - half, half * 2, half * 2);
-      ctx.fillStyle = `rgba(${ORANGE}, ${0.16 * ring})`;
-      ctx.fill();
-      ctx.strokeStyle = `rgba(${ORANGE}, ${0.8 * ring})`;
-      ctx.stroke();
-      const frameState: DotFrame = { time, from: "cloud", to: "mark", morph: boot, centerX: cx, centerY: cy, radius, alpha, limit: dotField.count };
+      drawMarkVector(ctx, cx, cy, radius, 0.3 * boot * (1 - dive), "rgba(10, 10, 10, 0.9)");
+      const frameState: DotFrame = { time, from: "cloud", to: "mark", morph: boot, centerX: cx, centerY: cy, radius, alpha, limit: dotField.count, wobble: boot, pointer: mouse ? { x: (mouse.x - cx) / radius, y: (mouse.y - cy) / radius } : null };
       dotField.draw(ctx, frameState);
     };
 
@@ -432,7 +424,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const f = s - k;
       const last = k >= LAYOUT_ORDER.length - 1;
       const radius = Math.min(W, H) * 0.44;
-      const frameState: DotFrame = { time, from: LAYOUT_ORDER[k], to: LAYOUT_ORDER[Math.min(k + 1, LAYOUT_ORDER.length - 1)], morph: last ? 0 : smooth(ramp(f, 0.62, 1)), centerX: W / 2 + px * 12, centerY: H * 0.46 + py * 10, radius, alpha: a, limit: dotField.count };
+      const frameState: DotFrame = { time, from: LAYOUT_ORDER[k], to: LAYOUT_ORDER[Math.min(k + 1, LAYOUT_ORDER.length - 1)], morph: last ? 0 : smooth(ramp(f, 0.62, 1)), centerX: W / 2 + px * 12, centerY: H * 0.46 + py * 10, radius, alpha: a, limit: dotField.count, wobble: 0.55, pointer: mouse ? { x: (mouse.x - (W / 2 + px * 12)) / radius, y: (mouse.y - (H * 0.46 + py * 10)) / radius } : null };
       dotField.draw(ctx, frameState);
       if (k === LAYOUT_ORDER.length - 1 || (k === LAYOUT_ORDER.length - 2 && f > 0.8)) {
         const la = last ? 1 : ramp(f, 0.8, 1);
@@ -566,8 +558,18 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       stage.style.setProperty("--ink", rgb(pal.ink));
       stage.style.setProperty("--muted", rgb(pal.muted));
       stage.style.setProperty("--accent", rgb(pal.accent));
+      const dark = 1 - (0.2126 * pal.bg[0] + 0.7152 * pal.bg[1] + 0.0722 * pal.bg[2]) / 255;
+      stage.style.setProperty("--glass", `rgba(255, 255, 255, ${lerp(0.62, 0.09, dark).toFixed(3)})`);
+      stage.style.setProperty("--glass-line", `rgba(255, 255, 255, ${lerp(0.75, 0.16, dark).toFixed(3)})`);
 
       ctx.clearRect(0, 0, W, H);
+      if (dark > 0.5) {
+        const wash = ctx.createRadialGradient(W / 2, H * 0.55, 0, W / 2, H * 0.55, Math.max(W, H) * 0.7);
+        wash.addColorStop(0, `rgba(${ORANGE}, ${0.1 * dark})`);
+        wash.addColorStop(1, `rgba(${ORANGE}, 0)`);
+        ctx.fillStyle = wash;
+        ctx.fillRect(0, 0, W, H);
+      }
       if (p < 0.06) drawHero(p, time);
       const tunnelA = smooth(ramp(p, 0.045, 0.07)) * (1 - smooth(ramp(p, 0.385, 0.4)));
       if (tunnelA > 0) drawTunnel(p, vel, tunnelA, pal.ink);
@@ -715,7 +717,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           const facing = Math.abs(wrapped);
           const flip = smooth(clamp((58 - facing) / 28));
           card.style.transform = `translate(-50%, -50%) rotateY(${angle}deg) translateZ(${radiusPx}px)`;
-          card.style.opacity = String(facing > 100 ? 0.4 : 1);
+          card.style.opacity = String(1 - ramp(facing, 80, 112));
           const inner = card.querySelector<HTMLElement>("[data-flip]");
           if (inner) inner.style.transform = `rotateY(${180 * (1 - flip)}deg)`;
         });
@@ -773,23 +775,23 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           ))}
           {moves.map((move) => (
             <div key={move.title} data-fly="" className="absolute top-1/2 left-1/2 w-72 opacity-0 will-change-transform">
-              <div className="flex items-center gap-4 rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 backdrop-blur">
+              <div className="flex items-center gap-4 rounded-3xl p-4 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
                 <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl p-3 ${move.logo.tile}`}>
                   <img src={move.logo.src} alt="" className="max-h-full max-w-full object-contain" />
                 </div>
                 <div>
-                  <p className="font-semibold text-neutral-900">{move.title} <span className="text-xs font-normal text-neutral-500">{move.date}</span>{yours.has(move.slug) ? <span className="ml-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-semibold text-neutral-950">yours</span> : null}</p>
-                  <p className="text-sm text-neutral-600">{move.note}</p>
+                  <p className="font-semibold text-[var(--ink)]">{move.title} <span className="text-xs font-normal text-neutral-500">{move.date}</span>{yours.has(move.slug) ? <span className="ml-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-semibold text-neutral-950">yours</span> : null}</p>
+                  <p className="text-sm text-[var(--muted)]">{move.note}</p>
                 </div>
               </div>
             </div>
           ))}
           {news.map((item) => (
             <div key={item.title} data-fly="" className="absolute top-1/2 left-1/2 w-80 opacity-0 will-change-transform">
-              <div className="rounded-3xl bg-neutral-900 p-5 text-neutral-100 shadow-xl">
-                <p className="font-mono text-[11px] tracking-wide text-orange-400 uppercase">{item.tag} · {item.date}</p>
-                <p className="mt-2 text-lg font-semibold">{item.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-300">{item.takeaway}</p>
+              <div className="rounded-3xl p-5 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
+                <p className="font-mono text-[11px] tracking-wide text-[var(--accent)] uppercase">{item.tag} · {item.date}</p>
+                <p className="mt-2 text-lg font-semibold text-[var(--ink)]">{item.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{item.takeaway}</p>
               </div>
             </div>
           ))}
@@ -825,9 +827,9 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
         <div data-text="hero" className="absolute inset-x-0 bottom-[10%] z-10 px-6 sm:bottom-[14%] sm:px-24">
           <p className="font-mono text-xs tracking-widest text-[var(--muted)] uppercase">{greeting}. thesvg, year one</p>
-          <h1 className="mt-3 text-5xl leading-[0.95] font-bold tracking-tighter text-[var(--ink)] sm:text-8xl">
+          <h1 className="mt-3 text-5xl leading-[1.02] font-bold tracking-tighter text-[var(--ink)] sm:text-8xl">
             2026 in<br />
-            <span className="rounded-2xl bg-orange-500 px-3 text-[#0a0a0a]">review.</span>
+            <span className="mt-1 inline-block rounded-2xl bg-orange-500 px-3 text-[#0a0a0a]">review.</span>
           </h1>
           <p className="mt-5 max-w-md text-base text-[var(--muted)] sm:text-lg">What do you build with? Pick a few and we will thread them through the story.</p>
           <div className="mt-4 flex max-w-xl flex-wrap gap-2">
@@ -873,7 +875,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           <h2 className={h2}>Search it like a developer.</h2>
           <p className={sub}>{first ? "The last query is one of your tools." : "Type a name, get the mark."} Real queries, real results.</p>
         </div>
-        <div data-text="spot" className={`${text} rounded-3xl bg-[var(--bg)]/70 p-6 backdrop-blur-sm`}>
+        <div data-text="spot" className={`${text} !bottom-[8%]`}>
           <p className={kicker}>10</p>
           <h2 className={h2}>Every icon is documented.</h2>
           <p className={sub}>Variants, licence, lineage and the request that started it.{first ? " This one is yours." : ""}</p>
@@ -891,7 +893,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
         <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 sm:px-10">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-[var(--ink)]">
-            <img src="/icons/thesvg/default.svg" alt="" className="h-6 w-6" />
+            <BrandMark className="h-6 w-6" />
             thesvg
           </Link>
           <nav className="flex items-center gap-5 text-sm text-[var(--muted)]">
@@ -901,7 +903,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           </nav>
         </header>
 
-        <div className="absolute right-4 bottom-4 z-30 flex items-center gap-2 rounded-full bg-neutral-950/85 px-3 py-2 text-xs text-neutral-100 shadow-lg backdrop-blur sm:right-6 sm:bottom-6">
+        <div className="absolute bottom-4 left-4 z-30 flex items-center gap-2 rounded-full bg-neutral-950/85 px-3 py-2 text-xs text-neutral-100 shadow-lg backdrop-blur sm:bottom-6 sm:left-6">
           <button type="button" onClick={() => setPlaying((v) => !v)} className="rounded-full bg-orange-500 px-3 py-1 font-semibold text-neutral-950">{playing ? "Pause" : "Watch it"}</button>
           {[1, 1.5, 2].map((r) => (
             <button key={r} type="button" onClick={() => setRate(r)} aria-pressed={rate === r} className={`rounded-full px-2 py-1 ${rate === r ? "bg-white/20" : "text-neutral-400 hover:text-white"}`}>{r}x</button>
