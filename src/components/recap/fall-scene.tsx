@@ -7,6 +7,7 @@ import { createDotField, createOrb, type DotFrame, type DotInput, type Layout } 
 import { UiGlyph } from "@/components/ui-glyph";
 import { BrandMark } from "./brand-mark";
 import { Transport, type SceneMark } from "./transport";
+import { trackRecapCompleted, trackRecapPicks, trackRecapScene, trackRecapViewed, trackRecapWatch } from "@/lib/track-recap";
 import { usePicks } from "./picks";
 import {
   CalendarPanel,
@@ -362,6 +363,18 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     jumpTo(0);
   };
   const toggleReverse = (): void => setReverse((v) => !v);
+  const trackedScene = useRef(-1);
+  const watchTracked = useRef(false);
+  useEffect(() => {
+    trackRecapViewed();
+  }, []);
+  // Count the first time watch mode starts and every stop after it, with the pace the visitor chose.
+  useEffect(() => {
+    if (!playing && !watchTracked.current) return;
+    watchTracked.current = true;
+    trackRecapWatch(playing ? "start" : "stop", rate, reverse);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
 
   // Watch mode: the page scrolls itself at the pace of the timetable, forwards or backwards.
   useEffect(() => {
@@ -415,12 +428,19 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       if (fill) fill.style.width = `${(p * 100).toFixed(2)}%`;
       const idx = sceneAt(p);
       setActive(idx);
+      if (trackedScene.current !== idx) {
+        trackedScene.current = idx;
+        trackRecapScene(idx, SCENES[idx].label);
+      }
       const start = SCENES[idx].at;
       const end = SCENES[idx + 1]?.at ?? 1;
       const frac = (p - start) / (end - start);
       if (idx === 0 && p < WATCH_START * 6) setCue("Scroll or press the right arrow to begin");
       else if (idx < SCENES.length - 1 && frac > 0.72) setCue(`Next: ${SCENES[idx + 1].label}`);
-      else if (idx === SCENES.length - 1 && frac > 0.7) setCue("Share your 2026");
+      else if (idx === SCENES.length - 1 && frac > 0.7) {
+        setCue("Share your 2026");
+        trackRecapCompleted();
+      }
       else setCue(null);
     };
     const onScroll = (): void => {
@@ -1157,7 +1177,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <input value={picks.name} onChange={(e) => picks.setName(e.target.value)} placeholder="Your name or @handle (optional)" maxLength={32} aria-label="Your name or handle" autoComplete="off" data-form-type="other" data-lpignore="true" suppressHydrationWarning className="w-64 rounded-full border border-[var(--glass-line)] bg-[var(--glass)] px-4 py-2 text-sm text-[var(--ink)] outline-none backdrop-blur-md placeholder:text-[var(--muted)] focus:border-orange-500" />
-            <button type="button" onClick={() => setPlaying(true)} className="rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-neutral-950 shadow-[0_10px_40px_-10px_rgba(249,115,22,0.8)] hover:bg-orange-400">Watch it for me</button>
+            <button type="button" onClick={() => { trackRecapPicks(picks.tools, picks.name.length > 0); setPlaying(true); }} className="rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-neutral-950 shadow-[0_10px_40px_-10px_rgba(249,115,22,0.8)] hover:bg-orange-400">Watch it for me</button>
           </div>
         </div>
         <div data-text="year" className={text}>

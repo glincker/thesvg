@@ -1,5 +1,6 @@
 "use client";
 
+import { trackRecapShare } from "@/lib/track-recap";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { UiGlyph } from "@/components/ui-glyph";
 import { encodeGif, type GifFrame } from "@/lib/gif";
@@ -314,6 +315,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
   };
 
   const downloadImage = (): void => {
+    trackRecapShare("download_image");
     const canvas = makeCanvas();
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -322,6 +324,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
   };
 
   const downloadVideo = (): void => {
+    trackRecapShare("download_video");
     if (videoBusy) return;
     const canvas = makeCanvas();
     const ctx = canvas.getContext("2d");
@@ -368,6 +371,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
   };
 
   const downloadGif = async (): Promise<void> => {
+    trackRecapShare("download_gif");
     if (gifBusy) return;
     const full = makeCanvas();
     const fullCtx = full.getContext("2d");
@@ -412,6 +416,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
 
   /** Hands the ready-made looping GIF to the phone's share sheet, or downloads it where files cannot be shared. */
   const shareGif = async (): Promise<void> => {
+    trackRecapShare("share_gif");
     try {
       const res = await fetch(GIF_URL);
       if (!res.ok) throw new Error(`GIF request failed: ${res.status}`);
@@ -426,6 +431,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
   };
 
   const share = async (): Promise<void> => {
+    trackRecapShare("post", "native");
     const canvas = makeCanvas();
     const ctx = canvas.getContext("2d");
     if (!ctx || !navigator.share) return;
@@ -441,6 +447,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
   };
 
   const copy = async (): Promise<void> => {
+    trackRecapShare("copy_text");
     try {
       await navigator.clipboard.writeText(`${text} ${facts.url}`);
     } catch {
@@ -473,7 +480,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
         <button type="button" onClick={downloadVideo} disabled={videoBusy} className="disabled:pointer-events-none disabled:opacity-60 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-[0_10px_30px_-10px_rgba(249,115,22,0.8)] transition hover:-translate-y-0.5 hover:bg-orange-400"><UiGlyph name="camera" className="size-4" plain />Download video</button>
         <button type="button" onClick={downloadGif} disabled={gifBusy} className="disabled:pointer-events-none disabled:opacity-60 inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-orange-600"><UiGlyph name="repeat" className="size-4" plain />Download GIF</button>
         {links.map(([name, slug, href]) => (
-          <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={btn}>
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" onClick={() => trackRecapShare("post", name)} className={btn}>
             <img src={slug.includes("/") ? `/icons/${slug}.svg` : `/icons/${slug}/default.svg`} alt="" className="size-4 object-contain" />
             {name}
           </a>
