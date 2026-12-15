@@ -147,8 +147,8 @@ export const WALL_SLUGS: string[] = [
 export const NEXT_UP: { title: string; body: string }[] = [
   { title: "Visual CSS", body: "Shapes, gradients, patterns and effects as plain CSS you can copy and ship." },
   { title: "A design system of our own", body: "Tokens and components, including the squircle language from this page. Free to use." },
-  { title: "AI readiness", body: "An MCP server and clean metadata, so agents find the right icon and use it correctly." },
-  { title: "AI model research", body: "How models read and draw logos and icons. We measure it and publish what we find." },
+  { title: "AI readiness", body: "Making every icon easy for agents to find and use correctly. Details to be announced." },
+  { title: "Our own AI model", body: "Research toward a model of our own for icons and logos. Coming soon, details to be announced." },
   { title: "Brand watch", body: "A version history for every logo, and an alert the day a brand you use changes it." },
   { title: "theSVG dots", body: "The dot engine behind this recap, as a small package for your own pages." },
 ];

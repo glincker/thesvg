@@ -1605,6 +1605,48 @@ html {
       animation-timeline: view();
       animation-range: entry 10% entry 100%;
     }
+    @keyframes next-line {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    @keyframes next-in {
+      from {
+        opacity: 0;
+        translate: -1.5rem 0.75rem;
+      }
+    }
+    @keyframes next-fade {
+      from {
+        opacity: 0;
+      }
+    }
+    /* Each 2027 row draws its rule, then the title slides in and the sentence follows as it scrolls into view. */
+    .next-row {
+      position: relative;
+    }
+    .next-row::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px 0;
+      height: 1px;
+      background: rgba(251, 146, 60, 0.7);
+      transform-origin: left;
+      animation: next-line auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 5% entry 80%;
+    }
+    .next-row > :nth-child(1),
+    .next-row > :nth-child(2) {
+      animation: next-in auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+    .next-row > :nth-child(3) {
+      animation: next-fade auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 30% entry 90%;
+    }
     .recap-hbar {
       transform-box: fill-box;
       transform-origin: left;

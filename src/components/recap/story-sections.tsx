@@ -70,7 +70,7 @@ export function Next() {
         <p className="mt-5 max-w-xl text-lg text-neutral-300">{withBrand("Year two takes theSVG from logos and icons into the wider world of design. Here is what we are working on.")}</p>
         <ol className="mt-12 border-t border-white/15">
           {NEXT_UP.map((item, i) => (
-            <li key={item.title} className="recap-reveal group grid gap-x-8 gap-y-2 border-b border-white/15 py-7 transition-colors hover:border-orange-400/60 sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.2fr)] sm:items-baseline">
+            <li key={item.title} className="next-row group grid gap-x-8 gap-y-2 border-b border-white/15 py-7 transition-colors hover:border-orange-400/60 sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.2fr)] sm:items-baseline">
               <span className="font-mono text-sm text-orange-400">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="text-3xl font-semibold tracking-tight transition-transform duration-300 group-hover:translate-x-1">{withBrand(item.title)}</h3>
               <p className="text-base leading-relaxed text-neutral-300">{item.body}</p>
