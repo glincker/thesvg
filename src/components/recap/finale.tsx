@@ -6,6 +6,7 @@ import { BrandMark } from "@/components/recap/brand-mark";
 import { COMING_SOON, NEXT_UP } from "@/data/recap-2026-story";
 import { Achievements, type Achievement } from "./achievements";
 import { StarCta } from "./star-cta";
+import { VisitorCount } from "./visitor-count";
 
 const GLASS = "border border-white/20 bg-white/10 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_18px_40px_-18px_rgba(0,0,0,0.6)]";
 const FOOTER_LINKS: [string, string][] = [
@@ -60,6 +61,8 @@ export function Finale({ markHexes, stars, achievements, children }: Readonly<Fi
         <Achievements items={achievements} />
 
         <StarCta stars={stars} />
+
+        <VisitorCount />
 
         <footer className="mt-20 border-t border-white/10 py-10">
           <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
