@@ -51844,7 +51844,8 @@
       "Microsoft"
     ],
     "variants": {
-      "default": "/icons/csharp/default.svg"
+      "default": "/icons/csharp/default.svg",
+      "mono": "/icons/csharp/mono.svg"
     },
     "license": "MIT",
     "url": "https://dotnet.microsoft.com/languages/csharp",
@@ -89029,6 +89030,30 @@
     "license": "CC0-1.0",
     "url": "https://commons.wikimedia.org/wiki/File:Google_Translate_logo.svg",
     "dateAdded": "2026-03-07",
+    "collection": "brands",
+    "family": "google"
+  },
+  {
+    "slug": "google-translate-2026",
+    "title": "Google Translate (2026)",
+    "aliases": [
+      "google translate 2026",
+      "google translate refresh",
+      "google translate new logo"
+    ],
+    "hex": "3186FF",
+    "categories": [
+      "Google 2026",
+      "Google",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/google-translate-2026/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://translate.google.com/",
+    "guidelines": "https://about.google/brand-resource-center/",
+    "dateAdded": "2026-12-15",
     "collection": "brands",
     "family": "google"
   },
@@ -137381,6 +137406,25 @@
     "collection": "brands"
   },
   {
+    "slug": "rutube",
+    "title": "Rutube",
+    "aliases": [
+      "rutube.ru"
+    ],
+    "hex": "100943",
+    "categories": [
+      "Media",
+      "Entertainment"
+    ],
+    "variants": {
+      "default": "/icons/rutube/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://rutube.ru/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands"
+  },
+  {
     "slug": "rwkv",
     "title": "RWKV",
     "aliases": [],
@@ -162573,6 +162617,28 @@
     "license": "CC0-1.0",
     "url": "https://github.com/koekeishiya/yabai/blob/86c759186d7c588dfd8c6a84aac1ebc4730e988e/assets/icon/icon.svg",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "yadisk",
+    "title": "Yandex Disk",
+    "aliases": [
+      "yadisk",
+      "yandex disk"
+    ],
+    "hex": "0077FF",
+    "categories": [
+      "Storage",
+      "Cloud",
+      "File Sharing"
+    ],
+    "variants": {
+      "default": "/icons/yadisk/default.svg",
+      "mono": "/icons/yadisk/mono.svg"
+    },
+    "license": "Trademark",
+    "url": "https://360.yandex.ru/disk/",
+    "dateAdded": "2026-12-15",
     "collection": "brands"
   },
   {
