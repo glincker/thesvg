@@ -64,25 +64,21 @@ export function Sources() {
 export function Next() {
   return (
     <section id="2027" className="py-24" aria-labelledby="next-title">
-      <p className="font-mono text-xs tracking-widest text-orange-600 uppercase">next</p>
-      <h2 id="next-title" className="mt-3 text-5xl font-bold tracking-tighter sm:text-7xl">2027, get ready.</h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">{withBrand("Starting 2027, theSVG expands from logos and icons into the wider world of design.")}</p>
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-        {NEXT_UP.map((item, i) => (
-          <li key={item.title} className="recap-reveal rounded-3xl border border-border bg-card p-6">
-            <span className="font-mono text-xs text-orange-600">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight">{item.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="recap-reveal mt-8 inline-flex items-center gap-2.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-2 text-sm font-medium text-orange-700 dark:text-orange-300">
-        <span className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-orange-500/70" />
-          <span className="relative inline-flex size-2 rounded-full bg-orange-500" />
-        </span>
-        {COMING_SOON}
-      </p>
+      <div className="rounded-[2rem] bg-[#0a0a0a] p-6 text-[#fbf8f4] sm:p-12">
+        <p className="font-mono text-xs tracking-widest text-orange-400 uppercase">next</p>
+        <h2 id="next-title" className="mt-3 text-5xl font-bold tracking-tighter sm:text-7xl">2027, get <span className="text-orange-500">ready.</span></h2>
+        <p className="mt-5 max-w-xl text-lg text-neutral-300">{withBrand("Year two takes theSVG from logos and icons into the wider world of design. Here is what we are working on.")}</p>
+        <ol className="mt-12 border-t border-white/15">
+          {NEXT_UP.map((item, i) => (
+            <li key={item.title} className="recap-reveal group grid gap-x-8 gap-y-2 border-b border-white/15 py-7 transition-colors hover:border-orange-400/60 sm:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.2fr)] sm:items-baseline">
+              <span className="font-mono text-sm text-orange-400">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="text-3xl font-semibold tracking-tight transition-transform duration-300 group-hover:translate-x-1">{withBrand(item.title)}</h3>
+              <p className="text-base leading-relaxed text-neutral-300">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 text-base font-medium text-orange-300">{COMING_SOON}.</p>
+      </div>
     </section>
   );
 }

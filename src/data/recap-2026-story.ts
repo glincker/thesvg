@@ -145,10 +145,12 @@ export const WALL_SLUGS: string[] = [
 
 /** Where theSVG goes from 2027: beyond logos into the wider world of design. */
 export const NEXT_UP: { title: string; body: string }[] = [
-  { title: "Visual CSS", body: "Past logos and icons, into the visual layer of CSS: shapes, gradients, patterns and effects you can copy and ship." },
-  { title: "A design system of our own", body: "Tokens, components and the squircle language you just scrolled through, built in the open." },
-  { title: "AI readiness", body: "Every mark and glyph made easy for agents and models to find, read and use correctly." },
-  { title: "AI model research", body: "Research into how models read and generate icons and logos, shared openly as we learn." },
+  { title: "Visual CSS", body: "Shapes, gradients, patterns and effects as plain CSS you can copy and ship." },
+  { title: "A design system of our own", body: "Tokens and components, including the squircle language from this page. Free to use." },
+  { title: "AI readiness", body: "An MCP server and clean metadata, so agents find the right icon and use it correctly." },
+  { title: "AI model research", body: "How models read and draw logos and icons. We measure it and publish what we find." },
+  { title: "Brand watch", body: "A version history for every logo, and an alert the day a brand you use changes it." },
+  { title: "theSVG dots", body: "The dot engine behind this recap, as a small package for your own pages." },
 ];
 
 /** The teaser line shown under the 2027 list, so the recap points at announcements still to come. */
