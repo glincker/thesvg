@@ -3,13 +3,16 @@ import { RECAP_VIEWS_HEADSTART, mergeViews, parseGoatCount } from "./recap-views
 
 describe("mergeViews", () => {
   it("never drops below the headstart", () => {
-    expect(mergeViews([null, 19])).toBe(RECAP_VIEWS_HEADSTART);
+    expect(mergeViews(19, null)).toBe(RECAP_VIEWS_HEADSTART);
   });
-  it("takes the highest source", () => {
-    expect(mergeViews([1200, 900, null])).toBe(1200);
+  it("adds GoatCounter visits on top of the headstart", () => {
+    expect(mergeViews(null, 12)).toBe(RECAP_VIEWS_HEADSTART + 12);
+  });
+  it("uses PostHog once it passes the headstart", () => {
+    expect(mergeViews(RECAP_VIEWS_HEADSTART + 500, 3)).toBe(RECAP_VIEWS_HEADSTART + 500);
   });
   it("ignores bad numbers", () => {
-    expect(mergeViews([Number.NaN, -5])).toBe(RECAP_VIEWS_HEADSTART);
+    expect(mergeViews(Number.NaN, -5)).toBe(RECAP_VIEWS_HEADSTART);
   });
 });
 

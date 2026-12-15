@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GOATCOUNTER_CODE, RECAP_VIEWS_HEADSTART, loadRecapViews } from "@/lib/recap-views";
+import { GOATCOUNTER_CODE } from "@/lib/recap-views";
 import { getConsent } from "@/lib/consent";
+import { TypewriterNoun } from "./typewriter-noun";
+import { useRecapViews } from "./use-recap-views";
 
 const COUNT_UP_MS = 1600;
-const TICK_MIN_MS = 7000;
-const TICK_SPAN_MS = 9000;
-/** The live tick never runs further ahead of the real number than this share. */
-const TICK_CAP_SHARE = 0.02;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 function useGoatCounterHit() {
@@ -23,21 +21,15 @@ function useGoatCounterHit() {
   }, []);
 }
 
-/** "Seen by N people": counts up once when it scrolls in, then ticks gently so it feels alive. */
+/** "Seen by N designers": counts up once when it scrolls in, then follows the shared number as it ticks. */
 export function VisitorCount() {
   const ref = useRef<HTMLParagraphElement>(null);
-  const [real, setReal] = useState(RECAP_VIEWS_HEADSTART);
+  const views = useRecapViews();
+  const latest = useRef(views);
   const [shown, setShown] = useState(0);
   const [started, setStarted] = useState(false);
+  const [done, setDone] = useState(false);
   useGoatCounterHit();
-
-  useEffect(() => {
-    let live = true;
-    void loadRecapViews().then((n) => live && setReal(n));
-    return () => {
-      live = false;
-    };
-  }, []);
 
   useEffect(() => {
     const node = ref.current;
@@ -50,30 +42,26 @@ export function VisitorCount() {
   useEffect(() => {
     if (!started) return;
     if (window.matchMedia(REDUCED_MOTION).matches) {
-      setShown(real);
+      setDone(true);
       return;
     }
     const from = performance.now();
     let frame = 0;
     const step = (now: number) => {
       const t = Math.min(1, (now - from) / COUNT_UP_MS);
-      setShown(Math.round(real * (1 - (1 - t) ** 3)));
+      setShown(Math.round(latest.current * (1 - (1 - t) ** 3)));
       if (t < 1) frame = requestAnimationFrame(step);
+      else setDone(true);
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [started, real]);
+  }, [started]);
 
   useEffect(() => {
-    if (!started || window.matchMedia(REDUCED_MOTION).matches) return;
-    let timer = 0;
-    const tick = () => {
-      setShown((n) => (n >= real && n < real * (1 + TICK_CAP_SHARE) ? n + 1 : n));
-      timer = window.setTimeout(tick, TICK_MIN_MS + Math.random() * TICK_SPAN_MS);
-    };
-    timer = window.setTimeout(tick, COUNT_UP_MS + TICK_MIN_MS);
-    return () => window.clearTimeout(timer);
-  }, [started, real]);
+    latest.current = views;
+  }, [views]);
+
+  const value = done ? views : shown;
 
   return (
     <p ref={ref} className="mt-10 flex items-center justify-center gap-3 text-sm text-neutral-300" aria-live="off">
@@ -82,7 +70,7 @@ export function VisitorCount() {
         <span className="relative inline-flex size-2.5 rounded-full bg-orange-500" />
       </span>
       <span>
-        Seen by <span className="font-mono text-base font-bold text-[#fbf8f4] tabular-nums">{shown.toLocaleString("en-US")}</span> people so far
+        Seen by <span className="font-mono text-base font-bold text-[#fbf8f4] tabular-nums">{value.toLocaleString("en-US")}</span> <TypewriterNoun className="inline-block min-w-[6.5rem] font-semibold text-orange-400" /> so far
       </span>
     </p>
   );
