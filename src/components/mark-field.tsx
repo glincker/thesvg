@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { createDotField, drawMarkVector } from "@/components/recap/dot-field";
+import { createOrb } from "@/components/recap/orb";
 
 const BOOT_MS = 2600;
 const MAX_DPR = 2;
@@ -32,12 +33,14 @@ export function MarkField({ hexes, className, tone = "auto" }: Readonly<MarkFiel
     if (!host || !el || !ctx) return;
     const count = hexes.length / 6;
     const field = createDotField({ hexes, months: "0".repeat(count), colls: "0".repeat(count), collectionNames: ["all"], collectionCounts: [count] });
+    const orb = createOrb();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0;
     let H = 0;
     let frame = 0;
     let visible = true;
     let mouse: { x: number; y: number } | null = null;
+    const isDark = (): boolean => (tone === "auto" ? document.documentElement.classList.contains("dark") : tone === "dark");
     const t0 = performance.now();
 
     const resize = (): void => {
@@ -54,7 +57,8 @@ export function MarkField({ hexes, className, tone = "auto" }: Readonly<MarkFiel
       const cx = W / 2;
       const cy = H / 2;
       ctx.clearRect(0, 0, W, H);
-      drawMarkVector(ctx, cx, cy, radius, 0.3 * boot, (tone === "auto" ? document.documentElement.classList.contains("dark") : tone === "dark") ? "rgba(251, 248, 244, 0.85)" : "rgba(10, 10, 10, 0.85)");
+      drawMarkVector(ctx, cx, cy, radius, 0.3 * boot, isDark() ? "rgba(251, 248, 244, 0.85)" : "rgba(10, 10, 10, 0.85)");
+      if (isDark()) orb.draw(ctx, cx, cy, radius * 0.98, now / 1000, boot);
       field.draw(ctx, {
         time: now / 1000,
         from: "cloud",
@@ -66,6 +70,7 @@ export function MarkField({ hexes, className, tone = "auto" }: Readonly<MarkFiel
         alpha: 1,
         limit: field.count,
         wobble: reduced ? 0 : boot,
+        lift: isDark(),
         pointer: mouse ? { x: (mouse.x - cx) / radius, y: (mouse.y - cy) / radius } : null,
       });
     };

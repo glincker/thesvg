@@ -184,7 +184,7 @@ export function ReportPanel() {
       <div className="absolute top-1/2 right-[6%] left-[6%] flex -translate-y-1/2 justify-end sm:left-[40%]">
         <div data-report-card className="w-full max-w-lg rounded-2xl bg-neutral-900 p-5 font-mono text-sm text-neutral-200 shadow-2xl will-change-transform">
           <div className="flex items-center justify-between text-xs text-neutral-500">
-            <span>github · thesvg · new issue</span>
+            <span>github · theSVG · new issue</span>
             <span className="text-orange-400">ICON UPDATE</span>
           </div>
           <p className="mt-4 text-neutral-500">Title</p>

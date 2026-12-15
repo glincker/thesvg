@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createDotField, drawMarkVector, type DotFrame, type DotInput, type Layout } from "./dot-field";
 import { BrandMark } from "./brand-mark";
+import { createOrb } from "./orb";
 import { usePicks } from "./picks";
 import {
   CalendarPanel,
@@ -118,6 +119,11 @@ const CONFETTI_COUNT = 90;
 const REPORT_TITLE = "Icon update: support mono for C# (csharp)";
 const LAYOUT_ORDER: Layout[] = ["mark", "spiral", "ring", "clusters"];
 const PICK_RING = 9;
+const AURORA_COUNT = 3;
+const DRIFT_TILE_COUNT = 26;
+const DUST_COUNT = 90;
+const RIPPLE_COUNT = 4;
+const RIPPLE_SECONDS = 9;
 
 type RGB = readonly [number, number, number];
 interface Palette {
@@ -127,6 +133,7 @@ interface Palette {
   accent: RGB;
 }
 const PALETTES: Palette[] = [
+  { bg: [7, 8, 12], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
   { bg: [245, 243, 239], ink: [10, 10, 10], muted: [92, 88, 82], accent: [234, 88, 12] },
   { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
   { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [249, 115, 22] },
@@ -137,7 +144,7 @@ const PALETTES: Palette[] = [
   { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
 ];
 /** Scroll positions where the palette hands over to the next one. */
-const PALETTE_EDGES = [0.395, 0.505, 0.605, 0.705, 0.765, 0.895, 0.935];
+const PALETTE_EDGES = [0.05, 0.395, 0.505, 0.605, 0.705, 0.765, 0.895, 0.935];
 const PALETTE_BLEND = 0.012;
 
 const clamp = (v: number, lo = 0, hi = 1): number => Math.min(hi, Math.max(lo, v));
@@ -294,6 +301,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     const orbit = one("[data-orbit]");
     const cards = all("[data-card]");
     const dotField = createDotField(dots);
+    const orb = createOrb();
     const labels = dotField.clusterLabels();
     const tiles = Array.from({ length: TILE_COUNT }, (_, i) => ({ a: hash(i + 40) * TAU, r: hash(i + 90), s: 0.5 + hash(i + 140) }));
     const stars = Array.from({ length: STAR_COUNT }, (_, i) => ({ x: hash(i + 200), y: hash(i + 300), s: 0.6 + hash(i + 400) * 1.2 }));
@@ -403,9 +411,62 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const radius = base * (1 + 70 * dive ** 3);
       const alpha = 1 - smooth(ramp(p, 0.026, 0.044));
       if (alpha <= 0) return;
-      drawMarkVector(ctx, cx, cy, radius, 0.3 * boot * (1 - dive), "rgba(10, 10, 10, 0.9)");
-      const frameState: DotFrame = { time, from: "cloud", to: "mark", morph: boot, centerX: cx, centerY: cy, radius, alpha, limit: dotField.count, wobble: boot, pointer: mouse ? { x: (mouse.x - cx) / radius, y: (mouse.y - cy) / radius } : null };
+      for (let k = 0; k < RIPPLE_COUNT; k++) {
+        const u = (time / RIPPLE_SECONDS + k / RIPPLE_COUNT) % 1;
+        const r = radius * (0.62 + u * 1.9);
+        ctx.strokeStyle = `rgba(${ORANGE}, ${(1 - u) * 0.22 * boot * (1 - dive)})`;
+        ctx.lineWidth = 1.5;
+        squircle(cx - r, cy - r, r * 2, r * 2);
+        ctx.stroke();
+      }
+      drawMarkVector(ctx, cx, cy, radius, 0.45 * boot * (1 - dive), "rgba(251, 248, 244, 0.95)");
+      const frameState: DotFrame = { time, from: "cloud", to: "mark", morph: boot, centerX: cx, centerY: cy, radius, alpha, limit: dotField.count, wobble: boot, lift: true, pointer: mouse ? { x: (mouse.x - cx) / radius, y: (mouse.y - cy) / radius } : null };
+      orb.draw(ctx, cx, cy, radius * 0.98, time, alpha * boot);
+      dotField.draw(ctx, { ...frameState, time: time - 0.3, alpha: alpha * 0.3 });
       dotField.draw(ctx, frameState);
+    };
+
+    /** Quiet background life for every scene: slow aurora light, drifting rounded tiles and rising dust. */
+    const drawAmbient = (time: number, strength: number, pal: Palette, dark: number): void => {
+      if (strength <= 0) return;
+      for (let k = 0; k < AURORA_COUNT; k++) {
+        const ax = W * (0.2 + (0.6 * k) / (AURORA_COUNT - 1) + 0.12 * Math.sin(time * 0.17 + k * 2));
+        const ay = H * (0.35 + 0.3 * Math.cos(time * 0.13 + k));
+        const r = Math.max(W, H) * (0.32 + 0.08 * Math.sin(time * 0.2 + k));
+        const g = ctx.createRadialGradient(ax, ay, 0, ax, ay, r);
+        const warm = k % 2 === 0 || dark > 0.5;
+        g.addColorStop(0, warm ? `rgba(${ORANGE}, ${(0.13 + 0.05 * dark) * strength})` : `rgba(253, 186, 116, ${0.16 * strength})`);
+        g.addColorStop(1, "rgba(249, 115, 22, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      }
+      for (let i = 0; i < DRIFT_TILE_COUNT; i++) {
+        const size = 14 + hash(i + 90) * 76;
+        const span = W + size * 2;
+        const x = ((hash(i) * span + time * (6 + hash(i + 20) * 14)) % span) - size + px * size * 0.12;
+        const y = hash(i + 50) * H + Math.sin(time * 0.3 + i) * 22 + py * size * 0.08;
+        const warm = i % 3 === 0;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(time * 0.05 * (hash(i + 120) - 0.5) + hash(i + 150) * TAU);
+        ctx.fillStyle = warm ? `rgba(${ORANGE}, ${(0.05 + 0.06 * hash(i + 7)) * strength})` : rgb(pal.ink, (0.025 + 0.04 * hash(i + 7)) * strength);
+        ctx.beginPath();
+        ctx.roundRect(-size / 2, -size / 2, size, size, size * 0.26);
+        ctx.fill();
+        if (i % 4 === 0) {
+          ctx.strokeStyle = warm ? `rgba(${ORANGE}, ${0.18 * strength})` : rgb(pal.ink, 0.1 * strength);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      for (let i = 0; i < DUST_COUNT; i++) {
+        const speed = 6 + hash(i + 320) * 14;
+        const y = (((hash(i + 300) * H - time * speed) % H) + H) % H;
+        const x = hash(i) * W + Math.sin(time * 0.4 + i) * 10;
+        ctx.fillStyle = rgb(pal.ink, (0.12 + 0.14 * Math.sin(time * 1.2 + i)) * strength);
+        ctx.fillRect(x, y, 1 + hash(i + 340) * 1.6, 1 + hash(i + 340) * 1.6);
+      }
     };
 
     const drawStars = (alpha: number, time: number, ink: RGB): void => {
@@ -424,7 +485,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const f = s - k;
       const last = k >= LAYOUT_ORDER.length - 1;
       const radius = Math.min(W, H) * 0.44;
-      const frameState: DotFrame = { time, from: LAYOUT_ORDER[k], to: LAYOUT_ORDER[Math.min(k + 1, LAYOUT_ORDER.length - 1)], morph: last ? 0 : smooth(ramp(f, 0.62, 1)), centerX: W / 2 + px * 12, centerY: H * 0.46 + py * 10, radius, alpha: a, limit: dotField.count, wobble: 0.55, pointer: mouse ? { x: (mouse.x - (W / 2 + px * 12)) / radius, y: (mouse.y - (H * 0.46 + py * 10)) / radius } : null };
+      const frameState: DotFrame = { time, from: LAYOUT_ORDER[k], to: LAYOUT_ORDER[Math.min(k + 1, LAYOUT_ORDER.length - 1)], morph: last ? 0 : smooth(ramp(f, 0.62, 1)), centerX: W / 2 + px * 12, centerY: H * 0.46 + py * 10, radius, alpha: a, limit: dotField.count, wobble: 0.55, lift: true, pointer: mouse ? { x: (mouse.x - (W / 2 + px * 12)) / radius, y: (mouse.y - (H * 0.46 + py * 10)) / radius } : null };
       dotField.draw(ctx, frameState);
       if (k === LAYOUT_ORDER.length - 1 || (k === LAYOUT_ORDER.length - 2 && f > 0.8)) {
         const la = last ? 1 : ramp(f, 0.8, 1);
@@ -570,6 +631,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         ctx.fillStyle = wash;
         ctx.fillRect(0, 0, W, H);
       }
+      drawAmbient(time, (p < 0.06 ? 1 : 0.6) * (1 - smooth(ramp(p, 0.4, 0.42)) * 0.3), pal, dark);
       if (p < 0.06) drawHero(p, time);
       const tunnelA = smooth(ramp(p, 0.045, 0.07)) * (1 - smooth(ramp(p, 0.385, 0.4)));
       if (tunnelA > 0) drawTunnel(p, vel, tunnelA, pal.ink);
@@ -725,7 +787,8 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       drawParticles(dt);
 
-      const live = now - t0 < BOOT_MS + 300 || p < 0.06 || inside(p, R.dots) || inside(p, R.cal) || inside(p, R.spot) || inside(p, R.report) || particles.length > 0;
+      const rect = track.getBoundingClientRect();
+      const live = rect.bottom > 0 && rect.top < H;
       if (live || Math.abs(raw - ps) > 1e-4 || Math.abs(p * DEPTH - cam) > 0.0005) frame = requestAnimationFrame(update);
       else frame = 0;
     };
@@ -758,11 +821,11 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     ["By colour.", "Hues around the ring. Blacks, whites and greys gather in the middle."],
     ["By collection.", "Brands, auth badges, AWS, Azure, flags, community, Google Cloud and Kubernetes."],
   ];
-  const chip = (on: boolean): string => `flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition ${on ? "border-orange-500 bg-orange-500 text-neutral-950" : "border-black/15 bg-white/60 text-neutral-800 hover:border-orange-400"}`;
+  const chip = (on: boolean): string => `flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm backdrop-blur-md transition ${on ? "border-orange-500 bg-orange-500 text-neutral-950" : "border-[var(--glass-line)] bg-[var(--glass)] text-[var(--ink)] hover:border-orange-400"}`;
 
   return (
     <div ref={trackRef} className="relative h-[4200vh]">
-      <div className="sticky top-0 h-dvh w-full overflow-hidden bg-[var(--bg)] [--accent:#ea580c] [--bg:#f5f3ef] [--ink:#0a0a0a] [--muted:#6b6760]">
+      <div className="sticky top-0 h-dvh w-full overflow-hidden bg-[var(--bg)] [--accent:#fb923c] [--bg:#07080c] [--ink:#fbf8f4] [--muted:#b0aaa2]">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 
         <div className="absolute inset-0" aria-hidden="true">
@@ -826,7 +889,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         <CarouselPanel pairs={archive} />
 
         <div data-text="hero" className="absolute inset-x-0 bottom-[10%] z-10 px-6 sm:bottom-[14%] sm:px-24">
-          <p className="font-mono text-xs tracking-widest text-[var(--muted)] uppercase">{greeting}. thesvg, year one</p>
+          <p className="font-mono text-xs tracking-widest text-[var(--muted)]">{greeting}. theSVG, year one</p>
           <h1 className="mt-3 text-5xl leading-[1.02] font-bold tracking-tighter text-[var(--ink)] sm:text-8xl">
             2026 in<br />
             <span className="mt-1 inline-block rounded-2xl bg-orange-500 px-3 text-[#0a0a0a]">review.</span>
@@ -841,8 +904,8 @@ export function FallScene(props: Readonly<FallSceneProps>) {
             ))}
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <input value={picks.name} onChange={(e) => picks.setName(e.target.value)} placeholder="Your name or @handle (optional)" maxLength={32} aria-label="Your name or handle" className="w-64 rounded-full border border-black/15 bg-white/70 px-4 py-2 text-sm text-neutral-900 outline-none placeholder:text-neutral-500 focus:border-orange-500" />
-            <button type="button" onClick={() => setPlaying(true)} className="rounded-full bg-neutral-950 px-5 py-2 text-sm font-medium text-white hover:bg-orange-600">Watch it for me</button>
+            <input value={picks.name} onChange={(e) => picks.setName(e.target.value)} placeholder="Your name or @handle (optional)" maxLength={32} aria-label="Your name or handle" className="w-64 rounded-full border border-[var(--glass-line)] bg-[var(--glass)] px-4 py-2 text-sm text-[var(--ink)] outline-none backdrop-blur-md placeholder:text-[var(--muted)] focus:border-orange-500" />
+            <button type="button" onClick={() => setPlaying(true)} className="rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-neutral-950 shadow-[0_10px_40px_-10px_rgba(249,115,22,0.8)] hover:bg-orange-400">Watch it for me</button>
           </div>
         </div>
         <div data-text="year" className={text}>
@@ -894,7 +957,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 sm:px-10">
           <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-[var(--ink)]">
             <BrandMark className="h-6 w-6" />
-            thesvg
+            theSVG
           </Link>
           <nav className="flex items-center gap-5 text-sm text-[var(--muted)]">
             <Link href="/" className="hover:text-[var(--ink)]">Browse icons</Link>
@@ -920,7 +983,7 @@ function StillStory({ stats, chapters, moves, news }: Pick<FallSceneProps, "stat
   return (
     <div className="mx-auto max-w-3xl space-y-16 px-6 py-24">
       <header>
-        <p className="font-mono text-xs tracking-widest text-neutral-500 uppercase">thesvg, year one</p>
+        <p className="font-mono text-xs tracking-widest text-neutral-500">theSVG, year one</p>
         <h1 className="mt-3 text-6xl font-bold tracking-tighter">2026 in review.</h1>
         <p className="mt-4 text-lg text-neutral-600">{stats.total.toLocaleString("en-US")} icons and {stats.variants.toLocaleString("en-US")} variants, and the logos that moved this year.</p>
       </header>

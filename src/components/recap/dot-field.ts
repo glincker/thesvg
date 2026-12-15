@@ -28,6 +28,8 @@ export interface DotFrame {
   wobble: number;
   /** Pointer in the same unit space as the layouts, or null when there is none. */
   pointer: { x: number; y: number } | null;
+  /** Draw near-black brand colours as a soft grey so they stay visible on a dark stage. */
+  lift: boolean;
 }
 
 const TAU = Math.PI * 2;
@@ -86,6 +88,12 @@ const OUTLINE_EVEN: Pt[] = Array.from({ length: MARK_OUTLINE_POINTS }, (_, k) =>
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as Pt;
 });
 
+/** A point on the mark outline in layout units, for u from 0 to 1 once around. */
+export function markOutlineAt(u: number): Pt {
+  const [x, y] = OUTLINE_EVEN[Math.floor((((u % 1) + 1) % 1) * MARK_OUTLINE_POINTS) % MARK_OUTLINE_POINTS];
+  return [(x - MARK_CENTER) * MARK_UNIT, (y - MARK_CENTER) * MARK_UNIT];
+}
+
 /** A point of the mark in layout units, from two independent random numbers: the core square or the outline band. */
 export function markPoint(r1: number, r2: number): Pt {
   if (r1 < MARK_FILL_SHARE) {
@@ -127,7 +135,7 @@ export function createDotField(input: DotInput) {
   const hue = new Float32Array(count);
   const sat = new Float32Array(count);
   const coll = new Uint8Array(count);
-  const buckets = new Map<number, { color: string; ids: number[] }>();
+  const buckets = new Map<number, { color: string; dark: boolean; ids: number[] }>();
 
   for (let i = 0; i < count; i++) {
     a1[i] = hash(i);
@@ -150,7 +158,7 @@ export function createDotField(input: DotInput) {
     const shift = 8 - BUCKET_BITS;
     const key = ((r >> shift) << (BUCKET_BITS * 2)) | ((g >> shift) << BUCKET_BITS) | (b >> shift);
     const dark = max < DARK_LIFT_BELOW;
-    if (!buckets.has(key)) buckets.set(key, { color: dark ? DARK_LIFT_COLOR : `rgb(${r}, ${g}, ${b})`, ids: [] });
+    if (!buckets.has(key)) buckets.set(key, { color: `rgb(${r}, ${g}, ${b})`, dark, ids: [] });
     buckets.get(key)?.ids.push(i);
   }
   const maxCollection = Math.max(...input.collectionCounts, 1);
@@ -226,8 +234,8 @@ export function createDotField(input: DotInput) {
   function draw(ctx: CanvasRenderingContext2D, f: DotFrame): void {
     const n = Math.min(count, f.limit);
     ctx.globalAlpha = f.alpha;
-    for (const { color, ids } of buckets.values()) {
-      ctx.fillStyle = color;
+    for (const { color, dark, ids } of buckets.values()) {
+      ctx.fillStyle = f.lift && dark ? DARK_LIFT_COLOR : color;
       for (const i of ids) {
         if (i >= n) continue;
         place(f, i);
