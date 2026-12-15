@@ -27,6 +27,7 @@ interface TransportProps {
   onRate: (rate: number) => void;
   onSeek: (fraction: number) => void;
   onJump: (index: number) => void;
+  music: { playing: boolean; volume: number; onToggle: () => void; onVolume: (v: number) => void };
 }
 
 const RATES = [1, 1.5, 2];
@@ -68,6 +69,11 @@ export function Transport(p: Readonly<TransportProps>) {
         {RATES.map((r) => (
           <button key={r} type="button" tabIndex={shown ? 0 : -1} onClick={() => p.onRate(r)} aria-pressed={p.rate === r} className={`${BTN} ${p.rate === r ? "bg-white/20" : "opacity-70"}`}>{r}x</button>
         ))}
+        <span aria-hidden="true" className="mx-1 h-5 w-px bg-[var(--glass-line)]" />
+        <button type="button" tabIndex={shown ? 0 : -1} onClick={p.music.onToggle} aria-pressed={p.music.playing} aria-label={p.music.playing ? "Mute the music" : "Play the music"} className={`${BTN} ${p.music.playing ? "bg-white/20" : "opacity-70"}`}>
+          <UiGlyph name={p.music.playing ? "audio-lines" : "volume"} className="size-4" />
+        </button>
+        <input type="range" min={0} max={1} step={0.01} tabIndex={shown ? 0 : -1} value={p.music.volume} onChange={(e) => p.music.onVolume(Number(e.target.value))} aria-label="Music volume" className="h-1 w-16 cursor-pointer accent-orange-500 sm:w-20" />
         <span className="mx-2 hidden w-44 truncate text-xs tabular-nums text-[var(--muted)] sm:block" aria-live="polite">{String(p.active + 1).padStart(2, "0")} {p.scenes[p.active]?.label}</span>
       </div>
       <div

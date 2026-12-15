@@ -5,6 +5,7 @@ import { MarkField } from "@/components/mark-field";
 import { BrandMark } from "@/components/recap/brand-mark";
 import { COMING_SOON, NEXT_UP } from "@/data/recap-2026-story";
 import { Achievements, type Achievement } from "./achievements";
+import { MUSIC_CREDIT } from "@/lib/recap-music";
 import { StarCta } from "./star-cta";
 import { VisitorCount } from "./visitor-count";
 
@@ -86,7 +87,7 @@ export function Finale({ markHexes, stars, achievements, children }: Readonly<Fi
               )}
             </nav>
           </div>
-          <p className="mt-8 text-xs text-neutral-500">{withBrand("Logos belong to their owners. theSVG is open source. See you in 2027.")}</p>
+          <p className="mt-8 text-xs text-neutral-500">{withBrand("Logos belong to their owners. theSVG is open source. See you in 2027. Music: " + MUSIC_CREDIT + ".")}</p>
         </footer>
       </div>
     </section>
