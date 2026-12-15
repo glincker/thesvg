@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createDotField, drawMarkVector } from "@/components/recap/dot-field";
-import { createOrb } from "@/components/recap/orb";
+import { createDotField, createOrb } from "@/lib/dots";
 
 const BOOT_MS = 2600;
 const MAX_DPR = 2;
@@ -13,7 +12,7 @@ interface MarkFieldProps {
   /** Brand colours as one string, six hex characters per dot. */
   hexes: string;
   className?: string;
-  /** The stage the field sits on, so the faint vector outline stays visible. */
+  /** The stage the field sits on. Use "dark" when the card behind it is always dark, whatever the page theme. */
   tone?: "light" | "dark" | "auto";
 }
 
@@ -34,7 +33,8 @@ export function MarkField({ hexes, className, tone = "auto" }: Readonly<MarkFiel
     const count = hexes.length / 6;
     const field = createDotField({ hexes, months: "0".repeat(count), colls: "0".repeat(count), collectionNames: ["all"], collectionCounts: [count] });
     const orb = createOrb();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = mql.matches;
     let W = 0;
     let H = 0;
     let frame = 0;
@@ -57,7 +57,6 @@ export function MarkField({ hexes, className, tone = "auto" }: Readonly<MarkFiel
       const cx = W / 2;
       const cy = H / 2;
       ctx.clearRect(0, 0, W, H);
-      drawMarkVector(ctx, cx, cy, radius, 0.3 * boot, isDark() ? "rgba(251, 248, 244, 0.85)" : "rgba(10, 10, 10, 0.85)");
       if (isDark()) orb.draw(ctx, cx, cy, radius * 0.98, now / 1000, boot);
       field.draw(ctx, {
         time: now / 1000,
@@ -89,6 +88,20 @@ export function MarkField({ hexes, className, tone = "auto" }: Readonly<MarkFiel
       mouse = null;
     };
 
+    // Reduced motion draws once, so theme switches and preference changes must trigger their own redraw.
+    const onMotionChange = (): void => {
+      reduced = mql.matches;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (reduced) draw(performance.now() + BOOT_MS);
+      else start();
+    };
+    const mo = new MutationObserver(() => {
+      if (reduced) draw(performance.now() + BOOT_MS);
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    mql.addEventListener("change", onMotionChange);
+
     resize();
     const ro = new ResizeObserver(() => {
       resize();
@@ -111,6 +124,8 @@ export function MarkField({ hexes, className, tone = "auto" }: Readonly<MarkFiel
     else start();
     return () => {
       cancelAnimationFrame(frame);
+      mo.disconnect();
+      mql.removeEventListener("change", onMotionChange);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);

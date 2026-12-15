@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandName, withBrand } from "@/components/brand-name";
 import type { ReactNode } from "react";
 import { MarkField } from "@/components/mark-field";
 import { BrandMark } from "@/components/recap/brand-mark";
@@ -32,7 +33,7 @@ export function Finale({ markHexes, children }: Readonly<FinaleProps>) {
               Year two<br />
               <span className="mt-1 inline-block rounded-2xl bg-orange-500 px-3 text-neutral-950">starts now.</span>
             </h2>
-            <p className="recap-reveal mt-6 max-w-md text-lg text-neutral-300">Starting 2027, theSVG expands from logos and icons into the wider world of design.</p>
+            <p className="recap-reveal mt-6 max-w-md text-lg text-neutral-300">{withBrand("Starting 2027, theSVG expands from logos and icons into the wider world of design.")}</p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {NEXT_UP.map((item) => (
                 <li key={item.title} className={`recap-reveal rounded-full px-4 py-2 text-sm font-medium ${GLASS}`}>{item.title}</li>
@@ -56,7 +57,7 @@ export function Finale({ markHexes, children }: Readonly<FinaleProps>) {
             <div className="flex items-center gap-3">
               <BrandMark orange className="size-8 text-[#fbf8f4]" />
               <div>
-                <p className="text-lg font-bold tracking-tight">theSVG</p>
+                <p className="text-lg font-bold tracking-tight"><BrandName /></p>
                 <p className="flex items-center gap-1.5 text-xs text-neutral-400">
                   by glinr studios
                   <img src="/icons/glinr/default.svg" alt="" className="size-3.5" />
@@ -73,7 +74,7 @@ export function Finale({ markHexes, children }: Readonly<FinaleProps>) {
               )}
             </nav>
           </div>
-          <p className="mt-8 text-xs text-neutral-500">Logos belong to their owners. theSVG is open source. See you in 2027.</p>
+          <p className="mt-8 text-xs text-neutral-500">{withBrand("Logos belong to their owners. theSVG is open source. See you in 2027.")}</p>
         </footer>
       </div>
     </section>

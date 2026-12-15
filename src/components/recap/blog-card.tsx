@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { drawMarkVector } from "./dot-field";
-import { CARD_H, CARD_W, loadImage } from "./share-card";
+import { drawMarkVector } from "@/lib/dots";
+import { CARD_H, CARD_W, fillBrandName, loadImage } from "./share-card";
 
 export interface BlogCardSide {
   src: string;
@@ -67,7 +67,7 @@ function draw(ctx: CanvasRenderingContext2D, pairs: BlogCardPair[], images: Map<
   ctx.fillStyle = CREAM;
   ctx.font = `700 30px ${FONT}`;
   ctx.textBaseline = "middle";
-  ctx.fillText("theSVG", 114, 71);
+  fillBrandName(ctx, 114, 71);
 
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = CREAM;

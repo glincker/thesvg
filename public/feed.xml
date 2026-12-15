@@ -5,8 +5,21 @@
     <link>https://thesvg.org/blog</link>
     <description>Announcements, releases, and updates from theSVG - the open SVG brand library</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://thesvg.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The Brand Logos That Changed in 2026: theSVG Year in Review</title>
+      <link>https://thesvg.org/blog/brand-logos-that-changed-in-2026</link>
+      <guid isPermaLink="true">https://thesvg.org/blog/brand-logos-that-changed-in-2026</guid>
+      <description>Google Workspace, SpaceXAI, Docker, Netlify and Instagram redrew their marks in 2026. Plus theSVG&apos;s first year: 8,146 icons and what comes next.</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <enclosure url="https://thesvg.org/og-logos-2026.png" length="124741" type="image/png"/>
+      <media:content url="https://thesvg.org/og-logos-2026.png" medium="image" type="image/png" width="1200" height="630"/>
+      <media:thumbnail url="https://thesvg.org/og-logos-2026.png" width="1200" height="630"/>
+            <author>team@thesvg.org (theSVG Team)</author>
+      <category>recap</category>
+      <category>2026</category>
+    </item>
     <item>
       <title>One app, three clouds: drawing architecture diagrams with real service icons</title>
       <link>https://thesvg.org/blog/cloud-architecture-diagrams</link>

@@ -26,7 +26,7 @@ export async function getShareFacts(): Promise<ShareFacts> {
     activeDays: cal.activeDays,
     collections: facts.collections,
     stars,
-    launchLabel: "March 7",
+    launchLabel: new Date(recap.launchDate).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" }),
     hueSample: facts.hueSample,
     tools,
     defaultTools: DEFAULT_TOOLS,

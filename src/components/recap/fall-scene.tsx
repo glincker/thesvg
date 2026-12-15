@@ -1,12 +1,12 @@
 "use client";
 
+import { BrandName, withBrand } from "@/components/brand-name";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { createDotField, drawMarkVector, type DotFrame, type DotInput, type Layout } from "./dot-field";
+import { createDotField, createOrb, type DotFrame, type DotInput, type Layout } from "@/lib/dots";
 import { UiGlyph } from "@/components/ui-glyph";
 import { BrandMark } from "./brand-mark";
 import { Transport, type SceneMark } from "./transport";
-import { createOrb } from "./orb";
 import { usePicks } from "./picks";
 import {
   CalendarPanel,
@@ -101,6 +101,8 @@ const WATCH_SECONDS: [Range, number][] = [
 ];
 const WATCH_GAP_SECONDS_PER_UNIT = 80;
 const WATCH_START = 0.004;
+/** Keys that scroll the page themselves, so watch mode steps aside when one is pressed. */
+const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown"]);
 /** How far scenes overlap, so one eases out while the next eases in. About a second of scrolling. */
 const OVERLAP = 0.014;
 const DOCK_EDGE_PX = 110;
@@ -159,6 +161,14 @@ const CAROUSEL_GAP = 1.16;
 const AURORA_COUNT = 3;
 const DRIFT_TILE_COUNT = 26;
 const DUST_COUNT = 90;
+const DUST_TINTS: RGB[] = [
+  [249, 115, 22],
+  [96, 165, 250],
+  [244, 114, 182],
+  [74, 222, 128],
+  [250, 204, 21],
+  [167, 139, 250],
+];
 const RIPPLE_COUNT = 4;
 const RIPPLE_SECONDS = 9;
 const SLOW_FRAME_MS = 26;
@@ -361,7 +371,10 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     const stop = (): void => setPlaying(false);
     const tick = (now: number): void => {
       const g = geometry();
-      if (!g) return;
+      if (!g) {
+        stop();
+        return;
+      }
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       const p = clamp((window.scrollY - g.top) / g.span);
@@ -378,11 +391,16 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    const interrupts = ["wheel", "touchstart"] as const;
+    const interrupts = ["wheel", "touchstart", "pointerdown"] as const;
     interrupts.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    const onKey = (e: KeyboardEvent): void => {
+      if (SCROLL_KEYS.has(e.key)) stop();
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       cancelAnimationFrame(frame);
       interrupts.forEach((e) => window.removeEventListener(e, stop));
+      window.removeEventListener("keydown", onKey);
     };
   }, [playing, rate, reverse, still]);
 
@@ -424,7 +442,8 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     if (still) return;
     const onKey = (e: KeyboardEvent): void => {
       const el = e.target as HTMLElement | null;
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      if (el && (el.isContentEditable || el.closest("input,textarea,select,summary,a,button,[role=slider],[role=textbox]"))) return;
+      if (e.defaultPrevented) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       openDock();
       if (e.key === "ArrowRight") goScene(1);
@@ -432,7 +451,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       else if (e.key === "Home") toStart();
       else if (e.key === "End") toEnd();
       else if (e.key === "r" || e.key === "R") toggleReverse();
-      else if (e.key === " " && el?.tagName !== "BUTTON") setPlaying((v) => !v);
+      else if (e.key === " ") setPlaying((v) => !v);
       else return;
       e.preventDefault();
     };
@@ -617,8 +636,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         squircle(cx - r, cy - r, r * 2, r * 2);
         ctx.stroke();
       }
-      drawMarkVector(ctx, cx, cy, radius, 0.45 * boot * (1 - dive), "rgba(251, 248, 244, 0.95)");
-      const frameState: DotFrame = { time, from: "cloud", to: "mark", morph: boot, centerX: cx, centerY: cy, radius, alpha, limit: dotField.count, wobble: boot, lift: true, pointer: mouse ? { x: (mouse.x - cx) / radius, y: (mouse.y - cy) / radius } : null };
+      const frameState: DotFrame = { time, from: "cloud", to: "mark", morph: boot, centerX: cx, centerY: cy, radius, alpha, limit: dotField.count, wobble: boot, lift: true, calm: light, pointer: mouse ? { x: (mouse.x - cx) / radius, y: (mouse.y - cy) / radius } : null };
       orb.draw(ctx, cx, cy, radius * 0.98, time, alpha * boot, light);
       if (!light) dotField.draw(ctx, { ...frameState, time: time - 0.3, alpha: alpha * 0.3 });
       dotField.draw(ctx, frameState);
@@ -662,8 +680,10 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         const speed = 6 + hash(i + 320) * 14;
         const y = (((hash(i + 300) * H - time * speed) % H) + H) % H;
         const x = hash(i) * W + Math.sin(time * 0.4 + i) * 10;
-        ctx.fillStyle = rgb(pal.ink, (0.12 + 0.14 * Math.sin(time * 1.2 + i)) * strength);
-        ctx.fillRect(x, y, 1 + hash(i + 340) * 1.6, 1 + hash(i + 340) * 1.6);
+        // Every third mote carries a brand colour, so the whole story shares the logo's confetti.
+        const tint = i % 3 === 0 ? DUST_TINTS[i % DUST_TINTS.length] : pal.ink;
+        ctx.fillStyle = rgb(tint, (0.16 + 0.16 * Math.sin(time * 1.2 + i)) * strength);
+        ctx.fillRect(x, y, 1.2 + hash(i + 340) * 1.8, 1.2 + hash(i + 340) * 1.8);
       }
     };
 
@@ -826,6 +846,8 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       stage.style.setProperty("--muted", rgb(pal.muted));
       stage.style.setProperty("--accent", rgb(pal.accent));
       const dark = 1 - (0.2126 * pal.bg[0] + 0.7152 * pal.bg[1] + 0.0722 * pal.bg[2]) / 255;
+      stage.dataset.tone = dark > 0.5 ? "dark" : "light";
+      stage.dataset.tone = dark > 0.5 ? "dark" : "light";
       stage.style.setProperty("--glass", `rgba(255, 255, 255, ${lerp(0.62, 0.09, dark).toFixed(3)})`);
       stage.style.setProperty("--glass-line", `rgba(255, 255, 255, ${lerp(0.75, 0.16, dark).toFixed(3)})`);
 
@@ -1055,7 +1077,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
   return (
     <div ref={trackRef} className="relative h-[4200vh]">
-      <div className="sticky top-0 h-dvh w-full overflow-hidden bg-[var(--bg)] [--accent:#fb923c] [--bg:#07080c] [--ink:#fbf8f4] [--muted:#b0aaa2]">
+      <div data-tone="dark" className="group/stage sticky top-0 h-dvh w-full overflow-hidden bg-[var(--bg)] [--accent:#fb923c] [--bg:#07080c] [--ink:#fbf8f4] [--muted:#b0aaa2]">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 
         <div className="absolute inset-0" aria-hidden="true">
@@ -1119,7 +1141,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         <CarouselPanel pairs={archive} />
 
         <div data-text="hero" className="absolute inset-x-0 bottom-[10%] z-10 px-6 sm:bottom-[14%] sm:px-24">
-          <p className="font-mono text-xs tracking-widest text-[var(--muted)]">{greeting}. theSVG, year one</p>
+          <p className="font-mono text-xs tracking-widest text-[var(--muted)]">{greeting}. <BrandName />, year one</p>
           <h1 className="mt-3 text-5xl leading-[1.02] font-bold tracking-tighter text-[var(--ink)] sm:text-8xl">
             2026 in<br />
             <span className="mt-1 inline-block rounded-2xl bg-orange-500 px-3 text-[#0a0a0a]">review.</span>
@@ -1185,9 +1207,16 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         </div>
 
         <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 sm:px-10">
-          <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-[var(--ink)]">
-            <BrandMark className="h-6 w-6" />
-            theSVG
+          <Link href="/" aria-label="theSVG by GLINR Studios, home" className="flex items-center gap-2.5 text-[var(--ink)]">
+            <BrandMark orange className="size-9" />
+            <span className="flex flex-col">
+              <span className="text-[22px] leading-[0.9] font-extrabold tracking-tight">the<span className="text-orange-500">SVG</span></span>
+              <span className="mt-1 flex items-center gap-1.5 text-[10px] leading-none text-[var(--muted)]">
+                by
+                <img src="/icons/glinr/wordmark-dark.svg" alt="GLINR Studios" width={91} height={14} className="hidden h-[13px] w-auto group-data-[tone=dark]/stage:block" />
+                <img src="/icons/glinr/wordmark-light.svg" alt="GLINR Studios" width={91} height={14} className="block h-[13px] w-auto group-data-[tone=dark]/stage:hidden" />
+              </span>
+            </span>
           </Link>
           <nav className="flex items-center gap-5 text-sm text-[var(--muted)]">
             <Link href="/" className="hover:text-[var(--ink)]">Browse icons</Link>

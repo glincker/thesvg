@@ -30,6 +30,8 @@ export interface DotFrame {
   pointer: { x: number; y: number } | null;
   /** Draw near-black brand colours as a soft grey so they stay visible on a dark stage. */
   lift: boolean;
+  /** Skip the wind, wave and meander terms to save work on slow machines. The river still flows. */
+  calm?: boolean;
 }
 
 const TAU = Math.PI * 2;
@@ -38,7 +40,7 @@ const DOT_MIN = 1.7;
 const DOT_VARIANCE = 1.7;
 const HALO_SHARE = 0.9;
 const HALO_SPRITE = 64;
-const HALO_PX = 22;
+const HALO_PX = 17;
 const BREATH_SECONDS = 6;
 const DRIFT_AMPLITUDE = 0.004;
 const DRIFT_VARIANCE = 0.012;
@@ -77,6 +79,33 @@ const MARK_CORE_SIZE = 10;
 const MARK_UNIT = 0.5 / 9;
 const MARK_FILL_SHARE = 0.42;
 const MARK_OUTLINE_POINTS = 720;
+/** Laps of the outline per second: the strip around the logo circulates slowly, about one lap every 45 seconds. */
+const MARK_FLOW_SPEED = 0.022;
+/** The outline strip is split into colour families, each owning an arc sized by how many icons share that colour. */
+const HUE_GROUPS = 9;
+const GROUP_GAP = 0.004;
+/** Nearly rigid flow so each colour group stays together for the whole lap. */
+const MARK_SHEAR = 0.06;
+const MARK_PACE_SPREAD = 0.015;
+/** Share of outline dots that stay put, so the logo keeps its shape while the rest flow around it. */
+const ANCHOR_SHARE = 0.38;
+const CORE_EMBER_SHARE = 0.82;
+const EMBERS: ReadonlyArray<readonly [number, number, number]> = [
+  [249, 115, 22],
+  [251, 146, 60],
+  [253, 186, 116],
+  [255, 237, 213],
+  [234, 88, 12],
+];
+const BEAM_SPEED = 0.35;
+const BEAM_SHARPNESS = 5;
+/** Slow, never-repeating variation: sines at incommensurate rates, so no two laps are exactly alike. */
+const GOLDEN = 1.6180339887;
+const WIND_AMPLITUDE = 0.006;
+const WAVE_AMPLITUDE = 0.01;
+const WAVE_COUNT = 3;
+const WAVE_SPEED = 0.35;
+const MEANDER_AMPLITUDE = 0.12;
 
 type Pt = [number, number];
 const arc = (cx: number, cy: number, from: number, to: number, steps = 8): Pt[] =>
@@ -112,14 +141,22 @@ export function markOutlineAt(u: number): Pt {
 }
 
 /** A point of the mark in layout units, from two independent random numbers: the core square or the outline band. */
-export function markPoint(r1: number, r2: number): Pt {
+/** Pulls a 0..1 sample toward 0.5 so density peaks in the middle and thins to a soft edge. */
+function soften(t: number): number {
+  const c = (t - 0.5) * 2;
+  return 0.5 + 0.5 * Math.sign(c) * Math.abs(c) ** 1.3;
+}
+
+export function markPoint(r1: number, r2: number, r3: number = (r2 * 977) % 1): Pt {
   if (r1 < MARK_FILL_SHARE) {
-    const u = r1 / MARK_FILL_SHARE;
-    return [(MARK_CORE_FROM + MARK_CORE_SIZE * u - MARK_CENTER) * MARK_UNIT, (MARK_CORE_FROM + MARK_CORE_SIZE * r2 - MARK_CENTER) * MARK_UNIT];
+    // Dense in the middle and feathered at the edges, so the core glows like an orb instead of a flat square.
+    const u = soften(r1 / MARK_FILL_SHARE);
+    const v = soften(r2);
+    return [(MARK_CORE_FROM + MARK_CORE_SIZE * u - MARK_CENTER) * MARK_UNIT, (MARK_CORE_FROM + MARK_CORE_SIZE * v - MARK_CENTER) * MARK_UNIT];
   }
   const [x, y] = OUTLINE_EVEN[Math.min(MARK_OUTLINE_POINTS - 1, Math.floor(r2 * MARK_OUTLINE_POINTS))];
-  const jitter = (r1 - MARK_FILL_SHARE) / (1 - MARK_FILL_SHARE) - 0.5;
-  const nx = ((r2 * 977) % 1) - 0.5;
+  const jitter = (soften((r1 - MARK_FILL_SHARE) / (1 - MARK_FILL_SHARE)) - 0.5) * 0.9;
+  const nx = (soften(r3) - 0.5) * 0.9;
   return [(x - MARK_CENTER + jitter * MARK_STROKE) * MARK_UNIT, (y - MARK_CENTER + nx * MARK_STROKE) * MARK_UNIT];
 }
 
@@ -159,9 +196,13 @@ export function createDotField(input: DotInput) {
     a1[i] = hash(i);
     a2[i] = hash(i + 7919);
     coll[i] = Number(input.colls[i]);
-    const r = parseInt(input.hexes.slice(i * 6, i * 6 + 2), 16);
-    const g = parseInt(input.hexes.slice(i * 6 + 2, i * 6 + 4), 16);
-    const b = parseInt(input.hexes.slice(i * 6 + 4, i * 6 + 6), 16);
+    let r = parseInt(input.hexes.slice(i * 6, i * 6 + 2), 16);
+    let g = parseInt(input.hexes.slice(i * 6 + 2, i * 6 + 4), 16);
+    let b = parseInt(input.hexes.slice(i * 6 + 4, i * 6 + 6), 16);
+    // Most core dots burn in ember tones, so the heart of the mark glows orange while a few brand colours spark through.
+    if (a1[i] < MARK_FILL_SHARE && hash(i + 31) < CORE_EMBER_SHARE) {
+      [r, g, b] = EMBERS[Math.floor(hash(i + 57) * EMBERS.length)];
+    }
     const max = Math.max(r, g, b);
     const min = Math.min(r, g, b);
     const d = max - min;
@@ -179,8 +220,32 @@ export function createDotField(input: DotInput) {
     buckets.get(key)?.ids.push(i);
     if (a2[i] > HALO_SHARE) haloIds.push(i);
   }
+  // Place every outline dot by colour family: same colours sit together, groups are separated by a small gap.
+  const bandPos = new Float32Array(count);
+  const groups: number[][] = Array.from({ length: HUE_GROUPS + 1 }, () => []);
+  for (let i = 0; i < count; i++) {
+    if (a1[i] < MARK_FILL_SHARE) continue;
+    const g = sat[i] < GRAY_SAT ? HUE_GROUPS : Math.min(HUE_GROUPS - 1, Math.floor(hue[i] / (360 / HUE_GROUPS)));
+    groups[g].push(i);
+  }
+  const bandTotal = groups.reduce((n, g) => n + g.length, 0) || 1;
+  const usedGroups = groups.filter((g) => g.length > 0).length;
+  const usable = 1 - GROUP_GAP * usedGroups;
+  let cursor = 0;
+  for (const g of groups) {
+    if (g.length === 0) continue;
+    g.sort((x, y) => a2[x] - a2[y]);
+    const len = (usable * g.length) / bandTotal;
+    g.forEach((idx, k) => {
+      bandPos[idx] = cursor + (len * (k + 0.5)) / g.length;
+    });
+    cursor += len + GROUP_GAP;
+  }
   const maxCollection = Math.max(...input.collectionCounts, 1);
   const out = { x: 0, y: 0 };
+  /** Each visit starts the river at a different point, so the loop is never the same twice. */
+  const flowSeed = Math.random() * 900;
+  let calm = false;
 
   function layout(kind: Layout, i: number, time: number): void {
     if (kind === "cloud") {
@@ -189,8 +254,28 @@ export function createDotField(input: DotInput) {
       out.x = Math.cos(theta) * r * 1.5;
       out.y = Math.sin(theta) * r * 0.9;
     } else if (kind === "mark") {
-      const flow = a1[i] < MARK_FILL_SHARE || sat[i] < GRAY_SAT ? a2[i] : (hue[i] / 360) * 0.85 + a2[i] * 0.15;
-      const [x, y] = markPoint(a1[i], flow);
+      const onBand = a1[i] >= MARK_FILL_SHARE;
+      // Like a river: the middle of the strip runs fastest, the edges lag, and each dot drifts a little differently.
+      const lateral = Math.abs((a1[i] - MARK_FILL_SHARE) / (1 - MARK_FILL_SHARE) - 0.5) * 2;
+      const pace = (1 - MARK_SHEAR * lateral) * (1 - MARK_PACE_SPREAD + 2 * MARK_PACE_SPREAD * ((a1[i] * 7) % 1));
+      const base = onBand ? bandPos[i] : a2[i];
+      let along = base;
+      let across = a2[i];
+      if (onBand && (a1[i] * 13) % 1 >= ANCHOR_SHARE) {
+        const t = time + flowSeed;
+        const phase = a2[i] * TAU;
+        along += t * MARK_FLOW_SPEED * pace;
+        if (!calm) {
+        // A slow wind and a travelling compression wave: dots bunch and spread like water over stones.
+        along += WIND_AMPLITUDE * Math.sin(TAU * 2 * along + t * 0.17) + WIND_AMPLITUDE * 0.7 * Math.sin(TAU * 3 * along + t * 0.17 * GOLDEN);
+        along += WAVE_AMPLITUDE * Math.sin(TAU * WAVE_COUNT * along - t * WAVE_SPEED);
+        // The strip meanders: its width breathes a little over time.
+        across += MEANDER_AMPLITUDE * Math.sin(t * 0.23 + phase * 1.7) + MEANDER_AMPLITUDE * 0.65 * Math.sin(t * 0.23 * GOLDEN + phase);
+        }
+        along = ((along % 1) + 1) % 1;
+        across = ((across % 1) + 1) % 1;
+      }
+      const [x, y] = markPoint(a1[i], along, across);
       out.x = x;
       out.y = y;
     } else if (kind === "spiral") {
@@ -222,6 +307,7 @@ export function createDotField(input: DotInput) {
   }
 
   function place(f: DotFrame, i: number): void {
+    calm = f.calm === true;
     layout(f.from, i, f.time);
     if (f.morph > 0 && f.from !== f.to) {
       const x = out.x;
@@ -272,10 +358,13 @@ export function createDotField(input: DotInput) {
     const img = glowSprite();
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    ctx.globalAlpha = f.alpha * 0.55;
     for (const i of haloIds) {
       if (i >= n) continue;
       place(f, i);
+      const shimmer = Math.sin(f.time * 0.9 + a2[i] * TAU * 5);
+      // A soft light beam sweeps slowly round the logo, waking the glow as it passes.
+      const beam = (0.5 + 0.5 * Math.cos(Math.atan2(out.y, out.x) - f.time * BEAM_SPEED)) ** BEAM_SHARPNESS;
+      ctx.globalAlpha = f.alpha * 0.4 * Math.min(1, 0.25 + 0.4 * shimmer * shimmer + 0.9 * beam);
       const size = HALO_PX * (0.7 + a1[i] * 0.8);
       ctx.drawImage(img, f.centerX + out.x * f.radius - size / 2, f.centerY + out.y * f.radius - size / 2, size, size);
     }

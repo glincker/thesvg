@@ -1,6 +1,8 @@
 "use client";
 
+import { BrandName, withBrand } from "@/components/brand-name";
 import Link from "next/link";
+import { DriftDots } from "@/lib/dots";
 import { UiGlyph } from "@/components/ui-glyph";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
@@ -51,6 +53,7 @@ export function AnnouncementBanner() {
   return (
     <div ref={ref} role="region" aria-label="Announcement" className="sticky top-0 z-[60] overflow-hidden bg-neutral-950 text-neutral-100">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_8rem_at_20%_-40%,rgba(249,115,22,0.55),transparent),radial-gradient(40rem_8rem_at_85%_140%,rgba(251,146,60,0.35),transparent)]" />
+      <DriftDots className="pointer-events-none absolute inset-0" />
       <div className="banner-sheen pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-2.5 text-sm">
         <span className="inline-flex items-center gap-2">
@@ -59,7 +62,7 @@ export function AnnouncementBanner() {
             <path d="M3 5 A2 2 0 0 1 5 3 L15 3 A2 2 0 0 1 17 5 L17 7 L19 7 A2 2 0 0 1 21 9 L21 19 A2 2 0 0 1 19 21 L9 21 A2 2 0 0 1 7 19 L7 17 L5 17 A2 2 0 0 1 3 15 Z" stroke="#fbf8f4" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span className="rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-bold tracking-wider text-neutral-950 uppercase">New</span>
-          <span className="font-semibold">The theSVG 2026 recap is live</span>
+          <span className="font-semibold">The <BrandName /> 2026 recap is live</span>
         </span>
         <span className="hidden text-neutral-300 md:inline">Then 2027: visual CSS, our own design system, AI readiness.</span>
         <Link href="/recap/2026" className="recap-cta inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-4 py-1.5 text-xs font-semibold text-neutral-950 transition hover:-translate-y-0.5 hover:bg-orange-400">

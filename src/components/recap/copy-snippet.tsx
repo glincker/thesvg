@@ -1,16 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const RESET_MS = 1600;
 
 /** A code line with a copy button, like the install box on a product page. */
 export function CopySnippet({ label, code }: Readonly<{ label: string; code: string }>) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const copy = async (): Promise<void> => {
-    await navigator.clipboard.writeText(code);
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      return; // clipboard blocked: leave the button unchanged
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), RESET_MS);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), RESET_MS);
   };
   return (
     <div className="rounded-xl bg-neutral-900 p-4 font-mono text-sm text-neutral-200">
