@@ -39,6 +39,7 @@ const PRODUCT_LINKS: FooterLink[] = [
   { label: "Docs", i18n: "nav.docs", href: "/docs", glyph: "book-open" },
   { label: "Submit Icon", i18n: "nav.submitIcon", href: "/submit", glyph: "upload" },
   { label: "Blog", i18n: "nav.blog", href: "/blog", glyph: "newspaper" },
+  { label: "2026 Recap", href: "/recap/2026", glyph: "sparkles" },
 ];
 
 const RESOURCE_LINKS: FooterLink[] = [
