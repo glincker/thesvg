@@ -91,7 +91,7 @@ const ALL_SLIDES: Slide[] = [
     id: "recap",
     badge: "2026 recap",
     badgeIcon: Sparkles,
-    title: "Your 2026 on theSVG. Then 2027 starts.",
+    title: "Your 2026 on theSVG.\nThen 2027 starts.",
     description: "Watch every icon fall into place and 20 logos change in 90 seconds, then see what we build next: visual CSS, our own design system and AI readiness.",
     cta: { label: "Watch the 90 second recap", href: "/recap/2026" },
     ctaSecondary: { label: "See what is next", href: "/recap/2026#2027" },
@@ -810,7 +810,7 @@ export function HomeHero({
                   {slideTx.badge}
                 </div>
               )}
-              <h1 className="mb-1.5 text-lg font-bold tracking-tight sm:mb-2 sm:text-3xl">
+              <h1 className="mb-1.5 text-lg font-bold tracking-tight whitespace-pre-line sm:mb-2 sm:text-3xl">
                 {withBrand(slideTx.title)}
               </h1>
               <p className="mb-4 max-w-lg text-[13px] leading-snug text-foreground/75 sm:mb-6 sm:text-base sm:leading-relaxed">
