@@ -41641,6 +41641,27 @@
     "aliases": []
   },
   {
+    "slug": "blockstream",
+    "title": "Blockstream",
+    "aliases": [],
+    "hex": "466D86",
+    "categories": [
+      "Blockchain",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/blockstream/default.svg",
+      "dark": "/icons/blockstream/dark.svg",
+      "wordmark": "/icons/blockstream/wordmark.svg",
+      "wordmarkDark": "/icons/blockstream/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://blockstream.com/",
+    "guidelines": "https://blockstream.com/press/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands"
+  },
+  {
     "slug": "blogent",
     "title": "Blogent",
     "aliases": [
@@ -150845,7 +150866,7 @@
     "slug": "together-ai",
     "title": "Together AI",
     "aliases": [],
-    "hex": "000000",
+    "hex": "EF2CC1",
     "categories": [
       "AI",
       "Software"
@@ -150853,12 +150874,36 @@
     "variants": {
       "default": "/icons/together-ai/default.svg",
       "light": "/icons/together-ai/light.svg",
-      "dark": "/icons/together-ai/dark.svg"
+      "dark": "/icons/together-ai/dark.svg",
+      "wordmark": "/icons/together-ai/wordmark.svg",
+      "wordmarkLight": "/icons/together-ai/wordmark-light.svg",
+      "wordmarkDark": "/icons/together-ai/wordmark-dark.svg"
+    },
+    "license": "MIT",
+    "url": "https://www.together.ai/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands",
+    "supersedes": "together-ai-legacy"
+  },
+  {
+    "slug": "together-ai-legacy",
+    "title": "Together AI (legacy)",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "AI",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/together-ai-legacy/default.svg",
+      "light": "/icons/together-ai-legacy/light.svg",
+      "dark": "/icons/together-ai-legacy/dark.svg"
     },
     "license": "MIT",
     "url": "https://www.together.ai/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "supersededBy": "together-ai"
   },
   {
     "slug": "togetherdotai",
