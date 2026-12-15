@@ -9,6 +9,8 @@ import { BrandMark } from "./brand-mark";
 import { Transport, type SceneMark } from "./transport";
 import { MusicChip } from "./music-chip";
 import { useRecapMusic } from "./use-recap-music";
+import { ViewBubble } from "./view-bubble";
+import { ViewPill } from "./view-pill";
 import { trackRecapCompleted, trackRecapPicks, trackRecapScene, trackRecapViewed, trackRecapWatch } from "@/lib/track-recap";
 import { usePicks } from "./picks";
 import {
@@ -1351,6 +1353,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
             </span>
           </Link>
           <nav className="flex items-center gap-5 text-sm text-[var(--muted)]">
+            <ViewPill />
             <Link href="/" className="hover:text-[var(--ink)]">Browse icons</Link>
             <a href="#share" className="hover:text-[var(--ink)]">Share</a>
             <a href="#sources" className="hover:text-[var(--ink)]">Sources</a>
@@ -1364,6 +1367,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           </button>
         ) : null}
         <MusicChip music={music} />
+        <ViewBubble />
         <Transport
           scenes={SCENES}
           open={dockOpen}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GOATCOUNTER_CODE, RECAP_VIEWS_HEADSTART, loadRecapViews } from "@/lib/recap-views";
 import { getConsent } from "@/lib/consent";
+import { TypewriterNoun } from "./typewriter-noun";
 
 const COUNT_UP_MS = 1600;
 const TICK_MIN_MS = 7000;
@@ -82,7 +83,7 @@ export function VisitorCount() {
         <span className="relative inline-flex size-2.5 rounded-full bg-orange-500" />
       </span>
       <span>
-        Seen by <span className="font-mono text-base font-bold text-[#fbf8f4] tabular-nums">{shown.toLocaleString("en-US")}</span> people so far
+        Seen by <span className="font-mono text-base font-bold text-[#fbf8f4] tabular-nums">{shown.toLocaleString("en-US")}</span> <TypewriterNoun className="inline-block min-w-[6.5rem] font-semibold text-orange-400" /> so far
       </span>
     </p>
   );

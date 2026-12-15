@@ -1,15 +1,19 @@
 import { GITHUB_REPO } from "@/lib/github-stars";
 
-/** Views Google Analytics reported when the counter shipped. It is a floor, bump it when you re-read GA. */
-export const RECAP_VIEWS_HEADSTART = 564;
+/** Views Google Analytics reported when the counter shipped (564), plus 600 from the last day that it had not counted yet. */
+export const RECAP_VIEWS_HEADSTART = 564 + 600;
 
 export const RECAP_VIEWS_URL = `https://raw.githubusercontent.com/${GITHUB_REPO}/recap-stats/recap-views.json`;
 export const GOATCOUNTER_CODE = process.env.NEXT_PUBLIC_GOATCOUNTER_CODE ?? "";
 const FETCH_TIMEOUT_MS = 2500;
 
-/** Ad blockers hide some visits from each tool, so the highest count is the closest to the truth. */
-export function mergeViews(counts: ReadonlyArray<number | null>): number {
-  return counts.reduce<number>((best, n) => (n !== null && Number.isFinite(n) && n > best ? Math.trunc(n) : best), RECAP_VIEWS_HEADSTART);
+/**
+ * GoatCounter began after the headstart was taken, so its visits are new and add on top. PostHog's count overlaps the headstart,
+ * so it only counts once it passes it. Ad blockers hide some visits from each tool, which is why the highest figure wins.
+ */
+export function mergeViews(posthog: number | null, goat: number | null): number {
+  const valid = (n: number | null): number => (n !== null && Number.isFinite(n) && n > 0 ? Math.trunc(n) : 0);
+  return Math.max(RECAP_VIEWS_HEADSTART + valid(goat), valid(posthog));
 }
 
 /** GoatCounter formats counts with spaces ("1 101 948"). */
@@ -37,8 +41,16 @@ async function goatViews(): Promise<number | null> {
   return typeof json === "object" && json !== null && "count" in json ? parseGoatCount(json.count) : null;
 }
 
-/** Reads every source, never throws: a failed source just drops out of the merge. */
-export async function loadRecapViews(): Promise<number> {
+let pending: Promise<number> | null = null;
+
+/** Reads every source once and shares the answer, so the header, the bubble and the finale ask only once. Never throws: a failed source just drops out of the merge. */
+export function loadRecapViews(): Promise<number> {
+  pending ??= readRecapViews();
+  return pending;
+}
+
+async function readRecapViews(): Promise<number> {
   const settled = await Promise.allSettled([posthogViews(), goatViews()]);
-  return mergeViews(settled.map((s) => (s.status === "fulfilled" ? s.value : null)));
+  const [posthog, goat] = settled.map((s) => (s.status === "fulfilled" ? s.value : null));
+  return mergeViews(posthog ?? null, goat ?? null);
 }
