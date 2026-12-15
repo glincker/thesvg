@@ -3,7 +3,7 @@ import { BrandName, withBrand } from "@/components/brand-name";
 import type { ReactNode } from "react";
 import { MarkField } from "@/components/mark-field";
 import { BrandMark } from "@/components/recap/brand-mark";
-import { NEXT_UP } from "@/data/recap-2026-story";
+import { COMING_SOON, NEXT_UP } from "@/data/recap-2026-story";
 
 const GLASS = "border border-white/20 bg-white/10 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_18px_40px_-18px_rgba(0,0,0,0.6)]";
 const FOOTER_LINKS: [string, string][] = [
@@ -39,6 +39,13 @@ export function Finale({ markHexes, children }: Readonly<FinaleProps>) {
                 <li key={item.title} className={`recap-reveal rounded-full px-4 py-2 text-sm font-medium ${GLASS}`}>{item.title}</li>
               ))}
             </ul>
+            <p className="recap-reveal mt-5 inline-flex items-center gap-2.5 text-sm font-medium text-orange-300">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-orange-400/70" />
+                <span className="relative inline-flex size-2 rounded-full bg-orange-400" />
+              </span>
+              {COMING_SOON}
+            </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/submit" className="rounded-full bg-orange-500 px-6 py-3 text-sm font-semibold text-neutral-950 shadow-[0_10px_40px_-10px_rgba(249,115,22,0.8)] transition hover:-translate-y-0.5 hover:bg-orange-400">Submit an icon</Link>
               <Link href="/" className={`rounded-full px-6 py-3 text-sm font-semibold text-[#fbf8f4] transition hover:-translate-y-0.5 ${GLASS}`}>Browse the library</Link>

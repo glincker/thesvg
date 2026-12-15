@@ -150,3 +150,6 @@ export const NEXT_UP: { title: string; body: string }[] = [
   { title: "AI readiness", body: "Every mark and glyph made easy for agents and models to find, read and use correctly." },
   { title: "AI model research", body: "Research into how models read and generate icons and logos, shared openly as we learn." },
 ];
+
+/** The teaser line shown under the 2027 list, so the recap points at announcements still to come. */
+export const COMING_SOON = "More announcements coming soon";

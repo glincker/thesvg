@@ -1,4 +1,4 @@
-import { CHAPTERS, IDEAS, MOVES, NEWS, NEXT_UP } from "@/data/recap-2026-story";
+import { CHAPTERS, IDEAS, MOVES, NEWS, NEXT_UP, COMING_SOON } from "@/data/recap-2026-story";
 import { BrandName, withBrand } from "@/components/brand-name";
 import type { RecapMonth } from "@/lib/recap-2026";
 
@@ -76,6 +76,13 @@ export function Next() {
           </li>
         ))}
       </ul>
+      <p className="recap-reveal mt-8 inline-flex items-center gap-2.5 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-2 text-sm font-medium text-orange-700 dark:text-orange-300">
+        <span className="relative flex size-2">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-orange-500/70" />
+          <span className="relative inline-flex size-2 rounded-full bg-orange-500" />
+        </span>
+        {COMING_SOON}
+      </p>
     </section>
   );
 }
