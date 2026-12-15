@@ -25468,7 +25468,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Compute"
     ],
     "variants": {
       "default": "/icons/azure-aca-sandboxes/default.svg"
@@ -25569,7 +25569,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "AI"
     ],
     "variants": {
       "default": "/icons/azure-agentic-web-apps/default.svg"
@@ -25629,7 +25629,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "AI"
     ],
     "variants": {
       "default": "/icons/azure-ai-gateway/default.svg"
@@ -25649,7 +25649,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "AI"
     ],
     "variants": {
       "default": "/icons/azure-ai-manager/default.svg"
@@ -25973,7 +25973,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Compute"
     ],
     "variants": {
       "default": "/icons/azure-app-service-builder/default.svg"
@@ -26548,7 +26548,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Networking"
     ],
     "variants": {
       "default": "/icons/azure-azure-access-point/default.svg"
@@ -26848,7 +26848,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Security"
     ],
     "variants": {
       "default": "/icons/azure-azure-confidential-clean-rooms/default.svg"
@@ -26970,7 +26970,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Storage"
     ],
     "variants": {
       "default": "/icons/azure-azure-data-sharing/default.svg"
@@ -26990,7 +26990,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Storage"
     ],
     "variants": {
       "default": "/icons/azure-azure-data-transfer/default.svg"
@@ -27194,7 +27194,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "IoT"
     ],
     "variants": {
       "default": "/icons/azure-azure-device-registry/default.svg"
@@ -27274,7 +27274,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Security"
     ],
     "variants": {
       "default": "/icons/azure-azure-enclaves/default.svg"
@@ -27294,7 +27294,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Networking"
     ],
     "variants": {
       "default": "/icons/azure-azure-encrypted-transport/default.svg"
@@ -27414,7 +27414,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Database"
     ],
     "variants": {
       "default": "/icons/azure-azure-horizondb/default.svg"
@@ -30127,7 +30127,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Security"
     ],
     "variants": {
       "default": "/icons/azure-ddos-custom-policy/default.svg"
@@ -30971,7 +30971,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Management"
     ],
     "variants": {
       "default": "/icons/azure-disconnected-operations/default.svg"
@@ -35859,7 +35859,7 @@
     "aliases": [],
     "hex": "0078D4",
     "categories": [
-      "General"
+      "Management"
     ],
     "variants": {
       "default": "/icons/azure-resiliency/default.svg"
@@ -41661,6 +41661,27 @@
     "collection": "brands"
   },
   {
+    "slug": "blockstream",
+    "title": "Blockstream",
+    "aliases": [],
+    "hex": "466D86",
+    "categories": [
+      "Blockchain",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/blockstream/default.svg",
+      "dark": "/icons/blockstream/dark.svg",
+      "wordmark": "/icons/blockstream/wordmark.svg",
+      "wordmarkDark": "/icons/blockstream/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://blockstream.com/",
+    "guidelines": "https://blockstream.com/press/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands"
+  },
+  {
     "slug": "blockstream-green-badge",
     "title": "Blockstream Green",
     "aliases": [],
@@ -41693,27 +41714,6 @@
     "dateAdded": "2026-06-29",
     "collection": "community",
     "aliases": []
-  },
-  {
-    "slug": "blockstream",
-    "title": "Blockstream",
-    "aliases": [],
-    "hex": "466D86",
-    "categories": [
-      "Blockchain",
-      "Software"
-    ],
-    "variants": {
-      "default": "/icons/blockstream/default.svg",
-      "dark": "/icons/blockstream/dark.svg",
-      "wordmark": "/icons/blockstream/wordmark.svg",
-      "wordmarkDark": "/icons/blockstream/wordmark-dark.svg"
-    },
-    "license": "Trademark",
-    "url": "https://blockstream.com/",
-    "guidelines": "https://blockstream.com/press/",
-    "dateAdded": "2026-12-15",
-    "collection": "brands"
   },
   {
     "slug": "blogent",
@@ -55729,6 +55729,23 @@
     "supersedes": "docker-legacy"
   },
   {
+    "slug": "docker-badge",
+    "title": "Docker",
+    "aliases": [],
+    "hex": "0091E2",
+    "categories": [
+      "DevTool",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/docker-badge/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://www.docker.com/",
+    "dateAdded": "2026-09-12",
+    "collection": "auth-badges"
+  },
+  {
     "slug": "docker-legacy",
     "title": "Docker (legacy)",
     "aliases": [],
@@ -55748,23 +55765,6 @@
     "dateAdded": "2026-03-07",
     "collection": "brands",
     "supersededBy": "docker"
-  },
-  {
-    "slug": "docker-badge",
-    "title": "Docker",
-    "aliases": [],
-    "hex": "0091E2",
-    "categories": [
-      "DevTool",
-      "Software"
-    ],
-    "variants": {
-      "default": "/icons/docker-badge/default.svg"
-    },
-    "license": "CC0-1.0",
-    "url": "https://www.docker.com/",
-    "dateAdded": "2026-09-12",
-    "collection": "auth-badges"
   },
   {
     "slug": "docker-new",
@@ -117088,6 +117088,23 @@
     "supersedes": "netlify-legacy"
   },
   {
+    "slug": "netlify-badge",
+    "title": "Netlify",
+    "aliases": [],
+    "hex": "0C2A2A",
+    "categories": [
+      "DevTool",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/netlify-badge/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://www.netlify.com/",
+    "dateAdded": "2026-09-12",
+    "collection": "auth-badges"
+  },
+  {
     "slug": "netlify-legacy",
     "title": "Netlify (legacy)",
     "aliases": [],
@@ -117107,23 +117124,6 @@
     "dateAdded": "2026-03-07",
     "collection": "brands",
     "supersededBy": "netlify"
-  },
-  {
-    "slug": "netlify-badge",
-    "title": "Netlify",
-    "aliases": [],
-    "hex": "0C2A2A",
-    "categories": [
-      "DevTool",
-      "Software"
-    ],
-    "variants": {
-      "default": "/icons/netlify-badge/default.svg"
-    },
-    "license": "CC0-1.0",
-    "url": "https://www.netlify.com/",
-    "dateAdded": "2026-09-12",
-    "collection": "auth-badges"
   },
   {
     "slug": "nette",
@@ -129828,8 +129828,8 @@
     "aliases": [],
     "hex": "04D5E7",
     "categories": [
-      "Software",
-      "Platform"
+      "Database",
+      "DevTool"
     ],
     "variants": {
       "default": "/icons/prisma/default.svg"
@@ -161070,7 +161070,7 @@
     "aliases": [],
     "hex": "00E785",
     "categories": [
-      "SaaS"
+      "Communication"
     ],
     "variants": {
       "default": "/icons/wizebot/default.svg"
@@ -163724,7 +163724,7 @@
     "aliases": [],
     "hex": "000000",
     "categories": [
-      "Software"
+      "IoT"
     ],
     "variants": {
       "default": "/icons/zectrix/default.svg"

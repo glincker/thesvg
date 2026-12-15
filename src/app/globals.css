@@ -1573,3 +1573,151 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .hero-fade-in { animation: none; }
 }
+
+/* Recap page: decorative scroll reveals, progressive enhancement only. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes recap-rise {
+      from {
+        opacity: 0;
+        translate: 0 2.5rem;
+      }
+    }
+    @keyframes recap-grow {
+      from {
+        transform: scaleY(0);
+      }
+    }
+    @keyframes recap-slide {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    .recap-reveal {
+      animation: recap-rise auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .recap-bar {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: recap-grow auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+    @keyframes next-line {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    @keyframes next-in {
+      from {
+        opacity: 0;
+        translate: -1.5rem 0.75rem;
+      }
+    }
+    @keyframes next-fade {
+      from {
+        opacity: 0;
+      }
+    }
+    /* Each 2027 row draws its rule, then the title slides in and the sentence follows as it scrolls into view. */
+    .next-row {
+      position: relative;
+    }
+    .next-row::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px 0;
+      height: 1px;
+      background: rgba(251, 146, 60, 0.7);
+      transform-origin: left;
+      animation: next-line auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 5% entry 80%;
+    }
+    .next-row > :nth-child(1),
+    .next-row > :nth-child(2) {
+      animation: next-in auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+    .next-row > :nth-child(3) {
+      animation: next-fade auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 30% entry 90%;
+    }
+    .recap-hbar {
+      transform-box: fill-box;
+      transform-origin: left;
+      animation: recap-slide auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+  }
+}
+
+/* Recap page: warm paper theme, scoped so the rest of the site keeps its tokens. */
+.recap-paper {
+  --background: #f5f3ef;
+  --foreground: #111111;
+  --card: #fbfaf7;
+  --muted: #e9e5dd;
+  --muted-foreground: #6b6760;
+  --border: #e3dfd7;
+  --primary: #ff6a00;
+  --primary-foreground: #111111;
+  color-scheme: light;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* The recap page shows its own thin progress line, so the native scrollbar steps aside. */
+:root:has(.recap-paper) {
+  scrollbar-width: none;
+}
+:root:has(.recap-paper)::-webkit-scrollbar {
+  display: none;
+}
+
+/* Promotional pulse for the recap call to action and the announcement bar. */
+@keyframes cta-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+@keyframes banner-sheen {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+.recap-cta {
+  animation: cta-pulse 2.4s ease-out infinite;
+}
+.banner-sheen {
+  animation: banner-sheen 5.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .recap-cta,
+  .banner-sheen {
+    animation: none;
+  }
+}
+
+/* The recap banner click: a dark circle grows from the pointer, then fades once the recap has loaded under it. */
+@keyframes recap-portal {
+  from { clip-path: circle(0px at var(--x) var(--y)); }
+  to { clip-path: circle(160vmax at var(--x) var(--y)); }
+}
+.recap-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--x) var(--y), #3a1706 0%, #07080c 45%);
+  clip-path: circle(0px at var(--x) var(--y));
+  animation: recap-portal 700ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  transition: opacity 500ms ease;
+}
+.recap-portal-out {
+  opacity: 0;
+}

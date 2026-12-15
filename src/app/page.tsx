@@ -7,6 +7,7 @@ import {
   getCollections,
 } from "@/lib/icons";
 import { getHomeHeroData } from "@/lib/home-hero-data";
+import { getMarkHexes } from "@/lib/mark-sample";
 import { HomeContent } from "@/components/home-content";
 import { JsonLd } from "@/components/json-ld";
 import { BrowseSuspense } from "@/components/skeletons";
@@ -64,6 +65,7 @@ export default function Home() {
           categoryCounts={categoryCounts}
           count={iconCount}
           heroData={getHomeHeroData(getAllIcons(), getRecentlyAddedIcons(12))}
+          markHexes={getMarkHexes()}
           collections={collections}
         />
       </BrowseSuspense>

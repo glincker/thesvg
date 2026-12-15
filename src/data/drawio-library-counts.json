@@ -1,14 +1,14 @@
 {
-  "developer-tools": 898,
-  "ai": 335,
-  "finance": 224,
-  "database": 107,
-  "networking": 27,
-  "security": 103,
-  "analytics": 80,
+  "developer-tools": 941,
+  "ai": 366,
+  "finance": 233,
+  "database": 112,
+  "networking": 29,
+  "security": 112,
+  "analytics": 84,
   "iot": 15,
-  "framework": 134,
+  "framework": 137,
   "storage": 24,
-  "design": 126,
-  "language": 100
+  "design": 128,
+  "language": 101
 }

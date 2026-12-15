@@ -4,7 +4,7 @@
 
 ## About
 
-theSVG provides 8,000+ SVG icons across 8 collections: Brand Icons, AWS Architecture, Azure Services, Google Cloud, Kubernetes, Community, Auth Badges, and Country Flags. Each icon supports multi-variant rendering (color, mono, light, dark, wordmark). Available as npm packages, React components, CLI, REST API, CDN, and MCP server.
+theSVG provides 8,100+ SVG icons across 8 collections: Brand Icons, AWS Architecture, Azure Services, Google Cloud, Kubernetes, Community, Auth Badges, and Country Flags. Each icon supports multi-variant rendering (color, mono, light, dark, wordmark). Available as npm packages, React components, CLI, REST API, CDN, and MCP server.
 
 ## Why theSVG (vs Simple Icons, svgl, Iconify)
 
@@ -38,24 +38,24 @@ The icon library, packages, CLI, MCP server and registry are MIT. The UI icons a
 
 ## Packages
 
-- `thesvg` - 8,000+ icons - tree-shakeable, typed, dual ESM/CJS. The one-stop brand icon library.
-- `@thesvg/icons` - Tree-shakeable SVG icon components and raw SVG strings from thesvg.org - 8,000+ icons
-- `@thesvg/react` - Typed React SVG components for all 8,000+ icons from thesvg.org
+- `thesvg` - 8,100+ icons and flags - tree-shakeable, typed, dual ESM/CJS. The one-stop brand icon library.
+- `@thesvg/icons` - Tree-shakeable SVG icon components and raw SVG strings from thesvg.org - 8,100+ icons and flags
+- `@thesvg/react` - Typed React SVG components for all 8,100+ icons and flags from thesvg.org
 - `@thesvg/cli` - CLI tool to add SVG icons from thesvg.org to your project
-- `@thesvg/mcp-server` - MCP server for searching and fetching 8,000+ icons from thesvg.org
-- `@thesvg/react-native` - Typed React Native SVG components for all 8,000+ icons from thesvg.org
-- `@thesvg/vue` - Typed Vue 3 SVG components for all 8,000+ icons from thesvg.org
-- `@thesvg/svelte` - Typed Svelte SVG components for all 8,000+ icons from thesvg.org
+- `@thesvg/mcp-server` - MCP server for searching and fetching 8,100+ icons from thesvg.org
+- `@thesvg/react-native` - Typed React Native SVG components for all 8,100+ icons and flags from thesvg.org
+- `@thesvg/vue` - Typed Vue 3 SVG components for all 8,100+ icons and flags from thesvg.org
+- `@thesvg/svelte` - Typed Svelte SVG components for all 8,100+ icons and flags from thesvg.org
 - `@thesvg/flags` - Country and region flags as SVG and React components: every ISO 3166-1 country plus England, Scotland, Wales, Catalonia, the Basque Country, the EU and the UN, in 4x3, square and circle
-- `@thesvg/astro` - Typed Astro SVG components for all 8,000+ icons from thesvg.org
-- `@thesvg/preact` - Typed Preact SVG components for all 8,000+ icons from thesvg.org
-- `@thesvg/solid` - Typed Solid SVG components for all 8,000+ icons from thesvg.org
+- `@thesvg/astro` - Typed Astro SVG components for all 8,100+ icons and flags from thesvg.org
+- `@thesvg/preact` - Typed Preact SVG components for all 8,100+ icons and flags from thesvg.org
+- `@thesvg/solid` - Typed Solid SVG components for all 8,100+ icons and flags from thesvg.org
 - `@thesvg/static` - Raw SVG files for every brand icon variant from thesvg.org plus a JSON manifest, for CDN and non-JS use
-- `@thesvg/ui` - UI icons from thesvg.org: raw SVG files in seven looks plus a JSON manifest
-- `@thesvg/ui-react` - Typed React components for the UI icons from thesvg.org, one file per icon and one export per look
-- `@thesvg/ui-react-native` - React Native components for the UI icons from thesvg.org, one file per icon and one export per look
-- `@thesvg/ui-svelte` - Typed Svelte components for the UI icons from thesvg.org, one file per icon and look
-- `@thesvg/ui-vue` - Typed Vue 3 components for the UI icons from thesvg.org, one file per icon and one export per look
+- `@thesvg/ui` - UI icons from thesvg.org: raw SVG files in seven looks plus a JSON manifest. Free for commercial use with credit (CC BY 4.0)
+- `@thesvg/ui-react` - Typed React components for the UI icons from thesvg.org, one file per icon and one export per look. Free for commercial use with credit (CC BY 4.0)
+- `@thesvg/ui-react-native` - React Native components for the UI icons from thesvg.org, one file per icon and one export per look. Free for commercial use with credit (CC BY 4.0)
+- `@thesvg/ui-svelte` - Typed Svelte components for the UI icons from thesvg.org, one file per icon and look. Free for commercial use with credit (CC BY 4.0)
+- `@thesvg/ui-vue` - Typed Vue 3 components for the UI icons from thesvg.org, one file per icon and one export per look. Free for commercial use with credit (CC BY 4.0)
 - `@thesvg/web` - Framework-free helper that swaps data-thesvg elements for inline brand SVGs from @thesvg/icons
 
 ## API
@@ -94,7 +94,7 @@ The file name is not always the variant key. Read the real path from the `varian
 
 ## Categories
 
-157 categories including: Accessibility, Advertising, Agency, AI, AI Medical Scribe, Analytics, AntV, App Services, Architecture, Automation, Automotive, Autoscaling, Aviation, Azure Ecosystem, Azure Stack, Backup, Blockchain, Booking, Bookmarks & RSS, Browser, Business, Canonical, Caravaning, Cloud, CMS, Communication, Community, Compiler, Compute, Config, Construction, Containers, Control Plane, Cost Management, Crypto, and more.
+153 categories including: Accessibility, Advertising, Agency, AI, AI Medical Scribe, Analytics, App Services, Architecture, Automation, Automotive, Autoscaling, Aviation, Azure Ecosystem, Azure Stack, Backup, Blockchain, Booking, Bookmarks & RSS, Browser, Business, Canonical, Caravaning, Cloud, CMS, Communication, Community, Compiler, Compute, Config, Construction, Containers, Control Plane, Cost Management, Crypto, Customer Enablement, and more.
 
 ## Legal
 
@@ -140,20 +140,20 @@ Icons grouped by the company that owns them. Each family page lists every offici
 
 ## Blog
 
+- [The Brand Logos That Changed in 2026: theSVG Year in Review](https://thesvg.org/blog/brand-logos-that-changed-in-2026) (2026-12-15)
+- [One app, three clouds: drawing architecture diagrams with real service icons](https://thesvg.org/blog/cloud-architecture-diagrams) (2026-12-08)
+- [thesvg passes 8,000 icons: brand logos, cloud diagrams, flags and UI icons](https://thesvg.org/blog/8000-icons) (2026-12-02)
 - [Country flags in thesvg: 263 flags, three variants, one package](https://thesvg.org/blog/country-flags) (2026-11-12)
 - [Your logos folder is already out of date](https://thesvg.org/blog/logos-folder-out-of-date) (2026-11-02)
 - [theSVG 4.0 is here, with UI icons](https://thesvg.org/blog/introducing-ui-icons) (2026-10-26)
 - [Brand families: every product from a brand, in one place](https://thesvg.org/blog/brand-families) (2026-10-15)
 - [theAuth joins GLINR Studios: open-source auth for AI agents, now with Go](https://thesvg.org/blog/theauth-joins-glinr-studios) (2026-10-07)
-- [Browse Icons by Recently Added or Popular](https://thesvg.org/blog/recently-added-and-popular-icons) (2026-10-01)
-- [10 SVG Icon Performance Hacks Every Frontend Developer Should Know](https://thesvg.org/blog/svg-icon-performance-hacks-2026) (2026-09-13)
-- [A More Alive Icon Page: Brand Colors, Completeness, and Smoother Motion](https://thesvg.org/blog/icon-page-redesign-brand-color-completeness) (2026-09-08)
 
 Index: https://thesvg.org/blog. Feed: https://thesvg.org/feed.xml
 
 ## UI icons
 
-1195 interface icons drawn by theSVG, each in 7 looks (outline, glass, duotone, offset, fill, glass-outline, depth), all using currentColor. Browse: https://thesvg.org/ui. Separate from the brand icons above.
+1243 interface icons drawn by theSVG, each in 7 looks (outline, glass, duotone, offset, fill, glass-outline, depth), all using currentColor. Browse: https://thesvg.org/ui. Separate from the brand icons above.
 
 - One icon file: https://thesvg.org/ui/{slug}/{look}.svg
 - Every icon in one look: https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui/looks/{look}.json

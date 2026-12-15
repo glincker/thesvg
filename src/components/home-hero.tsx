@@ -1,5 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { withBrand } from "@/components/brand-name";
+import { DriftDots } from "@/lib/dots";
+import { MarkField } from "@/components/mark-field";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Anchor, ArrowRight, Check, ChevronRight, Clock, Cloud, Copy, Flame, Package, ShieldCheck, Sparkles, Users, X, Zap } from "@/components/own-icons";
 import Link from "next/link";
@@ -77,9 +81,27 @@ interface Slide {
   ui?: boolean;
   /** Show the angled rows of flags on the right instead of scattered icons. */
   flags?: boolean;
+  /** The 2026 recap slide: the theSVG mark painted from brand-coloured dots that never stop moving. */
+  recap?: boolean;
 }
 
 const ALL_SLIDES: Slide[] = [
+  {
+    id: "recap",
+    badge: "2026 recap",
+    badgeIcon: Sparkles,
+    title: "Your 2026 on theSVG. Then 2027 starts.",
+    description: "Watch every icon fall into place and 20 logos change in 90 seconds, then see what we build next: visual CSS, our own design system and AI readiness.",
+    cta: { label: "Watch the 90 second recap", href: "/recap/2026" },
+    ctaSecondary: { label: "See what is next", href: "/recap/2026#2027" },
+    // The recap card stays dark in both themes: the orb and the dots only glow on a dark stage.
+    gradient: "from-neutral-950 via-neutral-950 to-orange-950/50",
+    accent: "border-orange-500/20 bg-orange-500/10 text-orange-400",
+    blob: "bg-orange-500/10",
+    collection: "brands" as const,
+    floatSlugs: [] as string[],
+    recap: true as const,
+  },
   {
     id: "open",
     badge: "Open Source",
@@ -317,6 +339,8 @@ interface HomeHeroProps {
   defaultCollection?: Collection;
   onCategorySelect: (category: string) => void;
   onCollectionSelect: (collection: string) => void;
+  /** Brand colours for the animated mark on the recap slide. */
+  markHexes?: string;
 }
 
 function InstallBadge({
@@ -366,8 +390,10 @@ export function HomeHero({
   defaultCollection,
   onCategorySelect,
   onCollectionSelect,
+  markHexes,
 }: HomeHeroProps) {
   const { t } = useT();
+  const router = useRouter();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   // Off screen or in a hidden tab the banner stops rotating (no re-render of the page below) and its animations pause.
@@ -389,6 +415,46 @@ export function HomeHero({
       document.removeEventListener("visibilitychange", apply);
     };
   }, []);
+  /** Click anywhere on the recap banner: a dark circle grows from the click and carries you into the recap. */
+  const recapRef = useRef<{ veil: HTMLDivElement | null; timers: number[]; pushed: boolean; opening: boolean }>({ veil: null, timers: [], pushed: false, opening: false });
+  // Before the route changes, unmounting cancels the pending transition. After it, the veil finishes fading on its own.
+  useEffect(() => {
+    const state = recapRef.current;
+    return () => {
+      if (state.pushed) return;
+      state.timers.forEach((id) => window.clearTimeout(id));
+      state.veil?.remove();
+    };
+  }, []);
+  const openRecap = (e: React.MouseEvent<HTMLDivElement>): void => {
+    if ((e.target as HTMLElement).closest("a,button,input,[role=tab]")) return;
+    const state = recapRef.current;
+    if (state.opening) return;
+    state.opening = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      state.pushed = true;
+      router.push("/recap/2026");
+      return;
+    }
+    const veil = document.createElement("div");
+    veil.className = "recap-portal";
+    veil.style.setProperty("--x", `${e.clientX}px`);
+    veil.style.setProperty("--y", `${e.clientY}px`);
+    document.body.appendChild(veil);
+    state.veil = veil;
+    state.timers = [
+      window.setTimeout(() => {
+        state.pushed = true;
+        router.push("/recap/2026");
+      }, 650),
+      window.setTimeout(() => veil.classList.add("recap-portal-out"), 1300),
+      window.setTimeout(() => {
+        veil.remove();
+        state.veil = null;
+        state.opening = false;
+      }, 1900),
+    ];
+  };
   const [selectedIcon, setSelectedIcon] = useState<IconEntry | null>(null);
   const [activeCollection, setActiveCollection] = useState<Collection>(defaultCollection ?? "brands");
 
@@ -570,7 +636,7 @@ export function HomeHero({
   useEffect(() => {
     if (collectionSlides.length <= 1 || !heroVisible) return;
     const next = collectionSlides[(currentSlide + 1) % collectionSlides.length];
-    if (!next || next.flags || next.ui) return;
+    if (!next || next.flags || next.ui || next.recap) return;
     for (const slug of next.floatSlugs.slice(0, 20)) {
       const entry = data.slideIcons[slug];
       if (entry) {
@@ -580,7 +646,7 @@ export function HomeHero({
     }
   }, [currentSlide, collectionSlides, heroVisible, data.slideIcons]);
 
-  const rowsMode = !slide.flags && !slide.ui && !slide.adopters && rowIcons.length > 0;
+  const rowsMode = !slide.flags && !slide.ui && !slide.recap && !slide.adopters && rowIcons.length > 0;
 
   // Predefined positions for floating icons (scattered, not grid). Timings
   // are baked in as Tailwind arbitrary-value classes (not inline styles)
@@ -702,9 +768,10 @@ export function HomeHero({
         <div
           ref={heroRef}
           data-offscreen={!heroVisible}
-          className={`hero-root @container relative isolate overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
+          className={`hero-root @container relative isolate overflow-hidden rounded-3xl ${slide.recap ? "dark cursor-pointer text-foreground" : ""} border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onClick={slide.recap ? openRecap : undefined}
         >
           {/* Top highlight edge */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent dark:via-white/10" />
@@ -730,7 +797,7 @@ export function HomeHero({
                 </div>
               )}
               <h1 className="mb-1.5 text-lg font-bold tracking-tight sm:mb-2 sm:text-3xl">
-                {slideTx.title}
+                {withBrand(slideTx.title)}
               </h1>
               <p className="mb-4 max-w-lg text-[13px] leading-snug text-foreground/75 sm:mb-6 sm:text-base sm:leading-relaxed">
                 {slideTx.description}
@@ -741,7 +808,12 @@ export function HomeHero({
                     href={withUtm(slide.cta.href, "home_hero")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/cta inline-flex items-center gap-2 rounded-xl bg-foreground min-h-[40px] px-4 py-2 text-xs font-medium text-background shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 hover:opacity-90 hover:shadow-xl sm:px-5 sm:py-2.5 sm:text-sm dark:shadow-black/30"
+                    className={cn(
+                      "group/cta inline-flex items-center gap-2 rounded-xl min-h-[40px] px-4 py-2 text-xs font-medium shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl sm:px-5 sm:py-2.5 sm:text-sm",
+                      slide.recap
+                        ? "recap-cta relative bg-orange-500 font-semibold text-neutral-950 shadow-orange-500/40 hover:bg-orange-400"
+                        : "bg-foreground text-background shadow-black/10 hover:opacity-90 dark:shadow-black/30",
+                    )}
                   >
                     {slideTx.cta}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -809,6 +881,10 @@ export function HomeHero({
               <div key={`flags-${currentSlide}`} className="hero-fade-in absolute -right-6 top-1/2 -translate-y-1/2">
                 <FlagsHeroVisual />
               </div>
+            )}
+            {slide.recap && <DriftDots className="pointer-events-none absolute inset-0 -z-0 opacity-80" />}
+            {slide.recap && markHexes && (
+              <MarkField key={`recap-${currentSlide}`} hexes={markHexes} tone="dark" className="hero-fade-in pointer-events-auto absolute inset-y-0 right-0 w-[46%]" />
             )}
             {slide.ui && (
               <div key={`ui-${currentSlide}`} className="hero-fade-in absolute right-10 top-1/2 -translate-y-1/2 xl:right-16">
@@ -889,7 +965,7 @@ export function HomeHero({
               />
               {/* Active glow fill */}
               {i === currentSlide && !isPaused && (
-                <div onAnimationEnd={advanceSlide} className="animate-progress absolute inset-y-0 left-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] [animation-name:progress] [animation-timing-function:linear]" />
+                <div data-recap={Boolean(collectionSlides[i]?.recap)} onAnimationEnd={advanceSlide} className="animate-progress absolute inset-y-0 left-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] data-[recap=true]:[animation-duration:60000ms] [animation-name:progress] [animation-timing-function:linear]" />
               )}
             </button>
           ))}
@@ -910,7 +986,7 @@ export function HomeHero({
             <CompactIcon className="h-4 w-4" />
           </span>
           <p className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
-            {compactTx.title}
+            {withBrand(compactTx.title)}
           </p>
           {compactSlide.cta.href.startsWith("http") ? (
             <a

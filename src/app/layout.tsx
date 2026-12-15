@@ -4,11 +4,13 @@ import Script from "next/script";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/i18n/provider";
+import { AnnouncementBanner } from "@/components/announcement-banner";
+import { ChromeGate } from "@/components/chrome-gate";
 import { Header } from "@/components/header";
 import { fetchRepoStars } from "@/lib/github-stars";
 import { Footer } from "@/components/footer";
+import { ShellSwitch } from "@/components/shell-switch";
 import { ScrollToTop } from "@/components/scroll-to-top";
-import { MobileShell } from "@/components/mobile/mobile-shell";
 import { NotificationToasts } from "@/components/notification-toasts";
 import { CommandPaletteLoader } from "@/components/command-palette-loader";
 import { StarPrompt } from "@/components/star-prompt";
@@ -182,17 +184,18 @@ export default async function RootLayout({
               block tall enough for it to stick against the viewport.
               Below `md` the MobileShell renders its own top bar and bottom
               dock to deliver an app-like feel. */}
-          <Suspense fallback={<HeaderSkeleton />}>
-            <Header collectionCounts={collectionCounts} githubStars={githubStars} />
-          </Suspense>
-          <MobileShell footer={<Footer />}>
-            <main className="min-h-[calc(100dvh-3rem)] lg:min-h-[calc(100dvh-3.75rem)]">
-              {children}
-            </main>
-          </MobileShell>
-          <NotificationToasts post={latestPost} />
-          <CommandPaletteLoader />
-          <StarPrompt />
+          <ChromeGate>
+            <AnnouncementBanner />
+            <Suspense fallback={<HeaderSkeleton />}>
+              <Header collectionCounts={collectionCounts} githubStars={githubStars} />
+            </Suspense>
+          </ChromeGate>
+          <ShellSwitch footer={<Footer />}>{children}</ShellSwitch>
+          <ChromeGate>
+            <NotificationToasts post={latestPost} />
+            <CommandPaletteLoader />
+            <StarPrompt />
+          </ChromeGate>
           <ConsentBanner />
           </TooltipProvider>
           </I18nProvider>
