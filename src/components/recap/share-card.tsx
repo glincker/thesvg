@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { UiGlyph } from "@/components/ui-glyph";
+import { encodeGif, type GifFrame } from "@/lib/gif";
 import { drawMarkVector, markPoint } from "./dot-field";
 import { createOrb } from "./orb";
 import { usePicks } from "./picks";
@@ -26,6 +27,11 @@ export const CARD_H = 630;
 const W = CARD_W;
 const H = CARD_H;
 const ANIM_MS = 4200;
+const GIF_FPS = 14;
+const GIF_WIDTH = 600;
+const GIF_FINAL_HOLD_CS = 180;
+const GIF_BACK_STEP = 2;
+const YIELD_EVERY = 6;
 const VIDEO_HOLD_MS = 1400;
 const MAX_LOGOS = 8;
 const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -276,6 +282,38 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
     requestAnimationFrame(loop);
   };
 
+  const downloadGif = async (): Promise<void> => {
+    const full = render();
+    const fullCtx = full.getContext("2d");
+    const small = document.createElement("canvas");
+    small.width = GIF_WIDTH;
+    small.height = Math.round((GIF_WIDTH * H) / W);
+    const smallCtx = small.getContext("2d", { willReadFrequently: true });
+    if (!fullCtx || !smallCtx) return;
+    const count = Math.round((ANIM_MS / 1000) * GIF_FPS);
+    const frames: GifFrame[] = [];
+    const normal = Math.round(100 / GIF_FPS);
+    setStatus("Making your GIF, 0%");
+    for (let i = 0; i <= count; i++) {
+      drawCard(fullCtx, facts, assets.current, label, slugs, clamp01(i / count));
+      smallCtx.drawImage(full, 0, 0, small.width, small.height);
+      frames.push({ pixels: smallCtx.getImageData(0, 0, small.width, small.height).data, delay: i === count ? GIF_FINAL_HOLD_CS : normal });
+      if (i % YIELD_EVERY === 0) {
+        setStatus(`Making your GIF, ${Math.round((i / count) * 70)}%`);
+        await new Promise((resolve) => setTimeout(resolve));
+      }
+    }
+    // Play back at double speed so the loop restarts smoothly instead of jumping from the end to the start.
+    for (let i = count - GIF_BACK_STEP; i > 0; i -= GIF_BACK_STEP) {
+      frames.push({ pixels: frames[i].pixels, delay: Math.max(2, Math.round(normal * 0.6)) });
+    }
+    setStatus("Making your GIF, 90%");
+    await new Promise((resolve) => setTimeout(resolve));
+    const bytes = encodeGif(frames, small.width, small.height);
+    save(new Blob([bytes.buffer as ArrayBuffer], { type: "image/gif" }), "thesvg-2026-recap.gif");
+    setStatus(`GIF saved (${Math.round(bytes.length / 1024)} KB).`);
+  };
+
   const share = async (): Promise<void> => {
     const canvas = render();
     const ctx = canvas.getContext("2d");
@@ -303,6 +341,10 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
     ["LinkedIn", "linkedin", `https://www.linkedin.com/sharing/share-offsite/?url=${enc(facts.url)}`],
     ["Bluesky", "bluesky", `https://bsky.app/intent/compose?text=${enc(`${text} ${facts.url}`)}`],
     ["Facebook", "facebook", `https://www.facebook.com/sharer/sharer.php?u=${enc(facts.url)}`],
+    ["Reddit", "reddit", `https://www.reddit.com/submit?url=${enc(facts.url)}&title=${enc(text)}`],
+    ["Threads", "threads", `https://www.threads.net/intent/post?text=${enc(`${text} ${facts.url}`)}`],
+    ["WhatsApp", "whatsapp", `https://wa.me/?text=${enc(`${text} ${facts.url}`)}`],
+    ["Telegram", "telegram", `https://t.me/share/url?url=${enc(facts.url)}&text=${enc(text)}`],
   ] as const;
   const btn = "inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/80 px-4 py-2.5 text-sm font-medium text-neutral-900 transition hover:-translate-y-0.5 hover:border-orange-500 hover:shadow-lg";
 
@@ -312,6 +354,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button type="button" onClick={downloadImage} className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-orange-600"><UiGlyph name="image" className="size-4" plain />Download image</button>
         <button type="button" onClick={downloadVideo} className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-[0_10px_30px_-10px_rgba(249,115,22,0.8)] transition hover:-translate-y-0.5 hover:bg-orange-400"><UiGlyph name="camera" className="size-4" plain />Download video</button>
+        <button type="button" onClick={downloadGif} className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-orange-600"><UiGlyph name="repeat" className="size-4" plain />Download GIF</button>
         {links.map(([name, slug, href]) => (
           <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={btn}>
             <img src={`/icons/${slug}/default.svg`} alt="" className="size-4 object-contain" />
@@ -321,7 +364,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
         <button type="button" onClick={copy} className={btn}><UiGlyph name="copy" className="size-4" plain />{copied ? "Copied" : "Copy text and link"}</button>
         <button type="button" onClick={share} className={btn}><UiGlyph name="share" className="size-4" plain />Share...</button>
       </div>
-      <p className="mt-3 min-h-5 text-sm text-muted-foreground">{status || "Attach the image or video to your post. The card is drawn in your browser and never uploaded."}</p>
+      <p className="mt-3 min-h-5 text-sm text-muted-foreground">{status || "Attach the image, GIF or video to your post. The card is drawn in your browser and never uploaded."}</p>
     </div>
   );
 }

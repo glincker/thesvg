@@ -10,6 +10,7 @@ import { fetchRepoStars } from "@/lib/github-stars";
 import { getMarkHexes } from "@/lib/mark-sample";
 import { CHAPTERS, MOVES, NEWS, WALL_SLUGS } from "@/data/recap-2026-story";
 import { getIconBySlug } from "@/lib/icons";
+import { JsonLd } from "@/components/json-ld";
 import { CopySnippet } from "@/components/recap/copy-snippet";
 import { getCalendar, getDotData, getDotIndexes, getLibraryFacts, getRecap2026, getUiFacts, runSearchDemo } from "@/lib/recap-2026";
 
@@ -126,6 +127,19 @@ export default async function Recap2026Page() {
 
   return (
     <div className="recap-paper min-h-dvh">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "theSVG 2026 in review",
+          description: DESCRIPTION,
+          url: "https://thesvg.org/recap/2026",
+          inLanguage: "en",
+          primaryImageOfPage: "https://thesvg.org/og-recap-2026.png",
+          isPartOf: { "@type": "WebSite", name: "theSVG", url: "https://thesvg.org" },
+          publisher: { "@type": "Organization", name: "GLINR Studios", url: "https://glinr.dev" },
+        }}
+      />
       <FallScene
         stats={{ total: recap.total, variants: recap.variants, refreshed: recap.rebrands.length }}
         wall={wall}

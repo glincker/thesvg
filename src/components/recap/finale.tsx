@@ -47,7 +47,7 @@ export function Finale({ markHexes, children }: Readonly<FinaleProps>) {
 
         <div className="relative mt-16 rounded-[2rem] bg-[#f5f3ef] p-6 text-neutral-900 shadow-2xl sm:p-10">
           <h3 className="text-3xl font-bold tracking-tight sm:text-4xl">Share your 2026</h3>
-          <p className="mt-2 max-w-xl text-neutral-600">A card with your stack and the numbers, drawn in your browser. Post it, download it, or save it as a short video.</p>
+          <p className="mt-2 max-w-xl text-neutral-600">A card with your stack and the numbers, drawn in your browser. Post it, download it, or save it as a GIF or short video.</p>
           <div className="mt-8">{children}</div>
         </div>
 

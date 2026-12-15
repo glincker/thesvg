@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createDotField, drawMarkVector, type DotFrame, type DotInput, type Layout } from "./dot-field";
+import { UiGlyph } from "@/components/ui-glyph";
 import { BrandMark } from "./brand-mark";
 import { Transport, type SceneMark } from "./transport";
 import { createOrb } from "./orb";
@@ -100,6 +101,8 @@ const WATCH_SECONDS: [Range, number][] = [
 ];
 const WATCH_GAP_SECONDS_PER_UNIT = 80;
 const WATCH_START = 0.004;
+/** How far scenes overlap, so one eases out while the next eases in. About a second of scrolling. */
+const OVERLAP = 0.014;
 const DOCK_EDGE_PX = 110;
 const DOCK_HOLD_MS = 2800;
 const DOCK_FIRST_HOLD_MS = 4500;
@@ -196,6 +199,7 @@ const hash = (n: number): number => {
 const rgb = (c: RGB, a = 1): string => `rgba(${Math.round(c[0])}, ${Math.round(c[1])}, ${Math.round(c[2])}, ${a})`;
 const mixRgb = (a: RGB, b: RGB, t: number): RGB => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 const inside = (p: number, r: Range): boolean => p >= r[0] && p <= r[1];
+const near = (p: number, r: Range): boolean => p >= r[0] - OVERLAP && p <= r[1] + OVERLAP;
 const local = (p: number, r: Range): number => clamp((p - r[0]) / (r[1] - r[0]));
 
 function paletteAt(p: number): Palette {
@@ -243,6 +247,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
   const [reverse, setReverse] = useState(false);
   const [active, setActive] = useState(0);
   const [dockOpen, setDockOpen] = useState(true);
+  const [cue, setCue] = useState<string | null>(null);
   const dockTimer = useRef(0);
   const dockHover = useRef(false);
   const jumpFrame = useRef(0);
@@ -390,7 +395,15 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const p = progressNow();
       const fill = trackRef.current?.querySelector<HTMLElement>("[data-recap-fill]");
       if (fill) fill.style.width = `${(p * 100).toFixed(2)}%`;
-      setActive(sceneAt(p));
+      const idx = sceneAt(p);
+      setActive(idx);
+      const start = SCENES[idx].at;
+      const end = SCENES[idx + 1]?.at ?? 1;
+      const frac = (p - start) / (end - start);
+      if (idx === 0 && p < WATCH_START * 6) setCue("Scroll or press the right arrow to begin");
+      else if (idx < SCENES.length - 1 && frac > 0.72) setCue(`Next: ${SCENES[idx + 1].label}`);
+      else if (idx === SCENES.length - 1 && frac > 0.7) setCue("Share your 2026");
+      else setCue(null);
     };
     const onScroll = (): void => {
       if (!frame) frame = requestAnimationFrame(sync);
@@ -514,21 +527,32 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       kick();
     };
 
+    /** Fades a scene in and out across the overlap, rising in from below and lifting away on exit. */
     const showPanel = (key: string, p: number, r: Range): number => {
       const el = panels[key];
       if (!el) return 0;
       const t = local(p, r);
-      const o = inside(p, r) ? ramp(t, 0, 0.08) * (1 - ramp(t, 0.92, 1)) : 0;
+      if (!near(p, r)) {
+        el.style.opacity = "0";
+        el.style.visibility = "hidden";
+        return t;
+      }
+      const into = smooth(ramp(p, r[0] - OVERLAP, r[0] + OVERLAP * 0.5));
+      const out = smooth(1 - ramp(p, r[1] - OVERLAP * 0.5, r[1] + OVERLAP));
+      const o = Math.min(into, out);
       el.style.opacity = String(o);
-      el.style.visibility = o > 0 ? "visible" : "hidden";
+      el.style.visibility = o > 0.001 ? "visible" : "hidden";
+      el.style.transform = `translate3d(0, ${(1 - into) * 30 - (1 - out) * 38}px, 0) scale(${1 - (1 - into) * 0.035 + (1 - out) * 0.045})`;
       return t;
     };
     const fadeText = (key: string, p: number, a: number, b: number): void => {
       const el = texts[key];
       if (!el) return;
-      const o = ramp(p, a, a + 0.01) * (1 - ramp(p, b - 0.01, b));
+      const into = ramp(p, a - OVERLAP * 0.4, a + 0.012);
+      const out = 1 - ramp(p, b - 0.012, b + OVERLAP * 0.4);
+      const o = Math.min(smooth(into), smooth(out));
       el.style.opacity = String(o);
-      el.style.transform = `translate3d(0, ${(1 - o) * 24}px, 0)`;
+      el.style.transform = `translate3d(0, ${(1 - smooth(into)) * 30 - (1 - smooth(out)) * 30}px, 0)`;
       el.style.pointerEvents = key === "hero" && o > 0.3 ? "auto" : "none";
     };
     const squircle = (x: number, y: number, w: number, h: number): void => {
@@ -818,9 +842,9 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const tunnelA = smooth(ramp(p, 0.045, 0.07)) * (1 - smooth(ramp(p, 0.385, 0.4)));
       if (tunnelA > 0) drawTunnel(p, vel, tunnelA, pal.ink);
       drawDots(p, time, pal.ink);
-      if (inside(p, R.cal)) drawStars(ramp(local(p, R.cal), 0, 0.1) * (1 - ramp(local(p, R.cal), 0.9, 1)), time, pal.ink);
-      if (inside(p, R.spot)) drawSpotlight(local(p, R.spot), time, pal.ink);
-      if (inside(p, R.report)) drawReport(local(p, R.report), time, pal.ink);
+      if (near(p, R.cal)) drawStars(ramp(local(p, R.cal), 0, 0.1) * (1 - ramp(local(p, R.cal), 0.9, 1)), time, pal.ink);
+      if (near(p, R.spot)) drawSpotlight(local(p, R.spot), time, pal.ink);
+      if (near(p, R.report)) drawReport(local(p, R.report), time, pal.ink);
 
       flyers.forEach(placeFlyer);
       fadeText("hero", p, -1, 0.03);
@@ -839,9 +863,12 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const slot = (c1 - c0) / chapters.length;
       chapterEls.forEach((el, i) => {
         const t = (p - (c0 + slot * i)) / slot;
-        const o = t < 0 || t > 1 ? 0 : ramp(t, 0, 0.14) * (1 - ramp(t, 0.86, 1));
+        const into = t < 0 ? 0 : smooth(ramp(t, 0, 0.18));
+        const out = t > 1 ? 0 : smooth(1 - ramp(t, 0.82, 1));
+        const o = Math.min(into, out);
         el.style.opacity = String(o);
-        el.style.visibility = o > 0 ? "visible" : "hidden";
+        el.style.visibility = o > 0.001 ? "visible" : "hidden";
+        el.style.transform = `translate3d(0, ${(1 - into) * 36 - (1 - out) * 44}px, 0) scale(${1 - (1 - into) * 0.04 + (1 - out) * 0.05})`;
         const morph = ramp(t, 0.36, 0.64);
         const before = el.querySelector<HTMLElement>("[data-before]");
         const after = el.querySelector<HTMLElement>("[data-after]");
@@ -859,7 +886,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       // Numbers: each figure slams in, rolls up to its value and throws confetti.
       const tn = showPanel("nums", p, R.nums);
-      if (inside(p, R.nums)) {
+      if (near(p, R.nums)) {
         numEls.forEach((el, i) => {
           const lt = tn * numEls.length - i;
           const o = ramp(lt, 0, 0.12) * (1 - ramp(lt, 0.88, 1));
@@ -884,7 +911,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           new Image().src = `/ui/${tile.dataset.utile}/${look}.svg`;
         }));
       }
-      if (inside(p, R.ui) && ugrid) {
+      if (near(p, R.ui) && ugrid) {
         if (uOffsets.length !== utiles.length) {
           const box = ugrid.getBoundingClientRect();
           uOffsets = utiles.map((t) => ({ x: t.offsetLeft + t.offsetWidth / 2 - box.width / 2, y: t.offsetTop + t.offsetHeight / 2 - box.height / 2 }));
@@ -915,7 +942,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       // Calendar: squares light up left to right.
       const tc = showPanel("cal", p, R.cal);
-      if (inside(p, R.cal)) {
+      if (near(p, R.cal)) {
         const reveal = ramp(tc, 0.05, 0.75);
         cells.forEach((c, i) => {
           c.style.opacity = String(clamp(reveal * cells.length - i, 0, 1));
@@ -925,7 +952,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       // Search: each query types out, then its real results pop in.
       const ts = showPanel("search", p, R.search);
-      if (inside(p, R.search) && typed && countEl) {
+      if (near(p, R.search) && typed && countEl) {
         const q = clamp(Math.floor(ts * searches.length), 0, searches.length - 1);
         const tq = ts * searches.length - q;
         const query = searches[q].query;
@@ -946,7 +973,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       // Spotlight: the centre card grows, ring cards fly out from behind it.
       const tp = showPanel("spot", p, R.spot);
-      if (inside(p, R.spot)) {
+      if (near(p, R.spot)) {
         const cz = smooth(ramp(tp, 0, 0.3));
         if (center) {
           center.style.opacity = String(cz);
@@ -963,14 +990,14 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       // Report: a tilted issue card types its title.
       const tr = showPanel("report", p, R.report);
-      if (inside(p, R.report)) {
+      if (near(p, R.report)) {
         if (reportTyped) reportTyped.textContent = REPORT_TITLE.slice(0, Math.ceil(ramp(tr, 0.12, 0.6) * REPORT_TITLE.length));
         if (reportCard) reportCard.style.transform = `perspective(900px) rotateY(${-10 + tr * 10}deg) rotateX(${4 - tr * 4 + py * -3}deg) rotateZ(${-2 + tr * 2}deg)`;
       }
 
       // Carousel: a ring of cards turns, each one flips from the old mark to the new as it faces you.
       const tl = showPanel("ring", p, R.ring);
-      if (inside(p, R.ring) && orbit) {
+      if (near(p, R.ring) && orbit) {
         const spin = tl * 360 * 0.92;
         // Wide enough that neighbouring cards never touch, whatever the card width or count.
         const cardW = cards[0]?.offsetWidth ?? 208;
@@ -1169,6 +1196,12 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           </nav>
         </header>
 
+        {cue ? (
+          <button type="button" onClick={() => goScene(1)} className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--glass-line)] bg-[var(--glass)] px-4 py-2 text-xs font-medium text-[var(--ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_14px_40px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-orange-400">
+            {cue}
+            <UiGlyph name="arrow-right" className="size-3.5" plain />
+          </button>
+        ) : null}
         <Transport
           scenes={SCENES}
           open={dockOpen}
