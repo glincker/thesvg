@@ -140,3 +140,11 @@ export const WALL_SLUGS: string[] = [
   "spotify", "supabase", "postgresql", "mongodb", "github", "vercel", "netlify", "prisma", "openai", "anthropic", "notion", "linear",
   "cloudflare", "nextdotjs", "astro", "redis", "terraform", "grafana", "python", "rust",
 ];
+
+/** Direction of travel for 2027, worded as intent and not as dated promises. */
+export const NEXT_UP: { title: string; body: string }[] = [
+  { title: "More marks, kept current", body: "We keep chasing rebrands and the brands you ask for, and every old mark stays as a legacy entry." },
+  { title: "UI icons keep growing", body: "The in-house set already spans seven looks per glyph. More glyphs and more looks are on the bench." },
+  { title: "Easier to ship", body: "The CLI, MCP server, packages and editor extensions keep getting updates, so a logo is one command away." },
+  { title: "Your story next", body: "Tell us which logos to watch in 2027, and what you want this recap to count next year." },
+];

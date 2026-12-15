@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type PointerEvent, type ReactNode } from "react";
 import type { SceneLogo } from "./fall-scene";
 
 export interface SearchPanelData {
@@ -24,6 +24,7 @@ export interface ArchivePair {
 }
 
 export interface CalendarPanelData {
+  startIso: string;
   counts: number[];
   busiestIndex: number;
   busiestLabel: string;
@@ -144,19 +145,34 @@ export function SearchPanel({ searches }: { searches: SearchPanelData[] }) {
 const LEVEL_CLASSES = ["bg-white/[0.06]", "bg-orange-950", "bg-orange-800", "bg-orange-600", "bg-orange-400"] as const;
 const LEVEL_STEPS = 4;
 
+const DAY_MS = 86_400_000;
+
+function dayLabel(startIso: string, index: number, count: number): string {
+  const date = new Date(Date.parse(`${startIso}T00:00:00Z`) + index * DAY_MS);
+  const when = date.toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+  return count === 0 ? `${when}: quiet day` : `${when}: ${count.toLocaleString("en-US")} icon${count === 1 ? "" : "s"}`;
+}
+
 export function CalendarPanel({ data }: { data: CalendarPanelData }) {
   const peak = Math.max(...data.counts, 1);
+  const [hover, setHover] = useState<string | null>(null);
+  const onMove = (e: PointerEvent<HTMLDivElement>): void => {
+    const cell = (e.target as HTMLElement).dataset.cell;
+    if (cell === undefined) return;
+    const i = Number(cell);
+    setHover(dayLabel(data.startIso, i, data.counts[i]));
+  };
   return (
     <div data-panel="cal" className="invisible absolute inset-0 opacity-0">
       <div className="absolute inset-x-0 top-[18%] flex flex-col items-center px-6">
-        <div className="grid w-[min(62rem,92vw)] auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]">
+        <div onPointerMove={onMove} onPointerLeave={() => setHover(null)} className="pointer-events-auto grid w-[min(62rem,92vw)] auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]">
           {data.counts.map((count, i) => {
             const level = count === 0 ? 0 : Math.max(1, Math.ceil((Math.sqrt(count) / Math.sqrt(peak)) * LEVEL_STEPS));
-            return <div key={i} data-cell={i} className={`aspect-square rounded-[3px] opacity-0 ${LEVEL_CLASSES[level]} ${i === data.busiestIndex ? "ring-2 ring-orange-300" : ""}`} />;
+            return <div key={i} data-cell={i} className={`aspect-square rounded-[4px] opacity-0 transition-transform hover:scale-125 ${LEVEL_CLASSES[level]} ${i === data.busiestIndex ? "ring-2 ring-orange-300" : ""}`} />;
           })}
         </div>
-        <p data-busiest className="mt-6 font-mono text-xs tracking-wider text-[var(--accent)] uppercase opacity-0">{data.busiestLabel}</p>
-        <p className="mt-1 text-sm text-[var(--muted)]">{data.activeDays} days with new icons.</p>
+        <p data-busiest className="mt-6 h-4 font-mono text-xs tracking-wider text-[var(--accent)] uppercase opacity-0">{hover ?? data.busiestLabel}</p>
+        <p className="mt-1 text-sm text-[var(--muted)]">{data.activeDays} days with new icons. Hover a square.</p>
       </div>
     </div>
   );
@@ -185,31 +201,86 @@ export function ReportPanel() {
   );
 }
 
-export function ClothesPanel({ pairs }: { pairs: ArchivePair[] }) {
-  const split = Math.ceil(pairs.length / 2);
-  const lines = [pairs.slice(0, split), pairs.slice(split)];
+export function CarouselPanel({ pairs }: { pairs: ArchivePair[] }) {
   return (
-    <div data-panel="cloth" className="invisible absolute inset-0 opacity-0">
-      {lines.map((line, li) => (
-        <div key={li} data-line={li} className="absolute inset-x-0 h-1/3" data-count={line.length}>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
-            <path data-string="" d="M0 20 Q50 60 100 20" fill="none" stroke="rgba(255,240,225,0.55)" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
-          </svg>
-          {line.map((pair, i) => (
-            <figure key={pair.title} data-pol={`${li}-${i}`} className="absolute top-0 left-0 w-[7vw] max-w-28 min-w-14 origin-top opacity-0 will-change-transform">
-              <div className="rounded-sm bg-[#fbf6ef] p-1.5 shadow-lg">
-                <div className={`flex aspect-square items-center justify-center rounded-[2px] p-2 ${pair.after.tile}`}>
+    <div data-panel="ring" className="invisible absolute inset-0 opacity-0 [perspective:1400px]">
+      <div data-orbit className="absolute top-[40%] left-1/2 h-0 w-0 [transform-style:preserve-3d]">
+        {pairs.map((pair, i) => (
+          <div key={pair.title} data-card={i} className="absolute top-0 left-0 w-[9.5rem] -translate-x-1/2 -translate-y-1/2 [transform-style:preserve-3d] sm:w-44">
+            <div data-flip className="relative aspect-[4/5] [transform-style:preserve-3d]">
+              <div className="absolute inset-0 flex flex-col rounded-3xl bg-[#fffaf3] p-3 shadow-2xl [backface-visibility:hidden]">
+                <div className={`flex flex-1 items-center justify-center rounded-2xl p-4 ${pair.after.tile}`}>
                   <img src={pair.after.src} alt={pair.after.alt} className="max-h-full max-w-full object-contain" loading="lazy" />
                 </div>
-                <figcaption className="mt-1 flex items-center justify-between gap-1 text-[10px] leading-tight text-neutral-700">
-                  <span className="truncate font-semibold">{pair.title}</span>
-                  <img src={pair.before.src} alt={pair.before.alt} className="h-3 w-3 shrink-0 opacity-60" loading="lazy" />
-                </figcaption>
+                <p className="mt-2 truncate text-center text-xs font-semibold text-neutral-800">{pair.title}</p>
+                <p className="text-center font-mono text-[9px] tracking-widest text-orange-600 uppercase">now</p>
               </div>
-            </figure>
-          ))}
+              <div className="absolute inset-0 flex flex-col rounded-3xl bg-neutral-800 p-3 shadow-2xl [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                <div className={`flex flex-1 items-center justify-center rounded-2xl p-4 opacity-80 ${pair.before.tile}`}>
+                  <img src={pair.before.src} alt={pair.before.alt} className="max-h-full max-w-full object-contain" loading="lazy" />
+                </div>
+                <p className="mt-2 truncate text-center text-xs font-semibold text-neutral-300">{pair.title}</p>
+                <p className="text-center font-mono text-[9px] tracking-widest text-neutral-500 uppercase">before</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export interface NumberSlam {
+  value: number;
+  label: string;
+  sub: string;
+}
+
+export function NumbersPanel({ slams }: { slams: NumberSlam[] }) {
+  return (
+    <div data-panel="nums" className="invisible absolute inset-0 opacity-0">
+      {slams.map((n, i) => (
+        <div key={n.label} data-num={i} className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 will-change-transform">
+          <p data-num-value className="text-[clamp(5rem,22vw,17rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
+          <p className="mt-2 text-2xl font-semibold text-[var(--accent)] sm:text-4xl">{n.label}</p>
+          <p className="mt-3 max-w-md text-[var(--muted)]">{n.sub}</p>
         </div>
       ))}
+    </div>
+  );
+}
+
+export interface UiBurstData {
+  total: number;
+  sets: number;
+  looks: string[];
+  burstSlugs: string[];
+  lookSlug: string;
+}
+
+export function UiBurstPanel({ data }: { data: UiBurstData }) {
+  return (
+    <div data-panel="ui" className="invisible absolute inset-0 opacity-0">
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        {data.burstSlugs.map((slug) => (
+          <img key={slug} data-ub src={`/ui/${slug}/${data.looks[0]}.svg`} alt="" className="absolute top-1/2 left-1/2 h-14 w-14 opacity-0 will-change-transform sm:h-20 sm:w-20" loading="lazy" />
+        ))}
+      </div>
+      <div data-ubnum className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <p data-ubvalue className="text-[clamp(4rem,16vw,12rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
+        <p className="mt-2 text-xl font-semibold text-[var(--accent)] sm:text-3xl">UI icons, drawn in-house</p>
+        <p className="mt-2 text-[var(--muted)]">{data.sets} sets. {data.looks.length} looks each.</p>
+      </div>
+      <div data-looks className="absolute inset-x-0 bottom-[16%] flex flex-wrap items-end justify-center gap-3 px-4 opacity-0 sm:gap-6">
+        {data.looks.map((look) => (
+          <figure key={look} data-look className="flex w-20 flex-col items-center gap-2 opacity-0 sm:w-24">
+            <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white/80 p-3 shadow-lg ring-1 ring-black/5 sm:h-24 sm:w-24">
+              <img src={`/ui/${data.lookSlug}/${look}.svg`} alt={`${data.lookSlug} in the ${look} look`} className="h-full w-full" loading="lazy" />
+            </div>
+            <figcaption className="font-mono text-[10px] tracking-wider text-[var(--muted)] uppercase">{look}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   );
 }

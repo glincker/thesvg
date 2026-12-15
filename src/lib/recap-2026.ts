@@ -1,4 +1,7 @@
 import { getAllIcons, type IconEntry } from "@/lib/icons";
+import uiData from "@/data/ui-icons.json";
+
+const uiManifest = uiData as unknown as { looks: string[]; sets: Record<string, unknown>; icons: { slug: string; score: number }[] };
 
 const YEAR = "2026";
 
@@ -155,4 +158,57 @@ export function getCalendar(): CalendarData {
   const counts = Array.from({ length: weeks * 7 }, (_, i) => perDay.get(new Date(start.getTime() + i * DAY_MS).toISOString().slice(0, 10)) ?? 0);
   const [iso, count] = [...perDay.entries()].sort((a, b) => b[1] - a[1])[0];
   return { counts, startIso: start.toISOString().slice(0, 10), busiest: { iso, count }, activeDays: perDay.size };
+}
+
+/** Position of each slug in the dot ordering, so the client can highlight a visitor's own tools. */
+export function getDotIndexes(slugs: string[]): Record<string, number> {
+  const sorted = [...getAllIcons()].sort((a, b) => (a.dateAdded ?? "").localeCompare(b.dateAdded ?? "") || a.slug.localeCompare(b.slug));
+  const wanted = new Set(slugs);
+  const out: Record<string, number> = {};
+  sorted.forEach((icon, i) => {
+    if (wanted.has(icon.slug)) out[icon.slug] = i;
+  });
+  return out;
+}
+
+export interface LibraryFacts {
+  collections: number;
+  categories: number;
+  hueSample: string[];
+}
+
+const HUE_SAMPLE_STEP = 8;
+
+/** Numbers and a colour sample for the share card. */
+export function getLibraryFacts(): LibraryFacts {
+  const icons = getAllIcons();
+  return {
+    collections: new Set(icons.map((i) => i.collection)).size,
+    categories: new Set(icons.flatMap((i) => i.categories)).size,
+    hueSample: icons.filter((_, i) => i % HUE_SAMPLE_STEP === 0).map((i) => normalizeHex(i.hex)),
+  };
+}
+
+export interface UiFacts {
+  total: number;
+  sets: number;
+  looks: string[];
+  burstSlugs: string[];
+  lookSlug: string;
+}
+
+const UI_BURST_COUNT = 44;
+const UI_LOOK_SLUG = "sparkles";
+
+/** The in-house UI icon set: its size, its seven looks and a handful of glyphs to burst. */
+export function getUiFacts(): UiFacts {
+  const entries = [...uiManifest.icons].sort((a, b) => b.score - a.score || a.slug.localeCompare(b.slug));
+  const slugs = new Set(entries.map((e) => e.slug));
+  return {
+    total: uiManifest.icons.length,
+    sets: Object.keys(uiManifest.sets).length,
+    looks: uiManifest.looks,
+    burstSlugs: entries.slice(0, UI_BURST_COUNT).map((e) => e.slug),
+    lookSlug: slugs.has(UI_LOOK_SLUG) ? UI_LOOK_SLUG : (entries[0]?.slug ?? UI_LOOK_SLUG),
+  };
 }

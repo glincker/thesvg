@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/i18n/provider";
+import { AnnouncementBanner } from "@/components/announcement-banner";
 import { ChromeGate } from "@/components/chrome-gate";
 import { Header } from "@/components/header";
 import { fetchRepoStars } from "@/lib/github-stars";
@@ -184,6 +185,7 @@ export default async function RootLayout({
               Below `md` the MobileShell renders its own top bar and bottom
               dock to deliver an app-like feel. */}
           <ChromeGate>
+            <AnnouncementBanner />
             <Suspense fallback={<HeaderSkeleton />}>
               <Header collectionCounts={collectionCounts} githubStars={githubStars} />
             </Suspense>

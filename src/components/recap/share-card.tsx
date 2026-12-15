@@ -1,0 +1,321 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePicks } from "./picks";
+
+export interface ShareFacts {
+  total: number;
+  variants: number;
+  uiTotal: number;
+  refreshed: number;
+  activeDays: number;
+  collections: number;
+  stars: number | null;
+  launchLabel: string;
+  hueSample: string[];
+  tools: { slug: string; title: string; src: string }[];
+  defaultTools: string[];
+  url: string;
+}
+
+const W = 1200;
+const H = 630;
+const ANIM_MS = 4200;
+const VIDEO_HOLD_MS = 1400;
+const MAX_LOGOS = 8;
+const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
+const TAU = Math.PI * 2;
+const ORANGE = "#f97316";
+const CREAM = "#fbf8f4";
+const SHARE_WIDTH = 640;
+
+const hash = (n: number): number => {
+  const x = Math.sin(n * 91.7 + 17.3) * 43758.5453;
+  return x - Math.floor(x);
+};
+const ease = (t: number): number => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
+const clamp01 = (t: number): number => Math.min(1, Math.max(0, t));
+const sgnPow = (v: number): number => Math.sign(v) * Math.abs(v) ** 0.5;
+
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+interface Assets {
+  mark: HTMLImageElement | null;
+  glinr: HTMLImageElement | null;
+  logos: Map<string, HTMLImageElement | null>;
+}
+
+function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets, label: string, slugs: string[], t: number): void {
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#0a0a0a");
+  bg.addColorStop(1, "#1d1007");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W * 0.82, H * 0.3, 0, W * 0.82, H * 0.3, 520);
+  glow.addColorStop(0, "rgba(249, 115, 22, 0.35)");
+  glow.addColorStop(1, "rgba(249, 115, 22, 0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  // The theSVG mark, assembled from brand-coloured dots.
+  const markT = ease(t / 0.55);
+  const cx = W * 0.8;
+  const cy = H * 0.36;
+  const radius = 230;
+  f.hueSample.forEach((hex, i) => {
+    const a1 = hash(i);
+    const a2 = hash(i + 7919);
+    const theta = a2 * TAU;
+    const sx = sgnPow(Math.cos(theta));
+    const sy = sgnPow(Math.sin(theta));
+    let tx: number;
+    let ty: number;
+    if (a1 < 0.55) {
+      const rho = Math.sqrt(a1 / 0.55);
+      tx = 0.125 + 0.44 * rho * sx;
+      ty = 0.125 + 0.44 * rho * sy;
+    } else {
+      const rho = 1 - 0.16 * ((a1 - 0.55) / 0.45);
+      tx = -0.125 + 0.44 * rho * sx;
+      ty = -0.125 + 0.44 * rho * sy;
+    }
+    const fx = (hash(i + 31) - 0.5) * 3.2;
+    const fy = (hash(i + 77) - 0.5) * 2.2;
+    ctx.fillStyle = `#${hex}`;
+    ctx.fillRect(cx + (fx + (tx - fx) * markT) * radius, cy + (fy + (ty - fy) * markT) * radius, 4, 4);
+  });
+
+  // Brand row.
+  if (a.mark) ctx.drawImage(a.mark, 56, 48, 44, 44);
+  ctx.fillStyle = CREAM;
+  ctx.font = `700 30px ${FONT}`;
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "left";
+  ctx.fillText("theSVG", 114, 71);
+  ctx.fillStyle = "rgba(251,248,244,0.55)";
+  ctx.font = `500 22px ${FONT}`;
+  ctx.fillText("2026 in review", 56, 150);
+
+  // Headline number.
+  ctx.fillStyle = CREAM;
+  ctx.font = `800 150px ${FONT}`;
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(Math.round(f.total * ease((t - 0.05) / 0.5)).toLocaleString("en-US"), 52, 300);
+  ctx.fillStyle = ORANGE;
+  ctx.font = `700 40px ${FONT}`;
+  ctx.fillText("brand icons in year one", 58, 352);
+
+  // Stat row.
+  const stats: [string, string][] = [
+    [f.variants.toLocaleString("en-US"), "variants"],
+    [f.uiTotal.toLocaleString("en-US"), "UI icons"],
+    [String(f.refreshed), "logos refreshed"],
+    [String(f.activeDays), "days shipped"],
+  ];
+  if (f.stars) stats.push([f.stars >= 1000 ? `${(f.stars / 1000).toFixed(1)}k` : String(f.stars), "GitHub stars"]);
+  stats.forEach(([value, name], i) => {
+    const x = 58 + i * 218;
+    const o = ease((t - 0.35 - i * 0.06) / 0.25);
+    ctx.globalAlpha = o;
+    ctx.fillStyle = CREAM;
+    ctx.font = `700 44px ${FONT}`;
+    ctx.fillText(value, x, 430 + (1 - o) * 14);
+    ctx.fillStyle = "rgba(251,248,244,0.55)";
+    ctx.font = `500 20px ${FONT}`;
+    ctx.fillText(name, x, 460 + (1 - o) * 14);
+    ctx.globalAlpha = 1;
+  });
+
+  // The visitor's stack.
+  ctx.fillStyle = "rgba(251,248,244,0.55)";
+  ctx.font = `500 20px ${FONT}`;
+  ctx.fillText(label, 58, 512);
+  slugs.slice(0, MAX_LOGOS).forEach((slug, i) => {
+    const o = ease((t - 0.55 - i * 0.04) / 0.2);
+    const img = a.logos.get(slug);
+    const x = 58 + i * 64;
+    ctx.globalAlpha = o;
+    ctx.fillStyle = "#fbf8f4";
+    ctx.beginPath();
+    ctx.roundRect(x, 526 - (1 - o) * 16, 52, 52, 14);
+    ctx.fill();
+    if (img) ctx.drawImage(img, x + 9, 535 - (1 - o) * 16, 34, 34);
+    ctx.globalAlpha = 1;
+  });
+
+  // Footer.
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(251,248,244,0.7)";
+  ctx.font = `600 22px ${FONT}`;
+  ctx.fillText("thesvg.org/recap/2026", W - 56, H - 40);
+  ctx.font = `500 16px ${FONT}`;
+  ctx.fillStyle = "rgba(251,248,244,0.45)";
+  ctx.fillText("by glinr studios", W - 56 - 34, H - 68);
+  if (a.glinr) ctx.drawImage(a.glinr, W - 56 - 26, H - 86, 26, 26);
+  ctx.textAlign = "left";
+}
+
+export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
+  const picks = usePicks();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const assets = useRef<Assets>({ mark: null, glinr: null, logos: new Map() });
+  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const slugs = useMemo(() => {
+    const chosen = picks.tools.filter((s) => facts.tools.some((t) => t.slug === s));
+    return chosen.length > 0 ? chosen : facts.defaultTools;
+  }, [picks.tools, facts.tools, facts.defaultTools]);
+  const label = picks.name ? `${picks.name}'s stack` : picks.tools.length > 0 ? "Your stack" : "Built on";
+
+  const text = useMemo(() => {
+    const who = picks.name ? `${picks.name}'s 2026 on theSVG` : "theSVG in 2026";
+    return `${who}: ${facts.total.toLocaleString("en-US")} brand icons, ${facts.variants.toLocaleString("en-US")} variants and ${facts.uiTotal.toLocaleString("en-US")} UI icons in year one. ${facts.refreshed} logos refreshed as brands redrew their marks. #thesvg`;
+  }, [picks.name, facts]);
+
+  useEffect(() => {
+    let alive = true;
+    const urls = facts.tools.map((t) => t.src);
+    Promise.all([loadImage("/icons/thesvg/default.svg"), loadImage("/icons/glinr/default.svg"), ...urls.map(loadImage)]).then(([mark, glinr, ...logos]) => {
+      if (!alive) return;
+      assets.current = { mark, glinr, logos: new Map(facts.tools.map((t, i) => [t.slug, logos[i]])) };
+      setReady(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [facts.tools]);
+
+  // Play the card once when it scrolls into view, then hold the finished frame.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx || !ready) return;
+    let frame = 0;
+    let started = 0;
+    const render = (t: number): void => drawCard(ctx, facts, assets.current, label, slugs, t);
+    render(1);
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      io.disconnect();
+      started = performance.now();
+      const loop = (now: number): void => {
+        const t = clamp01((now - started) / ANIM_MS);
+        render(t);
+        if (t < 1) frame = requestAnimationFrame(loop);
+      };
+      frame = requestAnimationFrame(loop);
+    }, { threshold: 0.5 });
+    io.observe(canvas);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [ready, facts, label, slugs]);
+
+  const render = useCallback(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    return canvas;
+  }, []);
+
+  const save = (blob: Blob, name: string): void => {
+    const href = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(href), 4000);
+  };
+
+  const downloadImage = (): void => {
+    const canvas = render();
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    drawCard(ctx, facts, assets.current, label, slugs, 1);
+    canvas.toBlob((blob) => blob && save(blob, "thesvg-2026-recap.png"), "image/png");
+  };
+
+  const downloadVideo = (): void => {
+    const canvas = render();
+    const ctx = canvas.getContext("2d");
+    if (!ctx || typeof MediaRecorder === "undefined") {
+      setStatus("Video recording is not supported in this browser. Use the image instead.");
+      return;
+    }
+    const mime = ["video/mp4;codecs=avc1", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m)) ?? "";
+    const recorder = new MediaRecorder(canvas.captureStream(30), mime ? { mimeType: mime, videoBitsPerSecond: 6_000_000 } : undefined);
+    const chunks: Blob[] = [];
+    recorder.ondataavailable = (e) => e.data.size > 0 && chunks.push(e.data);
+    recorder.onstop = () => {
+      const type = recorder.mimeType || "video/webm";
+      save(new Blob(chunks, { type }), `thesvg-2026-recap.${type.includes("mp4") ? "mp4" : "webm"}`);
+      setStatus("Video saved.");
+    };
+    setStatus("Recording a short video…");
+    recorder.start();
+    const start = performance.now();
+    const loop = (now: number): void => {
+      const elapsed = now - start;
+      drawCard(ctx, facts, assets.current, label, slugs, clamp01(elapsed / ANIM_MS));
+      if (elapsed < ANIM_MS + VIDEO_HOLD_MS) requestAnimationFrame(loop);
+      else recorder.stop();
+    };
+    requestAnimationFrame(loop);
+  };
+
+  const share = async (): Promise<void> => {
+    const canvas = render();
+    const ctx = canvas.getContext("2d");
+    if (!ctx || !navigator.share) return;
+    drawCard(ctx, facts, assets.current, label, slugs, 1);
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+    const file = blob ? new File([blob], "thesvg-2026-recap.png", { type: "image/png" }) : null;
+    try {
+      if (file && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text, url: facts.url });
+      else await navigator.share({ text, url: facts.url });
+    } catch {
+      /* the visitor closed the share sheet */
+    }
+  };
+
+  const copy = async (): Promise<void> => {
+    await navigator.clipboard.writeText(`${text} ${facts.url}`);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
+  };
+
+  const enc = encodeURIComponent;
+  const links = [
+    ["Post on X", `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(facts.url)}`],
+    ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${enc(facts.url)}`],
+    ["Bluesky", `https://bsky.app/intent/compose?text=${enc(`${text} ${facts.url}`)}`],
+    ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${enc(facts.url)}`],
+  ] as const;
+  const btn = "rounded-full border border-black/15 bg-white/70 px-4 py-2 text-sm font-medium text-neutral-900 hover:border-orange-500";
+
+  return (
+    <div>
+      <canvas ref={canvasRef} width={W} height={H} style={{ maxWidth: SHARE_WIDTH }} className="aspect-[1200/630] w-full rounded-3xl shadow-2xl ring-1 ring-black/10" role="img" aria-label={`Share card: ${text}`} />
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <button type="button" onClick={downloadImage} className="rounded-full bg-neutral-950 px-5 py-2 text-sm font-medium text-white hover:bg-orange-600">Download image</button>
+        <button type="button" onClick={downloadVideo} className="rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-neutral-950 hover:bg-orange-400">Download video</button>
+        {links.map(([name, href]) => (
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={btn}>{name}</a>
+        ))}
+        <button type="button" onClick={copy} className={btn}>{copied ? "Copied" : "Copy text and link"}</button>
+        <button type="button" onClick={share} className={btn}>Share...</button>
+      </div>
+      <p className="mt-3 min-h-5 text-sm text-muted-foreground">{status || "Attach the image or video to your post. The card is drawn in your browser and never uploaded."}</p>
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import { CHAPTERS, IDEAS, MOVES, NEWS } from "@/data/recap-2026-story";
+import { CHAPTERS, IDEAS, MOVES, NEWS, NEXT_UP } from "@/data/recap-2026-story";
 
 function SourceLink({ label, url }: { label: string; url: string }) {
   return (
@@ -55,6 +55,25 @@ export function Sources() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+export function Next() {
+  return (
+    <section id="2027" className="py-24" aria-labelledby="next-title">
+      <p className="font-mono text-xs tracking-widest text-orange-600 uppercase">next</p>
+      <h2 id="next-title" className="mt-3 text-5xl font-bold tracking-tighter sm:text-7xl">2027, get ready.</h2>
+      <p className="mt-4 max-w-xl text-muted-foreground">Where we are heading. Intent, not dated promises.</p>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+        {NEXT_UP.map((item, i) => (
+          <li key={item.title} className="recap-reveal rounded-3xl border border-border bg-card p-6">
+            <span className="font-mono text-xs text-orange-600">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="mt-2 text-xl font-semibold tracking-tight">{item.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

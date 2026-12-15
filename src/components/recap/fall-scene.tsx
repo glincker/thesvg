@@ -1,19 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
-import { createDotField, type DotInput } from "./dot-field";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createDotField, type DotFrame, type DotInput, type Layout } from "./dot-field";
+import { usePicks } from "./picks";
 import {
   CalendarPanel,
-  ClothesPanel,
+  CarouselPanel,
+  NumbersPanel,
   RING_SLOTS,
   ReportPanel,
   SearchPanel,
   SpotlightPanel,
+  UiBurstPanel,
   type ArchivePair,
   type CalendarPanelData,
+  type NumberSlam,
   type SearchPanelData,
   type SpotlightData,
+  type UiBurstData,
 } from "./scene-panels";
 
 export interface SceneLogo {
@@ -31,6 +36,7 @@ export interface SceneChapter {
   after: SceneLogo;
 }
 export interface SceneMove {
+  slug: string;
   logo: SceneLogo;
   title: string;
   date: string;
@@ -41,6 +47,11 @@ export interface SceneNews {
   date: string;
   title: string;
   takeaway: string;
+}
+export interface SceneTool {
+  slug: string;
+  title: string;
+  logo: SceneLogo;
 }
 export interface FallSceneProps {
   stats: { total: number; variants: number; refreshed: number };
@@ -53,37 +64,59 @@ export interface FallSceneProps {
   searches: SearchPanelData[];
   spotlight: SpotlightData;
   archive: ArchivePair[];
+  tools: SceneTool[];
+  toolSearch: Record<string, SearchPanelData>;
+  toolSpot: Record<string, SpotlightData>;
+  pickIndex: Record<string, number>;
+  slams: NumberSlam[];
+  ui: UiBurstData;
 }
 
 type Range = readonly [number, number];
 
 /** Share of the total scroll each scene owns. The order is the story. */
 const R = {
-  hero: [0, 0.05],
-  year: [0.065, 0.12],
-  chapters: [0.12, 0.33],
-  moves: [0.33, 0.41],
-  news: [0.41, 0.5],
-  dots: [0.52, 0.64],
-  cal: [0.65, 0.72],
-  search: [0.73, 0.8],
-  spot: [0.81, 0.89],
-  report: [0.9, 0.95],
-  cloth: [0.95, 1],
+  hero: [0, 0.04],
+  year: [0.055, 0.095],
+  chapters: [0.095, 0.255],
+  moves: [0.255, 0.315],
+  news: [0.315, 0.385],
+  dots: [0.4, 0.5],
+  nums: [0.51, 0.6],
+  ui: [0.61, 0.7],
+  cal: [0.71, 0.76],
+  search: [0.77, 0.82],
+  spot: [0.83, 0.89],
+  report: [0.9, 0.93],
+  ring: [0.94, 1],
 } as const satisfies Record<string, Range>;
 
-const DEPTH = 230;
+/** Seconds each scene gets in watch mode, so the auto-scroll paces the story like a video. */
+const WATCH_SECONDS: [Range, number][] = [
+  [R.hero, 4], [R.year, 4], [R.chapters, 13], [R.moves, 5], [R.news, 7], [R.dots, 14], [R.nums, 12], [R.ui, 10], [R.cal, 5], [R.search, 8], [R.spot, 7], [R.report, 4], [R.ring, 9],
+];
+const WATCH_GAP_SECONDS_PER_UNIT = 80;
+const WATCH_END = 0.985;
+
+const DEPTH = 300;
 const FOCUS = 3;
 const NEAR = 0.5;
 const FAR = 6.5;
-const EASE = 0.085;
+const SMOOTH = 0.12;
+const CAM_TRAIL = 0.2;
 const FRAME_GAP = 1.4;
 const FRAME_COUNT = 12;
-const LINE_COUNT = 80;
+const TILE_COUNT = 70;
 const STAR_COUNT = 110;
 const MAX_DPR = 2;
-const HERO_DOT_LIMIT = 4200;
+const BOOT_MS = 2800;
 const TAU = Math.PI * 2;
+const ORANGE = "249, 115, 22";
+const CONFETTI_COLORS = ["#f97316", "#fbf8f4", "#fdba74", "#0a0a0a", "#fb923c"];
+const CONFETTI_COUNT = 90;
+const REPORT_TITLE = "Icon update: support mono for C# (csharp)";
+const LAYOUT_ORDER: Layout[] = ["mark", "spiral", "ring", "clusters"];
+const PICK_RING = 9;
 
 type RGB = readonly [number, number, number];
 interface Palette {
@@ -93,19 +126,23 @@ interface Palette {
   accent: RGB;
 }
 const PALETTES: Palette[] = [
-  { bg: [245, 243, 239], ink: [17, 17, 17], muted: [107, 103, 96], accent: [234, 88, 12] },
-  { bg: [11, 18, 38], ink: [240, 242, 248], muted: [148, 158, 184], accent: [255, 138, 61] },
-  { bg: [233, 225, 211], ink: [17, 17, 17], muted: [107, 98, 86], accent: [234, 88, 12] },
-  { bg: [255, 140, 66], ink: [26, 16, 8], muted: [92, 46, 10], accent: [26, 16, 8] },
-  { bg: [90, 36, 21], ink: [250, 240, 230], muted: [214, 178, 160], accent: [255, 138, 61] },
+  { bg: [245, 243, 239], ink: [10, 10, 10], muted: [107, 103, 96], accent: [234, 88, 12] },
+  { bg: [11, 18, 38], ink: [240, 242, 248], muted: [148, 158, 184], accent: [251, 146, 60] },
+  { bg: [10, 10, 10], ink: [251, 248, 244], muted: [160, 156, 150], accent: [249, 115, 22] },
+  { bg: [255, 250, 243], ink: [10, 10, 10], muted: [120, 110, 98], accent: [234, 88, 12] },
+  { bg: [11, 18, 38], ink: [240, 242, 248], muted: [148, 158, 184], accent: [251, 146, 60] },
+  { bg: [233, 225, 211], ink: [10, 10, 10], muted: [107, 98, 86], accent: [234, 88, 12] },
+  { bg: [249, 140, 60], ink: [26, 16, 8], muted: [92, 46, 10], accent: [26, 16, 8] },
+  { bg: [14, 15, 19], ink: [251, 248, 244], muted: [168, 162, 154], accent: [251, 146, 60] },
 ];
 /** Scroll positions where the palette hands over to the next one. */
-const PALETTE_EDGES = [0.505, 0.725, 0.895, 0.945];
+const PALETTE_EDGES = [0.395, 0.505, 0.605, 0.705, 0.765, 0.895, 0.935];
 const PALETTE_BLEND = 0.012;
 
 const clamp = (v: number, lo = 0, hi = 1): number => Math.min(hi, Math.max(lo, v));
 const ramp = (v: number, a: number, b: number): number => clamp((v - a) / (b - a));
 const smooth = (t: number): number => t * t * (3 - 2 * t);
+const easeOut = (t: number): number => 1 - (1 - t) ** 3;
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const hash = (n: number): number => {
   const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
@@ -126,6 +163,12 @@ function paletteAt(p: number): Palette {
   return { bg: mixRgb(a.bg, b.bg, t), ink: mixRgb(a.ink, b.ink, t), muted: mixRgb(a.muted, b.muted, t), accent: mixRgb(a.accent, b.accent, t) };
 }
 
+/** Seconds per unit of scroll at progress p, from the watch-mode timetable. */
+function watchSpeed(p: number): number {
+  for (const [range, secs] of WATCH_SECONDS) if (inside(p, range)) return (range[1] - range[0]) / secs;
+  return 1 / WATCH_GAP_SECONDS_PER_UNIT;
+}
+
 const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const motionReduced = (): boolean => window.matchMedia(MOTION_QUERY).matches;
 const subscribeMotion = (notify: () => void): (() => void) => {
@@ -133,16 +176,37 @@ const subscribeMotion = (notify: () => void): (() => void) => {
   mq.addEventListener("change", notify);
   return () => mq.removeEventListener("change", notify);
 };
+const noopSubscribe = (): (() => void) => () => undefined;
+function dayPart(): string {
+  const h = new Date().getHours();
+  return h < 5 ? "Hello, night owl" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+}
 
 type Flyer = { el: HTMLElement | null; z: number; x: number; y: number; tilt: number };
-const ORANGE = "255, 106, 0";
-const REPORT_TITLE = "Icon update: support mono for C# (csharp)";
+type Particle = { x: number; y: number; vx: number; vy: number; rot: number; vr: number; size: number; color: string; life: number };
 
 export function FallScene(props: Readonly<FallSceneProps>) {
-  const { stats, wall, chapters, moves, news, dots, calendar, searches, spotlight, archive } = props;
+  const { stats, wall, chapters, moves, news, dots, calendar, archive, tools, toolSearch, toolSpot, pickIndex, slams, ui } = props;
   const trackRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const still = useSyncExternalStore(subscribeMotion, motionReduced, () => false);
+  const greeting = useSyncExternalStore(noopSubscribe, dayPart, () => "Hello");
+  const picks = usePicks();
+  const picksRef = useRef<string[]>([]);
+  const [playing, setPlaying] = useState(false);
+  const [rate, setRate] = useState(1.5);
+  const yours = useMemo(() => new Set(picks.tools), [picks.tools]);
+  const first = picks.tools.find((t) => toolSpot[t]);
+
+  const searches = useMemo(() => {
+    const base = props.searches;
+    return first && toolSearch[first] ? [base[0], base[1], toolSearch[first]] : base;
+  }, [props.searches, first, toolSearch]);
+  const spotlight = first ? toolSpot[first] : props.spotlight;
+
+  useEffect(() => {
+    picksRef.current = picks.tools;
+  }, [picks.tools]);
 
   const layout = useMemo(() => {
     const place = (count: number, range: Range, seed: number, base: number, spread: number) =>
@@ -157,6 +221,37 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       news: place(news.length, R.news, 13, 0.95, 0.45),
     };
   }, [wall.length, moves.length, news.length]);
+
+  // Watch mode: scroll the page by itself at the pace of the timetable until the end, then glide to the share card.
+  useEffect(() => {
+    if (!playing || still) return;
+    const track = trackRef.current;
+    if (!track) return;
+    let frame = 0;
+    let last = performance.now();
+    const stop = (): void => setPlaying(false);
+    const tick = (now: number): void => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const rect = track.getBoundingClientRect();
+      const span = rect.height - window.innerHeight;
+      const p = clamp(-rect.top / span);
+      if (p >= WATCH_END) {
+        stop();
+        document.getElementById("share")?.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      window.scrollTo(0, window.scrollY + dt * watchSpeed(p) * rate * span);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    const interrupts = ["wheel", "touchstart", "keydown"] as const;
+    interrupts.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    return () => {
+      cancelAnimationFrame(frame);
+      interrupts.forEach((e) => window.removeEventListener(e, stop));
+    };
+  }, [playing, rate, still]);
 
   useEffect(() => {
     if (still) return;
@@ -189,21 +284,31 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     const busiest = one("[data-busiest]");
     const reportCard = one("[data-report-card]");
     const reportTyped = one("[data-r-typed]");
-    const pols = all("[data-pol]");
-    const strings = all("[data-string]");
-    const lineEls = all("[data-line]");
+    const numEls = all("[data-num]");
+    const ubs = all("[data-ub]");
+    const ubNum = one("[data-ubnum]");
+    const ubValue = one("[data-ubvalue]");
+    const looksRow = one("[data-looks]");
+    const lookEls = all("[data-look]");
+    const orbit = one("[data-orbit]");
+    const cards = all("[data-card]");
     const dotField = createDotField(dots);
     const labels = dotField.clusterLabels();
-    const lines = Array.from({ length: LINE_COUNT }, (_, i) => ({ a: hash(i + 40) * TAU, r: hash(i + 90) }));
+    const tiles = Array.from({ length: TILE_COUNT }, (_, i) => ({ a: hash(i + 40) * TAU, r: hash(i + 90), s: 0.5 + hash(i + 140) }));
     const stars = Array.from({ length: STAR_COUNT }, (_, i) => ({ x: hash(i + 200), y: hash(i + 300), s: 0.6 + hash(i + 400) * 1.2 }));
+    const particles: Particle[] = [];
+    const fired = numEls.map(() => false);
 
     let W = 0;
     let H = 0;
     let dpr = 1;
     let cam = 0;
+    let ps = -1;
     let frame = 0;
     let px = 0;
     let py = 0;
+    let lastTime = performance.now();
+    const t0 = performance.now();
 
     const resize = (): void => {
       dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
@@ -228,7 +333,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const el = panels[key];
       if (!el) return 0;
       const t = local(p, r);
-      const o = inside(p, r) ? ramp(t, 0, 0.1) * (1 - ramp(t, 0.9, 1)) : 0;
+      const o = inside(p, r) ? ramp(t, 0, 0.08) * (1 - ramp(t, 0.92, 1)) : 0;
       el.style.opacity = String(o);
       el.style.visibility = o > 0 ? "visible" : "hidden";
       return t;
@@ -236,62 +341,79 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     const fadeText = (key: string, p: number, a: number, b: number): void => {
       const el = texts[key];
       if (!el) return;
-      const o = ramp(p, a, a + 0.012) * (1 - ramp(p, b - 0.012, b));
+      const o = ramp(p, a, a + 0.01) * (1 - ramp(p, b - 0.01, b));
       el.style.opacity = String(o);
       el.style.transform = `translate3d(0, ${(1 - o) * 24}px, 0)`;
+      el.style.pointerEvents = key === "hero" && o > 0.3 ? "auto" : "none";
+    };
+    const squircle = (x: number, y: number, w: number, h: number): void => {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, Math.min(w, h) * 0.24);
     };
 
-    const drawTunnel = (vel: number, alpha: number, ink: RGB): void => {
+    const drawTunnel = (p: number, vel: number, alpha: number, ink: RGB): void => {
       const cx = W / 2 + px * 10;
       const cy = H / 2 + py * 8;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(Math.sin(p * 11) * 0.045);
       const period = FRAME_GAP * FRAME_COUNT;
       for (let i = 0; i < FRAME_COUNT; i++) {
         const d = ((((i * FRAME_GAP - cam) % period) + period) % period) + 0.25;
         const s = 1.05 / d;
-        const a = clamp(1 - d / period) * 0.55 * alpha;
-        ctx.strokeStyle = i % 3 === 0 ? `rgba(${ORANGE}, ${a})` : rgb(ink, a);
-        ctx.lineWidth = i % 3 === 0 ? 1.4 : 1;
-        ctx.strokeRect(cx - W * 0.5 * s, cy - H * 0.5 * s, W * s, H * s);
-      }
-      const Rr = Math.hypot(W, H) / 2;
-      for (let k = 0; k < LINE_COUNT; k++) {
-        const l = lines[k];
-        const t = (((l.r + cam * 0.06) % 1) + 1) % 1;
-        const r = t ** 2.2 * Rr;
-        const len = r * 0.06 + Math.abs(vel) * r * 26;
-        const ca = Math.cos(l.a);
-        const sa = Math.sin(l.a);
-        ctx.strokeStyle = k % 4 === 0 ? `rgba(${ORANGE}, ${clamp(t * 1.3) * 0.45 * alpha})` : rgb(ink, clamp(t * 1.3) * 0.45 * alpha);
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(cx + ca * r, cy + sa * r);
-        ctx.lineTo(cx + ca * (r + len), cy + sa * (r + len));
+        const a = clamp(1 - d / period) * alpha;
+        const warm = i % 3 === 0;
+        squircle(-W * 0.5 * s, -H * 0.5 * s, W * s, H * s);
+        if (warm) {
+          ctx.fillStyle = `rgba(${ORANGE}, ${0.035 * a})`;
+          ctx.fill();
+        }
+        ctx.strokeStyle = warm ? `rgba(${ORANGE}, ${0.7 * a})` : rgb(ink, 0.4 * a);
+        ctx.lineWidth = warm ? 1.6 : 1;
         ctx.stroke();
       }
+      const Rr = Math.hypot(W, H) / 2;
+      tiles.forEach((tile, k) => {
+        const t = (((tile.r + cam * 0.05 * tile.s) % 1) + 1) % 1;
+        const r = t ** 2.2 * Rr;
+        const size = (2 + t * 16) * (1 + Math.abs(vel) * 40);
+        ctx.save();
+        ctx.translate(Math.cos(tile.a) * r, Math.sin(tile.a) * r);
+        ctx.rotate(tile.a + t * 3);
+        ctx.fillStyle = k % 3 === 0 ? `rgba(${ORANGE}, ${clamp(t * 1.4) * 0.6 * alpha})` : rgb(ink, clamp(t * 1.4) * 0.3 * alpha);
+        ctx.beginPath();
+        ctx.roundRect(-size / 2, -size / 2, size, size, size * 0.3);
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
     };
 
+    /** The opening: every icon drifts in and settles into the theSVG mark, then scroll carries you through it. */
     const drawHero = (p: number, time: number): void => {
-      const t = ramp(p, 0, R.hero[1] + 0.02);
-      const cx = lerp(W * 0.68, W / 2, smooth(ramp(t, 0.2, 0.8))) + px * 14;
-      const cy = H / 2 + py * 10;
-      const holeR = H * 0.15 * (1 + smooth(ramp(t, 0.3, 1)) ** 2 * 14);
-      const glow = ctx.createRadialGradient(cx, cy, holeR * 0.8, cx, cy, holeR * 3.2);
-      glow.addColorStop(0, `rgba(${ORANGE}, 0.42)`);
-      glow.addColorStop(1, `rgba(${ORANGE}, 0)`);
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, W, H);
-      const frameBase = { time, from: 0, to: 0, morph: 0, centerX: cx, centerY: cy, radius: H * 0.5, pull: ramp(t, 0.25, 1), alpha: 1, limit: HERO_DOT_LIMIT };
-      dotField.draw(ctx, { ...frameBase, half: "back" });
-      ctx.fillStyle = "#050505";
-      ctx.beginPath();
-      ctx.arc(cx, cy, holeR, 0, TAU);
+      const boot = smooth(clamp((performance.now() - t0) / BOOT_MS));
+      const wide = W > 820;
+      const cx = (wide ? W * 0.7 : W / 2) + px * 14;
+      const cy = (wide ? H * 0.5 : H * 0.3) + py * 10;
+      const base = Math.min(W, H) * (wide ? 0.46 : 0.36);
+      const dive = smooth(ramp(p, 0.006, 0.04));
+      const radius = base * (1 + 70 * dive ** 3);
+      const alpha = 1 - smooth(ramp(p, 0.026, 0.044));
+      if (alpha <= 0) return;
+      const half = 0.44 * radius;
+      const off = 0.125 * radius;
+      const ring = boot * (1 - dive);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = `rgba(${ORANGE}, ${0.5 * ring})`;
+      squircle(cx - off - half, cy - off - half, half * 2, half * 2);
+      ctx.stroke();
+      squircle(cx + off - half, cy + off - half, half * 2, half * 2);
+      ctx.fillStyle = `rgba(${ORANGE}, ${0.16 * ring})`;
       ctx.fill();
-      dotField.draw(ctx, { ...frameBase, half: "front" });
-      const veil = smooth(ramp(p, 0.045, 0.07)) * (1 - smooth(ramp(p, 0.07, 0.095)));
-      if (veil > 0) {
-        ctx.fillStyle = `rgba(5, 5, 5, ${veil})`;
-        ctx.fillRect(0, 0, W, H);
-      }
+      ctx.strokeStyle = `rgba(${ORANGE}, ${0.8 * ring})`;
+      ctx.stroke();
+      const frameState: DotFrame = { time, from: "cloud", to: "mark", morph: boot, centerX: cx, centerY: cy, radius, alpha, limit: dotField.count };
+      dotField.draw(ctx, frameState);
     };
 
     const drawStars = (alpha: number, time: number, ink: RGB): void => {
@@ -302,76 +424,116 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     };
 
     const drawDots = (p: number, time: number, ink: RGB): void => {
-      const a = smooth(ramp(p, R.dots[0] - 0.01, R.dots[0] + 0.008)) * (1 - smooth(ramp(p, R.dots[1] - 0.004, R.dots[1] + 0.01)));
+      const a = smooth(ramp(p, R.dots[0] - 0.01, R.dots[0] + 0.006)) * (1 - smooth(ramp(p, R.dots[1] - 0.004, R.dots[1] + 0.01)));
       if (a <= 0) return;
       drawStars(a, time, ink);
-      const s = ((p - R.dots[0]) / (R.dots[1] - R.dots[0])) * 4;
-      const k = clamp(Math.floor(s), 0, 3);
+      const s = local(p, R.dots) * LAYOUT_ORDER.length * 0.999;
+      const k = clamp(Math.floor(s), 0, LAYOUT_ORDER.length - 1);
       const f = s - k;
-      const cx = W / 2 + px * 12;
-      const cy = H * 0.46 + py * 10;
-      dotField.draw(ctx, { time, from: k, to: Math.min(3, k + 1), morph: k >= 3 ? 0 : smooth(ramp(f, 0.62, 1)), centerX: cx, centerY: cy, radius: Math.min(W, H) * 0.44, pull: 0, alpha: a, limit: dotField.count, half: "all" });
-      if (k === 3 || (k === 2 && f > 0.8)) {
-        const la = k === 3 ? 1 : ramp(f, 0.8, 1);
+      const last = k >= LAYOUT_ORDER.length - 1;
+      const radius = Math.min(W, H) * 0.44;
+      const frameState: DotFrame = { time, from: LAYOUT_ORDER[k], to: LAYOUT_ORDER[Math.min(k + 1, LAYOUT_ORDER.length - 1)], morph: last ? 0 : smooth(ramp(f, 0.62, 1)), centerX: W / 2 + px * 12, centerY: H * 0.46 + py * 10, radius, alpha: a, limit: dotField.count };
+      dotField.draw(ctx, frameState);
+      if (k === LAYOUT_ORDER.length - 1 || (k === LAYOUT_ORDER.length - 2 && f > 0.8)) {
+        const la = last ? 1 : ramp(f, 0.8, 1);
         ctx.font = "12px ui-monospace, monospace";
         ctx.textAlign = "center";
         ctx.fillStyle = rgb(ink, 0.75 * la * a);
-        labels.forEach((l) => {
-          ctx.fillText(`${l.name.replace(/-/g, " ")} · ${l.count.toLocaleString("en-US")}`, cx + l.x * Math.min(W, H) * 0.44, cy + l.y * Math.min(W, H) * 0.44);
-        });
+        labels.forEach((l) => ctx.fillText(`${l.name.replace(/-/g, " ")} · ${l.count.toLocaleString("en-US")}`, frameState.centerX + l.x * radius, frameState.centerY + l.y * radius));
       }
+      picksRef.current.forEach((slug) => {
+        const index = pickIndex[slug];
+        if (index === undefined) return;
+        const at = dotField.locate(frameState, index);
+        const pulse = PICK_RING + Math.sin(time * 3) * 2;
+        ctx.strokeStyle = `rgba(${ORANGE}, ${0.95 * a})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(at.x, at.y, pulse, 0, TAU);
+        ctx.stroke();
+        ctx.font = "600 12px ui-sans-serif, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = rgb(ink, a);
+        ctx.fillText(tools.find((t) => t.slug === slug)?.title ?? slug, at.x, at.y - pulse - 6);
+      });
     };
 
     const ringProgress = (t: number, i: number): number => smooth(ramp(t, 0.04 + i * 0.045, 0.3 + i * 0.045));
-
     const spotShift = (): number => (W > 900 ? W * 0.06 : 0);
 
-    const drawSpotlight = (t: number, ink: RGB): void => {
+    const drawSpotlight = (t: number, time: number, ink: RGB): void => {
       const cx = W / 2 + spotShift();
       const cy = H / 2;
       const a = ramp(t, 0, 0.12) * (1 - ramp(t, 0.9, 1));
-      ctx.lineWidth = 1;
-      for (let k = 1; k <= 14; k++) {
-        const off = (k / 14) ** 2.2 * (H / 2);
-        ctx.strokeStyle = rgb(ink, 0.08 * a);
-        ctx.beginPath();
-        ctx.moveTo(0, cy + off);
-        ctx.lineTo(W, cy + off);
-        ctx.moveTo(0, cy - off);
-        ctx.lineTo(W, cy - off);
-        ctx.stroke();
-      }
-      for (let k = -10; k <= 10; k++) {
-        ctx.strokeStyle = rgb(ink, 0.07 * a);
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + (k / 10) * W, H);
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + (k / 10) * W, 0);
-        ctx.stroke();
+      const step = 44;
+      for (let gy = step / 2; gy < H; gy += step) {
+        for (let gx = step / 2; gx < W; gx += step) {
+          const dist = Math.hypot(gx - cx, gy - cy);
+          const wave = 0.5 + 0.5 * Math.sin(dist * 0.018 - time * 2.2);
+          ctx.fillStyle = rgb(ink, (0.05 + 0.14 * wave) * a);
+          ctx.beginPath();
+          ctx.roundRect(gx - 2, gy - 2, 4, 4, 1.2);
+          ctx.fill();
+        }
       }
       RING_SLOTS.forEach((slot, i) => {
         const e = ringProgress(t, i);
-        ctx.strokeStyle = `rgba(${ORANGE}, ${0.55 * e * a})`;
+        const tx = cx + slot.x * (W / 2) * e;
+        const ty = cy + slot.y * (H / 2) * e;
+        ctx.strokeStyle = `rgba(${ORANGE}, ${0.65 * e * a})`;
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + slot.x * (W / 2) * e, cy + slot.y * (H / 2) * e);
+        ctx.quadraticCurveTo((cx + tx) / 2 + (ty - cy) * 0.18, (cy + ty) / 2 - (tx - cx) * 0.18, tx, ty);
         ctx.stroke();
       });
     };
 
-    const drawReport = (t: number, p: number, ink: RGB): void => {
+    const drawReport = (t: number, time: number, ink: RGB): void => {
       const a = ramp(t, 0, 0.12) * (1 - ramp(t, 0.9, 1));
-      ctx.strokeStyle = rgb(ink, 0.55 * a);
-      ctx.lineWidth = 1;
-      for (let k = 0; k < 3; k++) {
-        const off = (t * 2 - 1) * W * 0.25 + k * W * 0.3;
-        ctx.beginPath();
-        ctx.moveTo(-100 + off, H * (0.9 - k * 0.3));
-        ctx.lineTo(W * 0.9 + off, H * (0.05 + k * 0.3));
+      const cx = W > 800 ? W * 0.72 : W / 2;
+      const cy = H / 2;
+      const maxR = Math.hypot(W, H) * 0.6;
+      for (let k = 0; k < 6; k++) {
+        const u = (time * 0.22 + k / 6 + t * 0.6) % 1;
+        const r = u * maxR;
+        ctx.strokeStyle = rgb(ink, (1 - u) * 0.5 * a);
+        ctx.lineWidth = 1.5;
+        squircle(cx - r, cy - r * 0.62, r * 2, r * 1.24);
         ctx.stroke();
       }
-      void p;
+    };
+
+    const burst = (x: number, y: number): void => {
+      for (let i = 0; i < CONFETTI_COUNT; i++) {
+        const a = Math.random() * TAU;
+        const v = 4 + Math.random() * 9;
+        particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 0.4, size: 5 + Math.random() * 9, color: CONFETTI_COLORS[i % CONFETTI_COLORS.length], life: 1 });
+      }
+    };
+    const drawParticles = (dt: number): void => {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const q = particles[i];
+        q.vy += 14 * dt;
+        q.vx *= 0.985;
+        q.x += q.vx * dt * 60;
+        q.y += q.vy * dt * 60;
+        q.rot += q.vr;
+        q.life -= dt * 0.55;
+        if (q.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = clamp(q.life * 1.6);
+        ctx.translate(q.x, q.y);
+        ctx.rotate(q.rot);
+        ctx.fillStyle = q.color;
+        ctx.beginPath();
+        ctx.roundRect(-q.size / 2, -q.size / 2, q.size, q.size, q.size * 0.3);
+        ctx.fill();
+        ctx.restore();
+      }
     };
 
     const placeFlyer = (f: Flyer): void => {
@@ -388,11 +550,16 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     };
 
     const update = (): void => {
-      const p = progress();
-      const time = performance.now() / 1000;
-      const target = p * DEPTH;
+      const raw = progress();
+      const now = performance.now();
+      const time = now / 1000;
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      ps = ps < 0 ? raw : ps + (raw - ps) * SMOOTH;
+      if (Math.abs(raw - ps) < 1e-5) ps = raw;
+      const p = ps;
       const prev = cam;
-      cam += (target - cam) * EASE;
+      cam += (p * DEPTH - cam) * CAM_TRAIL;
       const vel = cam - prev;
       const pal = paletteAt(p);
       stage.style.setProperty("--bg", rgb(pal.bg));
@@ -401,16 +568,16 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       stage.style.setProperty("--accent", rgb(pal.accent));
 
       ctx.clearRect(0, 0, W, H);
-      if (p < 0.1) drawHero(p, time);
-      const tunnelA = smooth(ramp(p, 0.068, 0.1)) * (1 - smooth(ramp(p, 0.5, 0.52)));
-      if (tunnelA > 0) drawTunnel(vel, tunnelA, pal.ink);
+      if (p < 0.06) drawHero(p, time);
+      const tunnelA = smooth(ramp(p, 0.045, 0.07)) * (1 - smooth(ramp(p, 0.385, 0.4)));
+      if (tunnelA > 0) drawTunnel(p, vel, tunnelA, pal.ink);
       drawDots(p, time, pal.ink);
       if (inside(p, R.cal)) drawStars(ramp(local(p, R.cal), 0, 0.1) * (1 - ramp(local(p, R.cal), 0.9, 1)), time, pal.ink);
-      if (inside(p, R.spot)) drawSpotlight(local(p, R.spot), pal.ink);
-      if (inside(p, R.report)) drawReport(local(p, R.report), p, pal.ink);
+      if (inside(p, R.spot)) drawSpotlight(local(p, R.spot), time, pal.ink);
+      if (inside(p, R.report)) drawReport(local(p, R.report), time, pal.ink);
 
       flyers.forEach(placeFlyer);
-      fadeText("hero", p, -1, 0.04);
+      fadeText("hero", p, -1, 0.03);
       fadeText("year", p, R.year[0], R.year[1]);
       fadeText("moves", p, R.moves[0], R.moves[1]);
       fadeText("news", p, R.news[0], R.news[1]);
@@ -420,7 +587,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       fadeText("search", p, R.search[0], R.search[1]);
       fadeText("spot", p, R.spot[0], R.spot[1]);
       fadeText("report", p, R.report[0], R.report[1]);
-      fadeText("cloth", p, R.cloth[0], R.cloth[1]);
+      fadeText("ring", p, R.ring[0], R.ring[1]);
 
       const [c0, c1] = R.chapters;
       const slot = (c1 - c0) / chapters.length;
@@ -443,6 +610,48 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           after.style.transform = `scale(${1.2 - morph * 0.2})`;
         }
       });
+
+      // Numbers: each figure slams in, rolls up to its value and throws confetti.
+      const tn = showPanel("nums", p, R.nums);
+      if (inside(p, R.nums)) {
+        numEls.forEach((el, i) => {
+          const lt = tn * numEls.length - i;
+          const o = ramp(lt, 0, 0.12) * (1 - ramp(lt, 0.88, 1));
+          el.style.opacity = String(o);
+          el.style.visibility = o > 0 ? "visible" : "hidden";
+          el.style.transform = `scale(${1 + 0.35 * (1 - smooth(ramp(lt, 0, 0.18)))})`;
+          const valueEl = el.querySelector<HTMLElement>("[data-num-value]");
+          if (valueEl) valueEl.textContent = Math.round(slams[i].value * easeOut(ramp(lt, 0.02, 0.55))).toLocaleString("en-US");
+          if (lt > 0.12 && lt < 0.9 && !fired[i]) {
+            fired[i] = true;
+            burst(W / 2, H * 0.44);
+          }
+          if (lt < 0.02 || lt > 1) fired[i] = false;
+        });
+      }
+
+      // UI icons: a burst from the centre, then one glyph in all seven looks.
+      const tu = showPanel("ui", p, R.ui);
+      if (inside(p, R.ui)) {
+        const collapse = smooth(ramp(tu, 0.5, 0.62));
+        const reach = Math.min(W, H) * (W > H ? 0.78 : 0.6);
+        ubs.forEach((img, k) => {
+          const angle = hash(k + 5) * TAU;
+          const dist = (0.3 + 0.7 * hash(k + 9)) * reach;
+          const e = smooth(ramp(tu, 0.04 + k * 0.004, 0.34));
+          const out = e * (1 - collapse);
+          img.style.opacity = String(out);
+          img.style.transform = `translate3d(${Math.cos(angle) * dist * out}px, ${Math.sin(angle) * dist * out * 0.7}px, 0) translate(-50%, -50%) rotate(${angle * 20 + e * 240}deg) scale(${0.3 + 0.9 * out})`;
+        });
+        if (ubNum) ubNum.style.opacity = String(ramp(tu, 0, 0.1) * (1 - collapse));
+        if (ubValue) ubValue.textContent = Math.round(ui.total * easeOut(ramp(tu, 0.04, 0.4))).toLocaleString("en-US");
+        if (looksRow) looksRow.style.opacity = String(collapse);
+        lookEls.forEach((el, j) => {
+          const o = smooth(ramp(tu, 0.58 + j * 0.04, 0.7 + j * 0.04));
+          el.style.opacity = String(o);
+          el.style.transform = `translate3d(0, ${(1 - o) * 30}px, 0) scale(${0.85 + 0.15 * o})`;
+        });
+      }
 
       // Calendar: squares light up left to right.
       const tc = showPanel("cal", p, R.cal);
@@ -494,33 +703,28 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         if (reportCard) reportCard.style.transform = `perspective(900px) rotateY(${-10 + tr * 10}deg) rotateX(${4 - tr * 4 + py * -3}deg) rotateZ(${-2 + tr * 2}deg)`;
       }
 
-      // Clotheslines: polaroids drop onto two sagging strings and sway.
-      const tl = showPanel("cloth", p, R.cloth);
-      if (inside(p, R.cloth)) {
-        lineEls.forEach((lineEl, li) => {
-          const top = li === 0 ? 0.1 : 0.33;
-          lineEl.style.top = `${top * 100}%`;
-          const count = Number(lineEl.dataset.count ?? 1);
-          pols.forEach((pol) => {
-            const [l, i] = (pol.dataset.pol ?? "0-0").split("-").map(Number);
-            if (l !== li) return;
-            const u = (i + 0.5) / count;
-            const sag = 0.8 * u * (1 - u);
-            const drop = smooth(ramp(tl, 0.05 + (i + li * 5) * 0.035, 0.3 + (i + li * 5) * 0.035));
-            const swing = Math.sin(time * 1.3 + i * 1.7 + li) * 1.8;
-            pol.style.left = `${u * 100}%`;
-            pol.style.top = `${(0.2 + sag) * 100}%`;
-            pol.style.opacity = String(drop);
-            pol.style.transform = `translate(-50%, ${(1 - drop) * -140}%) rotate(${swing + (hash(i + li * 9) - 0.5) * 6}deg)`;
-          });
-        });
-        strings.forEach((s) => {
-          s.style.opacity = String(ramp(tl, 0, 0.15));
+      // Carousel: a ring of cards turns, each one flips from the old mark to the new as it faces you.
+      const tl = showPanel("ring", p, R.ring);
+      if (inside(p, R.ring) && orbit) {
+        const spin = tl * 360 * 0.92;
+        const radiusPx = Math.min(W * 0.36, 520);
+        orbit.style.transform = `translateZ(-${radiusPx}px) rotateX(-9deg) rotateY(${px * 6}deg)`;
+        cards.forEach((card, i) => {
+          const angle = (i / cards.length) * 360 - spin;
+          const wrapped = ((((angle + 180) % 360) + 360) % 360) - 180;
+          const facing = Math.abs(wrapped);
+          const flip = smooth(clamp((58 - facing) / 28));
+          card.style.transform = `translate(-50%, -50%) rotateY(${angle}deg) translateZ(${radiusPx}px)`;
+          card.style.opacity = String(facing > 100 ? 0.4 : 1);
+          const inner = card.querySelector<HTMLElement>("[data-flip]");
+          if (inner) inner.style.transform = `rotateY(${180 * (1 - flip)}deg)`;
         });
       }
 
-      const live = p < 0.1 || inside(p, R.dots) || inside(p, R.cal) || inside(p, R.cloth);
-      if (live || Math.abs(target - cam) > 0.0005) frame = requestAnimationFrame(update);
+      drawParticles(dt);
+
+      const live = now - t0 < BOOT_MS + 300 || p < 0.06 || inside(p, R.dots) || inside(p, R.cal) || inside(p, R.spot) || inside(p, R.report) || particles.length > 0;
+      if (live || Math.abs(raw - ps) > 1e-4 || Math.abs(p * DEPTH - cam) > 0.0005) frame = requestAnimationFrame(update);
       else frame = 0;
     };
 
@@ -538,7 +742,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       window.removeEventListener("pointermove", onPointer);
       cancelAnimationFrame(frame);
     };
-  }, [chapters.length, layout, still, dots, searches]);
+  }, [chapters.length, layout, still, dots, searches, tools, pickIndex, slams, ui.total]);
 
   if (still) return <StillStory stats={stats} chapters={chapters} moves={moves} news={news} />;
 
@@ -547,33 +751,34 @@ export function FallScene(props: Readonly<FallSceneProps>) {
   const h2 = "mt-2 text-4xl leading-tight font-bold tracking-tight text-[var(--ink)] sm:text-5xl";
   const sub = "mt-4 text-[var(--muted)]";
   const dotCaptions = [
-    ["Every dot is an icon.", `All ${stats.total.toLocaleString("en-US")} of them, each in its own brand colour.`],
+    ["Every dot is an icon.", `All ${stats.total.toLocaleString("en-US")} of them, each in its own brand colour. Yours are ringed.`],
     ["By the month they arrived.", "The dense core is launch day. Every arm after it is a month."],
     ["By colour.", "Hues around the ring. Blacks, whites and greys gather in the middle."],
     ["By collection.", "Brands, auth badges, AWS, Azure, flags, community, Google Cloud and Kubernetes."],
   ];
+  const chip = (on: boolean): string => `flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition ${on ? "border-orange-500 bg-orange-500 text-neutral-950" : "border-black/15 bg-white/60 text-neutral-800 hover:border-orange-400"}`;
 
   return (
-    <div ref={trackRef} className="relative h-[3600vh]">
-      <div className="sticky top-0 h-dvh w-full overflow-hidden bg-[var(--bg)] [--accent:#ea580c] [--bg:#f5f3ef] [--ink:#111111] [--muted:#6b6760]">
+    <div ref={trackRef} className="relative h-[4200vh]">
+      <div className="sticky top-0 h-dvh w-full overflow-hidden bg-[var(--bg)] [--accent:#ea580c] [--bg:#f5f3ef] [--ink:#0a0a0a] [--muted:#6b6760]">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 
         <div className="absolute inset-0" aria-hidden="true">
           {wall.map((logo, i) => (
             <div key={`${logo.src}-${i}`} data-fly="" className="absolute top-1/2 left-1/2 opacity-0 will-change-transform">
-              <div className={`flex h-24 w-24 items-center justify-center rounded-2xl p-5 shadow-sm ring-1 ring-black/5 ${logo.tile}`}>
+              <div className={`flex h-24 w-24 items-center justify-center rounded-[1.6rem] p-5 shadow-sm ring-1 ring-black/5 ${logo.tile}`}>
                 <img src={logo.src} alt="" className="max-h-full max-w-full object-contain" />
               </div>
             </div>
           ))}
           {moves.map((move) => (
             <div key={move.title} data-fly="" className="absolute top-1/2 left-1/2 w-72 opacity-0 will-change-transform">
-              <div className="flex items-center gap-4 rounded-2xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 backdrop-blur">
-                <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-xl p-3 ${move.logo.tile}`}>
+              <div className="flex items-center gap-4 rounded-3xl bg-white/90 p-4 shadow-lg ring-1 ring-black/5 backdrop-blur">
+                <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl p-3 ${move.logo.tile}`}>
                   <img src={move.logo.src} alt="" className="max-h-full max-w-full object-contain" />
                 </div>
                 <div>
-                  <p className="font-semibold text-neutral-900">{move.title} <span className="text-xs font-normal text-neutral-500">{move.date}</span></p>
+                  <p className="font-semibold text-neutral-900">{move.title} <span className="text-xs font-normal text-neutral-500">{move.date}</span>{yours.has(move.slug) ? <span className="ml-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-semibold text-neutral-950">yours</span> : null}</p>
                   <p className="text-sm text-neutral-600">{move.note}</p>
                 </div>
               </div>
@@ -581,7 +786,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           ))}
           {news.map((item) => (
             <div key={item.title} data-fly="" className="absolute top-1/2 left-1/2 w-80 opacity-0 will-change-transform">
-              <div className="rounded-2xl bg-neutral-900 p-5 text-neutral-100 shadow-xl">
+              <div className="rounded-3xl bg-neutral-900 p-5 text-neutral-100 shadow-xl">
                 <p className="font-mono text-[11px] tracking-wide text-orange-400 uppercase">{item.tag} · {item.date}</p>
                 <p className="mt-2 text-lg font-semibold">{item.title}</p>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-300">{item.takeaway}</p>
@@ -592,16 +797,16 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
         {chapters.map((c) => (
           <section key={c.id} data-chapter="" aria-label={c.title} className="invisible absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center opacity-0">
-            <p className="font-mono text-xs tracking-widest text-[var(--accent)] uppercase">{c.date}{c.reported ? " · reported" : ""}</p>
+            <p className="font-mono text-xs tracking-widest text-[var(--accent)] uppercase">{c.date}{c.reported ? " · reported" : ""}{yours.has(c.id) ? " · one of your tools" : ""}</p>
             <h3 className="mt-3 text-4xl font-bold tracking-tight text-[var(--ink)] sm:text-6xl">{c.title}</h3>
             <div className="relative mt-8 h-56 w-56 sm:h-72 sm:w-72">
               <div data-before className="absolute inset-0">
-                <div className={`flex h-full w-full items-center justify-center rounded-3xl p-8 shadow-xl ring-1 ring-black/5 ${c.before.tile}`}>
+                <div className={`flex h-full w-full items-center justify-center rounded-[2.2rem] p-8 shadow-xl ring-1 ring-black/5 ${c.before.tile}`}>
                   <img src={c.before.src} alt={c.before.alt} className="max-h-full max-w-full object-contain" />
                 </div>
               </div>
               <div data-after className="absolute inset-0 opacity-0">
-                <div className={`flex h-full w-full items-center justify-center rounded-3xl p-8 shadow-xl ring-1 ring-black/5 ${c.after.tile}`}>
+                <div className={`flex h-full w-full items-center justify-center rounded-[2.2rem] p-8 shadow-xl ring-1 ring-black/5 ${c.after.tile}`}>
                   <img src={c.after.src} alt={c.after.alt} className="max-h-full max-w-full object-contain" />
                 </div>
               </div>
@@ -612,21 +817,35 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
         <SpotlightPanel data={spotlight} />
         <SearchPanel searches={searches} />
+        <NumbersPanel slams={slams} />
+        <UiBurstPanel data={ui} />
         <CalendarPanel data={calendar} />
         <ReportPanel />
-        <ClothesPanel pairs={archive} />
+        <CarouselPanel pairs={archive} />
 
-        <div data-text="hero" className="absolute inset-x-0 bottom-[22%] z-10 px-6 sm:px-24">
-          <p className="font-mono text-xs tracking-widest text-[var(--muted)] uppercase">thesvg, year one</p>
-          <h1 className="mt-3 text-6xl leading-[0.95] font-bold tracking-tighter text-[var(--ink)] sm:text-8xl">
+        <div data-text="hero" className="absolute inset-x-0 bottom-[10%] z-10 px-6 sm:bottom-[14%] sm:px-24">
+          <p className="font-mono text-xs tracking-widest text-[var(--muted)] uppercase">{greeting}. thesvg, year one</p>
+          <h1 className="mt-3 text-5xl leading-[0.95] font-bold tracking-tighter text-[var(--ink)] sm:text-8xl">
             2026 in<br />
-            <span className="bg-orange-500 px-3 text-[#111]">review.</span>
+            <span className="rounded-2xl bg-orange-500 px-3 text-[#0a0a0a]">review.</span>
           </h1>
-          <p className="mt-6 max-w-md text-lg text-[var(--muted)]">The year brands redrew their marks, the icon world argued about how to ship them, and we counted every one.</p>
+          <p className="mt-5 max-w-md text-base text-[var(--muted)] sm:text-lg">What do you build with? Pick a few and we will thread them through the story.</p>
+          <div className="mt-4 flex max-w-xl flex-wrap gap-2">
+            {tools.map((t) => (
+              <button key={t.slug} type="button" aria-pressed={yours.has(t.slug)} onClick={() => picks.toggle(t.slug)} className={chip(yours.has(t.slug))}>
+                <img src={t.logo.src} alt="" className="h-4 w-4 object-contain" />
+                {t.title}
+              </button>
+            ))}
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <input value={picks.name} onChange={(e) => picks.setName(e.target.value)} placeholder="Your name or @handle (optional)" maxLength={32} aria-label="Your name or handle" className="w-64 rounded-full border border-black/15 bg-white/70 px-4 py-2 text-sm text-neutral-900 outline-none placeholder:text-neutral-500 focus:border-orange-500" />
+            <button type="button" onClick={() => setPlaying(true)} className="rounded-full bg-neutral-950 px-5 py-2 text-sm font-medium text-white hover:bg-orange-600">Watch it for me</button>
+          </div>
         </div>
         <div data-text="year" className={text}>
           <p className={kicker}>01</p>
-          <h2 className={h2}>{stats.total.toLocaleString("en-US")} icons.<br />{stats.variants.toLocaleString("en-US")} variants.</h2>
+          <h2 className={h2}>{picks.name ? `${picks.name}, ` : ""}{stats.total.toLocaleString("en-US")} icons.<br />{stats.variants.toLocaleString("en-US")} variants.</h2>
           <p className={sub}>Everything we have collected since March, falling past.</p>
         </div>
         <div data-text="moves" className={text}>
@@ -645,39 +864,50 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           </div>
         ))}
         <div data-text="cal" className={`${text} !bottom-[10%]`}>
-          <p className={kicker}>06</p>
+          <p className={kicker}>08</p>
           <h2 className={h2}>Every day we shipped.</h2>
           <p className={sub}>Each square is a day since March. Brighter means more icons.</p>
         </div>
         <div data-text="search" className={`${text} !bottom-auto top-[22%]`}>
-          <p className={kicker}>07</p>
+          <p className={kicker}>09</p>
           <h2 className={h2}>Search it like a developer.</h2>
-          <p className={sub}>Type a name, get the mark. Real queries, real results.</p>
+          <p className={sub}>{first ? "The last query is one of your tools." : "Type a name, get the mark."} Real queries, real results.</p>
         </div>
         <div data-text="spot" className={`${text} rounded-3xl bg-[var(--bg)]/70 p-6 backdrop-blur-sm`}>
-          <p className={kicker}>08</p>
+          <p className={kicker}>10</p>
           <h2 className={h2}>Every icon is documented.</h2>
-          <p className={sub}>Variants, licence, lineage and the request that started it.</p>
+          <p className={sub}>Variants, licence, lineage and the request that started it.{first ? " This one is yours." : ""}</p>
         </div>
         <div data-text="report" className={`${text} !bottom-[18%]`}>
-          <p className={kicker}>09</p>
+          <p className={kicker}>11</p>
           <h2 className={h2}>Spot an outdated logo?</h2>
           <p className={sub}>Open an issue. If it changed, it ships.</p>
         </div>
-        <div data-text="cloth" className={`${text} !bottom-[8%]`}>
-          <p className={kicker}>10</p>
-          <h2 className={h2}>The line of changed marks.</h2>
-          <p className={sub}>Every logo we refreshed this year, the old one kept beside the new.</p>
+        <div data-text="ring" className={`${text} !bottom-[6%]`}>
+          <p className={kicker}>12</p>
+          <h2 className={h2}>Old mark. New mark.</h2>
+          <p className={sub}>Every logo we refreshed this year, flipping as it turns to face you.</p>
         </div>
 
         <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 sm:px-10">
-          <Link href="/" className="text-lg font-bold tracking-tight text-[var(--ink)]">thesvg<span className="ml-1 inline-block h-4 w-2 bg-orange-500 align-middle" /></Link>
-          <nav className="flex gap-6 text-sm text-[var(--muted)]">
+          <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-[var(--ink)]">
+            <img src="/icons/thesvg/default.svg" alt="" className="h-6 w-6" />
+            thesvg
+          </Link>
+          <nav className="flex items-center gap-5 text-sm text-[var(--muted)]">
             <Link href="/" className="hover:text-[var(--ink)]">Browse icons</Link>
+            <a href="#share" className="hover:text-[var(--ink)]">Share</a>
             <a href="#sources" className="hover:text-[var(--ink)]">Sources</a>
           </nav>
         </header>
-        <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center font-mono text-[11px] tracking-widest text-[var(--muted)] uppercase">scroll to fall in</p>
+
+        <div className="absolute right-4 bottom-4 z-30 flex items-center gap-2 rounded-full bg-neutral-950/85 px-3 py-2 text-xs text-neutral-100 shadow-lg backdrop-blur sm:right-6 sm:bottom-6">
+          <button type="button" onClick={() => setPlaying((v) => !v)} className="rounded-full bg-orange-500 px-3 py-1 font-semibold text-neutral-950">{playing ? "Pause" : "Watch it"}</button>
+          {[1, 1.5, 2].map((r) => (
+            <button key={r} type="button" onClick={() => setRate(r)} aria-pressed={rate === r} className={`rounded-full px-2 py-1 ${rate === r ? "bg-white/20" : "text-neutral-400 hover:text-white"}`}>{r}x</button>
+          ))}
+        </div>
+        <p className="pointer-events-none absolute inset-x-0 bottom-5 text-center font-mono text-[11px] tracking-widest text-[var(--muted)] uppercase">scroll to fall in</p>
       </div>
     </div>
   );

@@ -3,11 +3,13 @@ import Link from "next/link";
 import { LogoTile } from "@/components/recap/logo-tile";
 import { FallScene, type SceneLogo } from "@/components/recap/fall-scene";
 import { tileFor } from "@/components/recap/logo-tile";
-import { Ideas, Sources } from "@/components/recap/story-sections";
+import { ShareCard } from "@/components/recap/share-card";
+import { Ideas, Next, Sources } from "@/components/recap/story-sections";
+import { fetchRepoStars } from "@/lib/github-stars";
 import { CHAPTERS, MOVES, NEWS, WALL_SLUGS } from "@/data/recap-2026-story";
 import { getIconBySlug } from "@/lib/icons";
 import { CopySnippet } from "@/components/recap/copy-snippet";
-import { getCalendar, getDotData, getRecap2026, runSearchDemo } from "@/lib/recap-2026";
+import { getCalendar, getDotData, getDotIndexes, getLibraryFacts, getRecap2026, getUiFacts, runSearchDemo } from "@/lib/recap-2026";
 
 const TITLE = "2026 in review";
 const DESCRIPTION =
@@ -28,6 +30,7 @@ export const metadata: Metadata = {
 };
 
 const SEARCH_QUERIES = ["docker", "ai", "azure"];
+const PICK_SLUGS = ["react", "typescript", "docker", "kubernetes", "tailwindcss", "figma", "github", "vercel", "netlify", "prisma", "supabase", "postgresql", "openai", "stripe", "spotify"];
 const CHART_W = 600;
 const CHART_H = 200;
 const BAR_W = 44;
@@ -43,7 +46,7 @@ function present<T>(value: T | null): value is T {
   return value !== null;
 }
 
-export default function Recap2026Page() {
+export default async function Recap2026Page() {
   const recap = getRecap2026();
   const peak = Math.sqrt(Math.max(...recap.months.map((m) => m.added)));
   const step = CHART_W / recap.months.length;
@@ -61,12 +64,13 @@ export default function Recap2026Page() {
   const moves = MOVES.flatMap((m) => {
     const icon = getIconBySlug(m.slug);
     const mark = logo(m.slug, m.slug);
-    return icon && mark ? [{ logo: mark, title: icon.title, date: m.date, note: m.note }] : [];
+    return icon && mark ? [{ slug: m.slug, logo: mark, title: icon.title, date: m.date, note: m.note }] : [];
   });
   const news = NEWS.map((n) => ({ tag: n.tag, date: n.date, title: n.title, takeaway: n.takeaway }));
 
   const docker = getIconBySlug("docker");
   const cal = getCalendar();
+  const facts = getLibraryFacts();
   const busiestDay = Math.round((Date.parse(`${cal.busiest.iso}T00:00:00Z`) - Date.parse(`${cal.startIso}T00:00:00Z`)) / 86_400_000);
   const busiestLabel = `${new Date(`${cal.busiest.iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" })}: ${cal.busiest.count.toLocaleString("en-US")} icons, launch day`;
   const searches = SEARCH_QUERIES.map(runSearchDemo).map((s) => ({
@@ -88,6 +92,37 @@ export default function Recap2026Page() {
     cdn: "cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg",
   };
 
+  const stars = await fetchRepoStars().catch(() => null);
+  const tools = PICK_SLUGS.flatMap((slug) => {
+    const icon = getIconBySlug(slug);
+    const mark = logo(slug, slug);
+    return icon && mark ? [{ slug, title: icon.title, logo: mark }] : [];
+  });
+  const demoOf = (slug: string) => {
+    const demo = runSearchDemo(slug);
+    return {
+      query: slug,
+      total: demo.total,
+      results: demo.results.map((r) => ({ slug: r.slug, title: r.title, logo: { src: r.src, alt: r.title, tile: tileFor(r.src) } })),
+    };
+  };
+  const toolSearch = Object.fromEntries(tools.map((t) => [t.slug, demoOf(t.slug)]));
+  const toolSpot = Object.fromEntries(
+    tools.flatMap((t) => {
+      const icon = getIconBySlug(t.slug);
+      if (!icon) return [];
+      return [[t.slug, { title: icon.title, hex: icon.hex, license: icon.license, variants: Object.keys(icon.variants), supersedes: icon.supersedes ?? "", cdn: `cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/${icon.slug}/default.svg` }]];
+    }),
+  );
+  const ui = getUiFacts();
+  const slams = [
+    { value: recap.total, label: "icons in the library", sub: `${cal.busiest.count.toLocaleString("en-US")} of them landed on launch day.` },
+    { value: recap.variants, label: "variants to pick from", sub: "Colour, mono, light, dark and wordmark, where the brand allows." },
+    { value: ui.total, label: "UI icons, drawn in-house", sub: `${ui.looks.length} looks each, so ${(ui.total * ui.looks.length).toLocaleString("en-US")} drawings.` },
+    { value: recap.rebrands.length, label: "logos refreshed", sub: "Old artwork kept as legacy entries. Nothing breaks." },
+    { value: cal.activeDays, label: "days we shipped", sub: `Across ${facts.collections} collections and ${facts.categories} categories.` },
+  ];
+
   return (
     <div className="recap-paper min-h-dvh">
       <FallScene
@@ -97,12 +132,42 @@ export default function Recap2026Page() {
         moves={moves}
         news={news}
         dots={getDotData()}
-        calendar={{ counts: cal.counts, busiestIndex: busiestDay, busiestLabel, activeDays: cal.activeDays }}
+        calendar={{ startIso: cal.startIso, counts: cal.counts, busiestIndex: busiestDay, busiestLabel, activeDays: cal.activeDays }}
         searches={searches}
         spotlight={spotlight}
         archive={archive}
+        tools={tools}
+        toolSearch={toolSearch}
+        toolSpot={toolSpot}
+        pickIndex={getDotIndexes(tools.map((t) => t.slug))}
+        slams={slams}
+        ui={ui}
       />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <section id="share" className="py-20" aria-labelledby="share-title">
+          <h2 id="share-title" className="text-4xl font-bold tracking-tight sm:text-5xl">Share your 2026</h2>
+          <p className="mt-3 max-w-xl text-muted-foreground">
+            theSVG went from an empty repo to {recap.total.toLocaleString("en-US")} brand icons, {recap.variants.toLocaleString("en-US")} variants and {ui.total.toLocaleString("en-US")} UI icons in one year. Make a card with your stack and post it.
+          </p>
+          <div className="mt-10">
+            <ShareCard
+              facts={{
+                total: recap.total,
+                variants: recap.variants,
+                uiTotal: ui.total,
+                refreshed: recap.rebrands.length,
+                activeDays: cal.activeDays,
+                collections: facts.collections,
+                stars,
+                launchLabel: launch,
+                hueSample: facts.hueSample,
+                tools: tools.map((t) => ({ slug: t.slug, title: t.title, src: t.logo.src })),
+                defaultTools: ["react", "typescript", "docker", "figma", "github", "vercel", "supabase", "stripe"],
+                url: "https://thesvg.org/recap/2026",
+              }}
+            />
+          </div>
+        </section>
         <section className="py-16" aria-labelledby="use">
           <h2 id="use" className="text-3xl font-bold tracking-tight">Use the marks you just saw</h2>
           <p className="mt-2 max-w-xl text-muted-foreground">Every icon in this story is one line away.</p>
@@ -175,7 +240,8 @@ export default function Recap2026Page() {
           </ul>
         </section>
 
-                <Sources />
+                <Next />
+        <Sources />
 <section className="py-24 text-center">
           <h2 className="text-3xl font-bold tracking-tight">Year two starts now</h2>
           <p className="mx-auto mt-3 max-w-md text-muted-foreground">Missing a brand or spotted an outdated logo? Tell us and it ships.</p>
