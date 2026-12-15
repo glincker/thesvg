@@ -49,6 +49,12 @@ export function loadRecapViews(): Promise<number> {
   return pending;
 }
 
+/** Reads the sources again, for a page that stays open for a while. */
+export function refreshRecapViews(): Promise<number> {
+  pending = readRecapViews();
+  return pending;
+}
+
 async function readRecapViews(): Promise<number> {
   const settled = await Promise.allSettled([posthogViews(), goatViews()]);
   const [posthog, goat] = settled.map((s) => (s.status === "fulfilled" ? s.value : null));

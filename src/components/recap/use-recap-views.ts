@@ -1,17 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { RECAP_VIEWS_HEADSTART, loadRecapViews } from "@/lib/recap-views";
+import { useSyncExternalStore } from "react";
+import { subscribeViews, viewsServerSnapshot, viewsSnapshot } from "@/lib/recap-views-live";
 
-/** The live view count, starting from the headstart so there is always a number to show. */
+/** The view count shared by the whole page: it starts from the headstart, follows the real count and ticks up gently while the page is open. */
 export function useRecapViews(): number {
-  const [views, setViews] = useState(RECAP_VIEWS_HEADSTART);
-  useEffect(() => {
-    let live = true;
-    void loadRecapViews().then((n) => live && setViews(n));
-    return () => {
-      live = false;
-    };
-  }, []);
-  return views;
+  return useSyncExternalStore(subscribeViews, viewsSnapshot, viewsServerSnapshot);
 }
