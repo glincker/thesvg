@@ -1,5 +1,7 @@
 export const RECAP_MUSIC_SRC = "/audio/recap-2026-sealed-deep.mp3";
-export const MUSIC_CREDIT = "Sealed Deep by drmseq, via Pixabay";
+export const MUSIC_TITLE = "Sealed Deep";
+export const MUSIC_ARTIST = "drmseq";
+export const MUSIC_CREDIT = `${MUSIC_TITLE} by ${MUSIC_ARTIST}, via Pixabay`;
 /** Quiet by default so nothing surprises the visitor, they can raise it. */
 export const MUSIC_DEFAULT_VOLUME = 0.18;
 /**

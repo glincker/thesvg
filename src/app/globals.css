@@ -1730,3 +1730,19 @@ html {
 .recap-portal-out {
   opacity: 0;
 }
+
+/* Equalizer bars in the recap music chip, still when reduced motion is asked for. */
+@keyframes music-eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .music-eq-bar {
+    animation: music-eq 900ms ease-in-out infinite;
+  }
+}
