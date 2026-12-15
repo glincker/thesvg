@@ -37,7 +37,8 @@ const BUCKET_BITS = 5;
 const DOT_MIN = 1.7;
 const DOT_VARIANCE = 1.7;
 const HALO_SHARE = 0.9;
-const HALO_SCALE = 3.2;
+const HALO_SPRITE = 64;
+const HALO_PX = 22;
 const BREATH_SECONDS = 6;
 const DRIFT_AMPLITUDE = 0.004;
 const DRIFT_VARIANCE = 0.012;
@@ -45,9 +46,25 @@ const POINTER_RADIUS = 0.2;
 const POINTER_PUSH = 0.1;
 const GRAY_SAT = 0.14;
 const SPIRAL_TURNS = 0.0105;
-/** Near-black brand colours would vanish on a dark stage, so they are drawn as a soft grey. */
-const DARK_LIFT_BELOW = 70;
-const DARK_LIFT_COLOR = "rgb(132, 140, 160)";
+/** On a dark stage every brand colour is lifted to a luminous version of itself, and greys become warm cream. */
+const LIFT_MIN_LIGHTNESS = 0.6;
+const LIFT_GRAY_SATURATION = 0.16;
+function liftColor(r: number, g: number, b: number): string {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  const d = max - min;
+  const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (sat < LIFT_GRAY_SATURATION) return "rgba(251, 248, 244, 0.78)";
+  let h = 0;
+  if (max === rn) h = (((gn - bn) / d) % 6) * 60;
+  else if (max === gn) h = ((bn - rn) / d + 2) * 60;
+  else h = ((rn - gn) / d + 4) * 60;
+  return `hsl(${((h % 360) + 360) % 360} ${Math.round(Math.min(1, sat * 1.1) * 100)}% ${Math.round(Math.max(l, LIFT_MIN_LIGHTNESS) * 100)}%)`;
+}
 /**
  * The current theSVG mark on its 24 unit grid: two rounded squares merged into one outline, with a sharp
  * orange square where they overlap. Same path as public/icons/thesvg/default.svg.
@@ -135,7 +152,8 @@ export function createDotField(input: DotInput) {
   const hue = new Float32Array(count);
   const sat = new Float32Array(count);
   const coll = new Uint8Array(count);
-  const buckets = new Map<number, { color: string; dark: boolean; ids: number[] }>();
+  const buckets = new Map<number, { color: string; lifted: string; ids: number[] }>();
+  const haloIds: number[] = [];
 
   for (let i = 0; i < count; i++) {
     a1[i] = hash(i);
@@ -157,9 +175,9 @@ export function createDotField(input: DotInput) {
     hue[i] = ((h * 60) % 360 + 360) % 360;
     const shift = 8 - BUCKET_BITS;
     const key = ((r >> shift) << (BUCKET_BITS * 2)) | ((g >> shift) << BUCKET_BITS) | (b >> shift);
-    const dark = max < DARK_LIFT_BELOW;
-    if (!buckets.has(key)) buckets.set(key, { color: `rgb(${r}, ${g}, ${b})`, dark, ids: [] });
+    if (!buckets.has(key)) buckets.set(key, { color: `rgb(${r}, ${g}, ${b})`, lifted: liftColor(r, g, b), ids: [] });
     buckets.get(key)?.ids.push(i);
+    if (a2[i] > HALO_SHARE) haloIds.push(i);
   }
   const maxCollection = Math.max(...input.collectionCounts, 1);
   const out = { x: 0, y: 0 };
@@ -171,7 +189,8 @@ export function createDotField(input: DotInput) {
       out.x = Math.cos(theta) * r * 1.5;
       out.y = Math.sin(theta) * r * 0.9;
     } else if (kind === "mark") {
-      const [x, y] = markPoint(a1[i], a2[i]);
+      const flow = a1[i] < MARK_FILL_SHARE || sat[i] < GRAY_SAT ? a2[i] : (hue[i] / 360) * 0.85 + a2[i] * 0.15;
+      const [x, y] = markPoint(a1[i], flow);
       out.x = x;
       out.y = y;
     } else if (kind === "spiral") {
@@ -231,11 +250,43 @@ export function createDotField(input: DotInput) {
     }
   }
 
+  let sprite: HTMLCanvasElement | null = null;
+  function glowSprite(): HTMLCanvasElement {
+    if (sprite) return sprite;
+    const c = document.createElement("canvas");
+    c.width = c.height = HALO_SPRITE;
+    const g = c.getContext("2d");
+    if (g) {
+      const grad = g.createRadialGradient(HALO_SPRITE / 2, HALO_SPRITE / 2, 0, HALO_SPRITE / 2, HALO_SPRITE / 2, HALO_SPRITE / 2);
+      grad.addColorStop(0, "rgba(255, 244, 230, 0.9)");
+      grad.addColorStop(0.3, "rgba(255, 190, 120, 0.28)");
+      grad.addColorStop(1, "rgba(255, 150, 60, 0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, HALO_SPRITE, HALO_SPRITE);
+    }
+    sprite = c;
+    return c;
+  }
+  /** A soft additive glow on the brightest dots, so the field shimmers instead of reading as flat specks. */
+  function drawHalos(ctx: CanvasRenderingContext2D, f: DotFrame, n: number): void {
+    const img = glowSprite();
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = f.alpha * 0.55;
+    for (const i of haloIds) {
+      if (i >= n) continue;
+      place(f, i);
+      const size = HALO_PX * (0.7 + a1[i] * 0.8);
+      ctx.drawImage(img, f.centerX + out.x * f.radius - size / 2, f.centerY + out.y * f.radius - size / 2, size, size);
+    }
+    ctx.restore();
+  }
+
   function draw(ctx: CanvasRenderingContext2D, f: DotFrame): void {
     const n = Math.min(count, f.limit);
     ctx.globalAlpha = f.alpha;
-    for (const { color, dark, ids } of buckets.values()) {
-      ctx.fillStyle = f.lift && dark ? DARK_LIFT_COLOR : color;
+    for (const { color, lifted, ids } of buckets.values()) {
+      ctx.fillStyle = f.lift ? lifted : color;
       for (const i of ids) {
         if (i >= n) continue;
         place(f, i);
@@ -243,14 +294,9 @@ export function createDotField(input: DotInput) {
         const x = f.centerX + out.x * f.radius;
         const y = f.centerY + out.y * f.radius;
         ctx.fillRect(x - size / 2, y - size / 2, size, size);
-        if (a2[i] > HALO_SHARE) {
-          const halo = size * HALO_SCALE;
-          ctx.globalAlpha = f.alpha * 0.22;
-          ctx.fillRect(x - halo / 2, y - halo / 2, halo, halo);
-          ctx.globalAlpha = f.alpha;
-        }
       }
     }
+    if (f.lift) drawHalos(ctx, f, n);
     ctx.globalAlpha = 1;
   }
 

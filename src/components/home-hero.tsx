@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { MarkField } from "@/components/mark-field";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Anchor, ArrowRight, Check, ChevronRight, Clock, Cloud, Copy, Flame, Package, ShieldCheck, Sparkles, Users, X, Zap } from "@/components/own-icons";
@@ -87,10 +88,10 @@ const ALL_SLIDES: Slide[] = [
     id: "recap",
     badge: "2026 recap",
     badgeIcon: Sparkles,
-    title: "Year one in review. 2027 starts now.",
-    description: "The year in logos, icons and numbers. Next: visual CSS, our own design system and AI readiness.",
-    cta: { label: "Watch the recap", href: "/recap/2026" },
-    ctaSecondary: { label: "What is next", href: "/recap/2026#2027" },
+    title: "Your 2026 on theSVG. Then 2027 starts.",
+    description: "Watch 8,146 icons fall into place and 20 logos change in 90 seconds, then see what we build next: visual CSS, our own design system and AI readiness.",
+    cta: { label: "Watch the 90 second recap", href: "/recap/2026" },
+    ctaSecondary: { label: "See what is next", href: "/recap/2026#2027" },
     gradient: "from-orange-100/60 via-background to-orange-50/40 dark:from-orange-950/40 dark:via-background dark:to-neutral-950",
     accent: "border-orange-200/50 bg-orange-50/80 text-orange-700 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400",
     blob: "bg-orange-400/15 dark:bg-orange-500/10",
@@ -389,6 +390,7 @@ export function HomeHero({
   markHexes,
 }: HomeHeroProps) {
   const { t } = useT();
+  const router = useRouter();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   // Off screen or in a hidden tab the banner stops rotating (no re-render of the page below) and its animations pause.
@@ -410,6 +412,22 @@ export function HomeHero({
       document.removeEventListener("visibilitychange", apply);
     };
   }, []);
+  /** Click anywhere on the recap banner: a dark circle grows from the click and carries you into the recap. */
+  const openRecap = (e: React.MouseEvent<HTMLDivElement>): void => {
+    if ((e.target as HTMLElement).closest("a,button,input,[role=tab]")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      router.push("/recap/2026");
+      return;
+    }
+    const veil = document.createElement("div");
+    veil.className = "recap-portal";
+    veil.style.setProperty("--x", `${e.clientX}px`);
+    veil.style.setProperty("--y", `${e.clientY}px`);
+    document.body.appendChild(veil);
+    window.setTimeout(() => router.push("/recap/2026"), 650);
+    window.setTimeout(() => veil.classList.add("recap-portal-out"), 1300);
+    window.setTimeout(() => veil.remove(), 1900);
+  };
   const [selectedIcon, setSelectedIcon] = useState<IconEntry | null>(null);
   const [activeCollection, setActiveCollection] = useState<Collection>(defaultCollection ?? "brands");
 
@@ -723,9 +741,10 @@ export function HomeHero({
         <div
           ref={heroRef}
           data-offscreen={!heroVisible}
-          className={`hero-root @container relative isolate overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
+          className={`hero-root @container relative isolate overflow-hidden rounded-3xl ${slide.recap ? "cursor-pointer" : ""} border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onClick={slide.recap ? openRecap : undefined}
         >
           {/* Top highlight edge */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent dark:via-white/10" />
@@ -762,7 +781,12 @@ export function HomeHero({
                     href={withUtm(slide.cta.href, "home_hero")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/cta inline-flex items-center gap-2 rounded-xl bg-foreground min-h-[40px] px-4 py-2 text-xs font-medium text-background shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 hover:opacity-90 hover:shadow-xl sm:px-5 sm:py-2.5 sm:text-sm dark:shadow-black/30"
+                    className={cn(
+                      "group/cta inline-flex items-center gap-2 rounded-xl min-h-[40px] px-4 py-2 text-xs font-medium shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl sm:px-5 sm:py-2.5 sm:text-sm",
+                      slide.recap
+                        ? "recap-cta relative bg-orange-500 font-semibold text-neutral-950 shadow-orange-500/40 hover:bg-orange-400"
+                        : "bg-foreground text-background shadow-black/10 hover:opacity-90 dark:shadow-black/30",
+                    )}
                   >
                     {slideTx.cta}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -913,7 +937,7 @@ export function HomeHero({
               />
               {/* Active glow fill */}
               {i === currentSlide && !isPaused && (
-                <div onAnimationEnd={advanceSlide} className="animate-progress absolute inset-y-0 left-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] [animation-name:progress] [animation-timing-function:linear]" />
+                <div data-recap={Boolean(collectionSlides[i]?.recap)} onAnimationEnd={advanceSlide} className="animate-progress absolute inset-y-0 left-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] data-[recap=true]:[animation-duration:60000ms] [animation-name:progress] [animation-timing-function:linear]" />
               )}
             </button>
           ))}

@@ -29,6 +29,9 @@ const SEEN = {
   "thesvg-hint-dismissed": "1",
   "thesvg-last-seen-post-date": "2999-01-01",
   "thesvg-star-prompt-done": "1",
+  "thesvg-consent": "denied",
+  "thesvg-consent-dismissed": "1",
+  "thesvg-banner-recap-2026": "1",
 };
 const WIDTH = 1600;
 const HEIGHT = 840;

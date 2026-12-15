@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { UiGlyph } from "@/components/ui-glyph";
 import { drawMarkVector, markPoint } from "./dot-field";
+import { createOrb } from "./orb";
 import { usePicks } from "./picks";
 
 export interface ShareFacts {
@@ -19,15 +21,17 @@ export interface ShareFacts {
   url: string;
 }
 
-const W = 1200;
-const H = 630;
+export const CARD_W = 1200;
+export const CARD_H = 630;
+const W = CARD_W;
+const H = CARD_H;
 const ANIM_MS = 4200;
 const VIDEO_HOLD_MS = 1400;
 const MAX_LOGOS = 8;
 const FONT = 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif';
 const ORANGE = "#f97316";
 const CREAM = "#fbf8f4";
-const SHARE_WIDTH = 640;
+const orb = createOrb();
 
 const hash = (n: number): number => {
   const x = Math.sin(n * 91.7 + 17.3) * 43758.5453;
@@ -36,7 +40,7 @@ const hash = (n: number): number => {
 const ease = (t: number): number => 1 - (1 - Math.min(1, Math.max(0, t))) ** 3;
 const clamp01 = (t: number): number => Math.min(1, Math.max(0, t));
 
-function loadImage(src: string): Promise<HTMLImageElement | null> {
+export function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => resolve(img);
@@ -45,12 +49,18 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
-interface Assets {
+export interface Assets {
   glinr: HTMLImageElement | null;
   logos: Map<string, HTMLImageElement | null>;
 }
 
-function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets, label: string, slugs: string[], t: number): void {
+/** Loads the glinr mark and every tool logo the card can show. */
+export async function loadCardAssets(tools: ShareFacts["tools"]): Promise<Assets> {
+  const [glinr, ...logos] = await Promise.all([loadImage("/icons/glinr/default.svg"), ...tools.map((t) => loadImage(t.src))]);
+  return { glinr, logos: new Map(tools.map((t, i) => [t.slug, logos[i]])) };
+}
+
+export function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets, label: string, slugs: string[], t: number): void {
   const bg = ctx.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, "#0a0a0a");
   bg.addColorStop(1, "#1d1007");
@@ -67,6 +77,7 @@ function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets, label
   const cx = W * 0.8;
   const cy = H * 0.36;
   const radius = 230;
+  orb.draw(ctx, cx, cy, radius * 0.98, 4 + t * 3, markT);
   drawMarkVector(ctx, cx, cy, radius, 0.3 * markT, "rgba(251, 248, 244, 0.8)");
   f.hueSample.forEach((hex, i) => {
     const [tx, ty] = markPoint(hash(i), hash(i + 7919));
@@ -280,24 +291,27 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
 
   const enc = encodeURIComponent;
   const links = [
-    ["Post on X", `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(facts.url)}`],
-    ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${enc(facts.url)}`],
-    ["Bluesky", `https://bsky.app/intent/compose?text=${enc(`${text} ${facts.url}`)}`],
-    ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${enc(facts.url)}`],
+    ["Post on X", "x", `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(facts.url)}`],
+    ["LinkedIn", "linkedin", `https://www.linkedin.com/sharing/share-offsite/?url=${enc(facts.url)}`],
+    ["Bluesky", "bluesky", `https://bsky.app/intent/compose?text=${enc(`${text} ${facts.url}`)}`],
+    ["Facebook", "facebook", `https://www.facebook.com/sharer/sharer.php?u=${enc(facts.url)}`],
   ] as const;
-  const btn = "rounded-full border border-black/15 bg-white/70 px-4 py-2 text-sm font-medium text-neutral-900 hover:border-orange-500";
+  const btn = "inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/80 px-4 py-2.5 text-sm font-medium text-neutral-900 transition hover:-translate-y-0.5 hover:border-orange-500 hover:shadow-lg";
 
   return (
     <div>
-      <canvas ref={canvasRef} width={W} height={H} style={{ maxWidth: SHARE_WIDTH }} className="aspect-[1200/630] w-full rounded-3xl shadow-2xl ring-1 ring-black/10" role="img" aria-label={`Share card: ${text}`} />
+      <canvas ref={canvasRef} width={W} height={H} className="aspect-[1200/630] w-full rounded-[2rem] shadow-2xl ring-1 ring-black/10" role="img" aria-label={`Share card: ${text}`} />
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={downloadImage} className="rounded-full bg-neutral-950 px-5 py-2 text-sm font-medium text-white hover:bg-orange-600">Download image</button>
-        <button type="button" onClick={downloadVideo} className="rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-neutral-950 hover:bg-orange-400">Download video</button>
-        {links.map(([name, href]) => (
-          <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={btn}>{name}</a>
+        <button type="button" onClick={downloadImage} className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-orange-600"><UiGlyph name="image" className="size-4" plain />Download image</button>
+        <button type="button" onClick={downloadVideo} className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-neutral-950 shadow-[0_10px_30px_-10px_rgba(249,115,22,0.8)] transition hover:-translate-y-0.5 hover:bg-orange-400"><UiGlyph name="camera" className="size-4" plain />Download video</button>
+        {links.map(([name, slug, href]) => (
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={btn}>
+            <img src={`/icons/${slug}/default.svg`} alt="" className="size-4 object-contain" />
+            {name}
+          </a>
         ))}
-        <button type="button" onClick={copy} className={btn}>{copied ? "Copied" : "Copy text and link"}</button>
-        <button type="button" onClick={share} className={btn}>Share...</button>
+        <button type="button" onClick={copy} className={btn}><UiGlyph name="copy" className="size-4" plain />{copied ? "Copied" : "Copy text and link"}</button>
+        <button type="button" onClick={share} className={btn}><UiGlyph name="share" className="size-4" plain />Share...</button>
       </div>
       <p className="mt-3 min-h-5 text-sm text-muted-foreground">{status || "Attach the image or video to your post. The card is drawn in your browser and never uploaded."}</p>
     </div>

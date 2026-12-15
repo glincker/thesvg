@@ -118,31 +118,38 @@ export function SpotlightPanel({ data }: { data: SpotlightData }) {
 export function SearchPanel({ searches }: { searches: SearchPanelData[] }) {
   return (
     <div data-panel="search" className="invisible absolute inset-0 opacity-0">
-      <div className="absolute inset-x-0 bottom-[16%] flex flex-col items-center gap-6 px-6">
-        <div className="flex min-h-24 flex-wrap items-center justify-center gap-3">
-          {searches.map((s, qi) =>
-            s.results.map((r, j) => (
-              <div key={`${s.query}-${r.slug}`} data-res="" data-qi={qi} data-j={j} className="flex w-24 flex-col items-center gap-1 opacity-0 will-change-transform">
-                <div className={`flex h-20 w-20 items-center justify-center rounded-2xl p-4 shadow-md ring-1 ring-black/5 ${r.logo.tile}`}>
-                  <img src={r.logo.src} alt={r.logo.alt} className="max-h-full max-w-full object-contain" />
-                </div>
-                <span className="w-full truncate text-center text-[11px] text-[var(--muted)]">{r.title}</span>
-              </div>
-            )),
-          )}
-        </div>
-        <div className="flex w-[min(34rem,90vw)] items-center gap-3 rounded-2xl border border-orange-400 bg-white px-5 py-4 font-mono text-neutral-900 shadow-[0_0_40px_rgba(255,106,0,0.25)]">
-          <span className="text-orange-600">&gt;</span>
+      <div className="absolute inset-x-0 top-[17%] bottom-[16%] flex flex-col items-center justify-center gap-10 px-4 sm:pl-[22%]">
+        <div className={`flex w-[min(40rem,92vw)] items-center gap-3 rounded-[1.75rem] px-6 py-5 font-mono text-lg text-[var(--ink)] ${GLASS_TILE} shadow-[0_0_60px_rgba(249,115,22,0.3)]`}>
+          <span className="text-[var(--accent)]">&gt;</span>
           <span data-typed="" className="flex-1" />
-          <span className="h-5 w-2 animate-pulse bg-orange-500" />
-          <span data-count="" className="text-xs tracking-wider text-neutral-500 uppercase" />
+          <span className="h-6 w-2 animate-pulse bg-orange-500" />
+          <span data-count="" className="rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-950 uppercase empty:hidden" />
+        </div>
+        <div className="relative h-[17rem] w-[min(54rem,94vw)] sm:h-[19rem]">
+          <div className="absolute inset-0 grid grid-cols-3 content-start justify-items-center gap-x-4 gap-y-5 sm:grid-cols-6" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, i) => (
+              <div key={i} data-skel="" className="aspect-square w-full max-w-28 animate-pulse rounded-[1.6rem] border border-[var(--glass-line)] bg-[var(--glass)] opacity-0" />
+            ))}
+          </div>
+          {searches.map((s, qi) => (
+            <div key={s.query} className="absolute inset-0 grid grid-cols-3 content-start justify-items-center gap-x-4 gap-y-5 sm:grid-cols-6">
+              {s.results.map((r, j) => (
+                <div key={`${s.query}-${r.slug}`} data-res="" data-qi={qi} data-j={j} className="flex w-full max-w-28 flex-col items-center gap-2 opacity-0 will-change-transform">
+                  <div className={`flex aspect-square w-full items-center justify-center rounded-[1.6rem] p-5 shadow-xl ring-1 ring-black/5 ${r.logo.tile}`}>
+                    <img src={r.logo.src} alt={r.logo.alt} className="max-h-full max-w-full object-contain" />
+                  </div>
+                  <span className="w-full truncate text-center text-xs font-medium text-[var(--ink)]">{r.title}</span>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </div>
   );
 }
 
-const LEVEL_CLASSES = ["bg-white/[0.06]", "bg-orange-950", "bg-orange-800", "bg-orange-600", "bg-orange-400"] as const;
+const LEVEL_CLASSES = ["bg-white/[0.07]", "bg-[#3a2a1f]", "bg-[#7c2d12]", "bg-[#c2410c]", "bg-[#f97316]"] as const;
 const LEVEL_STEPS = 4;
 
 const DAY_MS = 86_400_000;
@@ -164,14 +171,14 @@ export function CalendarPanel({ data }: { data: CalendarPanelData }) {
   };
   return (
     <div data-panel="cal" className="invisible absolute inset-0 opacity-0">
-      <div className="absolute inset-x-0 top-[18%] flex flex-col items-center px-6">
-        <div onPointerMove={onMove} onPointerLeave={() => setHover(null)} className="pointer-events-auto grid w-[min(62rem,92vw)] auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]">
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
+        <div onPointerMove={onMove} onPointerLeave={() => setHover(null)} className="pointer-events-auto grid w-[min(86rem,92vw)] auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]">
           {data.counts.map((count, i) => {
             const level = count === 0 ? 0 : Math.max(1, Math.ceil((Math.sqrt(count) / Math.sqrt(peak)) * LEVEL_STEPS));
             return <div key={i} data-cell={i} className={`aspect-square rounded-[4px] opacity-0 transition-transform hover:scale-125 ${LEVEL_CLASSES[level]} ${i === data.busiestIndex ? "ring-2 ring-orange-300" : ""}`} />;
           })}
         </div>
-        <p data-busiest className="mt-6 h-4 font-mono text-xs tracking-wider text-[var(--accent)] uppercase opacity-0">{hover ?? data.busiestLabel}</p>
+        <p data-busiest className="mt-8 font-mono text-sm tracking-wider text-[var(--accent)] uppercase opacity-0 sm:text-base">{hover ?? data.busiestLabel}</p>
         <p className="mt-1 text-sm text-[var(--muted)]">{data.activeDays} days with new icons. Hover a square.</p>
       </div>
     </div>
@@ -204,9 +211,9 @@ export function ReportPanel() {
 export function CarouselPanel({ pairs }: { pairs: ArchivePair[] }) {
   return (
     <div data-panel="ring" className="invisible absolute inset-0 opacity-0 [perspective:1400px]">
-      <div data-orbit className="absolute top-[40%] left-1/2 h-0 w-0 [transform-style:preserve-3d]">
+      <div data-orbit className="absolute top-[44%] left-1/2 h-0 w-0 [transform-style:preserve-3d]">
         {pairs.map((pair, i) => (
-          <div key={pair.title} data-card={i} className="absolute top-0 left-0 w-[9.5rem] -translate-x-1/2 -translate-y-1/2 [transform-style:preserve-3d] sm:w-44">
+          <div key={pair.title} data-card={i} className="absolute top-0 left-0 w-[10.5rem] -translate-x-1/2 -translate-y-1/2 [transform-style:preserve-3d] sm:w-52">
             <div data-flip className="relative aspect-[4/5] [transform-style:preserve-3d]">
               <div className="absolute inset-0 flex flex-col rounded-3xl bg-[#fffaf3] p-3 shadow-2xl [backface-visibility:hidden]">
                 <div className={`flex flex-1 items-center justify-center rounded-2xl p-4 ${pair.after.tile}`}>
@@ -258,28 +265,30 @@ export interface UiBurstData {
   lookSlug: string;
 }
 
+const GLASS_TILE = "border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_14px_30px_-18px_rgba(10,10,10,0.45)]";
+
+/** Icons snap into a grid of glass tiles, then a wave restyles every tile through all the looks. */
 export function UiBurstPanel({ data }: { data: UiBurstData }) {
   return (
     <div data-panel="ui" className="invisible absolute inset-0 opacity-0">
-      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div data-ugrid className="absolute inset-0 grid grid-cols-6 content-center gap-3 px-4 sm:grid-cols-8 sm:gap-4 lg:grid-cols-10 lg:px-14" aria-hidden="true">
         {data.burstSlugs.map((slug) => (
-          <img key={slug} data-ub loading="eager" src={`/ui/${slug}/${data.looks.includes("glass") ? "glass" : data.looks[0]}.svg`} alt="" className="absolute top-1/2 left-1/2 h-14 w-14 opacity-0 will-change-transform sm:h-20 sm:w-20" />
+          <div key={slug} data-utile={slug} className={`flex aspect-square items-center justify-center rounded-[1.5rem] opacity-0 will-change-transform ${GLASS_TILE}`}>
+            <img data-uimg src={`/ui/${slug}/${data.looks[0]}.svg`} alt="" className="h-3/5 w-3/5" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
+          </div>
         ))}
       </div>
-      <div data-ubnum className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <p data-ubvalue className="text-[clamp(4rem,16vw,12rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
-        <p className="mt-2 text-xl font-semibold text-[var(--accent)] sm:text-3xl">UI icons, drawn in-house</p>
-        <p className="mt-2 text-[var(--muted)]">{data.sets} sets. {data.looks.length} looks each.</p>
-      </div>
-      <div data-looks className="absolute inset-x-0 bottom-[16%] flex flex-wrap items-end justify-center gap-3 px-4 opacity-0 sm:gap-6">
-        {data.looks.map((look) => (
-          <figure key={look} data-look className="flex w-20 flex-col items-center gap-2 opacity-0 sm:w-24">
-            <div className="flex h-20 w-20 items-center justify-center rounded-3xl p-3 sm:h-24 sm:w-24 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
-              <img src={`/ui/${data.lookSlug}/${look}.svg`} alt={`${data.lookSlug} in the ${look} look`} className="h-full w-full" loading="eager" />
-            </div>
-            <figcaption className="font-mono text-[10px] tracking-wider text-[var(--muted)] uppercase">{look}</figcaption>
-          </figure>
-        ))}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
+        <div data-ucenter className={`rounded-[2.5rem] px-8 py-7 text-center backdrop-blur-xl sm:px-14 ${GLASS_TILE}`}>
+          <p data-ubvalue className="text-[clamp(3.5rem,13vw,10rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
+          <p className="mt-2 text-xl font-semibold text-[var(--accent)] sm:text-3xl">UI icons, drawn in-house</p>
+          <p className="mt-1 text-sm text-[var(--muted)]">{data.sets} sets. {data.looks.length} looks each, restyled live.</p>
+          <ul className="mt-4 flex flex-wrap justify-center gap-1.5">
+            {data.looks.map((look) => (
+              <li key={look} data-ulook={look} className="rounded-full border border-[var(--glass-line)] px-2.5 py-1 font-mono text-[10px] tracking-wider text-[var(--muted)] uppercase transition-colors data-[on=true]:border-orange-500 data-[on=true]:bg-orange-500 data-[on=true]:text-neutral-950">{look}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   );

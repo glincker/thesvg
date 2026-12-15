@@ -53,7 +53,7 @@ export function MarkField({ hexes, className, tone = "auto" }: Readonly<MarkFiel
     };
     const draw = (now: number): void => {
       const boot = reduced ? 1 : smooth(Math.min(1, (now - t0) / BOOT_MS));
-      const radius = Math.min(W, H) * 0.5;
+      const radius = Math.min(W, H) * 0.4;
       const cx = W / 2;
       const cy = H / 2;
       ctx.clearRect(0, 0, W, H);

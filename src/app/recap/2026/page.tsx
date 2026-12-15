@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://thesvg.org/recap/2026",
     siteName: "theSVG",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "theSVG - The Open SVG Brand Library" }],
+    images: [{ url: "/og-recap-2026.png", width: 1200, height: 630, alt: "theSVG 2026 in review: 8,146 brand icons in year one" }],
   },
-  twitter: { card: "summary_large_image", title: `${TITLE} | theSVG`, description: DESCRIPTION, images: ["/og-image.png"] },
+  twitter: { card: "summary_large_image", title: `${TITLE} | theSVG`, description: DESCRIPTION, images: ["/og-recap-2026.png"] },
   alternates: { canonical: "https://thesvg.org/recap/2026" },
 };
 

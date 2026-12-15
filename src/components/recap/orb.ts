@@ -30,7 +30,7 @@ export function createOrb() {
   });
   const groups = TINTS.map((_, t) => shell.filter((p) => p.tint === t));
 
-  function draw(ctx: CanvasRenderingContext2D, cx: number, cy: number, R: number, time: number, alpha: number): void {
+  function draw(ctx: CanvasRenderingContext2D, cx: number, cy: number, R: number, time: number, alpha: number, light = false): void {
     if (alpha <= 0.01) return;
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
@@ -52,7 +52,9 @@ export function createOrb() {
     const sinT = Math.sin(TILT);
     groups.forEach((group, t) => {
       ctx.fillStyle = `rgb(${TINTS[t]})`;
-      for (const p of group) {
+      const stride = light ? 2 : 1;
+      for (let gi = 0; gi < group.length; gi += stride) {
+        const p = group[gi];
         const swirl = Math.sin(p.y * 3 + time * 0.4) * 0.18;
         const x0 = p.x * Math.cos(swirl) + p.z * Math.sin(swirl);
         const z0 = -p.x * Math.sin(swirl) + p.z * Math.cos(swirl);
@@ -73,7 +75,7 @@ export function createOrb() {
       const spin = time * (0.5 + ri * 0.22) * (ri % 2 ? -1 : 1);
       ctx.strokeStyle = ri === 0 ? "rgba(249, 115, 22, 1)" : ri === 1 ? "rgba(253, 230, 200, 1)" : "rgba(125, 211, 252, 1)";
       ctx.lineWidth = 1.3;
-      for (let k = 0; k < RING_POINTS; k += 3) {
+      for (let k = 0; k < RING_POINTS; k += light ? 6 : 3) {
         const a = (k / RING_POINTS) * TAU + spin;
         const head = (Math.sin(a * 2 + time) + 1) / 2;
         const pos = (ang: number) => {
@@ -94,7 +96,7 @@ export function createOrb() {
     });
 
     // Currents racing around the logo outline.
-    for (let i = 0; i < STREAMS; i++) {
+    for (let i = 0; i < (light ? STREAMS / 2 : STREAMS); i++) {
       const speed = 0.045 + hash(i + 70) * 0.05;
       const base = hash(i) + time * speed;
       for (let k = 0; k < STREAM_TAIL; k++) {
@@ -102,7 +104,7 @@ export function createOrb() {
         ctx.globalAlpha = Math.min(1, (1 - k / STREAM_TAIL) * 0.9 * alpha);
         ctx.fillStyle = k === 0 ? "rgb(255, 244, 230)" : `rgb(${i % 3 === 0 ? "249, 115, 22" : "253, 186, 116"})`;
         const size = k === 0 ? 3 : 2;
-        ctx.fillRect(cx + ux * R * 2 - size / 2, cy + uy * R * 2 - size / 2, size, size);
+        ctx.fillRect(cx + (ux * R) / 0.98 - size / 2, cy + (uy * R) / 0.98 - size / 2, size, size);
       }
     }
 

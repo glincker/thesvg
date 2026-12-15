@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createDotField, drawMarkVector, type DotFrame, type DotInput, type Layout } from "./dot-field";
 import { BrandMark } from "./brand-mark";
+import { Transport, type SceneMark } from "./transport";
 import { createOrb } from "./orb";
 import { usePicks } from "./picks";
 import {
@@ -98,6 +99,38 @@ const WATCH_SECONDS: [Range, number][] = [
   [R.hero, 4], [R.year, 4], [R.chapters, 13], [R.moves, 5], [R.news, 7], [R.dots, 14], [R.nums, 12], [R.ui, 10], [R.cal, 5], [R.search, 8], [R.spot, 7], [R.report, 4], [R.ring, 9],
 ];
 const WATCH_GAP_SECONDS_PER_UNIT = 80;
+const WATCH_START = 0.004;
+const DOCK_EDGE_PX = 110;
+const DOCK_HOLD_MS = 2800;
+const DOCK_FIRST_HOLD_MS = 4500;
+const DOCK_HOVER_HOLD_MS = 1400;
+const DOCK_TOUCH_HOLD_MS = 3800;
+const JUMP_MS = 1100;
+
+/** The story as a list of scenes: where each starts and what to call it, for jumping and scrubbing. */
+const SCENES: (SceneMark & { at: number })[] = [
+  { label: "Intro", at: R.hero[0], pos: "left-[0%]" },
+  { label: "Our year", at: R.year[0], pos: "left-[5.5%]" },
+  { label: "Marks that moved", at: R.chapters[0], pos: "left-[9.5%]" },
+  { label: "Also on the move", at: R.moves[0], pos: "left-[25.5%]" },
+  { label: "Around the icon world", at: R.news[0], pos: "left-[31.5%]" },
+  { label: "Every icon", at: R.dots[0], pos: "left-[40%]" },
+  { label: "By the numbers", at: R.nums[0], pos: "left-[51%]" },
+  { label: "UI icons", at: R.ui[0], pos: "left-[61%]" },
+  { label: "Every day we shipped", at: R.cal[0], pos: "left-[71%]" },
+  { label: "Search", at: R.search[0], pos: "left-[77%]" },
+  { label: "Documented", at: R.spot[0], pos: "left-[83%]" },
+  { label: "Report a logo", at: R.report[0], pos: "left-[90%]" },
+  { label: "Old to new", at: R.ring[0], pos: "left-[94%]" },
+];
+const sceneAt = (p: number): number => {
+  let idx = 0;
+  SCENES.forEach((sc, i) => {
+    if (p >= sc.at - 0.002) idx = i;
+  });
+  return idx;
+};
+const easeInOut = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const WATCH_END = 0.985;
 
 const DEPTH = 300;
@@ -124,6 +157,9 @@ const DRIFT_TILE_COUNT = 26;
 const DUST_COUNT = 90;
 const RIPPLE_COUNT = 4;
 const RIPPLE_SECONDS = 9;
+const SLOW_FRAME_MS = 26;
+const FAST_FRAME_MS = 19;
+const SLOW_FRAMES_TO_LIGHTEN = 90;
 
 type RGB = readonly [number, number, number];
 interface Palette {
@@ -203,6 +239,12 @@ export function FallScene(props: Readonly<FallSceneProps>) {
   const picksRef = useRef<string[]>([]);
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState(1.5);
+  const [reverse, setReverse] = useState(false);
+  const [active, setActive] = useState(0);
+  const [dockOpen, setDockOpen] = useState(true);
+  const dockTimer = useRef(0);
+  const dockHover = useRef(false);
+  const jumpFrame = useRef(0);
   const yours = useMemo(() => new Set(picks.tools), [picks.tools]);
   const first = picks.tools.find((t) => toolSpot[t]);
 
@@ -230,36 +272,160 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     };
   }, [wall.length, moves.length, news.length]);
 
-  // Watch mode: scroll the page by itself at the pace of the timetable until the end, then glide to the share card.
+  /** Show the dock now and tuck it away again after a pause, unless the pointer is on it. */
+  const openDock = (holdMs = DOCK_HOLD_MS): void => {
+    setDockOpen(true);
+    window.clearTimeout(dockTimer.current);
+    dockTimer.current = window.setTimeout(() => {
+      if (!dockHover.current) setDockOpen(false);
+    }, holdMs);
+  };
+
+  useEffect(() => {
+    if (still) return;
+    const first = window.setTimeout(() => openDock(DOCK_FIRST_HOLD_MS), 0);
+    const onMove = (e: PointerEvent): void => {
+      if (e.clientY > window.innerHeight - DOCK_EDGE_PX) openDock(DOCK_HOVER_HOLD_MS);
+    };
+    const onTouch = (e: TouchEvent): void => {
+      if (e.touches[0] && e.touches[0].clientY > window.innerHeight - DOCK_EDGE_PX * 1.4) openDock(DOCK_TOUCH_HOLD_MS);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("touchstart", onTouch);
+      window.clearTimeout(first);
+      window.clearTimeout(dockTimer.current);
+    };
+  }, [still]);
+
+  const geometry = (): { top: number; span: number } | null => {
+    const track = trackRef.current;
+    if (!track) return null;
+    return { top: track.getBoundingClientRect().top + window.scrollY, span: track.offsetHeight - window.innerHeight };
+  };
+  const progressNow = (): number => {
+    const g = geometry();
+    return g ? clamp((window.scrollY - g.top) / g.span) : 0;
+  };
+  /** Glide the page to a point in the story, easing in and out, whatever the CSS scroll behaviour says. */
+  const jumpTo = (target: number): void => {
+    const g = geometry();
+    if (!g) return;
+    cancelAnimationFrame(jumpFrame.current);
+    const from = window.scrollY;
+    const to = g.top + clamp(target) * g.span;
+    const duration = Math.min(JUMP_MS * 1.6, Math.max(500, Math.abs(to - from) / 14));
+    const start = performance.now();
+    const step = (now: number): void => {
+      const t = clamp((now - start) / duration);
+      window.scrollTo({ top: from + (to - from) * easeInOut(t), behavior: "instant" });
+      if (t < 1) jumpFrame.current = requestAnimationFrame(step);
+    };
+    jumpFrame.current = requestAnimationFrame(step);
+  };
+  const goScene = (delta: number): void => {
+    setPlaying(false);
+    const p = progressNow();
+    const idx = sceneAt(p);
+    let next = idx + delta;
+    if (delta < 0 && p > SCENES[idx].at + WATCH_START * 2) next = idx;
+    if (next >= SCENES.length) {
+      document.getElementById("share")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    jumpTo(SCENES[Math.max(0, next)].at);
+  };
+  const toEnd = (): void => {
+    setPlaying(false);
+    document.getElementById("share")?.scrollIntoView({ behavior: "smooth" });
+  };
+  const toStart = (): void => {
+    setPlaying(false);
+    jumpTo(0);
+  };
+  const toggleReverse = (): void => setReverse((v) => !v);
+
+  // Watch mode: the page scrolls itself at the pace of the timetable, forwards or backwards.
   useEffect(() => {
     if (!playing || still) return;
-    const track = trackRef.current;
-    if (!track) return;
     let frame = 0;
     let last = performance.now();
     const stop = (): void => setPlaying(false);
     const tick = (now: number): void => {
+      const g = geometry();
+      if (!g) return;
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
-      const rect = track.getBoundingClientRect();
-      const span = rect.height - window.innerHeight;
-      const p = clamp(-rect.top / span);
-      if (p >= WATCH_END) {
+      const p = clamp((window.scrollY - g.top) / g.span);
+      if (!reverse && p >= WATCH_END) {
         stop();
         document.getElementById("share")?.scrollIntoView({ behavior: "smooth" });
         return;
       }
-      window.scrollTo({ top: window.scrollY + dt * watchSpeed(p) * rate * span, behavior: "instant" });
+      if (reverse && p <= WATCH_START) {
+        stop();
+        return;
+      }
+      window.scrollTo({ top: window.scrollY + (reverse ? -1 : 1) * dt * watchSpeed(p) * rate * g.span, behavior: "instant" });
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    const interrupts = ["wheel", "touchstart", "keydown"] as const;
+    const interrupts = ["wheel", "touchstart"] as const;
     interrupts.forEach((e) => window.addEventListener(e, stop, { passive: true }));
     return () => {
       cancelAnimationFrame(frame);
       interrupts.forEach((e) => window.removeEventListener(e, stop));
     };
-  }, [playing, rate, still]);
+  }, [playing, rate, reverse, still]);
+
+  // Keep the scrubber and the scene name in step with the scroll.
+  useEffect(() => {
+    if (still) return;
+    let frame = 0;
+    const sync = (): void => {
+      frame = 0;
+      const p = progressNow();
+      const fill = trackRef.current?.querySelector<HTMLElement>("[data-recap-fill]");
+      if (fill) fill.style.width = `${(p * 100).toFixed(2)}%`;
+      setActive(sceneAt(p));
+    };
+    const onScroll = (): void => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    frame = requestAnimationFrame(sync);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [still]);
+
+  // Keyboard: space plays or pauses, arrows hop scenes, Home and End jump to either end, R reverses.
+  useEffect(() => {
+    if (still) return;
+    const onKey = (e: KeyboardEvent): void => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      openDock();
+      if (e.key === "ArrowRight") goScene(1);
+      else if (e.key === "ArrowLeft") goScene(-1);
+      else if (e.key === "Home") toStart();
+      else if (e.key === "End") toEnd();
+      else if (e.key === "r" || e.key === "R") toggleReverse();
+      else if (e.key === " " && el?.tagName !== "BUTTON") setPlaying((v) => !v);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [still]);
 
   useEffect(() => {
     if (still) return;
@@ -288,16 +454,20 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     const results = all("[data-res]");
     const typed = one("[data-typed]");
     const countEl = one("[data-count]");
+    const skels = all("[data-skel]");
     const cells = all("[data-cell]");
     const busiest = one("[data-busiest]");
     const reportCard = one("[data-report-card]");
     const reportTyped = one("[data-r-typed]");
     const numEls = all("[data-num]");
-    const ubs = all("[data-ub]");
-    const ubNum = one("[data-ubnum]");
+    const utiles = all("[data-utile]");
+    const uimgs = all<HTMLImageElement>("[data-uimg]");
+    const ugrid = one("[data-ugrid]");
     const ubValue = one("[data-ubvalue]");
-    const looksRow = one("[data-looks]");
-    const lookEls = all("[data-look]");
+    const ulooks = all("[data-ulook]");
+    const uLast = utiles.map(() => -1);
+    let uOffsets: { x: number; y: number }[] = [];
+    let uPreloaded = false;
     const orbit = one("[data-orbit]");
     const cards = all("[data-card]");
     const dotField = createDotField(dots);
@@ -318,6 +488,9 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     let py = 0;
     let mouse: { x: number; y: number } | null = null;
     let lastTime = performance.now();
+    let frameMs = 16;
+    let slowFrames = 0;
+    let light = false;
     const t0 = performance.now();
 
     const resize = (): void => {
@@ -421,8 +594,8 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       }
       drawMarkVector(ctx, cx, cy, radius, 0.45 * boot * (1 - dive), "rgba(251, 248, 244, 0.95)");
       const frameState: DotFrame = { time, from: "cloud", to: "mark", morph: boot, centerX: cx, centerY: cy, radius, alpha, limit: dotField.count, wobble: boot, lift: true, pointer: mouse ? { x: (mouse.x - cx) / radius, y: (mouse.y - cy) / radius } : null };
-      orb.draw(ctx, cx, cy, radius * 0.98, time, alpha * boot);
-      dotField.draw(ctx, { ...frameState, time: time - 0.3, alpha: alpha * 0.3 });
+      orb.draw(ctx, cx, cy, radius * 0.98, time, alpha * boot, light);
+      if (!light) dotField.draw(ctx, { ...frameState, time: time - 0.3, alpha: alpha * 0.3 });
       dotField.draw(ctx, frameState);
     };
 
@@ -440,7 +613,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, H);
       }
-      for (let i = 0; i < DRIFT_TILE_COUNT; i++) {
+      for (let i = 0; i < (light ? DRIFT_TILE_COUNT / 2 : DRIFT_TILE_COUNT); i++) {
         const size = 14 + hash(i + 90) * 76;
         const span = W + size * 2;
         const x = ((hash(i) * span + time * (6 + hash(i + 20) * 14)) % span) - size + px * size * 0.12;
@@ -598,7 +771,10 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       }
       const s = FOCUS / d;
       const o = ramp(d, NEAR, 1.4) * (1 - ramp(d, FAR - 2.5, FAR));
-      f.el.style.opacity = String(o);
+      const sx = W / 2 + (f.x / d) * (W / 2);
+      const sy = H / 2 + (f.y / d) * (H / 2);
+      const overText = sx < Math.min(680, W * 0.5) && sy > H * 0.48 && sy < H * 0.94;
+      f.el.style.opacity = String(o * (overText ? 0.18 : 1));
       f.el.style.transform = `translate3d(${(f.x / d) * (W / 2) + px * 18}px, ${(f.y / d) * (H / 2) + py * 12}px, 0) translate(-50%, -50%) rotate(${f.tilt * (1 - o * 0.6)}deg) scale(${Math.min(s, 3.2)})`;
     };
 
@@ -608,6 +784,11 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const time = now / 1000;
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
+      // Quality guard: if frames keep taking too long, drop the costly extras until the machine keeps up again.
+      frameMs += (dt * 1000 - frameMs) * 0.05;
+      slowFrames = frameMs > SLOW_FRAME_MS ? slowFrames + 1 : Math.max(0, slowFrames - 2);
+      if (slowFrames > SLOW_FRAMES_TO_LIGHTEN) light = true;
+      else if (slowFrames === 0 && frameMs < FAST_FRAME_MS) light = false;
       ps = ps < 0 ? raw : ps + (raw - ps) * SMOOTH;
       if (Math.abs(raw - ps) < 1e-5) ps = raw;
       const p = ps;
@@ -694,27 +875,41 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         });
       }
 
-      // UI icons: a burst from the centre, then one glyph in all seven looks.
+      // UI icons: glyphs snap into a grid of glass tiles, then a wave restyles every tile through the looks.
       const tu = showPanel("ui", p, R.ui);
-      if (inside(p, R.ui)) {
-        const collapse = smooth(ramp(tu, 0.5, 0.62));
-        const reach = Math.min(W, H) * (W > H ? 0.78 : 0.6);
-        ubs.forEach((img, k) => {
-          const angle = hash(k + 5) * TAU;
-          const dist = (0.3 + 0.7 * hash(k + 9)) * reach;
-          const e = smooth(ramp(tu, 0.04 + k * 0.004, 0.34));
-          const out = e * (1 - collapse);
-          img.style.opacity = String(out);
-          img.style.transform = `translate3d(${Math.cos(angle) * dist * out}px, ${Math.sin(angle) * dist * out * 0.7}px, 0) translate(-50%, -50%) rotate(${angle * 20 + e * 240}deg) scale(${0.3 + 0.9 * out})`;
+      if (p > R.ui[0] - 0.04 && !uPreloaded) {
+        uPreloaded = true;
+        utiles.forEach((tile) => ui.looks.forEach((look) => {
+          new Image().src = `/ui/${tile.dataset.utile}/${look}.svg`;
+        }));
+      }
+      if (inside(p, R.ui) && ugrid) {
+        if (uOffsets.length !== utiles.length) {
+          const box = ugrid.getBoundingClientRect();
+          uOffsets = utiles.map((t) => ({ x: t.offsetLeft + t.offsetWidth / 2 - box.width / 2, y: t.offsetTop + t.offsetHeight / 2 - box.height / 2 }));
+        }
+        const looksCount = ui.looks.length;
+        const phase = ramp(tu, 0.22, 0.88) * (looksCount + 1.4);
+        utiles.forEach((tile, i) => {
+          const stagger = hash(i + 61) * 0.3;
+          const e = smooth(ramp(tu, stagger * 0.5, 0.2 + stagger * 0.5));
+          const diag = ((i % 8) + Math.floor(i / 8)) / 12;
+          const raw = phase - diag * 1.3;
+          const idx = clamp(Math.floor(raw), 0, looksCount - 1);
+          const bump = raw > 0 && raw < looksCount ? Math.max(0, 1 - (raw - Math.floor(raw)) * 3.2) * 0.2 : 0;
+          if (uLast[i] !== idx) {
+            uLast[i] = idx;
+            uimgs[i].src = `/ui/${tile.dataset.utile}/${ui.looks[idx]}.svg`;
+          }
+          const o = uOffsets[i];
+          tile.style.opacity = String(e);
+          tile.style.transform = `translate3d(${-o.x * (1 - e)}px, ${-o.y * (1 - e)}px, 0) rotate(${(1 - e) * (hash(i + 3) - 0.5) * 140}deg) scale(${0.25 + 0.75 * e + bump})`;
         });
-        if (ubNum) ubNum.style.opacity = String(ramp(tu, 0, 0.1) * (1 - collapse));
-        if (ubValue) ubValue.textContent = Math.round(ui.total * easeOut(ramp(tu, 0.04, 0.4))).toLocaleString("en-US");
-        if (looksRow) looksRow.style.opacity = String(collapse);
-        lookEls.forEach((el, j) => {
-          const o = smooth(ramp(tu, 0.58 + j * 0.04, 0.7 + j * 0.04));
-          el.style.opacity = String(o);
-          el.style.transform = `translate3d(0, ${(1 - o) * 30}px, 0) scale(${0.85 + 0.15 * o})`;
+        const lead = clamp(Math.floor(phase), 0, looksCount - 1);
+        ulooks.forEach((chip, j) => {
+          chip.dataset.on = String(j === lead);
         });
+        if (ubValue) ubValue.textContent = Math.round(ui.total * easeOut(ramp(tu, 0.05, 0.5))).toLocaleString("en-US");
       }
 
       // Calendar: squares light up left to right.
@@ -733,13 +928,18 @@ export function FallScene(props: Readonly<FallSceneProps>) {
         const q = clamp(Math.floor(ts * searches.length), 0, searches.length - 1);
         const tq = ts * searches.length - q;
         const query = searches[q].query;
-        const n = Math.ceil(ramp(tq, 0.05, 0.5) * query.length);
+        const n = Math.ceil(ramp(tq, 0.05, 0.36) * query.length);
         typed.textContent = query.slice(0, n);
+        const skel = 0.55 * smooth(ramp(tq, 0.04, 0.18)) * (1 - smooth(ramp(tq, 0.4, 0.52)));
+        skels.forEach((el) => {
+          el.style.opacity = String(skel);
+        });
         countEl.textContent = n >= query.length ? `${searches[q].total.toLocaleString("en-US")} found` : "";
         results.forEach((el) => {
-          const on = Number(el.dataset.qi) === q ? smooth(ramp(tq, 0.52 + Number(el.dataset.j) * 0.05, 0.66 + Number(el.dataset.j) * 0.05)) * (1 - ramp(tq, 0.94, 1)) : 0;
+          const j = Number(el.dataset.j);
+          const on = Number(el.dataset.qi) === q ? smooth(ramp(tq, 0.4 + j * 0.028, 0.56 + j * 0.028)) * (1 - ramp(tq, 0.96, 1)) : 0;
           el.style.opacity = String(on);
-          el.style.transform = `translate3d(0, ${(1 - on) * 24}px, 0) scale(${0.8 + 0.2 * on})`;
+          el.style.transform = `translate3d(0, ${(1 - on) * -90}px, 0) scale(${0.55 + 0.45 * on})`;
         });
       }
 
@@ -807,7 +1007,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       window.removeEventListener("pointermove", onPointer);
       cancelAnimationFrame(frame);
     };
-  }, [chapters.length, layout, still, dots, searches, tools, pickIndex, slams, ui.total]);
+  }, [chapters.length, layout, still, dots, searches, tools, pickIndex, slams, ui.total, ui.looks]);
 
   if (still) return <StillStory stats={stats} chapters={chapters} moves={moves} news={news} />;
 
@@ -966,13 +1166,36 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           </nav>
         </header>
 
-        <div className="absolute bottom-4 left-4 z-30 flex items-center gap-2 rounded-full bg-neutral-950/85 px-3 py-2 text-xs text-neutral-100 shadow-lg backdrop-blur sm:bottom-6 sm:left-6">
-          <button type="button" onClick={() => setPlaying((v) => !v)} className="rounded-full bg-orange-500 px-3 py-1 font-semibold text-neutral-950">{playing ? "Pause" : "Watch it"}</button>
-          {[1, 1.5, 2].map((r) => (
-            <button key={r} type="button" onClick={() => setRate(r)} aria-pressed={rate === r} className={`rounded-full px-2 py-1 ${rate === r ? "bg-white/20" : "text-neutral-400 hover:text-white"}`}>{r}x</button>
-          ))}
-        </div>
-        <p className="pointer-events-none absolute inset-x-0 bottom-5 text-center font-mono text-[11px] tracking-widest text-[var(--muted)] uppercase">scroll to fall in</p>
+        <Transport
+          scenes={SCENES}
+          open={dockOpen}
+          onHover={(h) => {
+            dockHover.current = h;
+            if (h) openDock(DOCK_HOVER_HOLD_MS);
+          }}
+          active={active}
+          playing={playing}
+          reverse={reverse}
+          rate={rate}
+          onPlayToggle={() => {
+            setPlaying((v) => !v);
+            openDock();
+          }}
+          onPrev={() => goScene(-1)}
+          onNext={() => goScene(1)}
+          onStart={toStart}
+          onEnd={toEnd}
+          onReverse={toggleReverse}
+          onRate={setRate}
+          onSeek={(f) => {
+            setPlaying(false);
+            jumpTo(f);
+          }}
+          onJump={(i) => {
+            setPlaying(false);
+            jumpTo(SCENES[i].at);
+          }}
+        />
       </div>
     </div>
   );

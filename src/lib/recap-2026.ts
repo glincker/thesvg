@@ -1,4 +1,6 @@
 import { getAllIcons, type IconEntry } from "@/lib/icons";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import uiData from "@/data/ui-icons.json";
 
 const uiManifest = uiData as unknown as { looks: string[]; sets: Record<string, unknown>; icons: { slug: string; score: number }[] };
@@ -117,7 +119,7 @@ export interface SearchDemo {
   results: { slug: string; title: string; src: string }[];
 }
 
-const SEARCH_RESULTS_SHOWN = 6;
+const SEARCH_RESULTS_SHOWN = 12;
 
 /** Token match over slug, title and aliases, so "ai" finds AI brands and not every word containing the letters. */
 export function runSearchDemo(query: string): SearchDemo {
@@ -197,18 +199,22 @@ export interface UiFacts {
   lookSlug: string;
 }
 
-const UI_BURST_COUNT = 44;
-const UI_LOOK_SLUG = "sparkles";
+const UI_TILE_COUNT = 50;
+const UI_LOOK_SEQUENCE = ["outline", "duotone", "offset", "fill", "depth", "glass-outline", "glass"];
+const MIN_VERIFIED_TILES = 20;
 
-/** The in-house UI icon set: its size, its seven looks and a handful of glyphs to burst. */
+/** The in-house UI icon set: its size, its looks in showing order and the glyphs whose every look file exists. */
 export function getUiFacts(): UiFacts {
+  const looks = UI_LOOK_SEQUENCE.filter((l) => uiManifest.looks.includes(l));
   const entries = [...uiManifest.icons].sort((a, b) => b.score - a.score || a.slug.localeCompare(b.slug));
-  const slugs = new Set(entries.map((e) => e.slug));
+  const complete = entries.filter((e) => looks.every((look) => existsSync(join(process.cwd(), "public", "ui", e.slug, `${look}.svg`))));
+  // Where the generated files are not on disk (a fresh checkout before the UI build), trust the manifest instead.
+  const pool = complete.length >= MIN_VERIFIED_TILES ? complete : entries;
   return {
     total: uiManifest.icons.length,
     sets: Object.keys(uiManifest.sets).length,
-    looks: uiManifest.looks,
-    burstSlugs: entries.slice(0, UI_BURST_COUNT).map((e) => e.slug),
-    lookSlug: slugs.has(UI_LOOK_SLUG) ? UI_LOOK_SLUG : (entries[0]?.slug ?? UI_LOOK_SLUG),
+    looks,
+    burstSlugs: pool.slice(0, UI_TILE_COUNT).map((e) => e.slug),
+    lookSlug: pool[0]?.slug ?? "",
   };
 }
