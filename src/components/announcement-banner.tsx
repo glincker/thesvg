@@ -3,6 +3,7 @@
 import { BrandName, withBrand } from "@/components/brand-name";
 import Link from "next/link";
 import { DriftDots } from "@/lib/dots";
+import { trackRecapSurface } from "@/lib/track-recap";
 import { UiGlyph } from "@/components/ui-glyph";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
@@ -41,8 +42,13 @@ export function AnnouncementBanner() {
     };
   }, [dismissed]);
 
+  useEffect(() => {
+    if (!dismissed) trackRecapSurface("announcement_bar", "viewed");
+  }, [dismissed]);
+
   if (dismissed) return null;
   const dismiss = (): void => {
+    trackRecapSurface("announcement_bar", "dismissed");
     try {
       window.localStorage.setItem(STORAGE_KEY, "1");
     } catch {
@@ -65,11 +71,11 @@ export function AnnouncementBanner() {
           <span className="font-semibold">The <BrandName /> 2026 recap is live</span>
         </span>
         <span className="hidden text-neutral-300 md:inline">Then 2027: visual CSS, our own design system, AI readiness.</span>
-        <Link href="/recap/2026" className="recap-cta inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-4 py-1.5 text-xs font-semibold text-neutral-950 transition hover:-translate-y-0.5 hover:bg-orange-400">
+        <Link href="/recap/2026" onClick={() => trackRecapSurface("announcement_bar", "clicked", "watch_button")} className="recap-cta inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-4 py-1.5 text-xs font-semibold text-neutral-950 transition hover:-translate-y-0.5 hover:bg-orange-400">
           Watch it in 90 seconds
           <UiGlyph name="arrow-right" className="size-3.5" plain />
         </Link>
-        <Link href="/recap/2026#2027" className="text-xs text-neutral-300 underline underline-offset-4 hover:text-white">What is next</Link>
+        <Link href="/recap/2026#2027" onClick={() => trackRecapSurface("announcement_bar", "clicked", "whats_next")} className="text-xs text-neutral-300 underline underline-offset-4 hover:text-white">What is next</Link>
         <button type="button" onClick={dismiss} className="text-xs text-neutral-400 underline underline-offset-4 hover:text-white">Dismiss</button>
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { withBrand } from "@/components/brand-name";
+import { trackRecapSurface } from "@/lib/track-recap";
 import { DriftDots } from "@/lib/dots";
 import { MarkField } from "@/components/mark-field";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -571,6 +572,18 @@ export function HomeHero({
     ? collectionSlides[currentSlide % collectionSlides.length]
     : fallbackSlide;
   const BadgeIcon = slide.badgeIcon;
+  const recapShowing = Boolean(slide.recap);
+  useEffect(() => {
+    if (recapShowing) trackRecapSurface("home_slide", "viewed");
+  }, [recapShowing]);
+  /** One place for every click on the recap slide: the primary button, the "what is next" link, or the card itself. */
+  const trackRecapSlideClick = (e: React.MouseEvent<HTMLDivElement>): void => {
+    const el = e.target as HTMLElement;
+    if (el.closest("button,input,[role=tab]")) return;
+    const link = el.closest("a");
+    const target = link ? (link.getAttribute("href")?.includes("#2027") ? "whats_next" : "watch_button") : "card";
+    trackRecapSurface("home_slide", "clicked", target);
+  };
   const countText = count.toLocaleString();
   // English literals on each slide are the fallback when a key is missing.
   const slideText = (sl: Slide) => {
@@ -771,6 +784,7 @@ export function HomeHero({
           className={`hero-root @container relative isolate overflow-hidden rounded-3xl ${slide.recap ? "dark cursor-pointer text-foreground" : ""} border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
+          onClickCapture={slide.recap ? trackRecapSlideClick : undefined}
           onClick={slide.recap ? openRecap : undefined}
         >
           {/* Top highlight edge */}
