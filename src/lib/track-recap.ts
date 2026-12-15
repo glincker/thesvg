@@ -52,6 +52,10 @@ export function trackRecapWatch(action: "start" | "stop", rate: number, reverse:
   capture("recap_watch_mode", { action, rate, reverse });
 }
 
+export function trackRecapMusic(action: "start" | "mute"): void {
+  capture("recap_music", { action });
+}
+
 export function trackRecapPicks(tools: readonly string[], hasName: boolean): void {
   capture("recap_picks_started", { tools, tool_count: tools.length, has_name: hasName });
 }

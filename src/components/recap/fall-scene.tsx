@@ -7,6 +7,8 @@ import { createDotField, createOrb, type DotFrame, type DotInput, type Layout } 
 import { UiGlyph } from "@/components/ui-glyph";
 import { BrandMark } from "./brand-mark";
 import { Transport, type SceneMark } from "./transport";
+import { MusicChip } from "./music-chip";
+import { useRecapMusic } from "./use-recap-music";
 import { trackRecapCompleted, trackRecapPicks, trackRecapScene, trackRecapViewed, trackRecapWatch } from "@/lib/track-recap";
 import { usePicks } from "./picks";
 import {
@@ -275,6 +277,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
   const [rate, setRate] = useState(1.5);
   const [reverse, setReverse] = useState(false);
   const [active, setActive] = useState(0);
+  const music = useRecapMusic(active);
   const [dockOpen, setDockOpen] = useState(true);
   const [cue, setCue] = useState<string | null>(null);
   const dockTimer = useRef(0);
@@ -1360,6 +1363,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
             <UiGlyph name="arrow-right" className="size-3.5" plain />
           </button>
         ) : null}
+        <MusicChip music={music} />
         <Transport
           scenes={SCENES}
           open={dockOpen}
@@ -1389,6 +1393,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
             setPlaying(false);
             jumpTo(SCENES[i].at);
           }}
+          music={{ playing: music.playing, volume: music.volume, onToggle: music.toggle, onVolume: music.setVolume }}
         />
       </div>
     </div>
