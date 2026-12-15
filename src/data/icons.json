@@ -55008,7 +55008,9 @@
     ],
     "variants": {
       "default": "/icons/docker/default.svg",
-      "mono": "/icons/docker/mono.svg"
+      "mono": "/icons/docker/mono.svg",
+      "light": "/icons/docker/light.svg",
+      "dark": "/icons/docker/dark.svg"
     },
     "license": "CC0-1.0",
     "url": "https://www.docker.com/",
