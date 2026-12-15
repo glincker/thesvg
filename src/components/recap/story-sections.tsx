@@ -1,5 +1,5 @@
 import { CHAPTERS, IDEAS, MOVES, NEWS, NEXT_UP, COMING_SOON } from "@/data/recap-2026-story";
-import { BrandName, withBrand } from "@/components/brand-name";
+import { withBrand } from "@/components/brand-name";
 import type { RecapMonth } from "@/lib/recap-2026";
 
 function SourceLink({ label, url }: { label: string; url: string }) {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { BrandName } from "@/components/brand-name";
 import { UiGlyph } from "@/components/ui-glyph";
 import { GITHUB_REPO, formatStarCount, formatStarCountExact } from "@/lib/github-stars";
 import { withUtm } from "@/lib/external-link";
@@ -38,7 +37,7 @@ export function StarCta({ stars }: Readonly<{ stars: number | null }>) {
           className="inline-flex items-center gap-3 rounded-full bg-orange-500 px-7 py-3.5 text-base font-semibold text-neutral-950 shadow-[0_10px_40px_-10px_rgba(249,115,22,0.8)] transition hover:-translate-y-0.5 hover:bg-orange-400"
         >
           <UiGlyph name="star" className="size-5" plain />
-          Star <BrandName /> on GitHub
+          Star theSVG on GitHub
           {stars !== null && <span className="rounded-full bg-neutral-950/15 px-2.5 py-0.5 text-sm tabular-nums">{formatStarCount(stars)}</span>}
         </a>
         <a href={`${REPO_URL}/issues/new/choose`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/20 px-6 py-3.5 text-base font-semibold transition hover:-translate-y-0.5 hover:bg-white/10">

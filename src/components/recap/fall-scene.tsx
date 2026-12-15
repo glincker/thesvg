@@ -1,6 +1,6 @@
 "use client";
 
-import { BrandName, withBrand } from "@/components/brand-name";
+import { BrandName } from "@/components/brand-name";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createDotField, createOrb, type DotFrame, type DotInput, type Layout } from "@/lib/dots";
@@ -93,16 +93,16 @@ const R = {
   growth: [0.51, 0.585],
   nums: [0.595, 0.72],
   ui: [0.73, 0.8],
-  cal: [0.81, 0.85],
-  search: [0.86, 0.895],
-  spot: [0.9, 0.935],
-  report: [0.94, 0.96],
-  ring: [0.965, 1],
+  cal: [0.81, 0.865],
+  search: [0.875, 0.905],
+  spot: [0.91, 0.942],
+  report: [0.947, 0.963],
+  ring: [0.968, 1],
 } as const satisfies Record<string, Range>;
 
 /** Seconds each scene gets in watch mode, so the auto-scroll paces the story like a video. */
 const WATCH_SECONDS: [Range, number][] = [
-  [R.hero, 4], [R.year, 4], [R.chapters, 13], [R.moves, 5], [R.news, 7], [R.dots, 14], [R.growth, 14], [R.nums, 26], [R.ui, 10], [R.cal, 5], [R.search, 8], [R.spot, 7], [R.report, 4], [R.ring, 9],
+  [R.hero, 4], [R.year, 4], [R.chapters, 13], [R.moves, 5], [R.news, 7], [R.dots, 14], [R.growth, 14], [R.nums, 26], [R.ui, 10], [R.cal, 16], [R.search, 8], [R.spot, 7], [R.report, 4], [R.ring, 9],
 ];
 const WATCH_GAP_SECONDS_PER_UNIT = 80;
 const WATCH_START = 0.004;
@@ -142,10 +142,10 @@ const SCENES: (SceneMark & { at: number })[] = [
   { label: "By the numbers", at: R.nums[0], pos: "left-[59.5%]" },
   { label: "UI icons", at: R.ui[0], pos: "left-[73.0%]" },
   { label: "Every day we shipped", at: R.cal[0], pos: "left-[81.0%]" },
-  { label: "Search", at: R.search[0], pos: "left-[86.0%]" },
-  { label: "Documented", at: R.spot[0], pos: "left-[90.0%]" },
-  { label: "Report a logo", at: R.report[0], pos: "left-[94.0%]" },
-  { label: "Old to new", at: R.ring[0], pos: "left-[96.5%]" },
+  { label: "Search", at: R.search[0], pos: "left-[87.5%]" },
+  { label: "Documented", at: R.spot[0], pos: "left-[91.0%]" },
+  { label: "Report a logo", at: R.report[0], pos: "left-[94.7%]" },
+  { label: "Old to new", at: R.ring[0], pos: "left-[96.8%]" },
 ];
 const sceneAt = (p: number): number => {
   let idx = 0;
@@ -213,7 +213,7 @@ const PALETTES: Palette[] = [
   { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
 ];
 /** Scroll positions where the palette hands over to the next one. */
-const PALETTE_EDGES = [0.05, 0.395, 0.505, 0.725, 0.805, 0.855, 0.937, 0.962];
+const PALETTE_EDGES = [0.05, 0.395, 0.505, 0.725, 0.805, 0.87, 0.945, 0.965];
 const PALETTE_BLEND = 0.012;
 
 const clamp = (v: number, lo = 0, hi = 1): number => Math.min(hi, Math.max(lo, v));
@@ -528,6 +528,9 @@ export function FallScene(props: Readonly<FallSceneProps>) {
     const skels = all("[data-skel]");
     const cells = all("[data-cell]");
     const busiest = one("[data-busiest]");
+    const calTotal = one("[data-cal-total]");
+    const calDate = one("[data-cal-date]");
+    const calCum = calendar.counts.reduce<number[]>((acc, n) => [...acc, (acc[acc.length - 1] ?? 0) + n], []);
     const reportCard = one("[data-report-card]");
     const reportTyped = one("[data-r-typed]");
     const numEls = all("[data-num]");
@@ -1083,10 +1086,17 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       // Calendar: squares light up left to right.
       const tc = showPanel("cal", p, R.cal);
       if (near(p, R.cal)) {
-        const reveal = ramp(tc, 0.05, 0.75);
+        // Days light up in a slow sweep, each popping as it arrives, while the date and the running total keep pace.
+        const reveal = ramp(tc, 0.08, 0.8);
+        const lit = reveal * cells.length;
         cells.forEach((c, i) => {
-          c.style.opacity = String(clamp(reveal * cells.length - i, 0, 1));
+          const v = clamp(lit - i, 0, 1);
+          c.style.opacity = String(v);
+          c.style.scale = (0.3 + 0.7 * smooth(v) + (v > 0 && v < 1 ? 0.5 * (1 - v) : 0)).toFixed(3);
         });
+        const head = clamp(Math.floor(lit), 0, calCum.length - 1);
+        if (calTotal) calTotal.textContent = (calCum[head] ?? 0).toLocaleString("en-US");
+        if (calDate) calDate.textContent = new Date(`${calendar.startIso}T00:00:00Z`).getTime() > 0 ? new Date(new Date(`${calendar.startIso}T00:00:00Z`).getTime() + head * 86_400_000).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" }) : "";
         if (busiest) busiest.style.opacity = String(ramp(tc, 0.75, 0.9));
       }
 
@@ -1177,7 +1187,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       window.removeEventListener("pointermove", onPointer);
       cancelAnimationFrame(frame);
     };
-  }, [chapters.length, layout, still, dots, searches, tools, pickIndex, slams, growth, ui.total, ui.looks]);
+  }, [chapters.length, layout, still, dots, searches, tools, pickIndex, slams, growth, calendar.counts, calendar.startIso, ui.total, ui.looks]);
 
   if (still) return <StillStory stats={stats} chapters={chapters} moves={moves} news={news} />;
 
@@ -1194,7 +1204,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
   const chip = (on: boolean): string => `flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm backdrop-blur-md transition ${on ? "border-orange-500 bg-orange-500 text-neutral-950" : "border-[var(--glass-line)] bg-[var(--glass)] text-[var(--ink)] hover:border-orange-400"}`;
 
   return (
-    <div ref={trackRef} className="relative h-[4700vh]">
+    <div ref={trackRef} className="relative h-[5100vh]">
       <div data-tone="dark" className="group/stage sticky top-0 h-dvh w-full overflow-hidden bg-[var(--bg)] [--accent:#fb923c] [--bg:#07080c] [--ink:#fbf8f4] [--muted:#b0aaa2]">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
 

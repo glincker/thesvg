@@ -171,7 +171,12 @@ export function CalendarPanel({ data }: { data: CalendarPanelData }) {
   };
   return (
     <div data-panel="cal" className="invisible absolute inset-0 opacity-0">
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-6 pb-[24vh]">
+        <div className="mb-6 text-center">
+          <p data-cal-date className="font-mono text-sm tracking-[0.25em] text-[var(--accent)] uppercase sm:text-base">March 7</p>
+          <p data-cal-total className="text-[clamp(2.75rem,7vw,5.5rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
+          <p className="mt-1 text-[var(--muted)]">icons shipped so far</p>
+        </div>
         <div onPointerMove={onMove} onPointerLeave={() => setHover(null)} className="pointer-events-auto grid w-[min(86rem,92vw)] auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]">
           {data.counts.map((count, i) => {
             const level = count === 0 ? 0 : Math.max(1, Math.ceil((Math.sqrt(count) / Math.sqrt(peak)) * LEVEL_STEPS));
@@ -179,7 +184,14 @@ export function CalendarPanel({ data }: { data: CalendarPanelData }) {
           })}
         </div>
         <p data-busiest className="mt-8 font-mono text-sm tracking-wider text-[var(--accent)] uppercase opacity-0 sm:text-base">{hover ?? data.busiestLabel}</p>
-        <p className="mt-1 text-sm text-[var(--muted)]">{data.activeDays} days with new icons. Hover a square.</p>
+        <div className="mt-2 flex items-center gap-2 text-xs text-[var(--muted)]" aria-hidden="true">
+          less
+          {LEVEL_CLASSES.map((c) => (
+            <span key={c} className={`size-3 rounded-[3px] ${c}`} />
+          ))}
+          more
+        </div>
+        <p className="mt-2 text-sm text-[var(--muted)]">{data.activeDays} days with new icons. Hover a square.</p>
       </div>
     </div>
   );
