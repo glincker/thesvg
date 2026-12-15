@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "https://thesvg.org/recap/2026",
     siteName: "theSVG",
-    images: [{ url: "/og-recap-2026.png", width: 1200, height: 630, alt: "theSVG 2026 in review: 8,146 brand icons in year one" }],
+    images: [{ url: "/og-recap-2026-v2.png", width: 1200, height: 630, alt: "theSVG 2026 in review: 8,146 brand icons in year one" }],
   },
-  twitter: { card: "summary_large_image", title: `${TITLE} | theSVG`, description: DESCRIPTION, images: ["/og-recap-2026.png"] },
+  twitter: { card: "summary_large_image", title: `${TITLE} | theSVG`, description: DESCRIPTION, images: ["/og-recap-2026-v2.png"] },
   alternates: { canonical: "https://thesvg.org/recap/2026" },
 };
 
@@ -135,7 +135,7 @@ export default async function Recap2026Page() {
           description: DESCRIPTION,
           url: "https://thesvg.org/recap/2026",
           inLanguage: "en",
-          primaryImageOfPage: "https://thesvg.org/og-recap-2026.png",
+          primaryImageOfPage: "https://thesvg.org/og-recap-2026-v2.png",
           isPartOf: { "@type": "WebSite", name: "theSVG", url: "https://thesvg.org" },
           publisher: { "@type": "Organization", name: "GLINR Studios", url: "https://glinr.dev" },
         }}

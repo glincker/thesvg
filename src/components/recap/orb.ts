@@ -30,7 +30,7 @@ export function createOrb() {
   });
   const groups = TINTS.map((_, t) => shell.filter((p) => p.tint === t));
 
-  function draw(ctx: CanvasRenderingContext2D, cx: number, cy: number, R: number, time: number, alpha: number, light = false): void {
+  function draw(ctx: CanvasRenderingContext2D, cx: number, cy: number, R: number, time: number, alpha: number, light = false, sparkles = true): void {
     if (alpha <= 0.01) return;
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
@@ -111,7 +111,7 @@ export function createOrb() {
     // A few sparkles.
     ctx.strokeStyle = "rgb(255, 244, 230)";
     ctx.lineWidth = 1;
-    for (let i = 0; i < SPARKLES; i++) {
+    for (let i = 0; i < (sparkles ? SPARKLES : 0); i++) {
       const tw = Math.max(0, Math.sin(time * (0.8 + hash(i) * 1.4) + hash(i + 30) * TAU));
       if (tw < 0.2) continue;
       const a = hash(i + 11) * TAU;

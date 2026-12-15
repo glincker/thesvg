@@ -88,10 +88,10 @@ export function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets
 
   // The theSVG mark, assembled from brand-coloured dots over its faint vector outline.
   const markT = ease(t / 0.55);
-  const cx = W * 0.8;
-  const cy = H * 0.36;
-  const radius = 230;
-  orb.draw(ctx, cx, cy, radius * 0.98, 4 + t * 3, markT);
+  const cx = W * 0.845;
+  const cy = H * 0.33;
+  const radius = 205;
+  orb.draw(ctx, cx, cy, radius * 0.98, 4 + t * 3, markT, false, false);
   drawMarkVector(ctx, cx, cy, radius, 0.3 * markT, "rgba(251, 248, 244, 0.8)");
   f.hueSample.forEach((hex, i) => {
     const [tx, ty] = markPoint(hash(i), hash(i + 7919));
@@ -114,12 +114,12 @@ export function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets
 
   // Headline number.
   ctx.fillStyle = CREAM;
-  ctx.font = `800 150px ${FONT}`;
+  ctx.font = `800 184px ${FONT}`;
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(Math.round(f.total * ease((t - 0.05) / 0.5)).toLocaleString("en-US"), 52, 300);
+  ctx.fillText(Math.round(f.total * ease((t - 0.05) / 0.5)).toLocaleString("en-US"), 48, 322);
   ctx.fillStyle = ORANGE;
-  ctx.font = `700 40px ${FONT}`;
-  ctx.fillText("brand icons in year one", 58, 352);
+  ctx.font = `700 42px ${FONT}`;
+  ctx.fillText("brand icons in year one", 58, 378);
 
   // Stat row.
   const stats: [string, string][] = [
@@ -130,34 +130,57 @@ export function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets
   ];
   if (f.stars) stats.push([f.stars >= 1000 ? `${(f.stars / 1000).toFixed(1)}k` : String(f.stars), "GitHub stars"]);
   stats.forEach(([value, name], i) => {
-    const x = 58 + i * 218;
+    const x = 58 + i * 150;
     const o = ease((t - 0.35 - i * 0.06) / 0.25);
     ctx.globalAlpha = o;
     ctx.fillStyle = CREAM;
-    ctx.font = `700 44px ${FONT}`;
-    ctx.fillText(value, x, 430 + (1 - o) * 14);
+    ctx.font = `700 40px ${FONT}`;
+    ctx.fillText(value, x, 452 + (1 - o) * 14);
     ctx.fillStyle = "rgba(251,248,244,0.55)";
-    ctx.font = `500 20px ${FONT}`;
-    ctx.fillText(name, x, 460 + (1 - o) * 14);
+    ctx.font = `500 17px ${FONT}`;
+    ctx.fillText(name, x, 482 + (1 - o) * 14);
     ctx.globalAlpha = 1;
   });
 
   // The visitor's stack.
   ctx.fillStyle = "rgba(251,248,244,0.55)";
   ctx.font = `500 20px ${FONT}`;
-  ctx.fillText(label, 58, 512);
+  ctx.fillText(label, 58, 530);
   slugs.slice(0, MAX_LOGOS).forEach((slug, i) => {
     const o = ease((t - 0.55 - i * 0.04) / 0.2);
     const img = a.logos.get(slug);
-    const x = 58 + i * 64;
+    const x = 58 + i * 58;
     ctx.globalAlpha = o;
     ctx.fillStyle = "#fbf8f4";
     ctx.beginPath();
-    ctx.roundRect(x, 526 - (1 - o) * 16, 52, 52, 14);
+    ctx.roundRect(x, 544 - (1 - o) * 16, 48, 48, 13);
     ctx.fill();
-    if (img) drawContain(ctx, img, x + 8, 534 - (1 - o) * 16, 36, 36);
+    if (img) drawContain(ctx, img, x + 7, 551 - (1 - o) * 16, 34, 34);
     ctx.globalAlpha = 1;
   });
+
+  // A play badge so the card reads as something to watch.
+  const badgeX = W - 56 - 360;
+  const badgeY = H - 150;
+  const badgeAlpha = ease((t - 0.7) / 0.25);
+  ctx.globalAlpha = badgeAlpha;
+  ctx.fillStyle = ORANGE;
+  ctx.beginPath();
+  ctx.roundRect(badgeX, badgeY, 360, 52, 26);
+  ctx.fill();
+  ctx.fillStyle = "#0a0a0a";
+  ctx.beginPath();
+  ctx.moveTo(badgeX + 26, badgeY + 16);
+  ctx.lineTo(badgeX + 26, badgeY + 36);
+  ctx.lineTo(badgeX + 42, badgeY + 26);
+  ctx.closePath();
+  ctx.fill();
+  ctx.font = `700 21px ${FONT}`;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText("Watch the 90 second recap", badgeX + 54, badgeY + 27);
+  ctx.textBaseline = "alphabetic";
+  ctx.globalAlpha = 1;
 
   // Footer.
   ctx.textAlign = "right";
@@ -314,6 +337,19 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
     setStatus(`GIF saved (${Math.round(bytes.length / 1024)} KB).`);
   };
 
+  /** Hands the ready-made looping GIF to the phone's share sheet, or downloads it where files cannot be shared. */
+  const shareGif = async (): Promise<void> => {
+    try {
+      const res = await fetch("/og-recap-2026.gif");
+      const blob = await res.blob();
+      const file = new File([blob], "thesvg-2026-recap.gif", { type: "image/gif" });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text, url: facts.url });
+      else save(blob, "thesvg-2026-recap.gif");
+    } catch {
+      /* the visitor closed the share sheet */
+    }
+  };
+
   const share = async (): Promise<void> => {
     const canvas = render();
     const ctx = canvas.getContext("2d");
@@ -362,7 +398,8 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
           </a>
         ))}
         <button type="button" onClick={copy} className={btn}><UiGlyph name="copy" className="size-4" plain />{copied ? "Copied" : "Copy text and link"}</button>
-        <button type="button" onClick={share} className={btn}><UiGlyph name="share" className="size-4" plain />Share...</button>
+        <button type="button" onClick={shareGif} className={btn}><UiGlyph name="repeat" className="size-4" plain />Share the GIF</button>
+        <button type="button" onClick={share} className={btn}><UiGlyph name="share" className="size-4" plain />Share the card...</button>
       </div>
       <p className="mt-3 min-h-5 text-sm text-muted-foreground">{status || "Attach the image, GIF or video to your post. The card is drawn in your browser and never uploaded."}</p>
     </div>
