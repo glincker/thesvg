@@ -123000,6 +123000,24 @@
     "collection": "brands"
   },
   {
+    "slug": "optimizely",
+    "title": "Optimizely",
+    "aliases": [],
+    "hex": "ABFF44",
+    "categories": [
+      "Marketing",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/optimizely/default.svg",
+      "wordmark": "/icons/optimizely/wordmark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.optimizely.com/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands"
+  },
+  {
     "slug": "optionos",
     "title": "optionOS",
     "aliases": [],
@@ -143101,6 +143119,27 @@
     "license": "CC0-1.0",
     "url": "https://www.spacex.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "spacexai",
+    "title": "SpaceXAI",
+    "aliases": [
+      "SpaceX Super Intelligence",
+      "SpaceXSI"
+    ],
+    "hex": "000000",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/spacexai/default.svg",
+      "light": "/icons/spacexai/light.svg",
+      "dark": "/icons/spacexai/dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://spacexsi.com/",
+    "dateAdded": "2026-12-15",
     "collection": "brands"
   },
   {
