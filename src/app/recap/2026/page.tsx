@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CountUp } from "@/components/count-up";
 import { LogoTile } from "@/components/recap/logo-tile";
-import { Chapters, Ideas, LogoWall, Moves, NewsRail } from "@/components/recap/story-sections";
+import { FallScene, type SceneLogo } from "@/components/recap/fall-scene";
+import { tileFor } from "@/components/recap/logo-tile";
+import { Ideas, Sources } from "@/components/recap/story-sections";
+import { CHAPTERS, MOVES, NEWS, WALL_SLUGS } from "@/data/recap-2026-story";
+import { getIconBySlug } from "@/lib/icons";
 import { getRecap2026 } from "@/lib/recap-2026";
 
 const TITLE = "2026 in review";
@@ -27,6 +30,17 @@ const CHART_W = 600;
 const CHART_H = 200;
 const BAR_W = 44;
 
+function logo(slug: string, alt: string): SceneLogo | null {
+  const icon = getIconBySlug(slug);
+  if (!icon) return null;
+  const src = icon.variants.default;
+  return { src, alt, tile: tileFor(src) };
+}
+
+function present<T>(value: T | null): value is T {
+  return value !== null;
+}
+
 export default function Recap2026Page() {
   const recap = getRecap2026();
   const peak = Math.sqrt(Math.max(...recap.months.map((m) => m.added)));
@@ -34,39 +48,33 @@ export default function Recap2026Page() {
   const topCollection = recap.collections[0]?.count ?? 1;
   const launch = new Date(`${recap.launchDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
 
+  const wall = WALL_SLUGS.map((slug) => logo(slug, slug)).filter(present);
+  const chapters = CHAPTERS.flatMap((c) => {
+    const before = logo(c.before, `${c.title} before`);
+    const after = logo(c.after, `${c.title} now`);
+    return before && after
+      ? [{ id: c.id, title: c.title, date: c.date, note: c.note, reported: c.confidence === "reported", before, after }]
+      : [];
+  });
+  const moves = MOVES.flatMap((m) => {
+    const icon = getIconBySlug(m.slug);
+    const mark = logo(m.slug, m.slug);
+    return icon && mark ? [{ logo: mark, title: icon.title, date: m.date, note: m.note }] : [];
+  });
+  const news = NEWS.map((n) => ({ tag: n.tag, date: n.date, title: n.title, takeaway: n.takeaway }));
+
   return (
-    <div className="md:pl-58">
-      <div className="recap-progress" aria-hidden="true" />
+    <div className="recap-paper min-h-dvh">
+      <FallScene
+        stats={{ total: recap.total, variants: recap.variants, refreshed: recap.rebrands.length }}
+        wall={wall}
+        chapters={chapters}
+        moves={moves}
+        news={news}
+      />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <section className="relative flex min-h-[85vh] flex-col justify-center py-16">
-          <LogoWall />
-          <p className="mb-4 text-sm font-medium tracking-wide text-muted-foreground uppercase">theSVG, year one</p>
-          <h1 className="text-5xl font-bold tracking-tight sm:text-8xl">2026 in review</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            The year brands redrew their marks, the icon world argued about how to ship them, and we counted every one.
-          </p>
-          <dl className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-3">
-            <div>
-              <dt className="text-sm text-muted-foreground">icons</dt>
-              <dd className="text-4xl font-bold tabular-nums sm:text-5xl"><CountUp value={recap.total} /></dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted-foreground">variants</dt>
-              <dd className="text-4xl font-bold tabular-nums sm:text-5xl"><CountUp value={recap.variants} /></dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted-foreground">logos refreshed in the library</dt>
-              <dd className="text-4xl font-bold tabular-nums sm:text-5xl"><CountUp value={recap.rebrands.length} /></dd>
-            </div>
-          </dl>
-        </section>
-
-        <Chapters />
-        <Moves />
-        <NewsRail />
         <Ideas />
-
-        <section className="recap-reveal py-16" aria-labelledby="growth">
+<section className="recap-reveal py-16" aria-labelledby="growth">
           <h2 id="growth" className="text-3xl font-bold tracking-tight">Our year: month by month</h2>
           <p className="mt-2 max-w-xl text-muted-foreground">
             We opened on {launch}. Icons added each month, on a square-root scale so the quiet months after launch day stay visible.
@@ -129,7 +137,8 @@ export default function Recap2026Page() {
           </ul>
         </section>
 
-        <section className="py-24 text-center">
+                <Sources />
+<section className="py-24 text-center">
           <h2 className="text-3xl font-bold tracking-tight">Year two starts now</h2>
           <p className="mx-auto mt-3 max-w-md text-muted-foreground">Missing a brand or spotted an outdated logo? Tell us and it ships.</p>
           <div className="mt-8 flex justify-center gap-4">

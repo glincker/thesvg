@@ -1615,160 +1615,17 @@ html {
   }
 }
 
-/* Recap page: pinned logo morphs, horizontal news rail, drifting logo wall. Base styles work without scroll timelines. */
-.recap-progress {
-  display: none;
-}
-.recap-pair {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  padding-block: 2rem;
-}
-.recap-chapter-inner {
-  padding-block: 3rem;
-}
-.recap-track {
-  display: flex;
-  gap: 1rem;
-  overflow-x: auto;
-  padding-bottom: 1rem;
-  scroll-snap-type: x proximity;
-}
-.recap-card {
-  flex: 0 0 min(20rem, 80vw);
-  scroll-snap-align: start;
-  border-radius: 1rem;
-  border: 1px solid var(--border);
-  background: var(--card);
-  padding: 1.5rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes recap-progress {
-      to {
-        transform: scaleX(1);
-      }
-    }
-    .recap-progress {
-      display: block;
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 60;
-      height: 3px;
-      background: var(--primary);
-      transform: scaleX(0);
-      transform-origin: left;
-      animation: recap-progress linear both;
-      animation-timeline: scroll(root);
-    }
-
-    @keyframes recap-drift-a {
-      from {
-        translate: 0 0;
-      }
-      to {
-        translate: -30% 0;
-      }
-    }
-    @keyframes recap-drift-b {
-      from {
-        translate: -30% 0;
-      }
-      to {
-        translate: 0 0;
-      }
-    }
-    .recap-drift-a {
-      animation: recap-drift-a linear both;
-      animation-timeline: scroll(root);
-    }
-    .recap-drift-b {
-      animation: recap-drift-b linear both;
-      animation-timeline: scroll(root);
-    }
-
-    /* Pinned chapter: both logos share one stage, the old one dissolves into the new one. */
-    .recap-chapter {
-      view-timeline: --chapter block;
-      height: 260vh;
-    }
-    .recap-chapter-inner {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      justify-items: center;
-      text-align: center;
-      padding-block: 6rem 3rem;
-    }
-    .recap-chapter-note {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .recap-pair {
-      display: grid;
-      place-items: center;
-      padding-block: 0;
-    }
-    .recap-before,
-    .recap-after {
-      grid-area: 1 / 1;
-    }
-    @keyframes recap-out {
-      to {
-        opacity: 0;
-        scale: 0.8;
-        filter: blur(12px);
-      }
-    }
-    @keyframes recap-in {
-      from {
-        opacity: 0;
-        scale: 1.2;
-        filter: blur(12px);
-      }
-    }
-    .recap-before {
-      animation: recap-out linear both;
-      animation-timeline: --chapter;
-      animation-range: cover 38% cover 58%;
-    }
-    .recap-after {
-      animation: recap-in linear both;
-      animation-timeline: --chapter;
-      animation-range: cover 42% cover 62%;
-    }
-
-    /* Horizontal news rail: vertical scroll pushes the cards sideways while the stage stays pinned. */
-    .recap-rail {
-      view-timeline: --rail block;
-      height: 320vh;
-      container-type: inline-size;
-    }
-    .recap-rail-inner {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow: hidden;
-      padding-top: 5rem;
-    }
-    @keyframes recap-slide-track {
-      to {
-        translate: calc(-100% + 100cqw);
-      }
-    }
-    .recap-track {
-      width: max-content;
-      overflow: visible;
-      scroll-snap-type: none;
-      animation: recap-slide-track linear both;
-      animation-timeline: --rail;
-      animation-range: cover 28% cover 72%;
-    }
-  }
+/* Recap page: warm paper theme, scoped so the rest of the site keeps its tokens. */
+.recap-paper {
+  --background: #f5f3ef;
+  --foreground: #111111;
+  --card: #fbfaf7;
+  --muted: #e9e5dd;
+  --muted-foreground: #6b6760;
+  --border: #e3dfd7;
+  --primary: #ff6a00;
+  --primary-foreground: #111111;
+  color-scheme: light;
+  background: var(--background);
+  color: var(--foreground);
 }
