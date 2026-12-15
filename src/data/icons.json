@@ -55001,21 +55001,42 @@
     "slug": "docker",
     "title": "Docker",
     "aliases": [],
-    "hex": "2496ED",
+    "hex": "101010",
     "categories": [
       "DevTool",
       "Software"
     ],
     "variants": {
       "default": "/icons/docker/default.svg",
-      "mono": "/icons/docker/mono.svg",
-      "wordmark": "/icons/docker/wordmark.svg"
+      "mono": "/icons/docker/mono.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://www.docker.com/",
+    "guidelines": "https://www.docker.com/company/newsroom/media-resources/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands",
+    "supersedes": "docker-legacy"
+  },
+  {
+    "slug": "docker-legacy",
+    "title": "Docker (legacy)",
+    "aliases": [],
+    "hex": "2496ED",
+    "categories": [
+      "DevTool",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/docker-legacy/default.svg",
+      "mono": "/icons/docker-legacy/mono.svg",
+      "wordmark": "/icons/docker-legacy/wordmark.svg"
     },
     "license": "CC0-1.0",
     "url": "https://www.docker.com/",
     "guidelines": "https://www.docker.com/company/newsroom/media-resources/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "supersededBy": "docker"
   },
   {
     "slug": "docker-badge",
@@ -159998,6 +160019,22 @@
     "url": "https://www.wix.com/about/design-assets",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "wizebot",
+    "title": "WizeBot",
+    "aliases": [],
+    "hex": "00E785",
+    "categories": [
+      "SaaS"
+    ],
+    "variants": {
+      "default": "/icons/wizebot/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://wizebot.com.br/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands"
   },
   {
     "slug": "wizz-air",
