@@ -183,12 +183,12 @@ export default async function Recap2026Page() {
                 </div>
                 <div className="mt-4 flex items-center gap-3">
                   <figure className="flex flex-1 flex-col items-center gap-2">
-                    <LogoTile src={legacySrc} alt={`${current.title} before`} className="h-24 w-full" />
+                    <LogoTile preferLight src={legacySrc} alt={`${current.title} before`} className="h-24 w-full" />
                     <figcaption className="text-xs text-muted-foreground">before</figcaption>
                   </figure>
                   <span aria-hidden="true" className="text-muted-foreground">&rarr;</span>
                   <figure className="flex flex-1 flex-col items-center gap-2">
-                    <LogoTile src={currentSrc} alt={`${current.title} now`} className="h-24 w-full" />
+                    <LogoTile preferLight src={currentSrc} alt={`${current.title} now`} className="h-24 w-full" />
                     <figcaption className="text-xs text-muted-foreground">now</figcaption>
                   </figure>
                 </div>

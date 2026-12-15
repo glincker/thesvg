@@ -54,7 +54,7 @@ export function Finale({ markHexes, children }: Readonly<FinaleProps>) {
         <footer className="mt-20 border-t border-white/10 py-10">
           <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <BrandMark className="size-8 text-[#fbf8f4]" />
+              <BrandMark orange className="size-8 text-[#fbf8f4]" />
               <div>
                 <p className="text-lg font-bold tracking-tight">theSVG</p>
                 <p className="flex items-center gap-1.5 text-xs text-neutral-400">

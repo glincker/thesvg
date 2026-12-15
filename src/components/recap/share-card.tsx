@@ -378,7 +378,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
     ["Bluesky", "bluesky", `https://bsky.app/intent/compose?text=${enc(`${text} ${facts.url}`)}`],
     ["Facebook", "facebook", `https://www.facebook.com/sharer/sharer.php?u=${enc(facts.url)}`],
     ["Reddit", "reddit", `https://www.reddit.com/submit?url=${enc(facts.url)}&title=${enc(text)}`],
-    ["Threads", "threads", `https://www.threads.net/intent/post?text=${enc(`${text} ${facts.url}`)}`],
+    ["Threads", "threads/mono", `https://www.threads.net/intent/post?text=${enc(`${text} ${facts.url}`)}`],
     ["WhatsApp", "whatsapp", `https://wa.me/?text=${enc(`${text} ${facts.url}`)}`],
     ["Telegram", "telegram", `https://t.me/share/url?url=${enc(facts.url)}&text=${enc(text)}`],
   ] as const;
@@ -393,7 +393,7 @@ export function ShareCard({ facts }: Readonly<{ facts: ShareFacts }>) {
         <button type="button" onClick={downloadGif} className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-orange-600"><UiGlyph name="repeat" className="size-4" plain />Download GIF</button>
         {links.map(([name, slug, href]) => (
           <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={btn}>
-            <img src={`/icons/${slug}/default.svg`} alt="" className="size-4 object-contain" />
+            <img src={slug.includes("/") ? `/icons/${slug}.svg` : `/icons/${slug}/default.svg`} alt="" className="size-4 object-contain" />
             {name}
           </a>
         ))}

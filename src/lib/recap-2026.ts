@@ -25,6 +25,9 @@ export interface RecapRebrand {
 /** Legacy entries whose default artwork is a wordmark, so the fair comparison is wordmark to wordmark. */
 const WORDMARK_LEGACY = new Set(["instagram-legacy"]);
 
+/** Marks whose default artwork is light, so the black variant is shown on a light tile instead of forcing a dark one. */
+const BLACK_VARIANT: Record<string, "mono" | "light"> = { glinr: "light", "glincker-legacy": "mono" };
+
 export interface Recap {
   total: number;
   variants: number;
@@ -67,7 +70,8 @@ export function getRecap2026(): Recap {
     const legacy = icon.supersedes ? bySlug.get(icon.supersedes) : undefined;
     if (legacy) {
       const wordmark = WORDMARK_LEGACY.has(legacy.slug) ? icon.variants.wordmark : undefined;
-      rebrands.push({ current: icon, legacy, currentSrc: wordmark ?? icon.variants.default, legacySrc: legacy.variants.default });
+      const black = (entry: IconEntry): string | undefined => (BLACK_VARIANT[entry.slug] ? entry.variants[BLACK_VARIANT[entry.slug]] : undefined);
+      rebrands.push({ current: icon, legacy, currentSrc: wordmark ?? black(icon) ?? icon.variants.default, legacySrc: black(legacy) ?? legacy.variants.default });
     }
   }
   rebrands.sort(

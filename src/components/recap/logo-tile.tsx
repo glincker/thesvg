@@ -22,7 +22,8 @@ function luminanceOf(match: RegExpMatchArray): number | null {
 }
 
 /** Picks a tile the artwork stays readable on, from the colours actually painted in the shipped file. */
-export function tileFor(src: string): string {
+/** `preferLight` keeps mid-tone marks on a white tile (for cream cards); only light artwork gets a dark tile. */
+export function tileFor(src: string, preferLight = false): string {
   let svg = "";
   try {
     svg = readFileSync(join(process.cwd(), "public", src), "utf8");
@@ -34,7 +35,7 @@ export function tileFor(src: string): string {
   const mean = lums.reduce((a, b) => a + b, 0) / lums.length;
   if (mean < DARK_ART_BELOW) return TILE.onLight;
   if (mean > LIGHT_ART_ABOVE) return TILE.onDark;
-  return TILE.neutral;
+  return preferLight ? TILE.onLight : TILE.neutral;
 }
 
 interface LogoTileProps {
@@ -42,11 +43,13 @@ interface LogoTileProps {
   alt: string;
   className?: string;
   eager?: boolean;
+  /** Use a white tile for mid-tone marks, for cards that already sit on a light surface. */
+  preferLight?: boolean;
 }
 
-export function LogoTile({ src, alt, className, eager = false }: LogoTileProps) {
+export function LogoTile({ src, alt, className, eager = false, preferLight = false }: LogoTileProps) {
   return (
-    <div className={cn("flex items-center justify-center rounded-2xl p-5", tileFor(src), className)}>
+    <div className={cn("flex items-center justify-center rounded-2xl p-5", tileFor(src, preferLight), className)}>
       <img src={src} alt={alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" loading={eager ? "eager" : "lazy"} />
     </div>
   );
