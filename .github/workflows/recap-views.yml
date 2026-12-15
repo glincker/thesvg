@@ -1,0 +1,58 @@
+name: Recap views snapshot
+
+# Publishes the PostHog recap_viewed totals to the recap-stats data branch every
+# 30 minutes. The site reads that file at runtime, so a changing number never
+# triggers a site rebuild. Needs the existing POSTHOG_PERSONAL_API_KEY secret.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recap-views
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    name: Publish recap views
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 9
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "20"
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Fetch totals
+        run: pnpm exec tsx src/scripts/fetch-recap-views.ts "$RUNNER_TEMP/recap-views.json"
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+
+      - name: Publish to the data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin recap-stats || true
+          if git rev-parse --verify origin/recap-stats >/dev/null 2>&1; then
+            git checkout -B recap-stats origin/recap-stats
+          else
+            git checkout --orphan recap-stats
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp "$RUNNER_TEMP/recap-views.json" recap-views.json
+          git add recap-views.json
+          git commit -m "chore: refresh recap views" || exit 0
+          git push origin recap-stats

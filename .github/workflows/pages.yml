@@ -65,6 +65,8 @@ jobs:
         env:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
           NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
+          # Public counter code for the recap visitor count, not a secret.
+          NEXT_PUBLIC_GOATCOUNTER_CODE: gdsks
           # Sign the registry and embed copy-detection markers in the published build.
           THESVG_REGISTRY_SIGNING_KEY: ${{ secrets.THESVG_REGISTRY_SIGNING_KEY }}
           THESVG_CANARY_SECRET: ${{ secrets.THESVG_CANARY_SECRET }}
