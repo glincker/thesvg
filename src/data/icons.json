@@ -2034,6 +2034,23 @@
     "collection": "brands"
   },
   {
+    "slug": "agent-skills",
+    "title": "Agent Skills",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/agent-skills/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://agentskills.io/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands"
+  },
+  {
     "slug": "agentz",
     "title": "AgentZ",
     "aliases": [],
@@ -6261,14 +6278,34 @@
       "Database"
     ],
     "variants": {
-      "default": "/icons/appwrite/default.svg",
-      "mono": "/icons/appwrite/mono.svg"
+      "default": "/icons/appwrite/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://appwrite.io/",
+    "guidelines": "https://appwrite.io/assets",
+    "dateAdded": "2026-12-15",
+    "collection": "brands",
+    "supersedes": "appwrite-legacy"
+  },
+  {
+    "slug": "appwrite-legacy",
+    "title": "Appwrite (legacy)",
+    "aliases": [],
+    "hex": "FD366E",
+    "categories": [
+      "DevTool",
+      "Database"
+    ],
+    "variants": {
+      "default": "/icons/appwrite-legacy/default.svg",
+      "mono": "/icons/appwrite-legacy/mono.svg"
     },
     "license": "CC0-1.0",
     "url": "https://appwrite.io/",
     "guidelines": "https://appwrite.io/assets",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "supersededBy": "appwrite"
   },
   {
     "slug": "aqua",
@@ -7603,6 +7640,23 @@
     "license": "MIT",
     "url": "https://atom.io/",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "atomgit",
+    "title": "AtomGit",
+    "aliases": [],
+    "hex": "DA203E",
+    "categories": [
+      "DevTool",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/atomgit/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://atomgit.com/",
+    "dateAdded": "2026-12-15",
     "collection": "brands"
   },
   {
@@ -117016,21 +117070,43 @@
     "slug": "netlify",
     "title": "Netlify",
     "aliases": [],
-    "hex": "00C7B7",
+    "hex": "131619",
     "categories": [
       "DevTool",
       "Software"
     ],
     "variants": {
       "default": "/icons/netlify/default.svg",
-      "mono": "/icons/netlify/mono.svg",
-      "wordmark": "/icons/netlify/wordmark.svg"
+      "light": "/icons/netlify/light.svg",
+      "dark": "/icons/netlify/dark.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://www.netlify.com/",
+    "guidelines": "https://www.netlify.com/press/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands",
+    "supersedes": "netlify-legacy"
+  },
+  {
+    "slug": "netlify-legacy",
+    "title": "Netlify (legacy)",
+    "aliases": [],
+    "hex": "00C7B7",
+    "categories": [
+      "DevTool",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/netlify-legacy/default.svg",
+      "mono": "/icons/netlify-legacy/mono.svg",
+      "wordmark": "/icons/netlify-legacy/wordmark.svg"
     },
     "license": "CC0-1.0",
     "url": "https://www.netlify.com/",
     "guidelines": "https://www.netlify.com/press/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "supersededBy": "netlify"
   },
   {
     "slug": "netlify-badge",
@@ -129732,21 +129808,40 @@
     "slug": "prisma",
     "title": "Prisma",
     "aliases": [],
+    "hex": "04D5E7",
+    "categories": [
+      "Software",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/prisma/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://prisma.io/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands",
+    "supersedes": "prisma-legacy"
+  },
+  {
+    "slug": "prisma-legacy",
+    "title": "Prisma (legacy)",
+    "aliases": [],
     "hex": "2D3748",
     "categories": [
       "Software",
       "Platform"
     ],
     "variants": {
-      "default": "/icons/prisma/default.svg",
-      "mono": "/icons/prisma/mono.svg",
-      "light": "/icons/prisma/light.svg",
-      "dark": "/icons/prisma/dark.svg"
+      "default": "/icons/prisma-legacy/default.svg",
+      "mono": "/icons/prisma-legacy/mono.svg",
+      "light": "/icons/prisma-legacy/light.svg",
+      "dark": "/icons/prisma-legacy/dark.svg"
     },
     "license": "CC0-1.0",
     "url": "https://prisma.io/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "supersededBy": "prisma"
   },
   {
     "slug": "prismic",
@@ -131111,19 +131206,38 @@
     "slug": "pydantic",
     "title": "Pydantic",
     "aliases": [],
+    "hex": "E620E9",
+    "categories": [
+      "DevTool",
+      "Community"
+    ],
+    "variants": {
+      "default": "/icons/pydantic/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://github.com/pydantic/pydantic/blob/94c748001a32992a587694b999fb1f3d2f1fc1fe/docs/logo-white.svg",
+    "dateAdded": "2026-12-15",
+    "collection": "brands",
+    "supersedes": "pydantic-legacy"
+  },
+  {
+    "slug": "pydantic-legacy",
+    "title": "Pydantic (legacy)",
+    "aliases": [],
     "hex": "E92063",
     "categories": [
       "DevTool",
       "Community"
     ],
     "variants": {
-      "default": "/icons/pydantic/default.svg",
-      "mono": "/icons/pydantic/mono.svg"
+      "default": "/icons/pydantic-legacy/default.svg",
+      "mono": "/icons/pydantic-legacy/mono.svg"
     },
     "license": "CC0-1.0",
     "url": "https://github.com/pydantic/pydantic/blob/94c748001a32992a587694b999fb1f3d2f1fc1fe/docs/logo-white.svg",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "supersededBy": "pydantic"
   },
   {
     "slug": "pydanticai",
@@ -163566,6 +163680,22 @@
     "collection": "brands"
   },
   {
+    "slug": "zectrix",
+    "title": "ZecTrix",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/zectrix/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://cloud.zectrix.com/",
+    "dateAdded": "2026-12-15",
+    "collection": "brands"
+  },
+  {
     "slug": "zed",
     "title": "Zed",
     "aliases": [],
@@ -164556,6 +164686,22 @@
     "url": "https://zulip.com/",
     "guidelines": "https://github.com/zulip/zulip/tree/bd29fb3e2691daef570ba5661351922a16782dd2/static/images/logo",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "zx",
+    "title": "zx",
+    "aliases": [],
+    "hex": "F11A7B",
+    "categories": [
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/zx/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://google.github.io/zx/",
+    "dateAdded": "2026-12-15",
     "collection": "brands"
   },
   {
