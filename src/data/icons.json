@@ -10712,7 +10712,9 @@
   {
     "slug": "aws-amazon-quick-suite",
     "title": "Amazon Quick Suite",
-    "aliases": [],
+    "aliases": [
+      "Amazon Quick"
+    ],
     "hex": "C7131F",
     "categories": [
       "Business"
@@ -16004,6 +16006,52 @@
     }
   },
   {
+    "slug": "aws-elemental-inference",
+    "title": "AWS Elemental Inference",
+    "aliases": [],
+    "hex": "01A88D",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "16": "/icons/aws-elemental-inference/16.svg",
+      "32": "/icons/aws-elemental-inference/32.svg",
+      "64": "/icons/aws-elemental-inference/64.svg",
+      "default": "/icons/aws-elemental-inference/default.svg"
+    },
+    "license": "CC-BY-ND-2.0",
+    "url": "https://aws.amazon.com/elemental-inference/",
+    "dateAdded": "2026-12-15",
+    "collection": "aws",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "aws-finops-agent",
+    "title": "AWS FinOps Agent",
+    "aliases": [],
+    "hex": "7AA116",
+    "categories": [
+      "Cost Management"
+    ],
+    "variants": {
+      "16": "/icons/aws-finops-agent/16.svg",
+      "32": "/icons/aws-finops-agent/32.svg",
+      "64": "/icons/aws-finops-agent/64.svg",
+      "default": "/icons/aws-finops-agent/default.svg"
+    },
+    "license": "CC-BY-ND-2.0",
+    "url": "https://aws.amazon.com/aws-cost-management/",
+    "dateAdded": "2026-12-15",
+    "collection": "aws",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "aws-freertos",
     "title": "FreeRTOS",
     "aliases": [],
@@ -16273,6 +16321,29 @@
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
       "type": "group"
+    }
+  },
+  {
+    "slug": "aws-interconnect",
+    "title": "AWS Interconnect",
+    "aliases": [],
+    "hex": "8C4FFF",
+    "categories": [
+      "Networking"
+    ],
+    "variants": {
+      "16": "/icons/aws-interconnect/16.svg",
+      "32": "/icons/aws-interconnect/32.svg",
+      "64": "/icons/aws-interconnect/64.svg",
+      "default": "/icons/aws-interconnect/default.svg"
+    },
+    "license": "CC-BY-ND-2.0",
+    "url": "https://aws.amazon.com/interconnect/",
+    "dateAdded": "2026-12-15",
+    "collection": "aws",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
     }
   },
   {
@@ -25125,6 +25196,29 @@
     }
   },
   {
+    "slug": "aws-sustainability",
+    "title": "AWS Sustainability",
+    "aliases": [],
+    "hex": "E7157B",
+    "categories": [
+      "Management"
+    ],
+    "variants": {
+      "16": "/icons/aws-sustainability/16.svg",
+      "32": "/icons/aws-sustainability/32.svg",
+      "64": "/icons/aws-sustainability/64.svg",
+      "default": "/icons/aws-sustainability/default.svg"
+    },
+    "license": "CC-BY-ND-2.0",
+    "url": "https://aws.amazon.com/sustainability/",
+    "dateAdded": "2026-12-15",
+    "collection": "aws",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "aws-tensorflow-on-aws",
     "title": "TensorFlow on AWS",
     "aliases": [],
@@ -25315,6 +25409,26 @@
     }
   },
   {
+    "slug": "azure-aca-sandboxes",
+    "title": "ACA Sandboxes",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-aca-sandboxes/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "azure-active-directory-connect-health",
     "title": "Active Directory Connect Health",
     "aliases": [],
@@ -25396,6 +25510,26 @@
     }
   },
   {
+    "slug": "azure-agentic-web-apps",
+    "title": "Agentic Web Apps",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-agentic-web-apps/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "azure-ai-at-edge",
     "title": "AI at Edge",
     "aliases": [],
@@ -25409,6 +25543,66 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-ai-foundry",
+    "title": "AI Foundry",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-ai-foundry/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-ai-gateway",
+    "title": "AI Gateway",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-ai-gateway/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-ai-manager",
+    "title": "AI Manager",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-ai-manager/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -25713,6 +25907,26 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-app-service-builder",
+    "title": "App Service Builder",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-app-service-builder/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -26275,6 +26489,26 @@
     }
   },
   {
+    "slug": "azure-azure-access-point",
+    "title": "Azure Access Point",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-access-point/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "azure-azure-ad-b2c",
     "title": "Azure AD B2C",
     "aliases": [],
@@ -26288,6 +26522,26 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-azure-ai-foundry-iq",
+    "title": "Azure AI Foundry IQ",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-ai-foundry-iq/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -26535,6 +26789,26 @@
     }
   },
   {
+    "slug": "azure-azure-confidential-clean-rooms",
+    "title": "Azure Confidential Clean Rooms",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-confidential-clean-rooms/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "azure-azure-consumption-commitment",
     "title": "Azure Consumption Commitment",
     "aliases": [],
@@ -26630,6 +26904,46 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-azure-data-sharing",
+    "title": "Azure Data Sharing",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-data-sharing/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-azure-data-transfer",
+    "title": "Azure Data Transfer",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-data-transfer/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -26821,6 +27135,26 @@
     }
   },
   {
+    "slug": "azure-azure-device-registry",
+    "title": "Azure Device Registry",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-device-registry/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "azure-azure-devops",
     "title": "Azure DevOps",
     "aliases": [],
@@ -26841,6 +27175,26 @@
     }
   },
   {
+    "slug": "azure-azure-documentdb",
+    "title": "Azure DocumentDB",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "Database"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-documentdb/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "azure-azure-edge-hardware-center",
     "title": "Azure Edge Hardware Center",
     "aliases": [],
@@ -26854,6 +27208,46 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-azure-enclaves",
+    "title": "Azure Enclaves",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-enclaves/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-azure-encrypted-transport",
+    "title": "Azure Encrypted Transport",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-encrypted-transport/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -26954,6 +27348,26 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-azure-horizondb",
+    "title": "Azure HorizonDB",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-horizondb/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -27115,6 +27529,26 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-azure-machine-learning",
+    "title": "Azure Machine Learning",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-azure-machine-learning/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -29634,6 +30068,26 @@
     }
   },
   {
+    "slug": "azure-ddos-custom-policy",
+    "title": "DDoS Custom Policy",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-ddos-custom-policy/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "azure-ddos-protection-plans",
     "title": "DDoS Protection Plans",
     "aliases": [],
@@ -30451,6 +30905,26 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-disconnected-operations",
+    "title": "Disconnected Operations",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-disconnected-operations/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -31695,6 +32169,146 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-foundry-agent-service",
+    "title": "Foundry Agent Service",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-foundry-agent-service/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-foundry-application",
+    "title": "Foundry Application",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-foundry-application/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-foundry-control-plane",
+    "title": "Foundry Control Plane",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-foundry-control-plane/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-foundry-labs",
+    "title": "Foundry Labs",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-foundry-labs/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-foundry-local",
+    "title": "Foundry Local",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-foundry-local/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-foundry-models",
+    "title": "Foundry Models",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-foundry-models/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-foundry-project",
+    "title": "Foundry Project",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/azure-foundry-project/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -35179,6 +35793,26 @@
     "license": "MIT",
     "url": "https://azure.microsoft.com/en-us/products/",
     "dateAdded": "2026-03-23",
+    "collection": "azure",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "azure-resiliency",
+    "title": "Resiliency",
+    "aliases": [],
+    "hex": "0078D4",
+    "categories": [
+      "General"
+    ],
+    "variants": {
+      "default": "/icons/azure-resiliency/default.svg"
+    },
+    "license": "MIT",
+    "url": "https://azure.microsoft.com/en-us/products/",
+    "dateAdded": "2026-12-15",
     "collection": "azure",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -80132,6 +80766,26 @@
     }
   },
   {
+    "slug": "gcp-ai-hypercomputer",
+    "title": "AI Hypercomputer",
+    "aliases": [],
+    "hex": "4285F4",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/gcp-ai-hypercomputer/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://cloud.google.com/ai-hypercomputer",
+    "dateAdded": "2026-12-15",
+    "collection": "gcp",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "gcp-ai-platform",
     "title": "Ai Platform",
     "aliases": [],
@@ -80165,6 +80819,26 @@
     "license": "Apache-2.0",
     "url": "https://cloud.google.com/",
     "dateAdded": "2026-03-23",
+    "collection": "gcp",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "gcp-alloydb",
+    "title": "AlloyDB",
+    "aliases": [],
+    "hex": "4285F4",
+    "categories": [
+      "Database"
+    ],
+    "variants": {
+      "default": "/icons/gcp-alloydb/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://cloud.google.com/alloydb",
+    "dateAdded": "2026-12-15",
     "collection": "gcp",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -82456,6 +83130,26 @@
     }
   },
   {
+    "slug": "gcp-distributed-cloud",
+    "title": "Distributed Cloud",
+    "aliases": [],
+    "hex": "4285F4",
+    "categories": [
+      "Hybrid Cloud"
+    ],
+    "variants": {
+      "default": "/icons/gcp-distributed-cloud/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://cloud.google.com/distributed-cloud",
+    "dateAdded": "2026-12-15",
+    "collection": "gcp",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "gcp-document-ai",
     "title": "Document Ai",
     "aliases": [],
@@ -82820,6 +83514,26 @@
     }
   },
   {
+    "slug": "gcp-hyperdisk",
+    "title": "Hyperdisk",
+    "aliases": [],
+    "hex": "4285F4",
+    "categories": [
+      "Storage"
+    ],
+    "variants": {
+      "default": "/icons/gcp-hyperdisk/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://cloud.google.com/compute/docs/disks/hyperdisk-volumes",
+    "dateAdded": "2026-12-15",
+    "collection": "gcp",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "gcp-identity-and-access-management",
     "title": "Identity And Access Management",
     "aliases": [],
@@ -83033,6 +83747,26 @@
     "license": "Apache-2.0",
     "url": "https://cloud.google.com/",
     "dateAdded": "2026-03-23",
+    "collection": "gcp",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "gcp-mandiant",
+    "title": "Mandiant",
+    "aliases": [],
+    "hex": "4285F4",
+    "categories": [
+      "Security"
+    ],
+    "variants": {
+      "default": "/icons/gcp-mandiant/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://cloud.google.com/security/mandiant",
+    "dateAdded": "2026-12-15",
     "collection": "gcp",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -83862,6 +84596,26 @@
     }
   },
   {
+    "slug": "gcp-security-operations",
+    "title": "Security Operations",
+    "aliases": [],
+    "hex": "4285F4",
+    "categories": [
+      "Security"
+    ],
+    "variants": {
+      "default": "/icons/gcp-security-operations/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://cloud.google.com/security/products/security-operations",
+    "dateAdded": "2026-12-15",
+    "collection": "gcp",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
     "slug": "gcp-service-discovery",
     "title": "Service Discovery",
     "aliases": [],
@@ -84015,6 +84769,26 @@
     "license": "Apache-2.0",
     "url": "https://cloud.google.com/",
     "dateAdded": "2026-03-23",
+    "collection": "gcp",
+    "collectionVersion": "2026-Q1",
+    "collectionMeta": {
+      "type": "service"
+    }
+  },
+  {
+    "slug": "gcp-threat-intelligence",
+    "title": "Threat Intelligence",
+    "aliases": [],
+    "hex": "4285F4",
+    "categories": [
+      "Security"
+    ],
+    "variants": {
+      "default": "/icons/gcp-threat-intelligence/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://cloud.google.com/security/products/threat-intelligence",
+    "dateAdded": "2026-12-15",
     "collection": "gcp",
     "collectionVersion": "2026-Q1",
     "collectionMeta": {
@@ -98518,6 +99292,29 @@
     }
   },
   {
+    "slug": "k8s-cluster-autoscaler",
+    "title": "Cluster Autoscaler",
+    "aliases": [
+      "ca"
+    ],
+    "hex": "326CE5",
+    "categories": [
+      "Kubernetes",
+      "Compute"
+    ],
+    "variants": {
+      "default": "/icons/k8s-cluster-autoscaler/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://kubernetes.io",
+    "dateAdded": "2026-12-15",
+    "collection": "k8s",
+    "collectionVersion": "2026",
+    "collectionMeta": {
+      "type": "infrastructure"
+    }
+  },
+  {
     "slug": "k8s-clusterrole",
     "title": "ClusterRole",
     "aliases": [
@@ -98584,6 +99381,30 @@
     "collectionVersion": "2026",
     "collectionMeta": {
       "type": "resource"
+    }
+  },
+  {
+    "slug": "k8s-control-plane-node",
+    "title": "Control Plane Node",
+    "aliases": [
+      "master",
+      "control plane"
+    ],
+    "hex": "326CE5",
+    "categories": [
+      "Kubernetes",
+      "Infrastructure"
+    ],
+    "variants": {
+      "default": "/icons/k8s-control-plane-node/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://kubernetes.io",
+    "dateAdded": "2026-12-15",
+    "collection": "k8s",
+    "collectionVersion": "2026",
+    "collectionMeta": {
+      "type": "infrastructure"
     }
   },
   {
@@ -99293,6 +100114,29 @@
     "license": "Apache-2.0",
     "url": "https://kubernetes.io",
     "dateAdded": "2026-03-26",
+    "collection": "k8s",
+    "collectionVersion": "2026",
+    "collectionMeta": {
+      "type": "resource"
+    }
+  },
+  {
+    "slug": "k8s-vertical-pod-autoscaler",
+    "title": "Vertical Pod Autoscaler",
+    "aliases": [
+      "vpa"
+    ],
+    "hex": "326CE5",
+    "categories": [
+      "Kubernetes",
+      "Compute"
+    ],
+    "variants": {
+      "default": "/icons/k8s-vertical-pod-autoscaler/default.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://kubernetes.io",
+    "dateAdded": "2026-12-15",
     "collection": "k8s",
     "collectionVersion": "2026",
     "collectionMeta": {
