@@ -3,10 +3,12 @@ import { join } from "node:path";
 import { relativeLuminance } from "@/lib/icon-tone";
 import { cn } from "@/lib/utils";
 
+/** Obsidian tiles for colourful and light marks, a white tile for near-black ones, so every logo has contrast and depth. */
+const OBSIDIAN = "bg-[linear-gradient(145deg,#2a2a31,#0b0b0f)] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_18px_36px_-16px_rgba(0,0,0,0.75)]";
 const TILE = {
-  onLight: "bg-white",
-  onDark: "bg-zinc-900",
-  neutral: "bg-zinc-100 dark:bg-zinc-800",
+  onLight: "bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_18px_36px_-18px_rgba(10,10,10,0.45)]",
+  onDark: OBSIDIAN,
+  neutral: OBSIDIAN,
 } as const;
 
 const DARK_ART_BELOW = 0.15;
@@ -45,7 +47,7 @@ interface LogoTileProps {
 export function LogoTile({ src, alt, className, eager = false }: LogoTileProps) {
   return (
     <div className={cn("flex items-center justify-center rounded-2xl p-5", tileFor(src), className)}>
-      <img src={src} alt={alt} className="max-h-full max-w-full object-contain" loading={eager ? "eager" : "lazy"} />
+      <img src={src} alt={alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" loading={eager ? "eager" : "lazy"} />
     </div>
   );
 }

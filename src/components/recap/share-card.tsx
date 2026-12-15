@@ -60,6 +60,14 @@ export async function loadCardAssets(tools: ShareFacts["tools"]): Promise<Assets
   return { glinr, logos: new Map(tools.map((t, i) => [t.slug, logos[i]])) };
 }
 
+/** Draws an image inside a box without stretching it, so wide wordmarks like Stripe keep their shape. */
+function drawContain(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number): void {
+  const iw = img.naturalWidth || img.width || w;
+  const ih = img.naturalHeight || img.height || h;
+  const k = Math.min(w / iw, h / ih);
+  ctx.drawImage(img, x + (w - iw * k) / 2, y + (h - ih * k) / 2, iw * k, ih * k);
+}
+
 export function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets, label: string, slugs: string[], t: number): void {
   const bg = ctx.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, "#0a0a0a");
@@ -141,7 +149,7 @@ export function drawCard(ctx: CanvasRenderingContext2D, f: ShareFacts, a: Assets
     ctx.beginPath();
     ctx.roundRect(x, 526 - (1 - o) * 16, 52, 52, 14);
     ctx.fill();
-    if (img) ctx.drawImage(img, x + 9, 535 - (1 - o) * 16, 34, 34);
+    if (img) drawContain(ctx, img, x + 8, 534 - (1 - o) * 16, 36, 36);
     ctx.globalAlpha = 1;
   });
 

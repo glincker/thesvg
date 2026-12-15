@@ -18,6 +18,8 @@ export interface Chapter {
 
 export interface Move {
   slug: string;
+  /** Show this variant instead of the default mark, when the change was to that variant. */
+  variant?: "wordmark";
   date: string;
   note: string;
   source: { label: string; url: string };
@@ -106,7 +108,7 @@ export const MOVES: Move[] = [
   { slug: "xbox", date: "Apr 2026", note: "Flat sphere back to glossy green glass.", source: { label: "Pure Xbox", url: "https://www.purexbox.com/news/2026/04/xbox-unveils-new-logo-and-explains-how-to-make-it-your-series-xs-background" } },
   { slug: "apple-music", date: "Oct 2026", note: "A new identity, though the app icon did not follow.", source: { label: "Creative Bloq", url: "https://www.creativebloq.com/news/apple-musics-splashy-new-logo-is-gorgeous-so-why-isnt-the-app-icon" } },
   { slug: "stack-overflow", date: "2026", note: "One colour stack, custom Stack Sans, \"Always in Build\".", source: { label: "Koto", url: "https://koto.com/projects/stack-overflow" } },
-  { slug: "instagram", date: "Aug 2026", note: "First new wordmark in ten years. The camera stayed.", source: { label: "Dezeen", url: "https://dezeen.com/2026/08/14/instagram-rebrand-wordmark-script-2026/" } },
+  { slug: "instagram", variant: "wordmark", date: "Aug 2026", note: "First new wordmark in ten years. The camera stayed.", source: { label: "Dezeen", url: "https://dezeen.com/2026/08/14/instagram-rebrand-wordmark-script-2026/" } },
   { slug: "spotify", date: "May 2026", note: "A disco ball for the 20th birthday, gone within a week.", source: { label: "9to5Mac", url: "https://9to5mac.com/2026/05/17/spotify-confirms-disco-ball-app-icon-is-temporary-and-regular-logo-will-return/" } },
   { slug: "threads", date: "May 2026", note: "Custom letterforms to look less like Instagram.", source: { label: "Pixelbag roundup", url: "https://pixelbag.net/every-major-rebrand-of-2026-so-far/" } },
   { slug: "calendly", date: "Aug 2026", note: "A ripple C inside a squircle.", source: { label: "Smith & Diction", url: "https://medium.com/smith-diction/branding-calendly-d86116281a52" } },

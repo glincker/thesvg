@@ -136,7 +136,7 @@ export function SearchPanel({ searches }: { searches: SearchPanelData[] }) {
               {s.results.map((r, j) => (
                 <div key={`${s.query}-${r.slug}`} data-res="" data-qi={qi} data-j={j} className="flex w-full max-w-28 flex-col items-center gap-2 opacity-0 will-change-transform">
                   <div className={`flex aspect-square w-full items-center justify-center rounded-[1.6rem] p-5 shadow-xl ring-1 ring-black/5 ${r.logo.tile}`}>
-                    <img src={r.logo.src} alt={r.logo.alt} className="max-h-full max-w-full object-contain" />
+                    <img src={r.logo.src} alt={r.logo.alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" />
                   </div>
                   <span className="w-full truncate text-center text-xs font-medium text-[var(--ink)]">{r.title}</span>
                 </div>
@@ -217,14 +217,14 @@ export function CarouselPanel({ pairs }: { pairs: ArchivePair[] }) {
             <div data-flip className="relative aspect-[4/5] [transform-style:preserve-3d]">
               <div className="absolute inset-0 flex flex-col rounded-3xl bg-[#fffaf3] p-3 shadow-2xl [backface-visibility:hidden]">
                 <div className={`flex flex-1 items-center justify-center rounded-2xl p-4 ${pair.after.tile}`}>
-                  <img src={pair.after.src} alt={pair.after.alt} className="max-h-full max-w-full object-contain" loading="lazy" />
+                  <img src={pair.after.src} alt={pair.after.alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" loading="lazy" />
                 </div>
                 <p className="mt-2 truncate text-center text-xs font-semibold text-neutral-800">{pair.title}</p>
                 <p className="text-center font-mono text-[9px] tracking-widest text-orange-600 uppercase">now</p>
               </div>
               <div className="absolute inset-0 flex flex-col rounded-3xl bg-neutral-800 p-3 shadow-2xl [backface-visibility:hidden] [transform:rotateY(180deg)]">
                 <div className={`flex flex-1 items-center justify-center rounded-2xl p-4 opacity-80 ${pair.before.tile}`}>
-                  <img src={pair.before.src} alt={pair.before.alt} className="max-h-full max-w-full object-contain" loading="lazy" />
+                  <img src={pair.before.src} alt={pair.before.alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" loading="lazy" />
                 </div>
                 <p className="mt-2 truncate text-center text-xs font-semibold text-neutral-300">{pair.title}</p>
                 <p className="text-center font-mono text-[9px] tracking-widest text-neutral-500 uppercase">before</p>

@@ -17,7 +17,13 @@ export interface RecapMonth {
 export interface RecapRebrand {
   current: IconEntry;
   legacy: IconEntry;
+  /** The artwork to show for each side, compared like for like. */
+  currentSrc: string;
+  legacySrc: string;
 }
+
+/** Legacy entries whose default artwork is a wordmark, so the fair comparison is wordmark to wordmark. */
+const WORDMARK_LEGACY = new Set(["instagram-legacy"]);
 
 export interface Recap {
   total: number;
@@ -59,7 +65,10 @@ export function getRecap2026(): Recap {
   const rebrands: RecapRebrand[] = [];
   for (const icon of icons) {
     const legacy = icon.supersedes ? bySlug.get(icon.supersedes) : undefined;
-    if (legacy) rebrands.push({ current: icon, legacy });
+    if (legacy) {
+      const wordmark = WORDMARK_LEGACY.has(legacy.slug) ? icon.variants.wordmark : undefined;
+      rebrands.push({ current: icon, legacy, currentSrc: wordmark ?? icon.variants.default, legacySrc: legacy.variants.default });
+    }
   }
   rebrands.sort(
     (a, b) => (b.current.dateAdded ?? "").localeCompare(a.current.dateAdded ?? "") || a.current.slug.localeCompare(b.current.slug),

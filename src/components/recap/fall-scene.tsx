@@ -152,6 +152,7 @@ const CONFETTI_COUNT = 90;
 const REPORT_TITLE = "Icon update: support mono for C# (csharp)";
 const LAYOUT_ORDER: Layout[] = ["mark", "spiral", "ring", "clusters"];
 const PICK_RING = 9;
+const CAROUSEL_GAP = 1.16;
 const AURORA_COUNT = 3;
 const DRIFT_TILE_COUNT = 26;
 const DUST_COUNT = 90;
@@ -971,7 +972,9 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const tl = showPanel("ring", p, R.ring);
       if (inside(p, R.ring) && orbit) {
         const spin = tl * 360 * 0.92;
-        const radiusPx = Math.min(W * 0.36, 520);
+        // Wide enough that neighbouring cards never touch, whatever the card width or count.
+        const cardW = cards[0]?.offsetWidth ?? 208;
+        const radiusPx = Math.max(Math.min(W * 0.36, 520), (cardW * CAROUSEL_GAP) / (2 * Math.tan(Math.PI / Math.max(cards.length, 3))));
         orbit.style.transform = `translateZ(-${radiusPx}px) rotateX(-9deg) rotateY(${px * 6}deg)`;
         cards.forEach((card, i) => {
           const angle = (i / cards.length) * 360 - spin;
@@ -1032,7 +1035,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
           {wall.map((logo, i) => (
             <div key={`${logo.src}-${i}`} data-fly="" className="absolute top-1/2 left-1/2 opacity-0 will-change-transform">
               <div className={`flex h-24 w-24 items-center justify-center rounded-[1.6rem] p-5 shadow-sm ring-1 ring-black/5 ${logo.tile}`}>
-                <img src={logo.src} alt="" className="max-h-full max-w-full object-contain" />
+                <img src={logo.src} alt="" className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" />
               </div>
             </div>
           ))}
@@ -1040,7 +1043,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
             <div key={move.title} data-fly="" className="absolute top-1/2 left-1/2 w-72 opacity-0 will-change-transform">
               <div className="flex items-center gap-4 rounded-3xl p-4 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
                 <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl p-3 ${move.logo.tile}`}>
-                  <img src={move.logo.src} alt="" className="max-h-full max-w-full object-contain" />
+                  <img src={move.logo.src} alt="" className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" />
                 </div>
                 <div>
                   <p className="font-semibold text-[var(--ink)]">{move.title} <span className="text-xs font-normal text-neutral-500">{move.date}</span>{yours.has(move.slug) ? <span className="ml-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-semibold text-neutral-950">yours</span> : null}</p>
@@ -1067,12 +1070,12 @@ export function FallScene(props: Readonly<FallSceneProps>) {
             <div className="relative mt-8 h-56 w-56 sm:h-72 sm:w-72">
               <div data-before className="absolute inset-0">
                 <div className={`flex h-full w-full items-center justify-center rounded-[2.2rem] p-8 shadow-xl ring-1 ring-black/5 ${c.before.tile}`}>
-                  <img src={c.before.src} alt={c.before.alt} className="max-h-full max-w-full object-contain" />
+                  <img src={c.before.src} alt={c.before.alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" />
                 </div>
               </div>
               <div data-after className="absolute inset-0 opacity-0">
                 <div className={`flex h-full w-full items-center justify-center rounded-[2.2rem] p-8 shadow-xl ring-1 ring-black/5 ${c.after.tile}`}>
-                  <img src={c.after.src} alt={c.after.alt} className="max-h-full max-w-full object-contain" />
+                  <img src={c.after.src} alt={c.after.alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" />
                 </div>
               </div>
             </div>
@@ -1215,9 +1218,9 @@ function StillStory({ stats, chapters, moves, news }: Pick<FallSceneProps, "stat
           <article key={c.id}>
             <h2 className="text-2xl font-bold">{c.title} <span className="text-sm font-normal text-neutral-500">{c.date}{c.reported ? " · reported" : ""}</span></h2>
             <div className="mt-4 flex items-center gap-4">
-              <div className={`flex h-24 w-24 items-center justify-center rounded-2xl p-4 ${c.before.tile}`}><img src={c.before.src} alt={c.before.alt} className="max-h-full max-w-full" /></div>
+              <div className={`flex h-24 w-24 items-center justify-center rounded-2xl p-4 ${c.before.tile}`}><img src={c.before.src} alt={c.before.alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" /></div>
               <span aria-hidden="true">&rarr;</span>
-              <div className={`flex h-24 w-24 items-center justify-center rounded-2xl p-4 ${c.after.tile}`}><img src={c.after.src} alt={c.after.alt} className="max-h-full max-w-full" /></div>
+              <div className={`flex h-24 w-24 items-center justify-center rounded-2xl p-4 ${c.after.tile}`}><img src={c.after.src} alt={c.after.alt} className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" /></div>
             </div>
             <p className="mt-3 text-neutral-600">{c.note}</p>
           </article>
