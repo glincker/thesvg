@@ -106,6 +106,19 @@ const WATCH_SECONDS: [Range, number][] = [
 ];
 const WATCH_GAP_SECONDS_PER_UNIT = 80;
 const WATCH_START = 0.004;
+/** Background resting places for finished numbers, as fractions of the screen from the centre. Edges and corners, clear of the active figure. */
+const NUMBER_SLOTS: readonly (readonly [number, number])[] = [
+  [-0.37, -0.33], [0.37, -0.33], [-0.41, -0.05], [0.41, -0.05], [-0.37, 0.31], [0.37, 0.31],
+  [-0.2, -0.4], [0.2, -0.4], [-0.43, 0.14], [0.43, 0.14], [-0.15, 0.42], [0.15, 0.42],
+];
+/** Where each figure stands while it is the star of the screen: some centred, some off to a side. */
+const ACTIVE_POSES: readonly (readonly [number, number])[] = [
+  [0, 0], [-0.17, -0.05], [0.17, 0.03], [0, 0.04], [-0.15, 0.06], [0.16, -0.05], [0, -0.03], [-0.17, 0.02], [0.16, 0.05], [0, 0],
+];
+/** The shapes the dot swarm takes through the numbers, one per figure: each holds while it counts, then morphs into the next. */
+const NUMBER_SHAPES: readonly Layout[] = ["sphere", "ring", "spiral", "torus", "wave", "vortex", "cube", "helix", "knot", "star"];
+const PARKED_SCALE = 0.26;
+const PARKED_OPACITY = 0.3;
 /** Keys that scroll the page themselves, so watch mode steps aside when one is pressed. */
 const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown"]);
 /** How far scenes overlap, so one eases out while the next eases in. About a second of scrolling. */
@@ -200,7 +213,7 @@ const PALETTES: Palette[] = [
   { bg: [10, 10, 10], ink: [251, 248, 244], muted: [176, 170, 162], accent: [251, 146, 60] },
 ];
 /** Scroll positions where the palette hands over to the next one. */
-const PALETTE_EDGES = [0.05, 0.395, 0.505, 0.605, 0.705, 0.765, 0.895, 0.935];
+const PALETTE_EDGES = [0.05, 0.395, 0.505, 0.725, 0.805, 0.855, 0.937, 0.962];
 const PALETTE_BLEND = 0.012;
 
 const clamp = (v: number, lo = 0, hi = 1): number => Math.min(hi, Math.max(lo, v));
@@ -723,6 +736,46 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       });
     };
 
+    /** Glowing dots swarm around each figure while it counts, then follow it to its resting place in the background. */
+    const drawNumberDots = (p: number, time: number): void => {
+      const a = smooth(ramp(p, R.nums[0] - 0.008, R.nums[0] + 0.008)) * (1 - smooth(ramp(p, R.nums[1] - 0.006, R.nums[1] + 0.012)));
+      if (a <= 0) return;
+      const total = slams.length;
+      const s = clamp(local(p, R.nums)) * total * 0.999;
+      const i = Math.floor(s);
+      const lt = s - i;
+      const count = easeOut(ramp(lt, 0.02, 0.55));
+      const pose = ACTIVE_POSES[i % ACTIVE_POSES.length];
+      const prev = i > 0 ? NUMBER_SLOTS[(i - 1) % NUMBER_SLOTS.length] : pose;
+      const slot = NUMBER_SLOTS[i % NUMBER_SLOTS.length];
+      const arrive = smooth(ramp(lt, 0, 0.28));
+      const park = smooth(ramp(lt, 0.86, 1));
+      const fromX = lerp(prev[0], pose[0], arrive);
+      const fromY = lerp(prev[1], pose[1], arrive);
+      // The swarm sits on the empty side of the screen, holds a shape while the number counts, then melts into the next shape.
+      const orbX = W / 2 - lerp(fromX, slot[0], park) * W * 1.25;
+      const orbY = H / 2 - lerp(fromY, slot[1], park) * H * 0.6;
+      const shapeFrom = NUMBER_SHAPES[i % NUMBER_SHAPES.length];
+      const shapeTo = NUMBER_SHAPES[(i + 1) % NUMBER_SHAPES.length];
+      const radius = Math.min(W, H) * (pose[0] === 0 ? 0.5 : 0.42);
+      const frameState: DotFrame = {
+        time,
+        from: shapeFrom,
+        to: shapeTo,
+        morph: smooth(ramp(lt, 0.55, 0.98)),
+        centerX: orbX,
+        centerY: orbY,
+        radius,
+        alpha: a * (pose[0] === 0 ? 0.55 : 0.95),
+        limit: Math.round(dotField.count * (0.35 + 0.65 * count)),
+        wobble: 0.7,
+        lift: true,
+        pointer: null,
+      };
+      if (!light) dotField.draw(ctx, { ...frameState, time: time - 0.35, alpha: frameState.alpha * 0.28 });
+      dotField.draw(ctx, frameState);
+    };
+
     const drawDots = (p: number, time: number, ink: RGB): void => {
       const a = smooth(ramp(p, R.dots[0] - 0.01, R.dots[0] + 0.006)) * (1 - smooth(ramp(p, R.dots[1] - 0.004, R.dots[1] + 0.01)));
       if (a <= 0) return;
@@ -893,6 +946,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
       const tunnelA = smooth(ramp(p, 0.045, 0.07)) * (1 - smooth(ramp(p, 0.385, 0.4)));
       if (tunnelA > 0) drawTunnel(p, vel, tunnelA, pal.ink);
       drawDots(p, time, pal.ink);
+      drawNumberDots(p, time);
       if (near(p, R.cal)) drawStars(ramp(local(p, R.cal), 0, 0.1) * (1 - ramp(local(p, R.cal), 0.9, 1)), time, pal.ink);
       if (near(p, R.spot)) drawSpotlight(local(p, R.spot), time, pal.ink);
       if (near(p, R.report)) drawReport(local(p, R.report), time, pal.ink);
@@ -955,13 +1009,28 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       // Numbers: each figure slams in, rolls up to its value and throws confetti.
       const tn = showPanel("nums", p, R.nums);
+      // Zoom out: the numbers pull away into the distance as the dashboard of UI icons rushes up to meet them.
+      const numsOut = smooth(1 - ramp(p, R.nums[1] - 0.012, R.nums[1] + 0.014));
+      if (panels.nums && p > R.nums[1] - 0.02 && p < R.nums[1] + 0.03) panels.nums.style.transform = `scale(${(0.55 + 0.45 * numsOut).toFixed(3)})`;
       if (near(p, R.nums)) {
         numEls.forEach((el, i) => {
           const lt = tn * numEls.length - i;
-          const o = ramp(lt, 0, 0.12) * (1 - ramp(lt, 0.88, 1));
+          // After its moment each figure shrinks and drifts to its own spot in the background, so the screen fills with the year's numbers.
+          const park = smooth(ramp(lt, 0.86, 1.3));
+          const o = ramp(lt, 0, 0.12) * (1 - park * (1 - PARKED_OPACITY));
           el.style.opacity = String(o);
           el.style.visibility = o > 0 ? "visible" : "hidden";
-          el.style.transform = `scale(${1 + 0.35 * (1 - smooth(ramp(lt, 0, 0.18)))})`;
+          const slot = NUMBER_SLOTS[i % NUMBER_SLOTS.length];
+          const floatX = Math.sin(time * 0.45 + i * 1.7) * 9 * park;
+          const floatY = Math.cos(time * 0.38 + i * 2.3) * 11 * park;
+          const enterT = smooth(ramp(lt, 0, 0.18));
+          const enter = 1 + 0.35 * (1 - enterT);
+          const pose = ACTIVE_POSES[i % ACTIVE_POSES.length];
+          // Slide in from the side it will stand on, hold, then glide to its resting spot.
+          const slideX = pose[0] === 0 ? 0 : pose[0] * W * 1.1 * (1 - enterT);
+          const px = pose[0] * W * (1 - park) + slot[0] * W * park + slideX + floatX;
+          const py = pose[1] * H * (1 - park) + slot[1] * H * park + floatY;
+          el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${(enter * (1 - park * (1 - PARKED_SCALE))).toFixed(3)})`;
           const valueEl = el.querySelector<HTMLElement>("[data-num-value]");
           if (valueEl) valueEl.textContent = Math.round(slams[i].value * easeOut(ramp(lt, 0.02, 0.55))).toLocaleString("en-US") + (slams[i].suffix ?? "");
           if (lt > 0.12 && lt < 0.9 && !fired[i]) {
@@ -974,6 +1043,8 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
       // UI icons: glyphs snap into a grid of glass tiles, then a wave restyles every tile through the looks.
       const tu = showPanel("ui", p, R.ui);
+      const uiIn = smooth(ramp(p, R.ui[0] - 0.014, R.ui[0] + 0.012));
+      if (panels.ui && p > R.ui[0] - 0.02 && p < R.ui[0] + 0.03) panels.ui.style.transform = `scale(${(1 + 0.7 * (1 - uiIn)).toFixed(3)})`;
       if (p > R.ui[0] - 0.04 && !uPreloaded) {
         uPreloaded = true;
         utiles.forEach((tile) => ui.looks.forEach((look) => {

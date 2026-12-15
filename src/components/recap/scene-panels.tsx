@@ -272,6 +272,8 @@ export interface NumberSlam {
   sub: string;
   /** Shown after the number, for figures given in millions such as 19M. */
   suffix?: string;
+  /** Slug of a brand icon shown above the figure, for milestones tied to a product such as npm. */
+  icon?: string;
 }
 
 export function NumbersPanel({ slams }: { slams: NumberSlam[] }) {
@@ -279,6 +281,20 @@ export function NumbersPanel({ slams }: { slams: NumberSlam[] }) {
     <div data-panel="nums" className="invisible absolute inset-0 opacity-0">
       {slams.map((n, i) => (
         <div key={n.label} data-num={i} className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 will-change-transform">
+          <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 size-[min(78vmin,52rem)] -translate-x-1/2 -translate-y-1/2">
+            <span className="absolute inset-0 bg-[radial-gradient(var(--accent)_1.3px,transparent_1.9px)] [background-size:16px_16px] opacity-40 [mask-image:radial-gradient(circle,#000_18%,transparent_66%)]" />
+            <span className="absolute inset-[6%] rounded-full border border-dashed border-[var(--accent)]/35 motion-safe:animate-[spin_46s_linear_infinite]">
+              <span className="absolute -top-1.5 left-1/2 size-3 rounded-full bg-[var(--accent)] shadow-[0_0_18px_var(--accent)]" />
+            </span>
+            <span className="absolute inset-[20%] rounded-full border border-[var(--accent)]/20 motion-safe:animate-[spin_62s_linear_infinite_reverse]">
+              <span className="absolute top-1/2 -right-1 size-2 rounded-full bg-[var(--ink)]/70" />
+            </span>
+          </span>
+          {n.icon && (
+            <span className="mb-4 flex size-16 items-center justify-center rounded-[1.4rem] bg-white p-3 shadow-[0_14px_34px_-14px_rgba(10,10,10,0.6)] sm:size-20">
+              <img src={`/icons/${n.icon}/default.svg`} alt="" className="h-full w-full object-contain" />
+            </span>
+          )}
           <p data-num-value data-suffix={n.suffix ?? ""} className="text-[clamp(5rem,22vw,17rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
           <p className="mt-2 text-2xl font-semibold text-[var(--accent)] sm:text-4xl">{n.label}</p>
           <p className="mt-3 max-w-md text-[var(--muted)]">{n.sub}</p>
@@ -293,15 +309,26 @@ export interface UiBurstData {
   sets: number;
   looks: string[];
   burstSlugs: string[];
+  ambientSlugs: string[];
   lookSlug: string;
 }
 
+const AMBIENT_SIZE = ["size-8", "size-10", "size-12", "size-9", "size-14", "size-10"];
+const AMBIENT_TILT = ["rotate-0", "-rotate-12", "rotate-12", "rotate-6", "-rotate-6", "rotate-3", "-rotate-3"];
+const AMBIENT_DELAY = ["[animation-delay:0s]", "[animation-delay:-2s]", "[animation-delay:-4s]", "[animation-delay:-6s]", "[animation-delay:-8s]"];
 const GLASS_TILE = "border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_14px_30px_-18px_rgba(10,10,10,0.45)]";
 
 /** Icons snap into a grid of glass tiles, then a wave restyles every tile through all the looks. */
 export function UiBurstPanel({ data }: { data: UiBurstData }) {
   return (
     <div data-panel="ui" className="invisible absolute inset-0 opacity-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-[-4%] grid grid-cols-8 content-between gap-y-6 sm:grid-cols-12 lg:grid-cols-14">
+        {data.ambientSlugs.map((slug, i) => (
+          <span key={slug} className={`flex items-center justify-center ${AMBIENT_SIZE[i % AMBIENT_SIZE.length]} ${AMBIENT_TILT[(i * 7) % AMBIENT_TILT.length]} ${AMBIENT_DELAY[(i * 5) % AMBIENT_DELAY.length]} motion-safe:animate-[ui-drift_11s_ease-in-out_infinite]`}>
+            <img src={`/ui/${slug}/outline.svg`} alt="" loading="lazy" className="size-full object-contain opacity-[0.16]" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
+          </span>
+        ))}
+      </div>
       <div data-ugrid className="absolute inset-0 grid grid-cols-6 content-center gap-3 px-4 sm:grid-cols-8 sm:gap-4 lg:grid-cols-10 lg:px-14" aria-hidden="true">
         {data.burstSlugs.map((slug) => (
           <div key={slug} data-utile={slug} className={`flex aspect-square items-center justify-center rounded-[1.5rem] opacity-0 will-change-transform ${GLASS_TILE}`}>

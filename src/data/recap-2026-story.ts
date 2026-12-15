@@ -154,17 +154,20 @@ export const NEXT_UP: { title: string; body: string }[] = [
 ];
 
 /** Milestones to celebrate, in millions. Figures as supplied by the maintainer, so update them here if they change. */
-export const MILESTONES: { value: number; suffix: string; label: string; sub: string }[] = [
-  { value: 19, suffix: "M", label: "jsDelivr hits", sub: "Icons served straight from the CDN this year. Thank you for building with them." },
-  { value: 1, suffix: "M+", label: "npm downloads", sub: "Every theSVG package combined. A million installs in year one." },
+export const MILESTONES: { value: number; suffix: string; label: string; sub: string; icon: string }[] = [
+  { icon: "jsdelivr", value: 19, suffix: "M", label: "jsDelivr hits", sub: "Icons served straight from the CDN this year. Thank you for building with them." },
+  { icon: "npm", value: 1, suffix: "M+", label: "npm downloads", sub: "Every theSVG package combined. A million installs in year one." },
 ];
 
 /** Community numbers read from GitHub on 2026-12-15 (contributors, merged pull requests, closed icon requests). */
-export const COMMUNITY_MILESTONES: { value: number; label: string; sub: string }[] = [
-  { value: 50, label: "contributors", sub: "People who shipped a fix, a feature or an icon into the library." },
-  { value: 1143, label: "pull requests merged", sub: "Built in the open, one review at a time." },
-  { value: 262, label: "icon requests answered", sub: "Every request got a reply. Most became icons." },
+export const COMMUNITY_MILESTONES: { value: number; label: string; sub: string; icon: string }[] = [
+  { icon: "github", value: 50, label: "contributors", sub: "People who shipped a fix, a feature or an icon into the library." },
+  { icon: "github", value: 1143, label: "pull requests merged", sub: "Built in the open, one review at a time." },
+  { icon: "github", value: 262, label: "icon requests answered", sub: "Every request got a reply. Most became icons." },
 ];
+
+/** Project facts counted by hand on 2026-12-15 (the packages and extensions folders in the repo). */
+export const PROJECT_FACTS = { packages: 19, extensions: 7 } as const;
 
 /** The teaser line shown under the 2027 list, so the recap points at announcements still to come. */
 export const COMING_SOON = "More announcements coming soon";

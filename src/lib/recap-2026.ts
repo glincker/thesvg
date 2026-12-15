@@ -209,10 +209,13 @@ export interface UiFacts {
   sets: number;
   looks: string[];
   burstSlugs: string[];
+  ambientSlugs: string[];
   lookSlug: string;
 }
 
 const UI_TILE_COUNT = 50;
+/** Extra glyphs drawn dim behind the tile grid, so the screen reads as part of a much bigger set. */
+const UI_AMBIENT_COUNT = 84;
 const UI_LOOK_SEQUENCE = ["outline", "duotone", "offset", "fill", "depth", "glass-outline", "glass"];
 const MIN_VERIFIED_TILES = 20;
 
@@ -228,6 +231,7 @@ export function getUiFacts(): UiFacts {
     sets: Object.keys(uiManifest.sets).length,
     looks,
     burstSlugs: pool.slice(0, UI_TILE_COUNT).map((e) => e.slug),
+    ambientSlugs: pool.slice(UI_TILE_COUNT, UI_TILE_COUNT + UI_AMBIENT_COUNT).map((e) => e.slug),
     lookSlug: pool[0]?.slug ?? "",
   };
 }
