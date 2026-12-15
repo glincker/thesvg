@@ -1156,7 +1156,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
             ))}
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <input value={picks.name} onChange={(e) => picks.setName(e.target.value)} placeholder="Your name or @handle (optional)" maxLength={32} aria-label="Your name or handle" className="w-64 rounded-full border border-[var(--glass-line)] bg-[var(--glass)] px-4 py-2 text-sm text-[var(--ink)] outline-none backdrop-blur-md placeholder:text-[var(--muted)] focus:border-orange-500" />
+            <input value={picks.name} onChange={(e) => picks.setName(e.target.value)} placeholder="Your name or @handle (optional)" maxLength={32} aria-label="Your name or handle" autoComplete="off" data-form-type="other" data-lpignore="true" suppressHydrationWarning className="w-64 rounded-full border border-[var(--glass-line)] bg-[var(--glass)] px-4 py-2 text-sm text-[var(--ink)] outline-none backdrop-blur-md placeholder:text-[var(--muted)] focus:border-orange-500" />
             <button type="button" onClick={() => setPlaying(true)} className="rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-neutral-950 shadow-[0_10px_40px_-10px_rgba(249,115,22,0.8)] hover:bg-orange-400">Watch it for me</button>
           </div>
         </div>
