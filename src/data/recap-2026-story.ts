@@ -153,5 +153,18 @@ export const NEXT_UP: { title: string; body: string }[] = [
   { title: "theSVG dots", body: "The dot engine behind this recap, as a small package for your own pages." },
 ];
 
+/** Milestones to celebrate, in millions. Figures as supplied by the maintainer, so update them here if they change. */
+export const MILESTONES: { value: number; suffix: string; label: string; sub: string }[] = [
+  { value: 19, suffix: "M", label: "jsDelivr hits", sub: "Icons served straight from the CDN this year. Thank you for building with them." },
+  { value: 1, suffix: "M+", label: "npm downloads", sub: "Every theSVG package combined. A million installs in year one." },
+];
+
+/** Community numbers read from GitHub on 2026-12-15 (contributors, merged pull requests, closed icon requests). */
+export const COMMUNITY_MILESTONES: { value: number; label: string; sub: string }[] = [
+  { value: 50, label: "contributors", sub: "People who shipped a fix, a feature or an icon into the library." },
+  { value: 1143, label: "pull requests merged", sub: "Built in the open, one review at a time." },
+  { value: 262, label: "icon requests answered", sub: "Every request got a reply. Most became icons." },
+];
+
 /** The teaser line shown under the 2027 list, so the recap points at announcements still to come. */
 export const COMING_SOON = "More announcements coming soon";

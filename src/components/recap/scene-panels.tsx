@@ -237,10 +237,41 @@ export function CarouselPanel({ pairs }: { pairs: ArchivePair[] }) {
   );
 }
 
+export interface GrowthMonth {
+  label: string;
+  added: number;
+  total: number;
+}
+
+/** The library month by month: bars grow in turn while a counter rolls up, then the whole year lands as one number. */
+export function GrowthPanel({ months, year }: { months: GrowthMonth[]; year: number }) {
+  const max = Math.max(...months.map((m) => m.total), 1);
+  return (
+    <div data-panel="growth" className="invisible absolute inset-0 opacity-0">
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
+        <p data-g-month className="text-xl font-semibold tracking-[0.2em] text-[var(--accent)] uppercase sm:text-2xl">{months[0]?.label}</p>
+        <p data-g-total className="mt-1 text-[clamp(4.5rem,17vw,13rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
+        <p data-g-sub className="mt-1 text-lg text-[var(--muted)] sm:text-2xl">icons in the library</p>
+        <div className="mt-10 flex h-[26vh] w-full max-w-4xl items-end gap-2 sm:gap-3" aria-hidden="true">
+          {months.map((m) => (
+            <div key={m.label} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
+              <div data-g-bar data-h={(m.total / max).toFixed(4)} className="min-h-0 w-full flex-1 origin-bottom [transform:scaleY(0)] rounded-t-2xl bg-gradient-to-t from-orange-600 to-orange-300 shadow-[0_0_24px_rgba(249,115,22,0.35)]" />
+              <span data-g-label className="text-[10px] tracking-widest text-[var(--muted)] uppercase sm:text-xs">{m.label.slice(0, 3)}</span>
+            </div>
+          ))}
+        </div>
+        <p data-g-year className="mt-8 text-2xl font-bold tracking-tight text-[var(--ink)] opacity-0 sm:text-4xl">2026: <span className="text-[var(--accent)]">{year.toLocaleString("en-US")}</span> icons in one year.</p>
+      </div>
+    </div>
+  );
+}
+
 export interface NumberSlam {
   value: number;
   label: string;
   sub: string;
+  /** Shown after the number, for figures given in millions such as 19M. */
+  suffix?: string;
 }
 
 export function NumbersPanel({ slams }: { slams: NumberSlam[] }) {
@@ -248,7 +279,7 @@ export function NumbersPanel({ slams }: { slams: NumberSlam[] }) {
     <div data-panel="nums" className="invisible absolute inset-0 opacity-0">
       {slams.map((n, i) => (
         <div key={n.label} data-num={i} className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 will-change-transform">
-          <p data-num-value className="text-[clamp(5rem,22vw,17rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
+          <p data-num-value data-suffix={n.suffix ?? ""} className="text-[clamp(5rem,22vw,17rem)] leading-none font-bold tracking-tighter text-[var(--ink)] tabular-nums">0</p>
           <p className="mt-2 text-2xl font-semibold text-[var(--accent)] sm:text-4xl">{n.label}</p>
           <p className="mt-3 max-w-md text-[var(--muted)]">{n.sub}</p>
         </div>

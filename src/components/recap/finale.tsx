@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { MarkField } from "@/components/mark-field";
 import { BrandMark } from "@/components/recap/brand-mark";
 import { COMING_SOON, NEXT_UP } from "@/data/recap-2026-story";
+import { StarCta } from "./star-cta";
 
 const GLASS = "border border-white/20 bg-white/10 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_18px_40px_-18px_rgba(0,0,0,0.6)]";
 const FOOTER_LINKS: [string, string][] = [
@@ -14,12 +15,13 @@ const FOOTER_LINKS: [string, string][] = [
 ];
 
 interface FinaleProps {
+  stars: number | null;
   markHexes: string;
   children: ReactNode;
 }
 
 /** The ending: a full-width dark finale that curves in from the page, the dot mark alive behind the headline, the share card, then the footer. */
-export function Finale({ markHexes, children }: Readonly<FinaleProps>) {
+export function Finale({ markHexes, stars, children }: Readonly<FinaleProps>) {
   return (
     <section id="share" aria-labelledby="finale-title" className="relative isolate mt-16 overflow-hidden rounded-t-[3.5rem] bg-neutral-950 text-[#fbf8f4] sm:rounded-t-[5rem]">
       <div className="pointer-events-none absolute -top-40 -right-40 -z-10 h-[44rem] w-[44rem] rounded-full bg-orange-500/25 blur-3xl" />
@@ -52,6 +54,8 @@ export function Finale({ markHexes, children }: Readonly<FinaleProps>) {
           <p className="mt-2 max-w-xl text-neutral-600">A card with your stack and the numbers, drawn in your browser. Post it, download it, or save it as a GIF or short video.</p>
           <div className="mt-8">{children}</div>
         </div>
+
+        <StarCta stars={stars} />
 
         <footer className="mt-20 border-t border-white/10 py-10">
           <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
