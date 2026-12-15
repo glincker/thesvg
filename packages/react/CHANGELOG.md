@@ -1,5 +1,11 @@
 # @thesvg/react
 
+## 4.1.4
+
+### Patch Changes
+
+- feat: add Rutube, Yandex Disk and Google Translate 2026, plus C# mono ([#1756](https://github.com/glincker/thesvg/issues/1756))
+
 ## 4.1.2
 
 ### Patch Changes
