@@ -308,9 +308,9 @@ export function IconDetailPage({
       </nav>
 
       {/* Main two-column layout */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)]">
         {/* Left column: large preview - sticky on desktop */}
-        <div className="flex flex-col gap-4 lg:sticky lg:top-20 lg:h-fit">
+        <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-20 md:h-fit">
           {/* Preview card. `--icon-tint` is a deliberate, narrow exception to
               the Tailwind-only rule: it carries a per-icon color derived at
               runtime from each icon's own hex, one of thousands of distinct
@@ -319,7 +319,7 @@ export function IconDetailPage({
             data-tone={previewTone}
             data-size="lg"
             className={cn(
-              "icon-preview-bg relative isolate flex items-center justify-center rounded-2xl p-16 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
+              "icon-preview-bg relative isolate mx-auto flex w-full max-w-[17rem] items-center justify-center rounded-2xl p-12 shadow-sm md:max-w-none md:p-10 lg:p-16 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
               previewTint && "icon-preview-bg--tinted"
             )}
             style={
@@ -562,9 +562,9 @@ export function IconDetailPage({
         </div>
 
         {/* Right column: info + actions */}
-        <div className="flex flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5">
           {/* Title + slug + download + jsDelivr */}
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
             <div className="min-w-0">
               <h1 className="text-2xl font-bold tracking-tight">
                 {icon.title}
@@ -631,7 +631,7 @@ export function IconDetailPage({
                 )}
               </div>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+            <div className="flex max-w-full flex-wrap items-center gap-2 sm:shrink-0 sm:justify-end">
               <JsDelivrButton slug={icon.slug} activeVariant={activeVariant} variants={icon.variants} />
               <OpenInEditorMenu
                 svg={svgContent}

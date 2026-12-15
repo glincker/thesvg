@@ -60,7 +60,8 @@ export function MobileTopBar() {
     <header
       className="surface-glass fixed inset-x-3 z-30 mx-auto max-w-md rounded-[24px] border border-border/40 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.55),0_2px_8px_-2px_rgba(0,0,0,0.35)] md:hidden dark:border-white/[0.08]"
       style={{
-        top: "max(12px, calc(var(--safe-top) + 12px))",
+        // The announcement bar sits above it, so the bar starts below that bar instead of hiding under it.
+        top: "calc(max(12px, calc(var(--safe-top) + 12px)) + var(--banner-h, 0px))",
       }}
     >
       <div className="flex h-12 items-center gap-2 px-2">
