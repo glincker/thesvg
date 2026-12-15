@@ -482,6 +482,8 @@ export function Sidebar({
                   <Search className="pointer-events-none absolute left-2.5 h-4 w-4 text-muted-foreground/40" />
                   <input
                     type="text"
+                    // Form-filler extensions add attributes to inputs before React loads, which is harmless here.
+                    suppressHydrationWarning
                     value={categorySearch}
                     onChange={(e) => setCategorySearch(e.target.value)}
                     onFocus={() => setOpenSection(null)}
