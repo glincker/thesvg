@@ -38,36 +38,43 @@ export function parseAddArgs(args: string[]): AddOptions {
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
 
-    if (arg === "--variant" || arg === "-v") {
-      variant = args[++i] ?? "default";
-    } else if (arg?.startsWith("--variant=")) {
-      variant = arg.slice("--variant=".length);
-    } else if (arg === "--look") {
-      look = args[++i] ?? DEFAULT_LOOK;
-    } else if (arg?.startsWith("--look=")) {
-      look = arg.slice("--look=".length);
-    } else if (arg === "--dir" || arg === "-d") {
-      dir = args[++i];
-    } else if (arg?.startsWith("--dir=")) {
-      dir = arg.slice("--dir=".length);
-    } else if (arg === "--format" || arg === "-f") {
-      const val = args[++i] ?? "svg";
-      if (isOutputFormat(val)) {
-        format = val;
-      } else {
-        console.error(error(`Unknown format "${val}". Use: svg, jsx, vue`));
-        process.exit(1);
-      }
-    } else if (arg?.startsWith("--format=")) {
-      const val = arg.slice("--format=".length);
-      if (isOutputFormat(val)) {
-        format = val;
-      } else {
-        console.error(error(`Unknown format "${val}". Use: svg, jsx, vue`));
-        process.exit(1);
-      }
-    } else if (arg && !arg.startsWith("-")) {
+    if (!arg) continue;
+    if (!arg.startsWith("-")) {
       slugs.push(arg);
+      continue;
+    }
+
+    const separator = arg.startsWith("--") ? arg.indexOf("=") : -1;
+    const option = separator === -1 ? arg : arg.slice(0, separator);
+    if (!["--variant", "-v", "--look", "--dir", "-d", "--format", "-f"].includes(option)) continue;
+
+    const value = separator === -1 ? args[i + 1] : arg.slice(separator + 1);
+    if (!value || (separator === -1 && value.startsWith("-"))) {
+      console.error(error(`Missing value for "${option}".`));
+      process.exit(1);
+    }
+    if (separator === -1) i++;
+
+    switch (option) {
+      case "--variant":
+      case "-v":
+        variant = value;
+        break;
+      case "--look":
+        look = value;
+        break;
+      case "--dir":
+      case "-d":
+        dir = value;
+        break;
+      case "--format":
+      case "-f":
+        if (!isOutputFormat(value)) {
+          console.error(error(`Unknown format "${value}". Use: svg, jsx, vue`));
+          process.exit(1);
+        }
+        format = value;
+        break;
     }
   }
 
