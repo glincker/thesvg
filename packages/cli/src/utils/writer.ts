@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 export type OutputFormat = "svg" | "jsx" | "vue";
 
@@ -170,10 +170,12 @@ export function detectDefaultDir(): string {
 }
 
 /**
- * Return a display-friendly relative path anchored from cwd.
+ * Display project paths relative to cwd and keep external paths absolute.
  */
 export function relativeToCwd(absPath: string): string {
-  const cwd = process.cwd();
-  const rel = absPath.startsWith(cwd) ? absPath.slice(cwd.length) : absPath;
-  return rel.startsWith("/") ? `.${rel}` : rel;
+  if (!isAbsolute(absPath)) return absPath;
+
+  const rel = relative(process.cwd(), absPath);
+  if (isAbsolute(rel) || rel === ".." || rel.startsWith(`..${sep}`)) return absPath;
+  return rel ? `.${sep}${rel}` : "";
 }
