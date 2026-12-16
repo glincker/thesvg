@@ -4,6 +4,10 @@ How licensing works on **thesvg.org**, what you promise when you submit, and wha
 
 > **Not legal advice.** This document explains how we operate. If the brand you're submitting belongs to someone else and you're unsure about your rights, talk to a lawyer or the brand owner before submitting. See [DISCLAIMER.md](./DISCLAIMER.md) for the full project disclaimer.
 
+## Exceptions to the MIT license
+
+Two parts of this repository are not under the MIT license in the LICENSE file. (1) the thesvg UI icons (the packages @thesvg/ui, @thesvg/ui-react, @thesvg/ui-vue, @thesvg/ui-svelte and @thesvg/ui-react-native, and the UI icons served at thesvg.org/ui) are licensed under CC BY 4.0 (their component code stays MIT), see [licenses/thesvg-ui-icons-license.md](./licenses/thesvg-ui-icons-license.md). (2) The thesvg website (src/app, src/components, src/locales and the site graphics in public/) is licensed under the thesvg Site License, see [licenses/thesvg-site-license.md](./licenses/thesvg-site-license.md). Both apply from 2 December 2026. Everything else in this repository is under the MIT license below.
+
 ## Table of contents
 
 1. [License vs. trademark — read this first](#1-license-vs-trademark--read-this-first)
