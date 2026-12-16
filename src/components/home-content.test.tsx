@@ -43,7 +43,16 @@ it("renders hero collections before fetching the catalog when the browse grid ne
   expect(awsPopular.querySelector("a[href='/icon/aws-aws-lambda']")).toBeTruthy();
   expect(fetch).not.toHaveBeenCalledWith("/api/icons-full.json", expect.anything());
 
+  const categories = screen.getByRole("heading", { name: "Browse by Category" }).closest("section");
+  expect(document.querySelector('a[href="#popular"]')).not.toBeNull();
+  expect(document.getElementById("popular")).toBe(awsPopular);
+  expect(document.querySelector('a[href="#categories"]')).not.toBeNull();
+  expect(document.getElementById("categories")).toBe(categories);
+
+  fireEvent.click(screen.getByRole("button", { name: "Go to slide 2" }));
   const allIcons = screen.getByRole("heading", { name: /^All AWS.*Icons$/i }).closest("section")!;
+  expect(document.querySelector('a[href="#all"]')).not.toBeNull();
+  expect(document.getElementById("all")).toBe(allIcons);
   await act(async () => { showInViewport.get(allIcons)?.(); });
   expect(fetch).toHaveBeenCalledExactlyOnceWith("/api/icons-full.json", expect.anything());
   expect(allIcons.querySelector("a[href='/icon/aws-aws-lambda']")).toBeTruthy();
