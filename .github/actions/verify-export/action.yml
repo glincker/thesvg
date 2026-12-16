@@ -1,0 +1,22 @@
+name: Verify the site export
+description: Check prerendered content, prune unrequested page data, and enforce export size budgets.
+
+runs:
+  using: composite
+  steps:
+    - name: Check prerendered content
+      shell: bash
+      run: node scripts/check-prerender.mjs
+
+    - name: Prune unrequested page data
+      shell: bash
+      run: node scripts/prune-export.mjs
+
+    # Keep the export within the measured deployment budgets.
+    - name: Check export size
+      shell: bash
+      env:
+        EXPORT_MAX_COMPRESSED_MB: "700"
+        EXPORT_MAX_UNPACKED_MB: "3000"
+        FIRST_LOAD_JS_MAX_GZIP_KB: "500"
+      run: node scripts/check-export-size.mjs
