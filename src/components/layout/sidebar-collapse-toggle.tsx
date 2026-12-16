@@ -1,8 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "@/components/own-icons";
 import { useT } from "@/i18n/use-t";
+import { isSidebarToggleShortcut, isTypingTarget } from "@/lib/sidebar-shortcut";
 import { cn } from "@/lib/utils";
 
 interface SidebarCollapseToggleProps {
@@ -21,6 +22,18 @@ export function SidebarCollapseToggle({ collapsed, onToggle }: Readonly<SidebarC
   const isMac = useSyncExternalStore(subscribe, getIsMac, getServerIsMac);
   const shortcut = isMac ? "\u2318\\" : "Ctrl+\\";
   const label = t(collapsed ? "sidebar.expandSidebar" : "sidebar.collapseSidebar", { shortcut });
+
+  useEffect(() => {
+    if (!onToggle) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!isSidebarToggleShortcut(event) || event.defaultPrevented) return;
+      if (!window.matchMedia("(min-width: 768px)").matches || isTypingTarget(document.activeElement)) return;
+      event.preventDefault();
+      onToggle();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onToggle]);
 
   return (
     <button
