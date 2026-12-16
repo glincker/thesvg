@@ -14,7 +14,7 @@ interface TabDef {
   labelKey: string;
   href?: string;
   Icon: typeof Heart;
-  isActive: (pathname: string, search: string, sheet: string) => boolean;
+  isActive: (pathname: string, favorites: boolean, sheet: string) => boolean;
 }
 
 const TABS: ReadonlyArray<TabDef> = [
@@ -23,9 +23,9 @@ const TABS: ReadonlyArray<TabDef> = [
     labelKey: "mobile.dock.browse",
     href: "/",
     Icon: Compass,
-    isActive: (p, search, s) =>
+    isActive: (p, favorites, s) =>
       s !== "more" &&
-      !search.includes("favorites=true") &&
+      !favorites &&
       (p === "/" || p.startsWith("/collection") || p.startsWith("/category") || p.startsWith("/icon/")),
   },
   {
@@ -33,28 +33,28 @@ const TABS: ReadonlyArray<TabDef> = [
     labelKey: "mobile.dock.favorites",
     href: "/?favorites=true",
     Icon: Heart,
-    isActive: (_p, search, s) =>
-      s !== "more" && search.includes("favorites=true"),
+    isActive: (_p, favorites, s) =>
+      s !== "more" && favorites,
   },
   {
     key: "recents",
     labelKey: "mobile.dock.recents",
     href: "/recents",
     Icon: Clock,
-    isActive: (p, _search, s) => s !== "more" && p.startsWith("/recents"),
+    isActive: (p, _favorites, s) => s !== "more" && p.startsWith("/recents"),
   },
   {
     key: "submit",
     labelKey: "mobile.dock.submit",
     href: "/submit",
     Icon: Plus,
-    isActive: (p, _search, s) => s !== "more" && p.startsWith("/submit"),
+    isActive: (p, _favorites, s) => s !== "more" && p.startsWith("/submit"),
   },
   {
     key: "more",
     labelKey: "mobile.dock.more",
     Icon: MoreHorizontal,
-    isActive: (_p, _search, s) => s === "more",
+    isActive: (_p, _favorites, s) => s === "more",
   },
 ];
 
@@ -63,7 +63,7 @@ export function MobileBottomDock() {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const search = searchParams.toString();
+  const favorites = searchParams.get("favorites") === "true";
   const sheet = useMobileShellStore((s) => s.sheet);
   const openMore = useMobileShellStore((s) => s.openMore);
   const closeSheet = useMobileShellStore((s) => s.closeSheet);
@@ -93,7 +93,7 @@ export function MobileBottomDock() {
     >
       <ul className="flex items-stretch justify-around px-1.5 py-1">
         {TABS.map((tab) => {
-          const active = tab.isActive(pathname, search, sheet);
+          const active = tab.isActive(pathname, favorites, sheet);
           const badge =
             tab.key === "favorites" && favoritesCount > 0
               ? favoritesCount
