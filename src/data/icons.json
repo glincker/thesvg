@@ -85827,6 +85827,30 @@
     "collection": "brands"
   },
   {
+    "slug": "git-incognito",
+    "title": "git-incognito",
+    "aliases": [
+      "git incognito",
+      "gitincognito"
+    ],
+    "hex": "FF6A3D",
+    "categories": [
+      "DevTool",
+      "Security"
+    ],
+    "variants": {
+      "default": "/icons/git-incognito/default.svg",
+      "mono": "/icons/git-incognito/mono.svg",
+      "wordmarkLight": "/icons/git-incognito/wordmark-light.svg",
+      "wordmarkDark": "/icons/git-incognito/wordmark-dark.svg"
+    },
+    "license": "MIT",
+    "url": "https://github.com/glincker/git-incognito",
+    "guidelines": "https://github.com/glincker/git-incognito/tree/main/assets/brand",
+    "dateAdded": "2026-12-16",
+    "collection": "brands"
+  },
+  {
     "slug": "git-lfs",
     "title": "Git LFS",
     "aliases": [],
