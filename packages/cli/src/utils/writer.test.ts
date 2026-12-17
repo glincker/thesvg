@@ -45,8 +45,12 @@ test("relativeToCwd", async (t) => {
     assert.equal(relativeToCwd('/mock/cwd/src/index.ts'), './src/index.ts');
   });
 
-  await t.test("prepends ./ when path is absolute but outside cwd", () => {
-    assert.equal(relativeToCwd('/some/other/path/file.ts'), './some/other/path/file.ts');
+  await t.test("keeps absolute paths outside cwd", () => {
+    assert.equal(relativeToCwd('/some/other/path/file.ts'), '/some/other/path/file.ts');
+  });
+
+  await t.test("keeps absolute paths in a sibling directory with the same prefix", () => {
+    assert.equal(relativeToCwd('/mock/cwd-old/icons/github.svg'), '/mock/cwd-old/icons/github.svg');
   });
 
   await t.test("returns empty string if path is exactly cwd", () => {
