@@ -1,5 +1,11 @@
 # @thesvg/solid
 
+## 4.1.5
+
+### Patch Changes
+
+- feat: add git-incognito icon ([#1783](https://github.com/glincker/thesvg/issues/1783))
+
 ## 4.1.4
 
 ### Patch Changes
