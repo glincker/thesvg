@@ -94891,7 +94891,9 @@
     "variants": {
       "default": "/icons/ideogram/default.svg",
       "mono": "/icons/ideogram/mono.svg",
-      "light": "/icons/ideogram/light.svg"
+      "light": "/icons/ideogram/light.svg",
+      "wordmark": "/icons/ideogram/wordmark.svg",
+      "wordmarkLight": "/icons/ideogram/wordmark-light.svg"
     },
     "license": "MIT",
     "url": "https://ideogram.ai",
