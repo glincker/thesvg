@@ -14,17 +14,12 @@ import {
   variantPath,
   variantUrl,
 } from "@/lib/variant-url";
-
-interface IconRecord {
-  slug: string;
-  title: string;
-  aliases: string[];
-  hex: string;
-  categories: string[];
-  variants: Record<string, string | undefined>;
-  license: string;
-  collection: string;
-}
+import {
+  buildCategoriesPayload,
+  buildIconsFullPayload,
+  buildRegistryPayload,
+  type IconEntry,
+} from "@/scripts/generate-api";
 
 const REPO_ROOT = process.cwd();
 const SKILL_MD = "./SKILL.md";
@@ -32,10 +27,10 @@ const AWS_DIAGRAM_MD = "./examples/aws-architecture-diagram.md";
 
 const icons = JSON.parse(
   readFileSync(join(REPO_ROOT, "src/data/icons.json"), "utf8"),
-) as IconRecord[];
+) as IconEntry[];
 const iconsBySlug = new Map(icons.map((icon) => [icon.slug, icon]));
 
-function requireIcon(slug: string): IconRecord {
+function requireIcon(slug: string): IconEntry {
   const icon = iconsBySlug.get(slug);
   expect(icon, `Missing icon "${slug}" in src/data/icons.json`).toBeDefined();
   return icon!;
@@ -199,17 +194,44 @@ unit("catalog-endpoints-schema", { target: SKILL_MD }, (u) => {
   expect(github.variants.default).toBe("/icons/github/default.svg");
   expect(github.variants.wordmarkDark).toBe("/icons/github/wordmark-dark.svg");
 
-  const generateApiSrc = readRepoText("src/scripts/generate-api.ts");
-  expect(generateApiSrc).toContain('join(PUBLIC_API, "icons-full.json")');
-  expect(generateApiSrc).toContain('join(PUBLIC_API, "registry.json")');
-  expect(generateApiSrc).toContain('join(PUBLIC_API, "categories.json")');
-  expect(generateApiSrc).toContain("total: icons.length");
-  expect(generateApiSrc).toContain(
-    "variants: Object.keys(icon.variants).filter((k) => icon.variants[k])",
+  // Exercise the actual API payload builders from src/scripts/generate-api.ts
+  // rather than matching source substrings.
+  const sampleWithLineage: IconEntry[] = [
+    {
+      ...github,
+      collectionVersion: "1.0.0",
+      collectionMeta: { source: "test" },
+      supersedes: "github-legacy",
+      supersededBy: "github-next",
+    },
+  ];
+
+  const iconsFullPayload = buildIconsFullPayload(sampleWithLineage);
+  expect(Array.isArray(iconsFullPayload)).toBe(true);
+  expect(iconsFullPayload).toHaveLength(1);
+  const fullEntry = iconsFullPayload[0] as Record<string, unknown>;
+  expect(fullEntry.variants).toEqual(github.variants);
+  expect(Array.isArray(fullEntry.variants)).toBe(false);
+  for (const omitted of [
+    "collectionVersion",
+    "collectionMeta",
+    "supersedes",
+    "supersededBy",
+  ]) {
+    expect(fullEntry).not.toHaveProperty(omitted);
+  }
+
+  const registryPayload = buildRegistryPayload(sampleWithLineage);
+  expect(Array.isArray(registryPayload)).toBe(false);
+  expect(registryPayload.total).toBe(1);
+  expect(Array.isArray(registryPayload.icons)).toBe(true);
+  expect(registryPayload.icons[0]?.variants).toEqual(
+    Object.keys(github.variants).filter((k) => github.variants[k]),
   );
-  expect(generateApiSrc).toContain(
-    "({ collectionVersion, collectionMeta, supersedes, supersededBy, ...browse }) => browse",
-  );
+
+  const categoriesPayload = buildCategoriesPayload(sampleWithLineage);
+  expect(Array.isArray(categoriesPayload.categories)).toBe(true);
+  expect(categoriesPayload.categories.length).toBeGreaterThan(0);
 
   u.markdown(
     [
@@ -444,59 +466,63 @@ unit(
 // skills/thesvg/examples/aws-architecture-diagram.md
 // ---------------------------------------------------------------------------
 
+const AWS_DIAGRAM_ROWS: Array<{
+  slug: string;
+  component: string;
+  role: string;
+}> = [
+  {
+    slug: "aws-amazon-route-53",
+    component: "Amazon Route 53",
+    role: "DNS for the app domain",
+  },
+  {
+    slug: "aws-amazon-cloudfront",
+    component: "Amazon CloudFront",
+    role: "CDN in front of the web app",
+  },
+  {
+    slug: "aws-amazon-simple-storage-service",
+    component: "Amazon S3",
+    role: "Hosts the static web app",
+  },
+  {
+    slug: "aws-amazon-cognito",
+    component: "Amazon Cognito",
+    role: "User sign-in",
+  },
+  {
+    slug: "aws-amazon-api-gateway",
+    component: "Amazon API Gateway",
+    role: "Public API entry point",
+  },
+  {
+    slug: "aws-aws-lambda",
+    component: "AWS Lambda",
+    role: "API handlers and the image worker",
+  },
+  {
+    slug: "aws-amazon-dynamodb",
+    component: "Amazon DynamoDB",
+    role: "App data",
+  },
+  {
+    slug: "aws-amazon-simple-queue-service",
+    component: "Amazon SQS",
+    role: "Queue for image processing jobs",
+  },
+  {
+    slug: "aws-amazon-cloudwatch",
+    component: "Amazon CloudWatch",
+    role: "Logs and metrics",
+  },
+];
+
 unit(
   "aws-diagram-table",
   { target: AWS_DIAGRAM_MD, values: { imgSize: 32, route53: 53 } },
   (u) => {
-    const rows: Array<{ slug: string; component: string; role: string }> = [
-      {
-        slug: "aws-amazon-route-53",
-        component: "Amazon Route 53",
-        role: "DNS for the app domain",
-      },
-      {
-        slug: "aws-amazon-cloudfront",
-        component: "Amazon CloudFront",
-        role: "CDN in front of the web app",
-      },
-      {
-        slug: "aws-amazon-simple-storage-service",
-        component: "Amazon S3",
-        role: "Hosts the static web app",
-      },
-      {
-        slug: "aws-amazon-cognito",
-        component: "Amazon Cognito",
-        role: "User sign-in",
-      },
-      {
-        slug: "aws-amazon-api-gateway",
-        component: "Amazon API Gateway",
-        role: "Public API entry point",
-      },
-      {
-        slug: "aws-aws-lambda",
-        component: "AWS Lambda",
-        role: "API handlers and the image worker",
-      },
-      {
-        slug: "aws-amazon-dynamodb",
-        component: "Amazon DynamoDB",
-        role: "App data",
-      },
-      {
-        slug: "aws-amazon-simple-queue-service",
-        component: "Amazon SQS",
-        role: "Queue for image processing jobs",
-      },
-      {
-        slug: "aws-amazon-cloudwatch",
-        component: "Amazon CloudWatch",
-        role: "Logs and metrics",
-      },
-    ];
-
-    const tableRows = rows.map(({ slug, component, role }) => {
+    const tableRows = AWS_DIAGRAM_ROWS.map(({ slug, component, role }) => {
       const icon = requireIcon(slug);
       const url = variantUrl(icon, "default");
       expect(existsSync(join(REPO_ROOT, "public", icon.variants.default!))).toBe(
@@ -519,14 +545,20 @@ unit(
   "aws-diagram-variants",
   { target: AWS_DIAGRAM_MD, values: { tier16: 16, tier32: 32, tier64: 64 } },
   (u) => {
+    for (const { slug } of AWS_DIAGRAM_ROWS) {
+      const icon = requireIcon(slug);
+      for (const tier of ["16", "32", "64"] as const) {
+        const relPath = icon.variants[tier];
+        expect(relPath, `Missing ${tier} variant for ${slug}`).toBeDefined();
+        expect(
+          existsSync(join(REPO_ROOT, "public", relPath!)),
+          `Missing SVG file ${relPath} for ${slug}`,
+        ).toBe(true);
+      }
+    }
+
     const lambda = requireIcon("aws-aws-lambda");
-    expect(lambda.variants["16"]).toBeDefined();
-    expect(lambda.variants["32"]).toBeDefined();
-    expect(lambda.variants["64"]).toBeDefined();
     const url64 = variantUrl(lambda, "64");
-    expect(existsSync(join(REPO_ROOT, "public", lambda.variants["64"]!))).toBe(
-      true,
-    );
 
     u.markdown(
       `These AWS icons also have 16, 32 and 64 variants (set the display size yourself), for example \`${url64}\`.`,
