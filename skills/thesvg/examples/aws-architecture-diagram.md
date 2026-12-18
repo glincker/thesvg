@@ -10,6 +10,7 @@ This example shows the theSVG skill turning a short system description into the 
 
 Claude matches each component to its slug in the theSVG registry and returns the AWS icon URL:
 
+<!-- skillunit:start aws-diagram-table -->
 | Icon | Component | Role in the system | theSVG slug |
 |---|---|---|---|
 | <img src="https://thesvg.org/icons/aws-amazon-route-53/default.svg" width="32" height="32" alt="Amazon Route 53" /> | Amazon Route 53 | DNS for the app domain | `aws-amazon-route-53` |
@@ -21,6 +22,7 @@ Claude matches each component to its slug in the theSVG registry and returns the
 | <img src="https://thesvg.org/icons/aws-amazon-dynamodb/default.svg" width="32" height="32" alt="Amazon DynamoDB" /> | Amazon DynamoDB | App data | `aws-amazon-dynamodb` |
 | <img src="https://thesvg.org/icons/aws-amazon-simple-queue-service/default.svg" width="32" height="32" alt="Amazon SQS" /> | Amazon SQS | Queue for image processing jobs | `aws-amazon-simple-queue-service` |
 | <img src="https://thesvg.org/icons/aws-amazon-cloudwatch/default.svg" width="32" height="32" alt="Amazon CloudWatch" /> | Amazon CloudWatch | Logs and metrics | `aws-amazon-cloudwatch` |
+<!-- skillunit:end aws-diagram-table -->
 
 Every icon follows the same URL pattern:
 
@@ -28,7 +30,9 @@ Every icon follows the same URL pattern:
 https://thesvg.org/icons/{slug}/default.svg
 ```
 
+<!-- skillunit:start aws-diagram-variants -->
 These AWS icons also have 16, 32 and 64 variants (set the display size yourself), for example `https://thesvg.org/icons/aws-aws-lambda/64.svg`.
+<!-- skillunit:end aws-diagram-variants -->
 
 ## The diagram
 
