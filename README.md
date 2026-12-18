@@ -21,10 +21,6 @@
 <p align="center"><sub><b>English</b> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.pt-BR.md">Português</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.zh-CN.md">简体中文</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.hi.md">हिन्दी</a> · <a href="docs/readme/README.vi.md">Tiếng Việt</a><br />The website is available in 12 languages.</sub></p>
 
 <p align="center">
-  <img src="docs/assets/thesvg-demo.gif" alt="thesvg: search 8,000+ brand logos and copy any one as SVG or React" width="720" />
-</p>
-
-<p align="center">
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/v/thesvg?style=flat-square&color=C2410C&label=npm" alt="npm" /></a>
   <a href="https://www.npmjs.com/package/thesvg"><img src="https://img.shields.io/npm/dm/thesvg?style=flat-square&color=C2410C&label=downloads" alt="downloads" /></a>
   <a href="https://github.com/glincker/thesvg/stargazers"><img src="https://img.shields.io/github/stars/glincker/thesvg?style=flat-square&label=stars" alt="stars" /></a>
@@ -37,13 +33,9 @@
 
 
 <p align="center">
-  <a href="https://thesvg.org">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
-      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG, the open SVG brand library" width="720" />
-    </picture>
-  </a>
+  <a href="https://thesvg.org"><img src="docs/assets/thesvg-demo.webp" alt="thesvg: search 8,000+ brand logos and copy any one as SVG or React" width="800" /></a>
+  <br />
+  <sub>Video by <a href="https://x.com/Catnologix">@Catnologix</a>.</sub>
 </p>
 
 <p align="center">
@@ -406,6 +398,21 @@ If you are a brand owner and would like an icon updated or removed, please [open
 <!-- footer-tagline:start -->
 <p align="center"><b>The open SVG brand library</b><br />Logos belong to their owners. theSVG is the one stop catalog for the icons developers actually use, from the most popular to the everyday ones, so you never have to hunt across other sites. It keeps growing.</p>
 <!-- footer-tagline:end -->
+
+<details>
+<summary><b>Share thesvg</b></summary>
+
+<p align="center">
+  <a href="https://thesvg.org">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG, the open SVG brand library" width="720" />
+    </picture>
+  </a>
+</p>
+
+</details>
 
 <p align="center">
   <a href="https://thesvg.org">thesvg.org</a> &nbsp;&bull;&nbsp;
