@@ -38,6 +38,21 @@
   <sub>Video by <a href="https://x.com/Catnologix">@Catnologix</a>.</sub>
 </p>
 
+<details>
+<summary><b>Preview</b></summary>
+
+<p align="center">
+  <a href="https://thesvg.org">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG, the open SVG brand library" width="720" />
+    </picture>
+  </a>
+</p>
+
+</details>
+
 <p align="center">
   <sub>Every logo below is served straight from theSVG.</sub>
 </p>
@@ -398,21 +413,6 @@ If you are a brand owner and would like an icon updated or removed, please [open
 <!-- footer-tagline:start -->
 <p align="center"><b>The open SVG brand library</b><br />Logos belong to their owners. theSVG is the one stop catalog for the icons developers actually use, from the most popular to the everyday ones, so you never have to hunt across other sites. It keeps growing.</p>
 <!-- footer-tagline:end -->
-
-<details>
-<summary><b>Share thesvg</b></summary>
-
-<p align="center">
-  <a href="https://thesvg.org">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
-      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG, the open SVG brand library" width="720" />
-    </picture>
-  </a>
-</p>
-
-</details>
 
 <p align="center">
   <a href="https://thesvg.org">thesvg.org</a> &nbsp;&bull;&nbsp;
