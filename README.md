@@ -33,7 +33,7 @@
 
 
 <p align="center">
-  <a href="https://thesvg.org"><picture><source type="image/webp" srcset="docs/assets/thesvg-demo.webp" /><img src="docs/assets/thesvg-demo.gif" alt="thesvg: search 8,000+ brand logos and copy any one as SVG or React" width="800" /></picture></a>
+  <a href="https://thesvg.org"><img src="docs/assets/thesvg-demo.webp" alt="thesvg: search 8,000+ brand logos and copy any one as SVG or React" width="800" /></a>
   <br />
   <sub>Video by <a href="https://x.com/Catnologix">@Catnologix</a>.</sub>
 </p>
