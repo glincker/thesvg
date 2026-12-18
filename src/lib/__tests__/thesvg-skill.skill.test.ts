@@ -19,7 +19,7 @@ import {
   buildIconsFullPayload,
   buildRegistryPayload,
   type IconEntry,
-} from "@/scripts/generate-api";
+} from "@/lib/api-payloads";
 
 const REPO_ROOT = process.cwd();
 const SKILL_MD = "./SKILL.md";
@@ -194,7 +194,7 @@ unit("catalog-endpoints-schema", { target: SKILL_MD }, (u) => {
   expect(github.variants.default).toBe("/icons/github/default.svg");
   expect(github.variants.wordmarkDark).toBe("/icons/github/wordmark-dark.svg");
 
-  // Exercise the actual API payload builders from src/scripts/generate-api.ts
+  // Exercise the actual API payload builders used by src/scripts/generate-api.ts
   // rather than matching source substrings.
   const sampleWithLineage: IconEntry[] = [
     {
