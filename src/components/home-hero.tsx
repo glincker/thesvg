@@ -744,7 +744,7 @@ export function HomeHero({
   );
 
   const popularSection = (
-    <section key="popular">
+    <section key="popular" id="popular" className="scroll-mt-24">
       <div className="mb-4 flex items-center gap-2">
         <h2 className="text-sm font-semibold text-foreground">
           {activeCollection === "aws" ? t("home.popularAws") : activeCollection === "azure" ? t("home.popularAzure") : activeCollection === "gcp" ? t("home.popularGcp") : scopeLabel ? t("home.scopedPopular", { scope: scopeLabel }) : t("home.popular")}
@@ -1205,7 +1205,7 @@ export function HomeHero({
       )}
 
       {/* Browse by category */}
-      <section>
+      <section id="categories" className="scroll-mt-24">
         <div className="mb-4 flex items-center gap-2">
           <h2 className="text-sm font-semibold text-foreground">{t("home.browseByCategory")}</h2>
           <div className="h-px flex-1 bg-border/40 dark:bg-white/[0.04]" />
@@ -1231,7 +1231,7 @@ export function HomeHero({
       </section>
 
       {/* All Icons - with infinite scroll */}
-      <section ref={allIconsRef}>
+      <section id="all" ref={allIconsRef} className="scroll-mt-24">
         <div className="mb-4 flex items-center gap-2">
           <h2 className="text-sm font-semibold text-foreground">
             {activeCollection === "brands" ? t("home.allIcons") : t("home.allCollectionIcons", { collection: COLLECTIONS_META[activeCollection]?.heroLabel ?? activeCollection })}
