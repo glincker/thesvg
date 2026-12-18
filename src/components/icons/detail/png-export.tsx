@@ -6,6 +6,7 @@ import { Busy } from "@/components/skeletons";
 import { capture } from "@/lib/analytics";
 import { svgToPng, downloadPng } from "@/lib/svg-to-png";
 import { cn } from "@/lib/utils";
+import type { IconTone } from "@/lib/icon-tone";
 import { useT } from "@/i18n/use-t";
 
 interface PngExportProps {
@@ -13,6 +14,7 @@ interface PngExportProps {
   svgContent: string;
   slug: string;
   activeVariant: string;
+  tone?: IconTone;
 }
 
 const PNG_SIZES = [
@@ -23,7 +25,7 @@ const PNG_SIZES = [
   { size: 512, display: 44 },
 ];
 
-export function PngExport({ currentPath, svgContent, slug, activeVariant }: PngExportProps) {
+export function PngExport({ currentPath, svgContent, slug, activeVariant, tone = "neutral" }: PngExportProps) {
   const { t } = useT();
   const [exportingSize, setExportingSize] = useState<number | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -78,7 +80,7 @@ export function PngExport({ currentPath, svgContent, slug, activeVariant }: PngE
             )}
           >
             {/* Fixed-height preview area with progressive icon size */}
-            <div className="icon-preview-bg flex h-14 w-full items-center justify-center rounded-lg">
+            <div data-tone={tone} data-size="lg" className="icon-preview-bg relative isolate flex h-14 w-full items-center justify-center rounded-lg">
               {exportingSize === size ? (
                 <span className="inline-grid place-items-center text-orange-500" style={{ width: display, height: display }}>
                   <Busy className="size-1/2" />

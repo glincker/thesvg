@@ -3,13 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n/use-t";
 import { cn } from "@/lib/utils";
+import type { IconTone } from "@/lib/icon-tone";
 
 interface VariantPickerProps {
   variants: [string, string | undefined][];
   activeVariant: string;
   onSelect: (variant: string) => void;
   slug: string;
+  tone?: IconTone;
 }
+
+// Variants drawn in the brand colors; the others are made for their own surface and need no plate.
+const BRAND_ART_KEYS = new Set(["default", "mono", "wordmark"]);
 
 // Preview on the surface the variant is designed to live on.
 function getPreviewBg(variantKey: string): string {
@@ -32,6 +37,7 @@ export function VariantPicker({
   activeVariant,
   onSelect,
   slug,
+  tone = "neutral",
 }: VariantPickerProps) {
   const { t } = useT();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -98,8 +104,9 @@ export function VariantPicker({
             )}
           >
             <div
+              data-tone={BRAND_ART_KEYS.has(key) ? tone : "neutral"}
               className={cn(
-                "flex h-16 w-16 items-center justify-center rounded-lg",
+                "relative isolate flex h-16 w-16 items-center justify-center rounded-lg",
                 getPreviewBg(key)
               )}
             >

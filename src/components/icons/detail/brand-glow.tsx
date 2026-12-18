@@ -112,7 +112,7 @@ export function BrandGlow({ hex }: { hex?: string }) {
       {ready && (
         <div
           className={cn(
-            "pointer-events-none fixed inset-x-0 top-0 -z-10 h-[560px] transition-[opacity,transform] duration-500 ease-out",
+            "pointer-events-none fixed inset-x-0 top-[calc(var(--banner-h,0px)+3.25rem)] -z-10 h-[560px] transition-[opacity,transform] duration-500 ease-out",
             enabled ? "scale-100 opacity-100" : "scale-90 opacity-0"
           )}
           aria-hidden="true"
@@ -129,7 +129,7 @@ export function BrandGlow({ hex }: { hex?: string }) {
         </div>
       )}
       {ready && (
-        <div className="fixed top-20 right-3 z-40 sm:right-5">
+        <div className="fixed top-[calc(5rem+var(--banner-h,0px))] right-3 z-40 sm:right-5 md:top-[calc(4.75rem+var(--banner-h,0px))]">
           {tooltipText && (
             <div
               role="status"
