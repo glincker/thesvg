@@ -31,6 +31,7 @@ import { QualityScoreCard } from "@/components/icons/detail/quality-score-card";
 import { DownloadMenu } from "@/components/icons/detail/download-menu";
 import { OpenInEditorMenu } from "@/components/icons/detail/open-in-editor-menu";
 import { withUtm } from "@/lib/external-link";
+import { logoPlateClass } from "@/lib/logo-surface";
 import { IconLinksRow } from "@/components/icons/detail/icon-links-row";
 import { FamilyStrip } from "@/components/icons/detail/family-strip";
 import { useRecentsStore } from "@/lib/stores/recents-store";
@@ -268,10 +269,14 @@ export function IconDetailPage({
   // Near-black and near-white marks get a plate so they stay visible. The tile shows the default artwork, so the
   // tone applies whenever that variant is selected; the Light and Dark variants are made for their own surface.
   // Icons that ship their own light and dark artwork show the one made for the current theme, so they need no plate.
-  const lightArt = icon.variants.light || icon.variants.default;
-  const darkArt = icon.variants.dark || icon.variants.default;
-  const themeSwap = activeVariant === "default" && Boolean(lightArt) && Boolean(darkArt) && lightArt !== darkArt;
-  const previewTone: IconTone = activeVariant === "default" && !themeSwap ? ((iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral") : "neutral";
+  // The wordmark swaps the same way through its own light and dark files.
+  const isWordmark = activeVariant === "wordmark";
+  const lightArt = isWordmark ? icon.variants.wordmarkLight : icon.variants.light || icon.variants.default;
+  const darkArt = isWordmark ? icon.variants.wordmarkDark : icon.variants.dark || icon.variants.default;
+  const themeSwap = (activeVariant === "default" || isWordmark) && Boolean(lightArt) && Boolean(darkArt) && lightArt !== darkArt;
+  // Tiles that show the raw file (variant strip, PNG export) need the plate even when the big preview swaps.
+  const artTone: IconTone = ["default", "mono", "wordmark"].includes(activeVariant) ? ((iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral") : "neutral";
+  const previewTone: IconTone = themeSwap ? "neutral" : artTone;
   const previewTint = useMemo(() => brandGlowColor(icon.hex), [icon.hex]);
 
   return (
@@ -334,7 +339,7 @@ export function IconDetailPage({
               svgContent={svgContent}
               slug={icon.slug}
               activeVariant={activeVariant}
-              themeSrcs={themeSwap ? { light: lightArt, dark: darkArt } : undefined}
+              themeSrcs={themeSwap && lightArt && darkArt ? { light: lightArt, dark: darkArt } : undefined}
             />
             {icon.hex && icon.hex !== "000000" && (
               <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-border/40 bg-background/70 px-2.5 py-1 backdrop-blur-sm">
@@ -445,7 +450,7 @@ export function IconDetailPage({
                 href={`/icon/${lineageIcon.slug}`}
                 className="group/lineage flex items-center gap-3 rounded-xl border border-orange-500/30 bg-gradient-to-r from-orange-500/[0.06] to-amber-500/[0.04] p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-orange-500/50 hover:shadow-md"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background ring-1 ring-inset ring-border/40">
+                <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background ring-1 ring-inset ring-border/40", logoPlateClass(lineageIcon.slug))}>
                   <img
                     src={lineageIcon.variants.default}
                     alt=""
@@ -667,6 +672,7 @@ export function IconDetailPage({
             activeVariant={activeVariant}
             onSelect={handleVariantSelect}
             slug={icon.slug}
+            tone={(iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral"}
           />
 
           {/* Quick Commands - CLI + CDN (variant-aware) */}
@@ -687,6 +693,7 @@ export function IconDetailPage({
             svgContent={svgContent}
             slug={icon.slug}
             activeVariant={activeVariant}
+            tone={artTone}
           />
 
           {family && variants.length > 1 && (
