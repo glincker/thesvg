@@ -94883,19 +94883,47 @@
     "slug": "ideogram",
     "title": "Ideogram",
     "aliases": [],
-    "hex": "fff",
+    "hex": "232425",
     "categories": [
-      "Software",
-      "Platform"
+      "AI",
+      "Software"
     ],
     "variants": {
-      "default": "/icons/ideogram/mono.svg",
-      "mono": "/icons/ideogram/mono.svg"
+      "default": "/icons/ideogram/default.svg",
+      "mono": "/icons/ideogram/mono.svg",
+      "light": "/icons/ideogram/light.svg",
+      "dark": "/icons/ideogram/dark.svg",
+      "wordmark": "/icons/ideogram/wordmark.svg",
+      "wordmarkLight": "/icons/ideogram/wordmark-light.svg",
+      "wordmarkDark": "/icons/ideogram/wordmark-dark.svg"
     },
     "license": "MIT",
     "url": "https://ideogram.ai",
+    "guidelines": "https://ideogram.ai/branding/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "supersedes": "ideogram-legacy"
+  },
+  {
+    "slug": "ideogram-legacy",
+    "title": "Ideogram (legacy)",
+    "aliases": [
+      "ideogram old"
+    ],
+    "hex": "fff",
+    "categories": [
+      "AI",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/ideogram-legacy/default.svg",
+      "mono": "/icons/ideogram-legacy/mono.svg"
+    },
+    "license": "MIT",
+    "url": "https://ideogram.ai",
+    "dateAdded": "2026-12-18",
+    "collection": "brands",
+    "supersededBy": "ideogram"
   },
   {
     "slug": "idira",
