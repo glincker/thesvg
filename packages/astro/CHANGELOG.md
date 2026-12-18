@@ -1,5 +1,11 @@
 # @thesvg/astro
 
+## 4.1.6
+
+### Patch Changes
+
+- feat(icons): add SureThing ([#1781](https://github.com/glincker/thesvg/issues/1781))
+
 ## 4.1.5
 
 ### Patch Changes
