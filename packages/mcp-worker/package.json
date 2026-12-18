@@ -31,7 +31,7 @@
     "@modelcontextprotocol/client": "2.3.1",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@modelcontextprotocol/server": "2.3.1",
-    "agents": "^0.29.0",
+    "agents": "^0.36.0",
     "fuse.js": "^7.5.0",
     "zod": "^4.6.7"
   },
