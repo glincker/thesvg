@@ -162025,6 +162025,26 @@
     "family": "microsoft"
   },
   {
+    "slug": "xcircle",
+    "title": "XCircle",
+    "aliases": [],
+    "hex": "7344F5",
+    "categories": [
+      "Social"
+    ],
+    "variants": {
+      "default": "/icons/xcircle/default.svg",
+      "dark": "/icons/xcircle/dark.svg",
+      "wordmarkLight": "/icons/xcircle/wordmark-light.svg",
+      "wordmarkDark": "/icons/xcircle/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://xcircle.me/",
+    "guidelines": "https://xcircle.me/brand",
+    "dateAdded": "2026-12-17",
+    "collection": "brands"
+  },
+  {
     "slug": "xcode",
     "title": "Xcode",
     "aliases": [],

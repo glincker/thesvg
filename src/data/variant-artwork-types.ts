@@ -124,6 +124,12 @@ export const variantArtworkTypes = {
     wordmarkLight: "wordmark",
     mono: "symbol",
   },
+  xcircle: {
+    default: "symbol",
+    dark: "symbol",
+    wordmarkLight: "combination",
+    wordmarkDark: "combination",
+  },
   youtube: {
     default: "symbol",
     mono: "symbol",
