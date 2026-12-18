@@ -82,6 +82,12 @@ export const variantArtworkTypes = {
   slack: { default: "symbol", wordmark: "combination" },
   spotify: { default: "symbol", mono: "symbol", wordmark: "combination" },
   stripe: { default: "wordmark", mono: "symbol" },
+  surething: {
+    default: "symbol",
+    dark: "symbol",
+    wordmarkLight: "combination",
+    wordmarkDark: "combination",
+  },
   thesvg: {
     default: "symbol",
     light: "symbol",
