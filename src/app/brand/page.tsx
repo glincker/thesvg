@@ -18,6 +18,7 @@ const KIT_URL = "/brand/thesvg-brand-kit.zip";
 const CHAPTERS = [
   { id: "anatomy", label: "Anatomy" },
   { id: "versions", label: "Versions" },
+  { id: "share", label: "Share images" },
   { id: "clear-space", label: "Clear space" },
   { id: "misuse", label: "Misuse" },
   { id: "color", label: "Color" },
@@ -36,6 +37,18 @@ const VERSIONS = [
   { name: "Lockup", file: "/logo-lockup.svg", note: "With the GLINR Studios byline", panel: "bg-white", img: "h-12" },
   { name: "Lockup, dark", file: "/logo-lockup-dark.svg", note: "With the GLINR Studios byline", panel: "bg-neutral-950", img: "h-12" },
   { name: "Currentcolor", file: "/logo-transparent.svg", note: "Takes the text color, orange stays", panel: "bg-neutral-100 text-neutral-950", img: "h-16" },
+] as const;
+
+const SHARE_IMAGES = [
+  { name: "Light", file: "/og-image-light.png", note: "For light pages and feeds", panel: "bg-white" },
+  { name: "Dark", file: "/og-image.png", note: "For dark pages and feeds", panel: "bg-neutral-950" },
+  { name: "Icon card", file: "/og-icon.png", note: "Square-friendly card with the mark", panel: "bg-neutral-100" },
+] as const;
+
+const SHARE_SNIPPETS = [
+  { label: "Markdown", code: "[![thesvg](https://thesvg.org/og-image-light.png)](https://thesvg.org)" },
+  { label: "HTML", code: '<a href="https://thesvg.org"><img src="https://thesvg.org/og-image-light.png" alt="thesvg, the open SVG brand library" width="720" /></a>' },
+  { label: "Credit line", code: "Icons from thesvg.org" },
 ] as const;
 
 const MISUSE = [
@@ -280,8 +293,44 @@ export default function BrandPage() {
             </Chapter>
 
             <Chapter
+              id="share"
+              no="03 Share images"
+              title="Show thesvg where you post it."
+              lede="Link previews, READMEs and slides: use these 1200 by 630 cards. Link them to thesvg.org and leave them uncropped and unedited."
+            >
+              <div className="grid gap-3 sm:grid-cols-3">
+                {SHARE_IMAGES.map((v) => (
+                  <a key={v.file} href={v.file} download className={`group ${PANEL} transition-colors hover:border-foreground/30 ${FOCUS}`}>
+                    <div className={`flex aspect-[1200/630] items-center justify-center ${v.panel}`}>
+                      <img src={v.file} alt={`thesvg share card, ${v.name.toLowerCase()}`} width={1200} height={630} loading="lazy" className="h-full w-full object-cover" />
+                    </div>
+                    <div className="flex items-center justify-between gap-3 p-3">
+                      <div>
+                        <p className="text-sm font-medium text-foreground">{v.name}</p>
+                        <p className="text-xs text-muted-foreground">{v.note}</p>
+                      </div>
+                      <span className="text-xs font-medium text-foreground group-hover:underline">PNG</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+              <dl className="mt-6 space-y-3">
+                {SHARE_SNIPPETS.map((x) => (
+                  <div key={x.label}>
+                    <dt className="mb-1 text-xs font-medium text-muted-foreground">{x.label}</dt>
+                    <dd>
+                      <code className="block overflow-x-auto rounded-lg border border-border/60 bg-muted/30 px-3 py-2 font-mono text-xs text-foreground dark:border-white/[0.08]">
+                        {x.code}
+                      </code>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Chapter>
+
+            <Chapter
               id="clear-space"
-              no="03 Clear space"
+              no="04 Clear space"
               title="Give it room."
               lede="Keep a margin of half the orange square on every side. Nothing, not text, not another logo, enters it."
             >
@@ -292,7 +341,7 @@ export default function BrandPage() {
 
             <Chapter
               id="misuse"
-              no="04 Misuse"
+              no="05 Misuse"
               title="What not to do to the mark."
               lede="The mark is the same everywhere. If a change is not in the versions chapter, it is not allowed."
             >
@@ -338,7 +387,7 @@ export default function BrandPage() {
 
             <Chapter
               id="color"
-              no="05 Color"
+              no="06 Color"
               title="One orange, two grounds."
               lede="Orange is the only color. Ink and paper swap places with the ground, and the orange never changes."
             >
@@ -359,7 +408,7 @@ export default function BrandPage() {
 
             <Chapter
               id="type"
-              no="06 Type"
+              no="07 Type"
               title="Inter, in two weights."
               lede="The name and this site are set in Inter. Regular for the, extra bold for SVG."
             >
@@ -381,7 +430,7 @@ export default function BrandPage() {
 
             <Chapter
               id="official"
-              no="07 Official channels"
+              no="08 Official channels"
               title="The only places we publish."
               lede="Anything else that uses our name, including look-alike sites, packages and extensions, is not run by us."
             >
@@ -427,7 +476,7 @@ export default function BrandPage() {
 
             <Chapter
               id="verify"
-              no="08 Verify before you trust"
+              no="09 Verify before you trust"
               title="Check the address, not the look."
               lede="Anyone can copy a page layout in minutes. What they cannot copy is our domain, our npm scope or our GitHub organization. Check those before you download, install or sign in anywhere."
             >
@@ -490,7 +539,7 @@ export default function BrandPage() {
 
             <Chapter
               id="family"
-              no="09 The family"
+              no="10 The family"
               title="Made by GLINR Studios."
               lede="thesvg is one of the GLINR Studios products. The byline lockup carries the studio wordmark. The studio has its own brand guidelines."
             >
