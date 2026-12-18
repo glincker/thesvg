@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useT } from "@/i18n/use-t";
 import { cn } from "@/lib/utils";
 import type { IconTone } from "@/lib/icon-tone";
+import { edgeShadowClass, variantTone } from "@/lib/logo-surface";
 
 interface VariantPickerProps {
   variants: [string, string | undefined][];
@@ -13,8 +14,6 @@ interface VariantPickerProps {
   tone?: IconTone;
 }
 
-// Variants drawn in the brand colors; the others are made for their own surface and need no plate.
-const BRAND_ART_KEYS = new Set(["default", "mono", "wordmark"]);
 
 // Preview on the surface the variant is designed to live on.
 function getPreviewBg(variantKey: string): string {
@@ -104,16 +103,15 @@ export function VariantPicker({
             )}
           >
             <div
-              data-tone={BRAND_ART_KEYS.has(key) ? tone : "neutral"}
               className={cn(
-                "relative isolate flex h-16 w-16 items-center justify-center rounded-lg",
+                "flex h-16 w-16 items-center justify-center rounded-lg",
                 getPreviewBg(key)
               )}
             >
               <img
                 src={path || `/icons/${slug}/default.svg`}
                 alt={t("icon.variant.suffix", { name: t(`icon.variant.${key}`, { defaultValue: key }) })}
-                className="h-8 w-8 object-contain"
+                className={cn("h-8 w-8 object-contain", edgeShadowClass(variantTone(key, tone)))}
               />
             </div>
             <span

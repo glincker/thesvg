@@ -31,7 +31,7 @@ import { QualityScoreCard } from "@/components/icons/detail/quality-score-card";
 import { DownloadMenu } from "@/components/icons/detail/download-menu";
 import { OpenInEditorMenu } from "@/components/icons/detail/open-in-editor-menu";
 import { withUtm } from "@/lib/external-link";
-import { logoPlateClass } from "@/lib/logo-surface";
+import { edgeShadowClass, variantTone } from "@/lib/logo-surface";
 import { IconLinksRow } from "@/components/icons/detail/icon-links-row";
 import { FamilyStrip } from "@/components/icons/detail/family-strip";
 import { useRecentsStore } from "@/lib/stores/recents-store";
@@ -50,6 +50,7 @@ function PreviewCopyButton({
   slug,
   activeVariant,
   themeSrcs,
+  edgeClass,
 }: {
   src: string;
   title: string;
@@ -58,6 +59,8 @@ function PreviewCopyButton({
   activeVariant: string;
   /** Artwork made for each theme; when set, the preview shows the one that matches the current theme. */
   themeSrcs?: { light: string; dark: string };
+  /** Soft edge shadow for artwork that would blend into the tile. */
+  edgeClass?: string;
 }) {
   const { t } = useT();
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
@@ -106,7 +109,7 @@ function PreviewCopyButton({
         <img
           src={src}
           alt={title}
-          className="h-40 w-40 object-contain drop-shadow-md transition-transform duration-300 group-hover/preview:scale-105"
+          className={cn("h-40 w-40 object-contain transition-transform duration-300 group-hover/preview:scale-105", edgeClass || "drop-shadow-md")}
         />
       )}
       <span
@@ -275,8 +278,8 @@ export function IconDetailPage({
   const darkArt = isWordmark ? icon.variants.wordmarkDark : icon.variants.dark || icon.variants.default;
   const themeSwap = (activeVariant === "default" || isWordmark) && Boolean(lightArt) && Boolean(darkArt) && lightArt !== darkArt;
   // Tiles that show the raw file (variant strip, PNG export) need the plate even when the big preview swaps.
-  const artTone: IconTone = ["default", "mono", "wordmark"].includes(activeVariant) ? ((iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral") : "neutral";
-  const previewTone: IconTone = themeSwap ? "neutral" : artTone;
+  const artTone: IconTone = variantTone(activeVariant, (iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral");
+  const previewEdge = themeSwap ? "" : edgeShadowClass(artTone);
   const previewTint = useMemo(() => brandGlowColor(icon.hex), [icon.hex]);
 
   return (
@@ -321,8 +324,6 @@ export function IconDetailPage({
               runtime from each icon's own hex, one of thousands of distinct
               values, so it cannot be expressed as a static utility class. */}
           <div
-            data-tone={previewTone}
-            data-size="lg"
             className={cn(
               "icon-preview-bg relative isolate mx-auto flex w-full max-w-[17rem] items-center justify-center rounded-2xl p-12 shadow-sm md:max-w-none md:p-10 lg:p-16 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
               previewTint && "icon-preview-bg--tinted"
@@ -339,6 +340,7 @@ export function IconDetailPage({
               svgContent={svgContent}
               slug={icon.slug}
               activeVariant={activeVariant}
+              edgeClass={previewEdge}
               themeSrcs={themeSwap && lightArt && darkArt ? { light: lightArt, dark: darkArt } : undefined}
             />
             {icon.hex && icon.hex !== "000000" && (
@@ -450,11 +452,11 @@ export function IconDetailPage({
                 href={`/icon/${lineageIcon.slug}`}
                 className="group/lineage flex items-center gap-3 rounded-xl border border-orange-500/30 bg-gradient-to-r from-orange-500/[0.06] to-amber-500/[0.04] p-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-orange-500/50 hover:shadow-md"
               >
-                <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background ring-1 ring-inset ring-border/40", logoPlateClass(lineageIcon.slug))}>
+                <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background ring-1 ring-inset ring-border/40")}>
                   <img
                     src={lineageIcon.variants.default}
                     alt=""
-                    className="h-6 w-6 object-contain"
+                    className={cn("h-6 w-6 object-contain", edgeShadowClass(variantTone("default", (iconTones as Record<string, IconTone>)[lineageIcon.slug] ?? "neutral")))}
                     loading="lazy"
                   />
                 </span>

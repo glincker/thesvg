@@ -7,6 +7,7 @@ import { capture } from "@/lib/analytics";
 import { svgToPng, downloadPng } from "@/lib/svg-to-png";
 import { cn } from "@/lib/utils";
 import type { IconTone } from "@/lib/icon-tone";
+import { edgeShadowClass } from "@/lib/logo-surface";
 import { useT } from "@/i18n/use-t";
 
 interface PngExportProps {
@@ -80,7 +81,7 @@ export function PngExport({ currentPath, svgContent, slug, activeVariant, tone =
             )}
           >
             {/* Fixed-height preview area with progressive icon size */}
-            <div data-tone={tone} data-size="lg" className="icon-preview-bg relative isolate flex h-14 w-full items-center justify-center rounded-lg">
+            <div className="icon-preview-bg flex h-14 w-full items-center justify-center rounded-lg">
               {exportingSize === size ? (
                 <span className="inline-grid place-items-center text-orange-500" style={{ width: display, height: display }}>
                   <Busy className="size-1/2" />
@@ -90,7 +91,7 @@ export function PngExport({ currentPath, svgContent, slug, activeVariant, tone =
                   src={currentPath}
                   alt={`${size}px`}
                   style={{ width: display, height: display }}
-                  className="object-contain"
+                  className={cn("object-contain", edgeShadowClass(tone))}
                 />
               )}
             </div>
