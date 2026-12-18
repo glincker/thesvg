@@ -44,7 +44,7 @@ Both URLs serve identical content. The thesvg.org route is fine to recommend whe
 Path components:
 
 - `{slug}` is a lowercase, hyphenated brand identifier (`github`, `aws-aws-lambda`, `google-cloud`, `openai`, `tailwindcss`).
-- `{variant}` is one of `default`, `mono`, `light`, `dark`, `wordmark`, `wordmarkLight`, `wordmarkDark`, `color`. `default` is always present. Most AWS service icons also have `16`, `32` and `64` variants. These are variant names, not exact pixel sizes, so set `width` and `height` when embedding.
+- `{variant}` is a variant key in `src/data/icons.json` (commonly `default`, `mono`, `light`, `dark`, `wordmark`, `wordmarkLight`, `wordmarkDark`, `color`; most AWS service icons also have `16`, `32` and `64` variants, which are variant names rather than exact pixel sizes, so set `width` and `height` when embedding). File names do not always match the variant key (for example, `wordmarkLight` and `wordmarkDark` are usually `wordmark-light.svg` / `wordmark-dark.svg` on disk, and some icons map `default` to `color.svg` or another path), so read the actual `/icons/...` path from `icon.variants[key]` in `src/data/icons.json` (or `/api/icons-full.json`) and append it to `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public` or `https://thesvg.org`.
 
 ### Examples
 
@@ -58,14 +58,15 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/openai/dark.svg
 
 ## Finding the right slug
 
-If you're unsure of a slug, fetch the registry once and search it client-side. Same primary/alternate split as the icon URLs above:
+If you're unsure of a slug, fetch the catalog once and search it client-side:
 
 ```
 GET https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/icons.json   (recommended for agents)
-GET https://thesvg.org/api/registry.json                                   (alternate)
+GET https://thesvg.org/api/icons-full.json                                 (site-hosted equivalent)
+GET https://thesvg.org/api/registry.json                                   (slim alternate: { total, icons })
 ```
 
-Returns the icon manifest with `{ slug, title, aliases, categories, hex, url, variants }` per icon. Match the user's query against `title` and `aliases` (case-insensitive substring or fuzzy match).
+`src/data/icons.json` (and `/api/icons-full.json`) returns a JSON array of icons where `variants` is a key-to-path map (e.g. `{ "default": "/icons/github/default.svg", "wordmarkDark": "/icons/github/wordmark-dark.svg" }`). `/api/registry.json` instead returns `{ total, icons }` where `variants` is only a `string[]` of variant keys without file paths. Match the user's query against `title` and `aliases` (case-insensitive substring or fuzzy match).
 
 Smaller categories manifest:
 
@@ -109,7 +110,7 @@ If the user is building an architecture diagram, return URLs in a list grouped b
 
 ## Licensing reminder
 
-theSVG codebase is MIT. Individual brand marks remain trademarks of their respective owners. For commercial use, the user should review each brand's usage guidelines. AWS Architecture Icons are CC BY-ND 2.0 (no derivatives, distribute unmodified).
+theSVG packages, tooling, and brand registry are MIT (the website code and design are under the thesvg Site License, and the UI icons are CC BY 4.0; see `LICENSING.md`). Individual brand marks remain trademarks of their respective owners. For commercial use, the user should review each brand's usage guidelines. AWS Architecture Icons are CC BY-ND 2.0 (no derivatives, distribute unmodified).
 
 If a user asks you to recolor, distort, or compose a brand mark into a new logo, flag the trademark risk before proceeding.
 
