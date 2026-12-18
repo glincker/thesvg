@@ -33,6 +33,15 @@
 
 
 <p align="center">
+  <a href="https://thesvg.org"><img src="../assets/thesvg-demo.webp" alt="thesvg demo: search brand logos and copy any one as SVG or React" width="800" /></a>
+  <br />
+  <sub>Video by <a href="https://x.com/Catnologix">@Catnologix</a>.</sub>
+</p>
+
+<details>
+<summary><b>Preview</b></summary>
+
+<p align="center">
   <a href="https://thesvg.org">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
@@ -41,6 +50,8 @@
     </picture>
   </a>
 </p>
+
+</details>
 
 <p align="center">
   <sub>Mọi logo bên dưới đều được cung cấp trực tiếp từ theSVG.</sub>
