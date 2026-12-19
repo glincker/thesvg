@@ -156,7 +156,16 @@ function fetchLookFile(look: string, template: string): Promise<Record<string, s
     if (!response.ok) {
       throw new ApiError(`Failed to fetch UI icons for look "${look}": HTTP ${response.status}`, response.status);
     }
-    return (await response.json()) as Record<string, string>;
+    let json: unknown;
+    try {
+      json = await response.json();
+    } catch {
+      throw new ApiError(`Failed to fetch UI icons for look "${look}": invalid JSON`);
+    }
+    if (typeof json !== "object" || json === null || Array.isArray(json)) {
+      throw new ApiError(`Failed to fetch UI icons for look "${look}": unexpected payload shape`);
+    }
+    return json as Record<string, string>;
   })();
   lookCache.set(look, pending);
   pending.catch(() => lookCache.delete(look));
@@ -173,7 +182,9 @@ export async function fetchUiSvgContent(
 ): Promise<string> {
   const index = await fetchUiIndex();
   const icons = await fetchLookFile(look, index.lookFiles ?? DEFAULT_LOOK_FILES);
-  const svg = icons[slug];
-  if (!svg) throw new ApiError(`SVG not found for UI icon "${slug}" (look: ${look})`, 404);
+  const svg = Object.hasOwn(icons, slug) ? icons[slug] : undefined;
+  if (typeof svg !== "string" || !svg) {
+    throw new ApiError(`SVG not found for UI icon "${slug}" (look: ${look})`, 404);
+  }
   return svg;
 }

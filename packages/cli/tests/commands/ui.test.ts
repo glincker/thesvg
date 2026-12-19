@@ -7,9 +7,10 @@ import { join } from "node:path";
 import { runAdd, parseAddArgs } from "../../src/commands/add.ts";
 import { parseListArgs } from "../../src/commands/list.ts";
 import { parseSearchArgs } from "../../src/commands/search.ts";
-import { fetchIconList, __resetCachedRegistryForTest } from "../../src/utils/api.ts";
+import { fetchIconList, ApiError, __resetCachedRegistryForTest } from "../../src/utils/api.ts";
 import {
   fetchUiIconList,
+  fetchUiSvgContent,
   __resetCachedUiIndexForTest,
   __resetUiLookCacheForTest,
 } from "../../src/utils/ui.ts";
@@ -156,6 +157,30 @@ describe("UI fetch failure", () => {
     assert.equal(brand.total, 1);
     assert.equal(brand.icons[0]?.slug, "github");
     assert.equal(exitMock.mock.callCount(), 0);
+  });
+
+  test("wraps invalid or non-object look JSON as ApiError and ignores prototype keys", async () => {
+    global.fetch = (async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.endsWith("/src/data/ui-icons.json")) return jsonResponse(fixture);
+      if (url.endsWith("/looks/outline.json")) return new Response("<html>502</html>", { status: 200 });
+      if (url.endsWith("/looks/glass.json")) return jsonResponse("null");
+      if (url.endsWith("/looks/fill.json")) return jsonResponse({ "arrow-down": "<svg/>" });
+      return new Response("", { status: 404 });
+    }) as typeof fetch;
+
+    await assert.rejects(
+      fetchUiSvgContent("arrow-down", "outline"),
+      (err: unknown) => err instanceof ApiError && /invalid JSON/i.test(err.message)
+    );
+    await assert.rejects(
+      fetchUiSvgContent("arrow-down", "glass"),
+      (err: unknown) => err instanceof ApiError && /unexpected/i.test(err.message)
+    );
+    await assert.rejects(
+      fetchUiSvgContent("toString", "fill"),
+      (err: unknown) => err instanceof ApiError && err.statusCode === 404
+    );
   });
 });
 

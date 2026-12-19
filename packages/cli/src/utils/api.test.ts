@@ -1,6 +1,6 @@
 import { describe, it, afterEach, beforeEach } from 'node:test';
 import * as assert from 'node:assert';
-import { fetchIconList, ApiError, __resetCachedRegistryForTest } from './api.js';
+import { fetchIconList, fetchSvgContent, ApiError, __resetCachedRegistryForTest } from './api.js';
 
 describe('fetchRegistry', () => {
   const originalFetch = global.fetch;
@@ -39,6 +39,30 @@ describe('fetchRegistry', () => {
         assert.strictEqual((err as ApiError).statusCode, 500);
         return true;
       }
+    );
+  });
+
+  it('ignores prototype keys when resolving mapped variant paths', async () => {
+    const requestedUrls: string[] = [];
+    global.fetch = (async (input: string | URL | Request) => {
+      const url = String(input);
+      requestedUrls.push(url);
+      if (url.endsWith('/api/icons-full.json')) {
+        return new Response(
+          JSON.stringify([{ slug: 'github', variants: { default: '/icons/github/default.svg' } }]),
+          { status: 200 }
+        );
+      }
+      return new Response('', { status: 404 });
+    }) as typeof fetch;
+
+    await assert.rejects(
+      fetchSvgContent('github', 'toString'),
+      (err: unknown) => err instanceof ApiError && err.statusCode === 404
+    );
+    assert.strictEqual(
+      requestedUrls.at(-1),
+      'https://thesvg.org/icons/github/to-string.svg'
     );
   });
 });
