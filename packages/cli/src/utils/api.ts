@@ -173,14 +173,20 @@ function variantsArrayToObject(
     paths && Object.hasOwn(paths, key) && typeof paths[key] === "string"
       ? paths[key]
       : undefined;
-  const result: Record<string, string> = {
+  const result: IconVariants = {
     default: ownPath("default") ?? `/icons/${slug}/default.svg`,
   };
   for (const variant of variants) {
     if (variant === "default") continue;
-    result[variant] = ownPath(variant) ?? `/icons/${slug}/${variantToFilename(variant)}.svg`;
+    // Define the key directly so "__proto__" never invokes the inherited setter.
+    Object.defineProperty(result, variant, {
+      value: ownPath(variant) ?? `/icons/${slug}/${variantToFilename(variant)}.svg`,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
-  return result as unknown as IconVariants;
+  return result;
 }
 
 function toIconEntry(icon: RegistryIcon, paths?: Record<string, string>): IconEntry {
