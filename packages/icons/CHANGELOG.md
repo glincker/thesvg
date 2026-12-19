@@ -1,5 +1,11 @@
 # @thesvg/icons
 
+## 4.1.7
+
+### Patch Changes
+
+- feat: add xcircle icon ([#1780](https://github.com/glincker/thesvg/issues/1780))
+
 ## 4.1.6
 
 ### Patch Changes
