@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - "**/*.md"
+      - "!skills/**/*.md"
       - "docs-local/**"
       - ".github/ISSUE_TEMPLATE/**"
       - ".github/labeler.yml"
@@ -46,8 +47,8 @@ jobs:
           echo "Changed files:"; echo "$files"
 
           UI='^(src/(lib|components)/ui-icons/|src/app/ui/|src/data/ui/|src/data/ui-icons\.json|scripts/ui/|packages/ui(-[a-z-]+)?/|public/ui/)'
-          BRAND='^(public/icons/|src/data/icons\.json|src/(lib|components)/icons/|packages/(icons|react|vue|svelte|solid|preact|astro|web|static|react-native|thesvg|cli|mcp|mcp-worker)/)'
-          OUTSIDE='^(docs/|docs-local/|extensions/|\.github/(ISSUE_TEMPLATE|labeler\.yml|dependabot\.yml)|.*\.md$|LICENSE|TRADEMARK\.md|LEGAL\.md)'
+          BRAND='^(skills/thesvg/|extensions/|public/icons/|src/data/icons\.json|src/(lib|components)/icons/|packages/(icons|react|vue|svelte|solid|preact|astro|web|static|react-native|thesvg|cli|mcp|mcp-worker)/)'
+          OUTSIDE='^(docs/|docs-local/|\.github/(ISSUE_TEMPLATE|labeler\.yml|dependabot\.yml)|.*\.md$|LICENSE|TRADEMARK\.md|LEGAL\.md)'
           SITE='^(src/|public/|scripts/|\.github/(actions/(setup|verify-export)/|workflows/(check|pages)\.yml)|next\.config|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|tsconfig|eslint\.config|vitest\.config|postcss)'
 
           # A here-string, not a pipe: grep -q can exit before echo finishes writing a long file list, and under pipefail

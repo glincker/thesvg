@@ -11,6 +11,7 @@
     "ui:build": "tsx scripts/ui/build-data.ts",
     "ui:svgs": "node scripts/ui/emit-svgs.mjs",
     "ui:check": "tsx scripts/ui/build-data.ts --check",
+    "skill:sync": "SKILLUNIT_WRITE=1 vitest run src/data/__tests__/skill-docs.test.ts",
     "test": "pnpm test:brand && pnpm test:ui",
     "test:brand": "vitest run --passWithNoTests --exclude 'src/**/ui-icons/**' --exclude 'src/app/ui/**' && find src -name '*.test.mjs' -print0 | xargs -0 -r tsx --test && pnpm --filter @thesvg/cli test && pnpm --filter @thesvg/flags test && pnpm --filter @thesvg/icons test && pnpm --filter @thesvg/web test && pnpm --filter @thesvg/static test",
     "test:ui": "pnpm ui:check && vitest run --passWithNoTests src/lib/ui-icons src/components/ui-icons src/app/ui && pnpm --filter @thesvg/ui test && pnpm --filter @thesvg/ui-react test && pnpm --filter @thesvg/ui-vue test && pnpm --filter @thesvg/ui-svelte test && pnpm --filter @thesvg/ui-react-native test"
@@ -53,6 +54,7 @@
     "html-to-image": "^1.11.13",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
+    "skillunit": "^0.7.5",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6",
