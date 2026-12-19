@@ -120,7 +120,11 @@ async function loadVariantPaths(): Promise<Map<string, Record<string, string>> |
 }
 
 async function resolveVariantPath(slug: string, variant: string): Promise<string> {
-  const mapped = (await loadVariantPaths())?.get(slug)?.[variant];
+  const variants = (await loadVariantPaths())?.get(slug);
+  const mapped =
+    variants && Object.hasOwn(variants, variant) && typeof variants[variant] === "string"
+      ? variants[variant]
+      : undefined;
   if (mapped) return mapped;
   return `/icons/${encodeURIComponent(slug)}/${variantToFilename(variant)}.svg`;
 }
@@ -165,14 +169,24 @@ function variantsArrayToObject(
   variants: string[],
   paths?: Record<string, string>
 ): IconVariants {
-  const result: Record<string, string> = {
-    default: paths?.["default"] ?? `/icons/${slug}/default.svg`,
+  const ownPath = (key: string): string | undefined =>
+    paths && Object.hasOwn(paths, key) && typeof paths[key] === "string"
+      ? paths[key]
+      : undefined;
+  const result: IconVariants = {
+    default: ownPath("default") ?? `/icons/${slug}/default.svg`,
   };
   for (const variant of variants) {
     if (variant === "default") continue;
-    result[variant] = paths?.[variant] ?? `/icons/${slug}/${variantToFilename(variant)}.svg`;
+    // Define the key directly so "__proto__" never invokes the inherited setter.
+    Object.defineProperty(result, variant, {
+      value: ownPath(variant) ?? `/icons/${slug}/${variantToFilename(variant)}.svg`,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
-  return result as unknown as IconVariants;
+  return result;
 }
 
 function toIconEntry(icon: RegistryIcon, paths?: Record<string, string>): IconEntry {
