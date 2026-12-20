@@ -203,7 +203,7 @@ function flagsSection(icons: IconEntry[], detailed: boolean): string {
 ${flags.length} country and region flags: every ISO 3166-1 country plus England, Scotland, Wales, Catalonia, the Basque Country, Galicia, the Valencian Community, the Balearic Islands, the Canary Islands, Corsica, Occitania, the European Union and the United Nations. Category "Flags", collection "flags". Browse: https://thesvg.org/collection/flags
 
 - Slugs: flag-{code}, the lowercase ISO 3166-1 alpha-2 code (flag-us, flag-de) or the regional code (flag-gb-eng, flag-es-ct, flag-eu, flag-un)
-- Variants: default (4x3 rectangle), square (1x1), circle. File: https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/flag-us/circle.svg
+- Variants: default (4x3 rectangle), square (1x1), circle. File: https://cdn.jsdelivr.net/npm/@thesvg/flags@latest/dist/svg/circle/us.svg
 - Search aliases cover English and native names, official names, ISO alpha-2, alpha-3 and numeric codes, emoji, former names and locale tags (deutschland, DEU, 276, holland, england, catalunya, pt-BR)
 - Metadata: ISO alpha-2, alpha-3 and numeric codes, native name, emoji, region, languages, locale hints, and a color palette (colors: hex and share in percent in painted-area order, colorNames: red, blue, gold and so on). The catalog hex is the dominant non-white color. Search by color too (red white blue, #ed2939, tricolor).
 - Need only flags? Install @thesvg/flags (https://www.npmjs.com/package/@thesvg/flags; per-flag imports, React components, getFlagForLocale). Need everything else? Use @thesvg/icons or your framework package: flags are not bundled into them. The CDN paths and raw SVG URLs for flags stay valid.
@@ -242,8 +242,8 @@ function uiSection(): string {
 ${m.icons.length} interface icons drawn by theSVG, each in ${m.looks.length} looks (${m.looks.join(", ")}), all using currentColor. Browse: https://thesvg.org/ui. Separate from the brand icons above.
 
 - One icon file: https://thesvg.org/ui/{slug}/{look}.svg
-- Every icon in one look: https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui/looks/{look}.json
-- Manifest (slugs, tags, categories): https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json
+- Every icon in one look: https://cdn.jsdelivr.net/npm/@thesvg/ui@latest/dist/looks/{look}.json
+- Manifest (slugs, tags, categories): https://cdn.jsdelivr.net/npm/@thesvg/ui@latest/dist/ui-icons.json
 - npm: @thesvg/ui, @thesvg/ui-react, @thesvg/ui-vue, @thesvg/ui-svelte, @thesvg/ui-react-native
 - CLI: npx @thesvg/cli add ui:{slug} --look {look}
 `;
@@ -401,7 +401,7 @@ Each icon can have up to 7 variants:
 
 \`\`\`
 https://thesvg.org/icons/{slug}/{variant}.svg
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.svg
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/{slug}/{variant}.svg
 \`\`\`
 
 The file name is not always the variant key. Read the real path from the \`variants\` map in https://thesvg.org/api/icons-full.json (for example wordmarkDark is /icons/glinr/wordmark-dark.svg, and a color-only icon's default can be color.svg).
@@ -578,8 +578,8 @@ Returns all categories with icon counts as \`{ categories: [{ name, count }, ...
 
 For high-traffic apps, use jsDelivr instead of \`thesvg.org\` directly:
 \`\`\`
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/icons.json
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/{slug}/{variant}.svg
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/icons.json
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/{slug}/{variant}.svg
 \`\`\`
 \`src/data/icons.json\` is the source-of-truth manifest with all per-icon fields including \`dateAdded\` and \`collection\`.
 

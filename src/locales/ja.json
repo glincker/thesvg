@@ -1653,8 +1653,8 @@
         "body": "アイコンを任意のテキスト色に合わせたい場合は、CSSのfilter: invert()のような手法ではなく、インラインコンポーネントでmonoバリアントを使います(currentColorを継承します)。フィルターは劣化があり、任意の16進数の色には対応できません。"
       },
       "pin-jsdelivr": {
-        "title": "jsDelivrミラーは@mainではなくリリースに固定する",
-        "body": "cdn.jsdelivr.net/gh/glincker/thesvg@main/...は動き続けるmainブランチを指します。本番ではリリース済みのgitタグ(例: @{{ref}}、現在のリリース)に固定して、上流での名前変更や削除によってアプリの表示が気づかないうちに変わらないようにしましょう。"
+        "title": "jsDelivrミラーは@latestではなくリリースに固定する",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/...は動き続けるmainブランチを指します。本番ではリリース済みのgitタグ(例: @thesvg/static@{{ref}}、現在のリリース)に固定して、上流での名前変更や削除によってアプリの表示が気づかないうちに変わらないようにしましょう。"
       },
       "picture-dark-mode": {
         "title": "ダークモードにはJSではなく<picture>を使う",

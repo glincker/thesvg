@@ -1653,8 +1653,8 @@
         "body": "Vous voulez qu'une icône prenne une couleur de texte quelconque ? Utilisez la variante mono avec un composant en ligne (elle hérite de currentColor) plutôt que des astuces CSS comme filter: invert() : les filtres dégradent le rendu et ne correspondent pas à des valeurs hexadécimales arbitraires."
       },
       "pin-jsdelivr": {
-        "title": "Épingler le miroir jsDelivr à une version, pas à @main",
-        "body": "cdn.jsdelivr.net/gh/glincker/thesvg@main/... suit la branche main, qui évolue sans cesse. En production, épinglez une étiquette git publiée (par exemple @{{ref}}, la version actuelle) pour qu'un renommage ou une suppression en amont ne change pas silencieusement ce que votre application affiche."
+        "title": "Épingler le miroir jsDelivr à une version, pas à @latest",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/... suit la branche main, qui évolue sans cesse. En production, épinglez une étiquette git publiée (par exemple @thesvg/static@{{ref}}, la version actuelle) pour qu'un renommage ou une suppression en amont ne change pas silencieusement ce que votre application affiche."
       },
       "picture-dark-mode": {
         "title": "Utiliser <picture> pour le mode sombre, pas du JS",

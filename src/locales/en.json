@@ -1653,8 +1653,8 @@
         "body": "Need an icon to match an arbitrary text color? Use the mono variant with an inline component (it inherits currentColor) rather than CSS filter: invert() tricks - filters are lossy and don't map to arbitrary hex values."
       },
       "pin-jsdelivr": {
-        "title": "Pin the jsDelivr mirror to a release, not @main",
-        "body": "cdn.jsdelivr.net/gh/glincker/thesvg@main/... tracks the moving main branch. Pin to a released git tag (e.g. @{{ref}}, the current release) in production so an upstream rename or removal can't silently change what your app renders."
+        "title": "Pin the jsDelivr mirror to a release, not @latest",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/... tracks the newest release. Pin to a released version (e.g. @thesvg/static@{{ref}}, the current release) in production so an upstream rename or removal can't silently change what your app renders."
       },
       "picture-dark-mode": {
         "title": "Use <picture> for dark mode, not JS",

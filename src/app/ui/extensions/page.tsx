@@ -109,11 +109,11 @@ export default function UiExtensionsPage() {
             </div>
             <div className="flex gap-3">
               <span className="w-8 shrink-0 text-orange-500/80">GET</span>
-              <span className="min-w-0 break-all text-muted-foreground">cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui/looks/<span className="text-foreground/60">{"{look}"}</span>.json</span>
+              <span className="min-w-0 break-all text-muted-foreground">cdn.jsdelivr.net/npm/@thesvg/ui@latest/dist/looks/<span className="text-foreground/60">{"{look}"}</span>.json</span>
             </div>
             <div className="flex gap-3">
               <span className="w-8 shrink-0 text-orange-500/80">GET</span>
-              <span className="min-w-0 break-all text-muted-foreground">cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json</span>
+              <span className="min-w-0 break-all text-muted-foreground">cdn.jsdelivr.net/npm/@thesvg/ui@latest/dist/ui-icons.json</span>
             </div>
           </div>
           <div className="flex flex-wrap gap-3">

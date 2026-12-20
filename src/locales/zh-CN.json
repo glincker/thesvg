@@ -1653,8 +1653,8 @@
         "body": "想让图标匹配任意文字颜色?请把 mono 变体与内联组件一起使用(它会继承 currentColor),而不是用 CSS 的 filter: invert() 之类的技巧:滤镜会损失画质,也无法对应任意十六进制颜色。"
       },
       "pin-jsdelivr": {
-        "title": "把 jsDelivr 镜像固定到某个发布版本,而不是 @main",
-        "body": "cdn.jsdelivr.net/gh/glincker/thesvg@main/... 跟随不断变化的 main 分支。生产环境请固定到已发布的 git 标签(例如 @{{ref}},即当前版本),这样上游的重命名或删除不会悄悄改变你的应用渲染的内容。"
+        "title": "把 jsDelivr 镜像固定到某个发布版本,而不是 @latest",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/... 跟随不断变化的 main 分支。生产环境请固定到已发布的 git 标签(例如 @thesvg/static@{{ref}},即当前版本),这样上游的重命名或删除不会悄悄改变你的应用渲染的内容。"
       },
       "picture-dark-mode": {
         "title": "深色模式用 <picture>,而不是 JS",
