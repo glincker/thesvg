@@ -1653,8 +1653,8 @@
         "body": "Bir ikonun rastgele bir metin rengine uymasını mı istiyorsunuz? CSS filter: invert() gibi hilelerin yerine, mono varyantını satır içi bir bileşenle kullanın (currentColor değerini devralır): filtreler kayıplıdır ve rastgele onaltılık renk değerlerine karşılık gelmez."
       },
       "pin-jsdelivr": {
-        "title": "jsDelivr yansımasını @main'e değil, bir sürüme sabitleyin",
-        "body": "cdn.jsdelivr.net/gh/glincker/thesvg@main/... sürekli değişen main dalını izler. Üretimde yayımlanmış bir git etiketine sabitleyin (örn. @{{ref}}, güncel sürüm); böylece yukarı akıştaki bir yeniden adlandırma ya da kaldırma, uygulamanızın gösterdiğini sessizce değiştirmez."
+        "title": "jsDelivr yansımasını @latest'e değil, bir sürüme sabitleyin",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/... sürekli değişen main dalını izler. Üretimde yayımlanmış bir git etiketine sabitleyin (örn. @thesvg/static@{{ref}}, güncel sürüm); böylece yukarı akıştaki bir yeniden adlandırma ya da kaldırma, uygulamanızın gösterdiğini sessizce değiştirmez."
       },
       "picture-dark-mode": {
         "title": "Karanlık mod için JS değil, <picture> kullanın",

@@ -1,6 +1,6 @@
 export type SnippetFormat = "react" | "vue" | "html" | "nextjs" | "css" | "cli" | "mcp";
 
-import { CDN_ORIGIN, SITE_ORIGIN, guessVariantPath, type VariantMap } from "@/lib/variant-url";
+import { SITE_ORIGIN, cdnUrlForPath, guessVariantPath, type VariantMap } from "@/lib/variant-url";
 
 /**
  * Convert a kebab-case icon slug to PascalCase for use as a component name.
@@ -41,7 +41,7 @@ export function slugToPascalCase(slug: string): string {
 }
 
 function getCdnUrl(slug: string, variant: string, variants?: VariantMap): string {
-  return `${CDN_ORIGIN}${variants?.[variant] ?? guessVariantPath(slug, variant)}`;
+  return cdnUrlForPath(variants?.[variant] ?? guessVariantPath(slug, variant));
 }
 
 function getSiteUrl(slug: string, variant: string, variants?: VariantMap): string {

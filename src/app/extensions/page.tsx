@@ -439,15 +439,15 @@ export default function ExtensionsPage() {
               <div className="mb-6 space-y-1.5 rounded-lg border border-border/40 bg-background/50 p-4 font-mono text-xs">
                 <div className="flex gap-3">
                   <span className="w-8 shrink-0 text-orange-500/80">GET</span>
-                  <span className="text-muted-foreground">cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/<span className="text-foreground/60">{"{slug}"}</span>/default.svg</span>
+                  <span className="text-muted-foreground">cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/<span className="text-foreground/60">{"{slug}"}</span>/default.svg</span>
                 </div>
                 <div className="flex gap-3">
                   <span className="w-8 shrink-0 text-orange-500/80">GET</span>
-                  <span className="text-muted-foreground">cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/<span className="text-foreground/60">{"{slug}"}</span>/<span className="text-foreground/60">{"{variant}"}</span>.svg</span>
+                  <span className="text-muted-foreground">cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/<span className="text-foreground/60">{"{slug}"}</span>/<span className="text-foreground/60">{"{variant}"}</span>.svg</span>
                 </div>
                 <div className="flex gap-3">
                   <span className="w-8 shrink-0 text-orange-500/80">GET</span>
-                  <span className="text-muted-foreground">cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/icons.json</span>
+                  <span className="text-muted-foreground">cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/icons.json</span>
                 </div>
               </div>
 

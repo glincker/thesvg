@@ -33,11 +33,11 @@ The server exposes five tools that AI agents can call:
 
 Every tool also accepts an optional `kind` parameter: `"brand"` (default, identical to previous behavior) or `"ui"` for the UI icon set. `get_icon` and `get_icon_url` take an optional `look` for UI icons (`outline` by default, also `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`); an unknown look returns an error listing the valid ones. For `kind: "ui"`, `list_variants` lists looks and `list_categories` counts UI categories.
 
-The UI index is a separate file (`https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json`). It is fetched lazily on the first UI request and cached in memory. If that fetch fails, only UI requests return an error; brand tools never depend on it.
+The UI index is a separate file (`https://cdn.jsdelivr.net/npm/@thesvg/ui@latest/dist/ui-icons.json`). It is fetched lazily on the first UI request and cached in memory. If that fetch fails, only UI requests return an error; brand tools never depend on it.
 
 ## Data source
 
-Icons are bundled at build time from the thesvg.org open registry (8,000+ entries). SVG content is fetched on demand from the jsDelivr CDN at `https://cdn.jsdelivr.net/gh/glincker/thesvg@v0.6.0/public/icons/{slug}/{variant}.svg`.
+Icons are bundled at build time from the thesvg.org open registry (8,000+ entries). SVG content is fetched on demand from the jsDelivr CDN at `https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/{slug}/{variant}.svg`.
 
 **Tradeoff**: bundling the registry (~2.8 MB) means the server starts instantly with no network dependency and works offline for search/URL queries. Only `get_icon` requires a network request (to fetch the SVG from jsDelivr). To refresh to a newer registry, rebuild the package.
 
@@ -167,7 +167,7 @@ Fetch the raw SVG markup for a specific icon variant.
 
 **Slug**: `stripe`
 **Variant**: default
-**CDN URL**: https://cdn.jsdelivr.net/gh/glincker/thesvg@v0.6.0/public/icons/stripe/default.svg
+**CDN URL**: https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/stripe/default.svg
 **Available variants**: default, mono, dark
 
 ```svg
@@ -188,7 +188,7 @@ List available variants for a specific icon.
 **Output** (example):
 ```text
 openai has 6 variants:
-- `default` -- https://cdn.jsdelivr.net/gh/glincker/thesvg@v0.6.0/public/icons/openai/default.svg
+- `default` -- https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/openai/default.svg
 - `light` -- https://...
 - `dark` -- https://...
 - `wordmark` -- https://...
@@ -214,7 +214,7 @@ Get a CDN URL for embedding an icon in HTML or Markdown (no SVG fetch).
 ```text
 CDN URL for `openai` (variant: default):
 
-https://cdn.jsdelivr.net/gh/glincker/thesvg@v0.6.0/public/icons/openai/default.svg
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/openai/default.svg
 
 Example usage:
 <img src="..." alt="OpenAI" width="32" height="32" />

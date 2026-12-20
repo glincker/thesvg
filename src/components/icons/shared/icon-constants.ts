@@ -1,5 +1,5 @@
 import type { CopyFormat } from "@/lib/copy-formats";
-import { guessVariantPath, type VariantMap } from "@/lib/variant-url";
+import { cdnUrlForPath, guessVariantPath, type VariantMap } from "@/lib/variant-url";
 
 export const FORMAT_BUTTONS: {
   value: CopyFormat;
@@ -21,10 +21,6 @@ export const FORMAT_LABELS = (() => {
   return map;
 })();
 
-export const CDN_BASE =
-  "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons";
-
 export function getJsDelivrUrl(slug: string, variant: string, variants?: VariantMap): string {
-  const path = variants?.[variant] ?? guessVariantPath(slug, variant);
-  return `${CDN_BASE.replace(/\/icons$/, "")}${path}`;
+  return cdnUrlForPath(variants?.[variant] ?? guessVariantPath(slug, variant));
 }

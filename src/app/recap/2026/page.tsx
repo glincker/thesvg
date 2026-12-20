@@ -91,7 +91,7 @@ export default async function Recap2026Page() {
     license: docker?.license ?? "",
     variants: Object.keys(docker?.variants ?? {}),
     supersedes: docker?.supersedes ?? "docker-legacy",
-    cdn: "cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg",
+    cdn: "cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/docker/default.svg",
   };
 
   const stars = await fetchRepoStars().catch(() => null);
@@ -113,7 +113,7 @@ export default async function Recap2026Page() {
     tools.flatMap((t) => {
       const icon = getIconBySlug(t.slug);
       if (!icon) return [];
-      return [[t.slug, { title: icon.title, hex: icon.hex, license: icon.license, variants: Object.keys(icon.variants), supersedes: icon.supersedes ?? "", cdn: `cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/${icon.slug}/default.svg` }]];
+      return [[t.slug, { title: icon.title, hex: icon.hex, license: icon.license, variants: Object.keys(icon.variants), supersedes: icon.supersedes ?? "", cdn: `cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/${icon.slug}/default.svg` }]];
     }),
   );
   const ui = getUiFacts();
@@ -166,7 +166,7 @@ export default async function Recap2026Page() {
           <h2 id="use" className="text-3xl font-bold tracking-tight">Use the marks you just saw</h2>
           <p className="mt-2 max-w-xl text-muted-foreground">Every icon in this story is one line away.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <CopySnippet label="CDN" code={`<img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker/default.svg" height="32" alt="Docker" />`} />
+            <CopySnippet label="CDN" code={`<img src="https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/docker/default.svg" height="32" alt="Docker" />`} />
             <CopySnippet label="npm" code="npm install @thesvg/icons" />
           </div>
         </section>
