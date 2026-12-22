@@ -3515,6 +3515,26 @@
     "collection": "brands"
   },
   {
+    "slug": "ally-bank",
+    "title": "Ally Bank",
+    "aliases": [
+      "ally"
+    ],
+    "hex": "481149",
+    "categories": [
+      "Finance"
+    ],
+    "variants": {
+      "default": "/icons/ally-bank/default.svg",
+      "dark": "/icons/ally-bank/dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://ally.com",
+    "guidelines": "https://media.ally.com/multimedia?cat=2754",
+    "dateAdded": "2026-12-22",
+    "collection": "brands"
+  },
+  {
     "slug": "almalinux",
     "title": "AlmaLinux",
     "aliases": [],
@@ -97790,6 +97810,22 @@
     "dateAdded": "2026-06-16",
     "collection": "brands",
     "supersededBy": "jaguar"
+  },
+  {
+    "slug": "jaldilo",
+    "title": "JaldiLo",
+    "aliases": [],
+    "hex": "138956",
+    "categories": [
+      "Food"
+    ],
+    "variants": {
+      "default": "/icons/jaldilo/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://jaldilo.in/",
+    "dateAdded": "2026-12-22",
+    "collection": "brands"
   },
   {
     "slug": "jameson",
