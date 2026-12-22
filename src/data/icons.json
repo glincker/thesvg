@@ -116119,11 +116119,13 @@
   {
     "slug": "nano",
     "title": "Nano",
-    "aliases": [],
+    "aliases": [
+      "XNO"
+    ],
     "hex": "209CE9",
     "categories": [
-      "Software",
-      "Platform"
+      "Crypto",
+      "Finance"
     ],
     "variants": {
       "default": "/icons/nano/default.svg",
