@@ -3747,7 +3747,9 @@
       "Cloud"
     ],
     "variants": {
-      "default": "/icons/amazon/default.svg"
+      "default": "/icons/amazon/default.svg",
+      "dark": "/icons/amazon/dark.svg",
+      "icon": "/icons/amazon/icon.svg"
     },
     "license": "Fair use",
     "url": "https://amazon.com",
@@ -3807,7 +3809,8 @@
     ],
     "variants": {
       "default": "/icons/amazon-kindle/default.svg",
-      "wordmark": "/icons/amazon-kindle/wordmark.svg"
+      "wordmark": "/icons/amazon-kindle/wordmark.svg",
+      "dark": "/icons/amazon-kindle/dark.svg"
     },
     "license": "Fair use",
     "url": "https://amazon.com/kindle",

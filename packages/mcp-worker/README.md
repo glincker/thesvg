@@ -1,5 +1,15 @@
 # @thesvg/mcp-worker
 
+<p align="center">
+  <a href="https://github.com/glincker/thesvg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
+    </picture>
+  </a>
+</p>
+
 Remote HTTPS MCP (Model Context Protocol) server for [thesvg.org](https://thesvg.org), deployed as a standalone Cloudflare Worker.
 
 This is the HTTPS-reachable sibling of [`packages/mcp`](../mcp), which is a stdio-only server used by Claude Desktop, Cursor, and Claude Code via `npx`. ChatGPT Apps connectors and Claude.ai's web "custom connectors" both require a server reachable over HTTPS rather than stdio, hence this separate package and separate deployment.

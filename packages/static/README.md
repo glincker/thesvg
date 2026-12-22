@@ -1,5 +1,15 @@
 # @thesvg/static
 
+<p align="center">
+  <a href="https://github.com/glincker/thesvg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
+    </picture>
+  </a>
+</p>
+
 Raw SVG files for every brand icon variant from [thesvg.org](https://thesvg.org), plus a JSON manifest. Built for CDNs, plain HTML, CSS, and anything that is not JavaScript.
 
 ## Layout

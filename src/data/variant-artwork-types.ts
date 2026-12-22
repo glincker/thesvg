@@ -4,7 +4,7 @@ export const variantArtworkTypes = {
   adobe: { default: "symbol" },
   airbnb: { default: "symbol", mono: "symbol", wordmark: "combination" },
   algolia: { default: "combination", mono: "symbol" },
-  amazon: { default: "combination" },
+  amazon: { default: "combination", dark: "combination", icon: "symbol" },
   android: { default: "symbol", mono: "symbol" },
   apple: { default: "symbol", mono: "symbol", light: "symbol", dark: "symbol" },
   atlassian: { default: "symbol", mono: "symbol" },
