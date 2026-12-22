@@ -1,5 +1,15 @@
 # @thesvg/flags
 
+<p align="center">
+  <a href="https://github.com/glincker/thesvg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
+    </picture>
+  </a>
+</p>
+
 [![npm](https://img.shields.io/npm/v/@thesvg/flags?style=flat-square&color=C2410C&label=npm)](https://www.npmjs.com/package/@thesvg/flags)
 
 <p align="center">
