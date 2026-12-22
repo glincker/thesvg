@@ -54,7 +54,7 @@
     "html-to-image": "^1.11.13",
     "jsdom": "^31.0.1",
     "playwright": "^1.65.1",
-    "skillunit": "^0.7.5",
+    "skillunit": "^0.7.10",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^6",

@@ -12,11 +12,13 @@ import {
 } from "@/lib/api-payloads";
 import { generateSnippet } from "@/lib/code-snippets";
 import {
-  CDN_ORIGIN,
+  CDN_STATIC_BASE,
   SITE_ORIGIN,
   variantCdnUrl,
   variantUrl,
 } from "@/lib/variant-url";
+
+const CDN_ICONS_JSON_URL = CDN_STATIC_BASE.replace(/\/svg$/, "/icons.json");
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const SKILL = "skills/thesvg/SKILL.md";
@@ -38,8 +40,8 @@ function getIcon(slug: string): IconEntry {
 function assertIconUrlExists(url: string): void {
   if (url.includes("{")) return;
   let rel: string | undefined;
-  if (url.startsWith(`${CDN_ORIGIN}/icons/`)) {
-    rel = url.slice(`${CDN_ORIGIN}/icons/`.length);
+  if (url.startsWith(`${CDN_STATIC_BASE}/`)) {
+    rel = url.slice(`${CDN_STATIC_BASE}/`.length);
   } else if (url.startsWith(`${SITE_ORIGIN}/icons/`)) {
     rel = url.slice(`${SITE_ORIGIN}/icons/`.length);
   }
@@ -62,7 +64,7 @@ unit("ui-icons-boundary", { target: `${SKILL}#when-to-use-this-skill` }, (u) => 
 });
 
 unit("primary-url-template", { target: `${SKILL}#primary-recommended-for-agents` }, (u) => {
-  u.syncCodeBlock("", `${CDN_ORIGIN}/icons{path}`);
+  u.syncCodeBlock("", `${CDN_STATIC_BASE}{path}`);
 });
 
 unit("alternate-url-template", { target: `${SKILL}#alternate-for-end-user-facing-ui` }, (u) => {
@@ -70,21 +72,20 @@ unit("alternate-url-template", { target: `${SKILL}#alternate-for-end-user-facing
 });
 
 // Markdown remains the source of truth for which example URLs are showcased;
-// this test validates every documented URL against CDN_ORIGIN and public/icons/.
+// this test validates every documented URL against CDN_STATIC_BASE and public/icons/.
 unit("url-examples", { target: `${SKILL}#examples` }, (u) => {
   const urls = u.section.urls();
   expect(urls.length).toBeGreaterThanOrEqual(5);
   for (const url of urls) {
-    expect(url.startsWith(`${CDN_ORIGIN}/icons/`)).toBe(true);
+    expect(url.startsWith(`${CDN_STATIC_BASE}/`)).toBe(true);
     assertIconUrlExists(url);
   }
 });
 
 unit("catalog-endpoints-schema", { target: `${SKILL}#finding-the-right-slug` }, (u) => {
+  u.syncMatch(/GET https:\/\/cdn\.jsdelivr\.net\/[^\s]+\/icons\.json/, `GET ${CDN_ICONS_JSON_URL}`);
   const urls = u.section.urls();
-  expect(urls).toContain(
-    "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/icons.json",
-  );
+  expect(urls).toContain(CDN_ICONS_JSON_URL);
   expect(urls).toContain(`${SITE_ORIGIN}/api/icons-full.json`);
   expect(urls).toContain(`${SITE_ORIGIN}/api/registry.json`);
 
@@ -138,7 +139,7 @@ unit("delivery-formats", { target: `${SKILL}#how-to-deliver-the-icon` }, (u) => 
       "CLI / shell user": `\`npx ${cliPkg.name} add github\``,
     },
   });
-  u.syncMatch(/Fetch `https:\/\/[^\s`]+\/icons\/github\/[a-z-]+\.svg`/, `Fetch \`${cdnDefault}\``);
+  u.syncMatch(/Fetch `https:\/\/[^\s`]+\/github\/[a-z-]+\.svg`/, `Fetch \`${cdnDefault}\``);
 });
 
 // Markdown remains the source of truth for curated cloud slugs;
