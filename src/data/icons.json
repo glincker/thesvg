@@ -97817,7 +97817,8 @@
     "aliases": [],
     "hex": "138956",
     "categories": [
-      "Food"
+      "Food",
+      "App Services"
     ],
     "variants": {
       "default": "/icons/jaldilo/default.svg"

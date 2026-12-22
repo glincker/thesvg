@@ -10,6 +10,7 @@
 "@thesvg/astro": patch
 "@thesvg/web": patch
 "@thesvg/static": patch
+"@thesvg/mcp-server": patch
 ---
 
 Add the Ally Bank and JaldiLo icons.
