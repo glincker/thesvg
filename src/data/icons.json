@@ -139814,6 +139814,23 @@
     "collection": "brands"
   },
   {
+    "slug": "seonix",
+    "title": "Seonix",
+    "aliases": [],
+    "hex": "A835F6",
+    "categories": [
+      "AI",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/seonix/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://seonix.ai",
+    "dateAdded": "2026-12-22",
+    "collection": "brands"
+  },
+  {
     "slug": "seoul-broadcasting-system",
     "title": "Seoul Broadcasting System",
     "aliases": [],
