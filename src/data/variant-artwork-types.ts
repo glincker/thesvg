@@ -2,15 +2,26 @@ import type { VariantArtworkTypes } from "../lib/variant-meta";
 
 export const variantArtworkTypes = {
   adobe: { default: "symbol" },
+  airbnb: { default: "symbol", mono: "symbol", wordmark: "combination" },
+  algolia: { default: "combination", mono: "symbol" },
   amazon: { default: "combination" },
   android: { default: "symbol", mono: "symbol" },
   apple: { default: "symbol", mono: "symbol", light: "symbol", dark: "symbol" },
+  atlassian: { default: "symbol", mono: "symbol" },
   aws: {
     default: "combination",
     color: "combination",
     mono: "combination",
     icon: "symbol",
     refresh: "combination",
+  },
+  bitbucket: { default: "symbol", mono: "symbol" },
+  brave: { default: "symbol", mono: "symbol" },
+  canva: {
+    default: "symbol",
+    wordmark: "wordmark",
+    wordmarkDark: "wordmark",
+    wordmarkLight: "wordmark",
   },
   chrome: { default: "symbol" },
   cloudflare: { default: "symbol", mono: "symbol", wordmark: "combination" },
@@ -22,7 +33,17 @@ export const variantArtworkTypes = {
     wordmarkDark: "wordmark",
   },
   discord: { default: "symbol", mono: "symbol", wordmark: "combination" },
+  dropbox: {
+    default: "symbol",
+    mono: "symbol",
+    wordmark: "combination",
+    wordmarkLight: "combination",
+    wordmarkDark: "combination",
+  },
+  duckduckgo: { default: "symbol", mono: "symbol", wordmark: "combination" },
   ebay: { default: "wordmark", mono: "wordmark" },
+  elastic: { default: "symbol", mono: "symbol" },
+  expo: { default: "symbol", mono: "symbol" },
   figma: { default: "symbol", mono: "symbol", wordmark: "combination" },
   firefox: { default: "symbol", mono: "symbol" },
   github: {
@@ -36,6 +57,7 @@ export const variantArtworkTypes = {
   },
   gitlab: { default: "symbol", mono: "symbol", wordmark: "combination" },
   google: { default: "symbol", mono: "symbol", wordmark: "wordmark" },
+  hashicorp: { default: "symbol", mono: "symbol" },
   instagram: {
     default: "symbol",
     mono: "symbol",
@@ -43,10 +65,13 @@ export const variantArtworkTypes = {
     wordmarkLight: "wordmark",
     wordmarkDark: "wordmark",
   },
+  linear: { default: "symbol", mono: "symbol", wordmark: "combination" },
   linkedin: { default: "symbol", wordmark: "combination" },
   mastercard: { default: "symbol", mono: "symbol" },
   meta: { default: "symbol", mono: "symbol", wordmark: "combination" },
   microsoft: { default: "symbol", wordmark: "combination" },
+  netflix: { default: "symbol", mono: "symbol", wordmark: "wordmark" },
+  nextjs: { default: "symbol", wordmark: "wordmark" },
   notion: { default: "symbol", mono: "symbol", wordmark: "combination" },
   npm: { default: "symbol", mono: "symbol", wordmark: "wordmark" },
   nvidia: {
@@ -66,12 +91,15 @@ export const variantArtworkTypes = {
     wordmarkLight: "wordmark",
     wordmarkDark: "wordmark",
   },
+  paypal: { default: "symbol", mono: "symbol", wordmark: "combination" },
+  pinterest: { default: "symbol", mono: "symbol" },
   reddit: {
     default: "symbol",
     mono: "symbol",
     wordmarkLight: "wordmark",
     wordmarkDark: "wordmark",
   },
+  sentry: { default: "symbol", mono: "symbol", wordmark: "combination" },
   shopify: {
     default: "symbol",
     mono: "symbol",
@@ -81,6 +109,7 @@ export const variantArtworkTypes = {
   },
   slack: { default: "symbol", wordmark: "combination" },
   spotify: { default: "symbol", mono: "symbol", wordmark: "combination" },
+  "stack-overflow": { default: "symbol", mono: "symbol", wordmark: "combination" },
   stripe: { default: "wordmark", mono: "symbol" },
   surething: {
     default: "symbol",
@@ -137,4 +166,5 @@ export const variantArtworkTypes = {
     wordmarkLight: "combination",
     wordmarkDark: "combination",
   },
+  zoom: { default: "symbol", mono: "wordmark" },
 } as const satisfies VariantArtworkTypes;
