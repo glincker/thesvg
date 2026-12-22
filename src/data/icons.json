@@ -3747,7 +3747,8 @@
       "Cloud"
     ],
     "variants": {
-      "default": "/icons/amazon/default.svg"
+      "default": "/icons/amazon/default.svg",
+      "dark": "/icons/amazon/dark.svg"
     },
     "license": "Fair use",
     "url": "https://amazon.com",
