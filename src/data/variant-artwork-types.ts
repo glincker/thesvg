@@ -2,7 +2,7 @@ import type { VariantArtworkTypes } from "../lib/variant-meta";
 
 export const variantArtworkTypes = {
   adobe: { default: "symbol" },
-  amazon: { default: "combination", dark: "combination" },
+  amazon: { default: "combination", dark: "combination", icon: "symbol" },
   android: { default: "symbol", mono: "symbol" },
   apple: { default: "symbol", mono: "symbol", light: "symbol", dark: "symbol" },
   aws: {
