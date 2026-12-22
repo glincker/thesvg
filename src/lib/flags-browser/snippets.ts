@@ -1,3 +1,5 @@
+import { cdnUrlForPath } from "@/lib/variant-url";
+
 /** Copy-paste snippets for one flag. Components live in @thesvg/flags, never in the generic icon packages. */
 const pascal = (code: string): string => code.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("");
 
@@ -8,7 +10,7 @@ export const reactImport = (code: string): string => `import { ${componentName(c
 export const installLine = "pnpm add @thesvg/flags";
 
 export const imgTag = (slug: string, name: string, variant: "default" | "square" | "circle", width: number, height: number): string =>
-  `<img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/${slug}/${variant}.svg" alt="${name}" width="${width}" height="${height}" />`;
+  `<img src="${cdnUrlForPath(`/icons/${slug}/${variant}.svg`)}" alt="${name}" width="${width}" height="${height}" />`;
 
 export async function copyText(text: string): Promise<boolean> {
   try {

@@ -170,7 +170,7 @@ export default async function RootLayout({
       <body className={`${inter.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="system"
           storageKey="thesvg-theme"
           disableTransitionOnChange
         >

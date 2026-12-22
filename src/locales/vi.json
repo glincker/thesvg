@@ -249,6 +249,9 @@
     "searchIn": "Tìm trong",
     "all": "Tất cả",
     "toggleMenu": "Mở/đóng menu",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "themeSystem": "Hệ thống",
     "toggleTheme": "Đổi chế độ sáng/tối",
     "star": "Gắn sao",
     "docsGuides": "Tài liệu và hướng dẫn",
@@ -608,6 +611,7 @@
     "removeFavoritesFilter": "Bỏ bộ lọc yêu thích",
     "removeSearchFilter": "Bỏ bộ lọc tìm kiếm",
     "favorites": "Yêu thích",
+    "brandsOnly": "Chỉ thương hiệu",
     "clearAll": "Xóa tất cả",
     "clear": "Xóa",
     "all": "Tất cả",
@@ -1653,8 +1657,8 @@
         "body": "Để biểu tượng lấy màu chữ, hãy dùng phiên bản mono dưới dạng component nội tuyến. Biểu tượng sẽ kế thừa currentColor. CSS filter: invert() chỉ cho màu gần đúng và không tạo được mọi mã hex bạn muốn."
       },
       "pin-jsdelivr": {
-        "title": "Ghim bản sao jsDelivr vào phiên bản phát hành thay vì @main",
-        "body": "URL cdn.jsdelivr.net/gh/glincker/thesvg@main/... lấy tệp từ nhánh main, nên nội dung có thể thay đổi. Với production, hãy ghim vào Git tag đã phát hành, chẳng hạn @{{ref}} (phiên bản hiện tại), để việc đổi tên hoặc xóa tệp ở nguồn không ảnh hưởng đến nội dung đang hiển thị."
+        "title": "Ghim bản sao jsDelivr vào phiên bản phát hành thay vì @latest",
+        "body": "URL cdn.jsdelivr.net/npm/@thesvg/static@latest/... lấy tệp từ nhánh main, nên nội dung có thể thay đổi. Với production, hãy ghim vào Git tag đã phát hành, chẳng hạn @thesvg/static@{{ref}} (phiên bản hiện tại), để việc đổi tên hoặc xóa tệp ở nguồn không ảnh hưởng đến nội dung đang hiển thị."
       },
       "picture-dark-mode": {
         "title": "Dùng <picture> cho giao diện tối thay vì JS",

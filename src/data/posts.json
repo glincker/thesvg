@@ -1,5 +1,18 @@
 [
   {
+    "slug": "brand-first-icon-search",
+    "title": "Find brand SVG logos faster: brand-first search on theSVG",
+    "excerpt": "Search now lists brand logos ahead of cloud service icons and badges, adds a Brands only filter, and follows your device theme.",
+    "date": "2026-12-22",
+    "image": "/og-image.png",
+    "author": "theSVG Team",
+    "tags": [
+      "release",
+      "search"
+    ],
+    "body": "Search for \"amazon\" used to return a wall of cloud service tiles, with the brand logos you wanted mixed in between them. theSVG has grown to more than 8,100 icons across brands, three clouds, Kubernetes, flags and badges, so ranking matters as much as coverage.\n\n## Brand logos come first\n\nWhen a brand matches every word you type, it now lists ahead of service icons and badges. Search for [amazon](/?q=amazon) and Amazon, Kindle, Music, Prime and AWS lead. Service icons still follow right after, so searching for a specific service works as before.\n\n## A Brands only filter\n\nLooking for a logo and nothing else? Choose **Brands only** under the search results to hide cloud architecture icons, flags and badges. Remove the chip to see everything again.\n\n## Logos that stay readable in dark mode\n\nSome official logos are drawn in near black and disappear on a dark page. Amazon and Amazon Kindle now have dark variants with white lettering and the original orange. See them on the [Amazon icon page](/icon/amazon).\n\n## Your device picks the theme\n\nNew visitors now get the light or dark theme their device uses. You can still pick Light, Dark or System from the header, and a choice you made before is kept.\n\n## Find the icon you need\n\n- Brand logos: search on the [home page](/), then copy as SVG, JSX, Vue, CDN link or data URI.\n- Cloud diagrams: browse the [AWS](/collection/aws), [Azure](/collection/azure) and [Google Cloud](/collection/gcp) collections.\n- Country flags: see the [flags collection](/collection/flags).\n- Interface icons: browse [UI icons](/ui).\n- Installing a package: start with the [docs](/docs).\n\nMissing a logo? [Submit it](/submit) and we will review it."
+  },
+  {
     "slug": "brand-logos-that-changed-in-2026",
     "title": "The Brand Logos That Changed in 2026: theSVG Year in Review",
     "excerpt": "Google Workspace, SpaceXAI, Docker, Netlify and Instagram redrew their marks in 2026. Plus theSVG's first year: 8,146 icons and what comes next.",

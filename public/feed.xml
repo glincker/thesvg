@@ -5,8 +5,21 @@
     <link>https://thesvg.org/blog</link>
     <description>Announcements, releases, and updates from theSVG - the open SVG brand library</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://thesvg.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Find brand SVG logos faster: brand-first search on theSVG</title>
+      <link>https://thesvg.org/blog/brand-first-icon-search</link>
+      <guid isPermaLink="true">https://thesvg.org/blog/brand-first-icon-search</guid>
+      <description>Search now lists brand logos ahead of cloud service icons and badges, adds a Brands only filter, and follows your device theme.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <enclosure url="https://thesvg.org/og-image.png" length="320675" type="image/png"/>
+      <media:content url="https://thesvg.org/og-image.png" medium="image" type="image/png" width="1200" height="630"/>
+      <media:thumbnail url="https://thesvg.org/og-image.png" width="1200" height="630"/>
+            <author>team@thesvg.org (theSVG Team)</author>
+      <category>release</category>
+      <category>search</category>
+    </item>
     <item>
       <title>The Brand Logos That Changed in 2026: theSVG Year in Review</title>
       <link>https://thesvg.org/blog/brand-logos-that-changed-in-2026</link>

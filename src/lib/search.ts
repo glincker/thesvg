@@ -33,6 +33,19 @@ export function getSearchIndex(icons: IconEntry[]): Fuse<IconEntry> {
 /** Color words alias every flag that uses the color; they are filters, not identifiers, so they never jump the queue. */
 const COLOR_WORDS = new Set(["red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "black", "white", "gray", "gold", "tricolor", "tricolour"]);
 
+/** Brands naming every query word lead, so service and badge sets cannot bury them. */
+function brandsFirst(results: IconEntry[], query: string): IconEntry[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const named: IconEntry[] = [];
+  const rest: IconEntry[] = [];
+  for (const icon of results) {
+    const names = [icon.title, icon.slug, ...icon.aliases].join(" ").toLowerCase();
+    const isNamedBrand = icon.collection === "brands" && words.every((w) => names.includes(w));
+    (isNamedBrand ? named : rest).push(icon);
+  }
+  return [...named, ...rest];
+}
+
 function withExactIdentifierFirst(icons: IconEntry[], fuzzy: IconEntry[], query: string): IconEntry[] {
   const q = query.toLowerCase();
   if (COLOR_WORDS.has(q)) return fuzzy;
@@ -72,7 +85,7 @@ export function searchIcons(
     for (let i = 0; i < results.length; i++) {
       out[i] = results[i].item;
     }
-    return withExactIdentifierFirst(icons, out, trimmed);
+    return withExactIdentifierFirst(icons, brandsFirst(out, trimmed), trimmed);
   }
 
   // Score each icon by how many tokens it matches, then by combined Fuse
@@ -115,5 +128,5 @@ export function searchIcons(
   for (let i = 0; i < filtered.length; i++) {
     out[i] = filtered[i].item;
   }
-  return out;
+  return brandsFirst(out, trimmed);
 }

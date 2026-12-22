@@ -249,6 +249,9 @@
     "searchIn": "Buscar em",
     "all": "Todos",
     "toggleMenu": "Alternar menu",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeSystem": "Sistema",
     "toggleTheme": "Alternar tema",
     "star": "Star",
     "docsGuides": "Docs e guias",
@@ -608,6 +611,7 @@
     "removeFavoritesFilter": "Remover filtro de favoritos",
     "removeSearchFilter": "Remover filtro de busca",
     "favorites": "Favoritos",
+    "brandsOnly": "Somente marcas",
     "clearAll": "Limpar tudo",
     "clear": "Limpar",
     "all": "Todos",
@@ -1653,8 +1657,8 @@
         "body": "Precisa que um ícone combine com uma cor de texto qualquer? Use a variante mono com um componente inline (ela herda currentColor) em vez de truques como filter: invert() do CSS: filtros perdem qualidade e não correspondem a valores hex arbitrários."
       },
       "pin-jsdelivr": {
-        "title": "Fixe o espelho do jsDelivr em uma versão, não em @main",
-        "body": "cdn.jsdelivr.net/gh/glincker/thesvg@main/... acompanha a branch main, que está sempre mudando. Em produção, fixe uma tag git publicada (por exemplo @{{ref}}, a versão atual) para que uma renomeação ou remoção no upstream não altere silenciosamente o que seu app renderiza."
+        "title": "Fixe o espelho do jsDelivr em uma versão, não em @latest",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/... acompanha a branch main, que está sempre mudando. Em produção, fixe uma tag git publicada (por exemplo @thesvg/static@{{ref}}, a versão atual) para que uma renomeação ou remoção no upstream não altere silenciosamente o que seu app renderiza."
       },
       "picture-dark-mode": {
         "title": "Use <picture> para o modo escuro, não JS",

@@ -3,9 +3,9 @@
 
 import { ApiError } from "./api.js";
 
-// UI data is not part of the pinned brand registry, so it reads from the CDN.
-export const UI_BASE_URL = "https://cdn.jsdelivr.net/gh/glincker/thesvg@main";
-const UI_INDEX_PATH = "/src/data/ui-icons.json";
+// UI data is not part of the pinned brand registry, so it reads from the @thesvg/ui package on the CDN.
+export const UI_BASE_URL = "https://cdn.jsdelivr.net/npm/@thesvg/ui@latest/dist";
+const UI_INDEX_PATH = "/ui-icons.json";
 
 export const DEFAULT_LOOK = "outline";
 export const UI_PREFIX = "ui:";
@@ -138,7 +138,7 @@ export async function fetchUiIcon(slug: string): Promise<UiIcon> {
 }
 
 const lookCache = new Map<string, Promise<Record<string, string>>>();
-const DEFAULT_LOOK_FILES = "/src/data/ui/looks/{look}.json";
+const DEFAULT_LOOK_FILES = "/looks/{look}.json";
 
 /** One request per look: every icon in that look as slug to SVG text, cached for the run. */
 function fetchLookFile(look: string, template: string): Promise<Record<string, string>> {

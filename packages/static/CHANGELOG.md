@@ -1,5 +1,13 @@
 # @thesvg/static
 
+## 4.1.8
+
+### Patch Changes
+
+- [#1814](https://github.com/glincker/thesvg/pull/1814) [`36c60c8`](https://github.com/glincker/thesvg/commit/36c60c888d596c197988337e0753af542ca6fa66) Thanks [@thegdsks](https://github.com/thegdsks)! - Add the Ally Bank and JaldiLo icons.
+
+- [#1812](https://github.com/glincker/thesvg/pull/1812) [`11e5c9d`](https://github.com/glincker/thesvg/commit/11e5c9dbb6792fc15727c7d729568da7578f799b) Thanks [@thegdsks](https://github.com/thegdsks)! - Add dark variants for Amazon and Amazon Kindle, and the round badge mark as an Amazon variant, to the catalog. Packages that ship only the default artwork are unchanged.
+
 ## 4.1.7
 
 ### Patch Changes

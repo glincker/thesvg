@@ -249,6 +249,9 @@
     "searchIn": "검색 범위",
     "all": "전체",
     "toggleMenu": "메뉴 열기/닫기",
+    "themeLight": "라이트",
+    "themeDark": "다크",
+    "themeSystem": "시스템",
     "toggleTheme": "테마 전환",
     "star": "스타",
     "docsGuides": "문서 및 가이드",
@@ -608,6 +611,7 @@
     "removeFavoritesFilter": "즐겨찾기 필터 제거",
     "removeSearchFilter": "검색 필터 제거",
     "favorites": "즐겨찾기",
+    "brandsOnly": "브랜드만",
     "clearAll": "모두 지우기",
     "clear": "지우기",
     "all": "전체",
@@ -1653,8 +1657,8 @@
         "body": "아이콘을 임의의 텍스트 색에 맞추고 싶나요? CSS filter: invert() 같은 꼼수 대신, 인라인 컴포넌트와 mono 변형을 사용하세요(currentColor를 상속합니다). 필터는 품질이 떨어지고 임의의 16진수 색에 대응하지 못합니다."
       },
       "pin-jsdelivr": {
-        "title": "jsDelivr 미러는 @main이 아니라 릴리스에 고정하세요",
-        "body": "cdn.jsdelivr.net/gh/glincker/thesvg@main/...은 계속 바뀌는 main 브랜치를 따라갑니다. 프로덕션에서는 배포된 git 태그(예: @{{ref}}, 현재 릴리스)에 고정해, 업스트림의 이름 변경이나 삭제로 앱의 렌더링 결과가 조용히 바뀌지 않게 하세요."
+        "title": "jsDelivr 미러는 @latest이 아니라 릴리스에 고정하세요",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/...은 계속 바뀌는 main 브랜치를 따라갑니다. 프로덕션에서는 배포된 git 태그(예: @thesvg/static@{{ref}}, 현재 릴리스)에 고정해, 업스트림의 이름 변경이나 삭제로 앱의 렌더링 결과가 조용히 바뀌지 않게 하세요."
       },
       "picture-dark-mode": {
         "title": "다크 모드에는 JS가 아니라 <picture>를 사용하세요",

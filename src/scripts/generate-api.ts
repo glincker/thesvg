@@ -47,12 +47,41 @@ function signFile(path: string) {
   writeFileSync(`${path}.sig`, signBytes(readFileSync(path), parsePrivateKey(raw)) + "\n");
 }
 
+function collectVariantMeta(icons: IconEntry[]) {
+  // Sizes come from each SVG's own viewBox; reads are cached per path.
+  const svgCache = new Map<string, string | null>();
+  const readSvg = (path: string): string | null => {
+    if (!svgCache.has(path)) {
+      const file = join(ROOT, "public", path);
+      svgCache.set(path, existsSync(file) ? readFileSync(file, "utf-8") : null);
+    }
+    return svgCache.get(path) ?? null;
+  };
+  const skippedVariants: string[] = [];
+  const variantMeta: Record<string, Record<string, VariantFileMeta>> = {};
+  for (const icon of icons) {
+    const { meta, skipped } = buildVariantMeta(icon.variants, readSvg);
+    skippedVariants.push(...skipped);
+    if (Object.keys(meta).length > 0) variantMeta[icon.slug] = meta;
+  }
+  if (skippedVariants.length > 0) {
+    throw new Error(
+      `Missing dimensions for ${skippedVariants.length} SVG variant(s): ${skippedVariants.slice(0, 5).join(", ")}`,
+    );
+  }
+
+  applyVariantArtworkTypes(variantMeta, variantArtworkTypes);
+  return { total: Object.keys(variantMeta).length, icons: variantMeta };
+}
+
 function main() {
   const sourceIcons: IconEntry[] = JSON.parse(readFileSync(ICONS_JSON, "utf-8"));
   // Canaries only touch the published registry files, never the source data.
   const canarySecret = process.env[CANARY_SECRET_ENV];
   const icons = applyCanaries(sourceIcons, canarySecret, versionInfo.version, canaryCount());
   if (!process.env[SIGNING_KEY_ENV]) console.log(`  signing skipped (${SIGNING_KEY_ENV} not set)`);
+
+  const variantMeta = collectVariantMeta(icons);
 
   // Clean previous output and ensure directory
   if (existsSync(PUBLIC_API)) {
@@ -115,33 +144,9 @@ function main() {
   console.log(`  icons-full.json: ${icons.length} icons (slim browse index)`);
 
   // --- variant-meta.json (its own file so page loads of the browse index never pay for it) ---
-  // Sizes come from each SVG's own viewBox; reads are cached per path.
-  const svgCache = new Map<string, string | null>();
-  const readSvg = (path: string): string | null => {
-    if (!svgCache.has(path)) {
-      const file = join(ROOT, "public", path);
-      svgCache.set(path, existsSync(file) ? readFileSync(file, "utf-8") : null);
-    }
-    return svgCache.get(path) ?? null;
-  };
-  const skippedVariants: string[] = [];
-  const variantMeta: Record<string, Record<string, VariantFileMeta>> = {};
-  for (const icon of icons) {
-    const { meta, skipped } = buildVariantMeta(icon.variants, readSvg);
-    skippedVariants.push(...skipped);
-    if (Object.keys(meta).length > 0) variantMeta[icon.slug] = meta;
-  }
-  applyVariantArtworkTypes(variantMeta, variantArtworkTypes);
-  const metaCount = Object.keys(variantMeta).length;
-  writeFileSync(
-    join(PUBLIC_API, "variant-meta.json"),
-    JSON.stringify({ total: metaCount, icons: variantMeta }),
-  );
+  writeFileSync(join(PUBLIC_API, "variant-meta.json"), JSON.stringify(variantMeta));
   signFile(join(PUBLIC_API, "variant-meta.json"));
-  console.log(
-    `  variant-meta.json: ${metaCount} icons` +
-      (skippedVariants.length ? `, ${skippedVariants.length} variants skipped (first: ${skippedVariants[0]})` : ""),
-  );
+  console.log(`  variant-meta.json: ${variantMeta.total} icons`);
 
   // --- ui-icons.json (UI icon manifest, a separate file so the brand index never grows with it) ---
   const uiManifest = join(ROOT, "src/data/ui-icons.json");

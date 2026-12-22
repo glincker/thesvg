@@ -1,5 +1,15 @@
 # @thesvg/ui-vue
 
+<p align="center">
+  <a href="https://github.com/glincker/thesvg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
+    </picture>
+  </a>
+</p>
+
 [![npm](https://img.shields.io/npm/v/@thesvg/ui-vue?color=F97316&label=npm)](https://www.npmjs.com/package/@thesvg/ui-vue)
 [![downloads](https://img.shields.io/npm/dm/@thesvg/ui-vue?color=F97316&label=downloads)](https://www.npmjs.com/package/@thesvg/ui-vue)
 [![license](https://img.shields.io/npm/l/@thesvg/ui-vue?color=F97316)](https://github.com/glincker/thesvg/blob/main/LICENSE)

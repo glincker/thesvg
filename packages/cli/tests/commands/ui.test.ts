@@ -52,11 +52,11 @@ function installFetch(opts: { uiDown?: boolean } = {}): string[] {
     const url = String(input);
     urls.push(url);
     if (url.endsWith("/api/registry.json")) return jsonResponse(BRAND_REGISTRY);
-    if (opts.uiDown && url.includes("/src/data/ui-icons.json")) {
+    if (opts.uiDown && url.includes("/ui-icons.json")) {
       throw new Error("ECONNREFUSED");
     }
-    if (url.endsWith("/src/data/ui-icons.json")) return jsonResponse(fixture);
-    if (url.includes("/src/data/ui/looks/")) {
+    if (url.endsWith("/ui-icons.json")) return jsonResponse(fixture);
+    if (url.includes("/looks/")) {
       const look = /\/looks\/([^/]+)\.json$/.exec(url)?.[1] ?? "";
       const body: Record<string, string> = {};
       for (const icon of (JSON.parse(fixture) as { icons: { slug: string }[] }).icons) body[icon.slug] = `<svg data-slug="${icon.slug}" data-look="${look}"/>`;
@@ -97,7 +97,7 @@ describe("thesvg add ui:<slug>", () => {
     assert.deepEqual(files, ["ui-arrow-down.svg"]);
     const body = await readFile(join(outDir, "ui-arrow-down.svg"), "utf-8");
     assert.match(body, /data-look="outline"/);
-    assert.ok(urls.some((u) => u.endsWith("/src/data/ui/looks/outline.json")));
+    assert.ok(urls.some((u) => u.endsWith("/looks/outline.json")));
   });
 
   test("writes the requested look", async () => {

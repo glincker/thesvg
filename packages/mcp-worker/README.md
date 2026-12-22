@@ -1,5 +1,15 @@
 # @thesvg/mcp-worker
 
+<p align="center">
+  <a href="https://github.com/glincker/thesvg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
+    </picture>
+  </a>
+</p>
+
 Remote HTTPS MCP (Model Context Protocol) server for [thesvg.org](https://thesvg.org), deployed as a standalone Cloudflare Worker.
 
 This is the HTTPS-reachable sibling of [`packages/mcp`](../mcp), which is a stdio-only server used by Claude Desktop, Cursor, and Claude Code via `npx`. ChatGPT Apps connectors and Claude.ai's web "custom connectors" both require a server reachable over HTTPS rather than stdio, hence this separate package and separate deployment.
@@ -22,7 +32,7 @@ Exposes the same five tools as `packages/mcp`, adapted for the edge runtime:
 
 Every tool also accepts an optional `kind` parameter: `"brand"` (default, identical to previous behavior) or `"ui"` for the UI icon set. `get_icon` and `get_icon_url` take an optional `look` for UI icons (`outline` by default, also `glass`, `duotone`, `offset`, `fill`, `glass-outline`, `depth`); an unknown look returns an error listing the valid ones. For `kind: "ui"`, `list_variants` lists looks and `list_categories` counts UI categories.
 
-The UI index is a separate file (`https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/ui-icons.json`). It is fetched lazily on the first UI request and cached in memory. If that fetch fails, only UI requests return an error; brand tools never depend on it.
+The UI index is a separate file (`https://cdn.jsdelivr.net/npm/@thesvg/ui@latest/dist/ui-icons.json`). It is fetched lazily on the first UI request and cached in memory. If that fetch fails, only UI requests return an error; brand tools never depend on it.
 
 ## Runtime approach
 

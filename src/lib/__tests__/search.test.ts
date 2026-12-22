@@ -78,4 +78,15 @@ describe("searchIcons", () => {
     const deduped = searchIcons(ICONS, "looker studio").map((i) => i.slug);
     expect(repeated).toEqual(deduped);
   });
+
+  it("lists matching brands before service and badge sets", () => {
+    const icons = [
+      makeIcon({ slug: "amazon-badge", title: "Amazon", collection: "auth-badges" }),
+      makeIcon({ slug: "aws-athena", title: "Amazon Athena", collection: "aws" }),
+      makeIcon({ slug: "amazon-kindle", title: "Amazon Kindle" }),
+    ];
+    for (const query of ["amazon", "amazon kindle"]) {
+      expect(searchIcons(icons, query)[0]?.slug).toBe("amazon-kindle");
+    }
+  });
 });

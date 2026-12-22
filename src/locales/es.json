@@ -249,6 +249,9 @@
     "searchIn": "Buscar en",
     "all": "Todo",
     "toggleMenu": "Abrir o cerrar menú",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "themeSystem": "Sistema",
     "toggleTheme": "Cambiar tema",
     "star": "Destacar",
     "docsGuides": "Documentación y guías",
@@ -608,6 +611,7 @@
     "removeFavoritesFilter": "Quitar filtro de favoritos",
     "removeSearchFilter": "Quitar filtro de búsqueda",
     "favorites": "Favoritos",
+    "brandsOnly": "Solo marcas",
     "clearAll": "Borrar todo",
     "clear": "Borrar",
     "all": "Todo",
@@ -1653,8 +1657,8 @@
         "body": "¿Necesitas que un icono coincida con un color de texto arbitrario? Usa la variante mono con un componente en línea (hereda currentColor) en lugar de trucos como filter: invert() de CSS: los filtros pierden calidad y no se ajustan a valores hex arbitrarios."
       },
       "pin-jsdelivr": {
-        "title": "Fija el espejo de jsDelivr a una versión, no a @main",
-        "body": "cdn.jsdelivr.net/gh/glincker/thesvg@main/... sigue la rama main, que cambia constantemente. Fija una etiqueta de git publicada (p. ej. @{{ref}}, la versión actual) en producción para que un cambio de nombre o una eliminación upstream no altere en silencio lo que muestra tu aplicación."
+        "title": "Fija el espejo de jsDelivr a una versión, no a @latest",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/... sigue la rama main, que cambia constantemente. Fija una etiqueta de git publicada (p. ej. @thesvg/static@{{ref}}, la versión actual) en producción para que un cambio de nombre o una eliminación upstream no altere en silencio lo que muestra tu aplicación."
       },
       "picture-dark-mode": {
         "title": "Usa <picture> para el modo oscuro, no JS",

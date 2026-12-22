@@ -506,11 +506,11 @@ export function HomeContent({ categoryCounts, count, heroData, markHexes, collec
                 {collectionParam && (
                   <button
                     type="button"
-                    onClick={() => handleCollectionSelect(null)}
+                    onClick={() => (searchParams.get("collection") ? updateUrl({ collection: null }) : handleCollectionSelect(null))}
                     className="inline-flex items-center gap-1 rounded-full border border-orange-200/50 bg-orange-50/50 px-2.5 py-0.5 text-xs font-medium text-orange-600 transition-colors hover:bg-orange-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:border-orange-500/20 dark:bg-orange-500/10 dark:text-orange-400"
                     aria-label={t("home.removeCollectionFilter")}
                   >
-                    {collectionParam === "aws" ? "AWS" : collectionParam}
+                    {collectionParam === "aws" ? "AWS" : collectionParam === "brands" ? t("home.brandsOnly") : collectionParam}
                     <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 )}
@@ -545,6 +545,15 @@ export function HomeContent({ categoryCounts, count, heroData, markHexes, collec
                   >
                     &ldquo;{query.trim()}&rdquo;
                     <X className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+                  </button>
+                )}
+                {query.trim() && !collectionParam && (
+                  <button
+                    type="button"
+                    onClick={() => updateUrl({ collection: "brands" })}
+                    className="inline-flex items-center rounded-full border border-dashed border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    {t("home.brandsOnly")}
                   </button>
                 )}
                 <button

@@ -12,10 +12,13 @@ import { uiCategories, uiGet, uiLooks, uiSearch, uiUrl } from "./ui-tools.js";
 
 // --- Constants ---
 
-// Pinned to the package version so CDN-served SVGs match the bundled icons.json.
-// Bump in lockstep with the version field below when refreshing the data set.
+// Brand SVGs come from @thesvg/static and flags from @thesvg/flags: jsDelivr's gh route
+// rejects releases once the repo passes its 50 MB limit, the npm route does not.
 const CDN_BASE =
-  "https://cdn.jsdelivr.net/gh/glincker/thesvg@v0.6.0/public/icons";
+  "https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg";
+
+const FLAGS_CDN_BASE = "https://cdn.jsdelivr.net/npm/@thesvg/flags@latest/dist/svg";
+const FLAG_FOLDER: Record<string, string> = { default: "4x3", square: "1x1", circle: "circle" };
 
 const FETCH_TIMEOUT_MS = 10_000;
 
@@ -115,6 +118,8 @@ function getFuse(): Fuse<IconEntry> {
 // The mapped path is the real file name; kebab-case is only a last-resort guess.
 function buildCdnUrl(icon: IconEntry, variant: string): string {
   const mapped = icon.variantPaths[variant];
+  const flag = mapped ? /^\/icons\/flag-([a-z0-9-]+)\/(default|square|circle)\.svg$/.exec(mapped) : null;
+  if (flag) return `${FLAGS_CDN_BASE}/${FLAG_FOLDER[flag[2]]}/${flag[1]}.svg`;
   if (mapped && mapped.startsWith("/icons/")) return `${CDN_BASE}${mapped.slice("/icons".length)}`;
   const file = variant.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
   return `${CDN_BASE}/${encodeURIComponent(icon.slug)}/${encodeURIComponent(file)}.svg`;

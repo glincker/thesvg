@@ -1,5 +1,15 @@
 # @thesvg/web
 
+<p align="center">
+  <a href="https://github.com/glincker/thesvg">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" />
+      <img src="https://raw.githubusercontent.com/glincker/thesvg/main/public/og-image-light.png" alt="theSVG - 8,000+ Brand SVG Icons" width="700" />
+    </picture>
+  </a>
+</p>
+
 Framework-free helper for [thesvg.org](https://thesvg.org) brand icons. Swap `<i data-thesvg="github"></i>` for inline SVG, or get SVG strings directly. Pure TypeScript, ESM and CJS, no runtime dependencies.
 
 ## Install

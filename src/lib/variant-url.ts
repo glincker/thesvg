@@ -3,8 +3,17 @@
 // default can be color.svg), so every URL must come from the map.
 
 export const SITE_ORIGIN = "https://thesvg.org";
-/** Root that serves the repo's `public/` folder, so a mapped `/icons/...` path appends directly. */
-export const CDN_ORIGIN = "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public";
+/**
+ * jsDelivr serves the npm packages, not the git repo: its `gh/` route rejects tags once the repo passes
+ * its 50 MB limit. Brand SVGs live in @thesvg/static, flags in @thesvg/flags.
+ */
+export const JSDELIVR_NPM = "https://cdn.jsdelivr.net/npm";
+export const CDN_STATIC_BASE = `${JSDELIVR_NPM}/@thesvg/static@latest/dist/svg`;
+export const CDN_FLAGS_BASE = `${JSDELIVR_NPM}/@thesvg/flags@latest/dist/svg`;
+
+// Flag variant files map onto the flags package folders (default is the 4x3 rectangle).
+const FLAG_FOLDER: Record<string, string> = { default: "4x3", square: "1x1", circle: "circle" };
+const FLAG_PATH = /^\/icons\/flag-([a-z0-9-]+)\/(default|square|circle)\.svg$/;
 
 interface VariantSource {
   slug: string;
@@ -23,9 +32,16 @@ export function variantUrl(icon: VariantSource, key: string, base: string = SITE
   return `${base}${variantPath(icon, key)}`;
 }
 
+/** CDN URL for a mapped `/icons/<slug>/<file>.svg` path, routed to the package that ships it. */
+export function cdnUrlForPath(path: string): string {
+  const flag = FLAG_PATH.exec(path);
+  if (flag) return `${CDN_FLAGS_BASE}/${FLAG_FOLDER[flag[2]]}/${flag[1]}.svg`;
+  return `${CDN_STATIC_BASE}${path.replace(/^\/icons/, "")}`;
+}
+
 /** Same as variantUrl but on the jsDelivr CDN. */
 export function variantCdnUrl(icon: VariantSource, key: string): string {
-  return variantUrl(icon, key, CDN_ORIGIN);
+  return cdnUrlForPath(variantPath(icon, key));
 }
 
 /**

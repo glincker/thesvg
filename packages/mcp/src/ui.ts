@@ -3,11 +3,11 @@
 
 import Fuse from "fuse.js";
 
-// UI data is not part of the pinned brand release, so it reads from main.
-export const UI_CDN_BASE = "https://cdn.jsdelivr.net/gh/glincker/thesvg@main";
+// UI data is not part of the pinned brand release, so it reads the latest @thesvg/ui release.
+export const UI_CDN_BASE = "https://cdn.jsdelivr.net/npm/@thesvg/ui@latest/dist";
 // The per-icon SVG files are build artifacts served by the site, not committed, so links point there.
 export const UI_SITE_BASE = "https://thesvg.org";
-export const UI_INDEX_URL = `${UI_CDN_BASE}/src/data/ui-icons.json`;
+export const UI_INDEX_URL = `${UI_CDN_BASE}/ui-icons.json`;
 export const DEFAULT_LOOK = "outline";
 
 const FETCH_TIMEOUT_MS = 10_000;
