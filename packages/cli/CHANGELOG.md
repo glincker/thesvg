@@ -1,5 +1,15 @@
 # @thesvg/cli
 
+## 0.8.7
+
+### Patch Changes
+
+- [#1769](https://github.com/glincker/thesvg/pull/1769) [`0fabd59`](https://github.com/glincker/thesvg/commit/0fabd599f0790ffd12cc9aeda256eb8d93e39636) Thanks [@OmShiv](https://github.com/OmShiv)! - Report missing values for add options before fetching or writing icons.
+
+- [#1771](https://github.com/glincker/thesvg/pull/1771) [`805109b`](https://github.com/glincker/thesvg/commit/805109b2bb793dbf807b08bea0e58c6ae3f9aa0a) Thanks [@OmShiv](https://github.com/OmShiv)! - Print the absolute destination when an icon is written outside the working directory.
+
+- [#1803](https://github.com/glincker/thesvg/pull/1803) [`254a126`](https://github.com/glincker/thesvg/commit/254a12699a4389a66312affc9c067f16cf9b9b90) Thanks [@thegdsks](https://github.com/thegdsks)! - Serve brand SVGs and UI data from the npm packages on jsDelivr (`@thesvg/static`, `@thesvg/flags`, `@thesvg/ui`) instead of the git repo, which jsDelivr rejects once a release passes its 50 MB limit.
+
 ## 0.8.6
 
 ### Patch Changes
