@@ -82,6 +82,13 @@ function variantFilePath(slug: string, variant: string): string {
   return `/icons/${slug}/${file}.svg`;
 }
 
+function exactMatchRank(icon: IconEntry, query: string): number {
+  if (icon.slug.toLowerCase() === query) return 0;
+  if (icon.title.toLowerCase() === query) return 1;
+  if (icon.aliases.some((alias) => alias.toLowerCase() === query)) return 2;
+  return 3;
+}
+
 export async function searchIcons(
   query?: string,
   category?: string,
@@ -99,6 +106,7 @@ export async function searchIcons(
         icon.aliases.some((a) => a.toLowerCase().includes(q)) ||
         icon.categories.some((c) => c.toLowerCase().includes(q)),
     );
+    filtered.sort((a, b) => exactMatchRank(a, q) - exactMatchRank(b, q));
   }
 
   if (category && category !== "all") {

@@ -49,3 +49,26 @@ test("handles unknown format by exiting", () => {
   exitMock.mock.restore();
   errorMock.mock.restore();
 });
+
+test("rejects missing option values before consuming later flags", (t) => {
+  t.mock.method(process, "exit", (code: number) => {
+    throw new Error(`process.exit called with ${code}`);
+  });
+  const error = t.mock.method(console, "error", () => {});
+
+  for (const [option, ...rest] of [
+    ["--dir", "--format", "jsx"],
+    ["--look", "--dir", "icons"],
+    ["-v"],
+    ["-f", "--dir", "icons"],
+    ["--dir="],
+  ]) {
+    assert.throws(() => parseAddArgs(["github", option, ...rest]), /process\.exit called with 1/);
+    const message = String(error.mock.calls.at(-1)?.arguments[0]);
+    assert.ok(message.includes(`Missing value for "${option.replace(/=$/, "")}"`), message);
+  }
+});
+
+test("accepts a flag-like directory path when supplied with equals", () => {
+  assert.equal(parseAddArgs(["github", "--dir=-icons"]).dir, "-icons");
+});
