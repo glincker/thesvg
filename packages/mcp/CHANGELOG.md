@@ -1,5 +1,13 @@
 # @thesvg/mcp-server
 
+## 0.9.6
+
+### Patch Changes
+
+- [#1814](https://github.com/glincker/thesvg/pull/1814) [`36c60c8`](https://github.com/glincker/thesvg/commit/36c60c888d596c197988337e0753af542ca6fa66) Thanks [@thegdsks](https://github.com/thegdsks)! - Add the Ally Bank and JaldiLo icons.
+
+- [#1803](https://github.com/glincker/thesvg/pull/1803) [`254a126`](https://github.com/glincker/thesvg/commit/254a12699a4389a66312affc9c067f16cf9b9b90) Thanks [@thegdsks](https://github.com/thegdsks)! - Serve brand SVGs and UI data from the npm packages on jsDelivr (`@thesvg/static`, `@thesvg/flags`, `@thesvg/ui`) instead of the git repo, which jsDelivr rejects once a release passes its 50 MB limit.
+
 ## 0.9.5
 
 ### Patch Changes
