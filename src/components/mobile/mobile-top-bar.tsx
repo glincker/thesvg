@@ -1,13 +1,12 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useRef } from "react";
-import { Moon, Search, Sun, X } from "@/components/own-icons";
+import { Search, X } from "@/components/own-icons";
 import { TheSVGMark } from "@/components/icons/the-svg-mark";
 import { BrandLockup } from "@/components/brand-lockup";
-import { useTheme } from "next-themes";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeMenu } from "@/components/theme-menu";
 import { useSearchStore } from "@/lib/stores/search-store";
 import { useT } from "@/i18n/use-t";
 
@@ -28,7 +27,6 @@ function MobileSearchShortcut({ focusSearch }: { focusSearch: () => void }) {
 
 export function MobileTopBar() {
   const { t } = useT();
-  const { theme, setTheme } = useTheme();
   const query = useSearchStore((s) => s.query);
   const setQuery = useSearchStore((s) => s.setQuery);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -106,16 +104,7 @@ export function MobileTopBar() {
         </div>
 
         <LanguageSwitcher />
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-9 w-9 shrink-0"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          aria-label={t("header.toggleTheme")}
-        >
-          <Sun className="h-4 w-4 scale-100 rotate-0 transition-transform dark:scale-0 dark:-rotate-90" />
-          <Moon className="absolute h-4 w-4 scale-0 rotate-90 transition-transform dark:scale-100 dark:rotate-0" />
-        </Button>
+        <ThemeMenu />
       </div>
     </header>
   );

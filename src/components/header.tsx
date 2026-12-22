@@ -22,8 +22,8 @@ import { searchableOf } from "@/lib/ui-icons/searchable";
 import { formatStarCount, formatStarCountExact } from "@/lib/github-stars";
 import { useGithubStars } from "@/lib/hooks/use-github-stars";
 import { trackStarCta } from "@/lib/track-star-cta";
-import { useTheme } from "next-themes";
 import { DisplayMenu } from "@/components/display-menu";
+import { ThemeMenu } from "@/components/theme-menu";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -84,7 +84,6 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
     // Once per session; the first render already has the build-time count.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const { theme, setTheme } = useTheme();
   const showFigmaBadge = useSyncExternalStore(
     () => () => {},
     () => Date.now() < FIGMA_BADGE_EXPIRES_AT,
@@ -884,25 +883,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
               </Tooltip>
               <DisplayMenu />
               <LanguageSwitcher />
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-9 w-9 text-muted-foreground hover:text-foreground sm:h-8 sm:w-8"
-                      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                      aria-label={t("header.toggleTheme")}
-                    />
-                  }
-                >
-                  <UiGlyph name="sun" look="outline" className="h-[18px] w-[18px] scale-100 rotate-0 text-current transition-transform dark:scale-0 dark:-rotate-90" />
-                  <UiGlyph name="moon" look="outline" className="absolute h-[18px] w-[18px] scale-0 rotate-90 text-current transition-transform dark:scale-100 dark:rotate-0" />
-                </TooltipTrigger>
-                <TooltipContent side="bottom">
-                  {theme === "dark" ? t("header.switchToLight", { defaultValue: "Switch to light mode" }) : t("header.switchToDark", { defaultValue: "Switch to dark mode" })}
-                </TooltipContent>
-              </Tooltip>
+              <ThemeMenu className="text-muted-foreground hover:text-foreground sm:h-8 sm:w-8" />
             </div>
           </div>
         </div>
