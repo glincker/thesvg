@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "preact": "^11.2.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   },
   "engines": {

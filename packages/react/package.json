@@ -56,8 +56,8 @@
     "react": ">=18"
   },
   "devDependencies": {
-    "@types/react": "^19.3.3",
-    "tsx": "^4.23.15",
+    "@types/react": "^19.3.4",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   },
   "engines": {
