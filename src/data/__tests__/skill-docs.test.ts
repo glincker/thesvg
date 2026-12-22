@@ -95,7 +95,18 @@ unit("catalog-endpoints-schema", { target: `${SKILL}#finding-the-right-slug` }, 
 
   const full = buildIconsFullPayload(icons);
   expect(Array.isArray(full)).toBe(true);
+  expect(Array.isArray(full[0]?.aliases)).toBe(true);
+  expect(full[0]?.variants.default?.startsWith("/icons/")).toBe(true);
   expect(buildCategoriesPayload(icons).categories.length).toBeGreaterThan(0);
+
+  // Verify @thesvg/static dist/icons.json relative path rule & field list match what SKILL.md documents.
+  const staticBuilder = readFileSync(join(ROOT, "packages/static/scripts/build.mjs"), "utf8");
+  expect(staticBuilder).toContain('publicPath.replace(/^\\/icons\\//, "")');
+  expect(staticBuilder).toContain(
+    "manifest.push({ slug: icon.slug, title: icon.title, hex: icon.hex, categories: icon.categories, variants });",
+  );
+  expect(u.section.text).toContain("without a leading slash");
+  expect(u.section.text).toContain("omits `aliases`");
 
   // Every key dropped by /api/icons-full.json must be documented in #finding-the-right-slug.
   const sourceKeys = new Set(icons.flatMap((icon) => Object.keys(icon)));
@@ -135,7 +146,7 @@ unit("delivery-formats", { target: `${SKILL}#how-to-deliver-the-icon` }, (u) => 
     values: {
       "Markdown / README / docs": `\`![GitHub](${siteDefault})\``,
       "HTML / web project": `\`<img src="${siteDefault}" width="32" height="32" alt="GitHub" />\``,
-      "@thesvg/react": `\`import { ${componentName} } from "${reactPkg.name}"; <${componentName} width={24} />\``,
+      "React component (their project uses `@thesvg/react`)": `\`import { ${componentName} } from "${reactPkg.name}"; <${componentName} width={24} />\``,
       "CLI / shell user": `\`npx ${cliPkg.name} add github\``,
     },
   });
@@ -143,11 +154,11 @@ unit("delivery-formats", { target: `${SKILL}#how-to-deliver-the-icon` }, (u) => 
 });
 
 // Markdown remains the source of truth for curated cloud slugs;
-// every slug listed in #cloud-architecture-diagrams must resolve in icons.json and on disk.
+// every code span in the curated list must resolve in icons.json and on disk (no prefix pre-filter that could hide typos).
 unit("cloud-architecture-slugs", { target: `${SKILL}#cloud-architecture-diagrams` }, (u) => {
   const cloudSlugs = u.section
-    .codes()
-    .filter((c) => /^(?:aws|azure|gcp)-[a-z0-9-]+$/.test(c));
+    .listItems()
+    .flatMap((item) => [...item.matchAll(/`([^`]+)`/g)].map((m) => m[1]!));
   expect(cloudSlugs.length).toBeGreaterThanOrEqual(10);
 
   for (const slug of cloudSlugs) {
