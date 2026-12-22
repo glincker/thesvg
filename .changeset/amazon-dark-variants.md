@@ -12,4 +12,4 @@
 "@thesvg/static": patch
 ---
 
-Add dark variants for Amazon and Amazon Kindle, and the round badge mark as an Amazon variant.
+Add dark variants for Amazon and Amazon Kindle, and the round badge mark as an Amazon variant, to the catalog. Packages that ship only the default artwork are unchanged.
