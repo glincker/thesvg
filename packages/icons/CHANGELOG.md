@@ -1,5 +1,11 @@
 # @thesvg/icons
 
+## 4.1.9
+
+### Patch Changes
+
+- fix: file the Nano (XNO) icon under Crypto and add its ticker alias ([#1820](https://github.com/glincker/thesvg/issues/1820))
+
 ## 4.1.8
 
 ### Patch Changes
