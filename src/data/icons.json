@@ -1623,6 +1623,24 @@
     "collection": "brands"
   },
   {
+    "slug": "advanced-community",
+    "title": "Advanced Community",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "Community",
+      "Gaming"
+    ],
+    "variants": {
+      "default": "/icons/advanced-community/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://acteam.dev",
+    "dateAdded": "2026-12-26",
+    "collection": "brands",
+    "guidelines": "https://acteam.dev/brand"
+  },
+  {
     "slug": "advent-of-code",
     "title": "Advent Of Code",
     "aliases": [],
@@ -2969,6 +2987,24 @@
     "url": "https://www.alaskaair.com",
     "dateAdded": "2026-03-09",
     "collection": "brands"
+  },
+  {
+    "slug": "alba",
+    "title": "Alba",
+    "aliases": [],
+    "hex": "0A3326",
+    "categories": [
+      "Sports",
+      "SaaS"
+    ],
+    "variants": {
+      "default": "/icons/alba/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://albaplay.com",
+    "dateAdded": "2026-12-26",
+    "collection": "brands",
+    "guidelines": "https://albaplay.com/brand"
   },
   {
     "slug": "albert-heijn",
@@ -7885,6 +7921,27 @@
     "collection": "brands",
     "dateAdded": "2026-05-05",
     "family": "adobe"
+  },
+  {
+    "slug": "augment-code",
+    "title": "Augment Code",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/augment-code/default.svg",
+      "mono": "/icons/augment-code/mono.svg",
+      "dark": "/icons/augment-code/dark.svg",
+      "wordmark": "/icons/augment-code/wordmark.svg",
+      "wordmarkDark": "/icons/augment-code/wordmarkDark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.augmentcode.com",
+    "dateAdded": "2026-12-26",
+    "collection": "brands"
   },
   {
     "slug": "aurelia",
@@ -46954,6 +47011,22 @@
     "collection": "brands"
   },
   {
+    "slug": "civitaired",
+    "title": "CivitaiRed",
+    "aliases": [],
+    "hex": "C0151B",
+    "categories": [
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/civitaired/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://civitai.red",
+    "dateAdded": "2026-12-26",
+    "collection": "brands"
+  },
+  {
     "slug": "civo",
     "title": "Civo",
     "aliases": [],
@@ -53457,6 +53530,24 @@
     "license": "CC0-1.0",
     "url": "https://www.delonghi.com",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "debezium",
+    "title": "Debezium",
+    "aliases": [],
+    "hex": "91D443",
+    "categories": [
+      "Database",
+      "DevOps",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/debezium/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://debezium.io",
+    "dateAdded": "2026-12-26",
     "collection": "brands"
   },
   {
@@ -85739,6 +85830,22 @@
     "collection": "brands"
   },
   {
+    "slug": "gigabyte",
+    "title": "Gigabyte",
+    "aliases": [],
+    "hex": "005FAA",
+    "categories": [
+      "Hardware"
+    ],
+    "variants": {
+      "default": "/icons/gigabyte/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.gigabyte.com",
+    "dateAdded": "2026-12-26",
+    "collection": "brands"
+  },
+  {
     "slug": "gimp",
     "title": "GIMP",
     "aliases": [
@@ -88094,6 +88201,29 @@
     "family": "google"
   },
   {
+    "slug": "google-contacts-2026",
+    "title": "Google Contacts (2026)",
+    "aliases": [
+      "google contacts 2026",
+      "google contacts new logo"
+    ],
+    "hex": "3186FF",
+    "categories": [
+      "Google 2026",
+      "Google",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/google-contacts-2026/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://contacts.google.com/",
+    "dateAdded": "2026-12-26",
+    "collection": "brands",
+    "guidelines": "https://about.google/brand-resource-center/",
+    "family": "google"
+  },
+  {
     "slug": "google-container-optimized-os",
     "title": "Google Container Optimized OS",
     "aliases": [],
@@ -90333,6 +90463,23 @@
     "url": "https://github.com/gruntjs/gruntjs.com/blob/70f43898d9ce8e6cc862ad72bf8a7aee5ca199a9/src/media/grunt-logo-no-wordmark.svg",
     "guidelines": "https://github.com/gruntjs/grunt-docs/blob/main/Grunt-Brand-Guide.md",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "grupay",
+    "title": "GruPay",
+    "aliases": [],
+    "hex": "31AC00",
+    "categories": [
+      "Payment",
+      "Finance"
+    ],
+    "variants": {
+      "default": "/icons/grupay/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://grupay.app",
+    "dateAdded": "2026-12-26",
     "collection": "brands"
   },
   {
@@ -97667,6 +97814,22 @@
     "collection": "brands"
   },
   {
+    "slug": "j-tools",
+    "title": "J Tools",
+    "aliases": [],
+    "hex": "FF2C2C",
+    "categories": [
+      "Crypto"
+    ],
+    "variants": {
+      "default": "/icons/j-tools/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://j.tools",
+    "dateAdded": "2026-12-26",
+    "collection": "brands"
+  },
+  {
     "slug": "jabber",
     "title": "Jabber",
     "aliases": [],
@@ -103709,7 +103872,7 @@
     "slug": "ladybird",
     "title": "Ladybird",
     "aliases": [],
-    "hex": "A684FF",
+    "hex": "AA91EE",
     "categories": [
       "Browser",
       "Linux",
@@ -103720,8 +103883,29 @@
     },
     "license": "BSD-2-Clause",
     "url": "https://ladybird.org",
+    "dateAdded": "2026-12-26",
+    "collection": "brands",
+    "supersedes": "ladybird-legacy",
+    "guidelines": "https://ladybird.org/trademark/"
+  },
+  {
+    "slug": "ladybird-legacy",
+    "title": "Ladybird (legacy)",
+    "aliases": [],
+    "hex": "A684FF",
+    "categories": [
+      "Browser",
+      "Linux",
+      "Open Source"
+    ],
+    "variants": {
+      "default": "/icons/ladybird-legacy/default.svg"
+    },
+    "license": "BSD-2-Clause",
+    "url": "https://ladybird.org",
     "dateAdded": "2026-11-25",
-    "collection": "brands"
+    "collection": "brands",
+    "supersededBy": "ladybird"
   },
   {
     "slug": "lambda",
@@ -124797,6 +124981,25 @@
     "collection": "brands"
   },
   {
+    "slug": "parola",
+    "title": "Parola",
+    "aliases": [],
+    "hex": "064560",
+    "categories": [
+      "Finance",
+      "SaaS"
+    ],
+    "variants": {
+      "default": "/icons/parola/default.svg",
+      "wordmark": "/icons/parola/wordmark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://parola.com",
+    "dateAdded": "2026-12-26",
+    "collection": "brands",
+    "guidelines": "https://parola.com/marka/"
+  },
+  {
     "slug": "parrot-security",
     "title": "Parrot Security",
     "aliases": [],
@@ -131650,6 +131853,24 @@
     "url": "https://pyup.io",
     "dateAdded": "2026-03-07",
     "collection": "brands"
+  },
+  {
+    "slug": "pzaz",
+    "title": "Pzaz",
+    "aliases": [],
+    "hex": "EF6F9B",
+    "categories": [
+      "AI",
+      "SaaS"
+    ],
+    "variants": {
+      "default": "/icons/pzaz/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://pzaz.io",
+    "dateAdded": "2026-12-26",
+    "collection": "brands",
+    "guidelines": "https://pzaz.io/presskit"
   },
   {
     "slug": "qantas",
@@ -142168,6 +142389,22 @@
     "license": "CC0-1.0",
     "url": "https://www.snowpack.dev",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "snowplow",
+    "title": "Snowplow",
+    "aliases": [],
+    "hex": "9E62DD",
+    "categories": [
+      "Analytics"
+    ],
+    "variants": {
+      "default": "/icons/snowplow/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://snowplow.io",
+    "dateAdded": "2026-12-26",
     "collection": "brands"
   },
   {
@@ -164669,6 +164906,23 @@
     "url": "https://www.zoho.com",
     "dateAdded": "2026-09-12",
     "collection": "auth-badges"
+  },
+  {
+    "slug": "zoho-desk",
+    "title": "Zoho Desk",
+    "aliases": [],
+    "hex": "089949",
+    "categories": [
+      "Software",
+      "SaaS"
+    ],
+    "variants": {
+      "default": "/icons/zoho-desk/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.zoho.com/desk/",
+    "dateAdded": "2026-12-26",
+    "collection": "brands"
   },
   {
     "slug": "zohomail",
