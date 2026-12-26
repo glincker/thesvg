@@ -98,7 +98,7 @@ export function PwaInstallPrompt() {
       <div
         role="region"
         aria-label={t("mobile.pwa.iosAria")}
-        className="fixed inset-x-3 z-40 mx-auto flex max-w-sm flex-col gap-2 rounded-2xl border border-border/60 bg-background px-3.5 py-3 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.5),0_2px_8px_-2px_rgba(0,0,0,0.3)] sm:end-6 sm:left-auto sm:max-w-xs dark:border-white/[0.1] dark:bg-[#0f0f10]"
+        className="fixed inset-x-3 z-40 mx-auto flex max-w-sm flex-col gap-2 rounded-2xl border border-border/60 bg-background px-3.5 py-3 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.5),0_2px_8px_-2px_rgba(0,0,0,0.3)] sm:end-6 sm:start-auto sm:max-w-xs dark:border-white/[0.1] dark:bg-[#0f0f10]"
         style={{
           bottom: "calc(var(--dock-height) + var(--safe-bottom) + 16px)",
         }}
@@ -155,7 +155,7 @@ export function PwaInstallPrompt() {
     <div
       role="region"
       aria-label={t("mobile.pwa.installTitle")}
-      className="fixed inset-x-3 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-border/60 bg-background px-3 py-2.5 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.5),0_2px_8px_-2px_rgba(0,0,0,0.3)] sm:end-6 sm:left-auto sm:max-w-sm dark:border-white/[0.1] dark:bg-[#0f0f10]"
+      className="fixed inset-x-3 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-border/60 bg-background px-3 py-2.5 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.5),0_2px_8px_-2px_rgba(0,0,0,0.3)] sm:end-6 sm:start-auto sm:max-w-sm dark:border-white/[0.1] dark:bg-[#0f0f10]"
       style={{
         bottom: "calc(var(--dock-height) + var(--safe-bottom) + 16px)",
       }}

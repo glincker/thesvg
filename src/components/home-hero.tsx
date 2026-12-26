@@ -1183,7 +1183,7 @@ export function HomeHero({
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 end-0 w-10 rounded-e-2xl bg-gradient-to-l from-background to-transparent"
+            className="pointer-events-none absolute inset-y-0 end-0 w-10 rounded-e-2xl bg-gradient-to-l from-background to-transparent rtl:bg-gradient-to-r"
           />
         </div>
       )}

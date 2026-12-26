@@ -104,7 +104,7 @@ export default function SubmitPage() {
 
           <details className="group rounded-2xl border border-border/60 bg-card/60">
             <summary className="flex cursor-pointer list-none items-center gap-2 rounded-2xl p-4 text-sm font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:px-6 [&::-webkit-details-marker]:hidden">
-              <UiGlyph name="chevron-right" plain className="size-4 transition-transform group-open:rotate-90 motion-reduce:transition-none" />
+              <UiGlyph name="chevron-right" plain className="size-4 transition-transform group-open:rotate-90 group-open:[&:dir(rtl)]:-rotate-90 motion-reduce:transition-none" />
               <T k="pages.submit.pr" fallback="Prefer a pull request? Steps, rules, schema" />
             </summary>
             <div className="grid gap-6 border-t border-border/60 p-4 sm:p-6 lg:grid-cols-2">

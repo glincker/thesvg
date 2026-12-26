@@ -54,7 +54,7 @@ export function DocsToc({ items }: Readonly<{ items: DocsTocItem[] }>) {
             key={item.id}
             href={`#${item.id}`}
             className={cn(
-              "-ml-px border-s px-3 py-1 text-xs transition-colors",
+              "-ms-px border-s px-3 py-1 text-xs transition-colors",
               active === item.id
                 ? "border-orange-500 font-medium text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"

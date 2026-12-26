@@ -25,7 +25,7 @@ export function DriftScene({ className, children }: Readonly<{ className?: strin
     };
   }, []);
   return (
-    <div ref={ref} className={cn("flags-scene", className)}>
+    <div dir="ltr" ref={ref} className={cn("flags-scene", className)}>
       {children}
     </div>
   );

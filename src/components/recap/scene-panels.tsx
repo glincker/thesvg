@@ -118,7 +118,7 @@ export function SpotlightPanel({ data }: { data: SpotlightData }) {
 export function SearchPanel({ searches }: { searches: SearchPanelData[] }) {
   return (
     <div data-panel="search" className="invisible absolute inset-0 opacity-0">
-      <div className="absolute inset-x-0 top-[17%] bottom-[16%] flex flex-col items-center justify-center gap-10 px-4 sm:ps-[22%]">
+      <div className="absolute inset-x-0 top-[17%] bottom-[16%] flex flex-col items-center justify-center gap-10 px-4 sm:pl-[22%]">
         <div className={`flex w-[min(40rem,92vw)] items-center gap-3 rounded-[1.75rem] px-6 py-5 font-mono text-lg text-[var(--ink)] ${GLASS_TILE} shadow-[0_0_60px_rgba(249,115,22,0.3)]`}>
           <span className="text-[var(--accent)]">&gt;</span>
           <span data-typed="" className="flex-1" />
@@ -200,7 +200,7 @@ export function CalendarPanel({ data }: { data: CalendarPanelData }) {
 export function ReportPanel() {
   return (
     <div data-panel="report" className="invisible absolute inset-0 opacity-0">
-      <div className="absolute top-1/2 end-[6%] start-[6%] flex -translate-y-1/2 justify-end sm:start-[40%]">
+      <div className="absolute top-1/2 right-[6%] left-[6%] flex -translate-y-1/2 justify-end sm:left-[40%]">
         <div data-report-card className="w-full max-w-lg rounded-2xl bg-neutral-900 p-5 font-mono text-sm text-neutral-200 shadow-2xl will-change-transform">
           <div className="flex items-center justify-between text-xs text-neutral-500">
             <span>github · theSVG · new issue</span>
