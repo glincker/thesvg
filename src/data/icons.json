@@ -141808,6 +141808,22 @@
     "collection": "brands"
   },
   {
+    "slug": "smarfle",
+    "title": "Smarfle",
+    "aliases": [],
+    "hex": "2563EB",
+    "categories": [
+      "Productivity"
+    ],
+    "variants": {
+      "default": "/icons/smarfle/default.svg"
+    },
+    "license": "brand-use",
+    "url": "https://www.smarfle.com",
+    "dateAdded": "2026-12-21",
+    "collection": "brands"
+  },
+  {
     "slug": "smarkets-badge",
     "title": "Smarkets",
     "aliases": [],
