@@ -30,7 +30,7 @@ There are two equivalent endpoints. **For agent and automation use cases, prefer
 ### Primary (recommended for agents)
 
 ```
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons{path}
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg{path}
 ```
 
 ### Alternate (for end-user-facing UI)
@@ -51,11 +51,11 @@ Path components:
 ### Examples
 
 ```
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/github/default.svg
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/github/mono.svg
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/stripe/default.svg
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/aws-aws-lambda/default.svg
-https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/openai/dark.svg
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/github/default.svg
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/github/mono.svg
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/stripe/default.svg
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/aws-aws-lambda/default.svg
+https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/openai/dark.svg
 ```
 
 ## Finding the right slug
@@ -63,12 +63,12 @@ https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/openai/dark.svg
 If you're unsure of a slug, fetch the catalog once and search it client-side:
 
 ```
-GET https://cdn.jsdelivr.net/gh/glincker/thesvg@main/src/data/icons.json   (recommended for agents)
-GET https://thesvg.org/api/icons-full.json                                 (site-hosted browse index, see below)
+GET https://thesvg.org/api/icons-full.json                                 (recommended: includes aliases and /icons/... paths)
+GET https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/icons.json     (jsDelivr CDN: brand SVGs only, relative paths, no aliases)
 GET https://thesvg.org/api/registry.json                                   (slim alternate: { total, icons })
 ```
 
-`src/data/icons.json` and `/api/icons-full.json` both return a JSON array of icons where `variants` is a key-to-path map (e.g. `{ "default": "/icons/github/default.svg", "wordmarkDark": "/icons/github/wordmark-dark.svg" }`). `/api/registry.json` instead returns `{ total, icons }` where `variants` is only a `string[]` of variant keys without file paths. `/api/icons-full.json` is a slimmer browse index: it drops `collectionVersion`, `collectionMeta`, `supersedes` and `supersededBy`, so use `src/data/icons.json` when you need collection or supersession (legacy mark) data. Match the user's query against `title` and `aliases` (case-insensitive substring or fuzzy match).
+`/api/icons-full.json` returns a JSON array of icons (including `aliases`) where `variants` is a key-to-path map with leading `/icons/` (e.g. `{ "default": "/icons/github/default.svg", "wordmarkDark": "/icons/github/wordmark-dark.svg" }`) — strip the leading `/icons` to get `{path}` for the URL templates above. It drops only `collectionVersion`, `collectionMeta`, `supersedes` and `supersededBy` from `src/data/icons.json`. The jsDelivr `@thesvg/static` `dist/icons.json` mirror holds only `slug`, `title`, `hex`, `categories`, and `variants` mapped to relative paths without a leading slash (e.g. `{ "default": "github/default.svg" }`, appended after `https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/`), and omits `aliases` and specialty collections (such as flags). `/api/registry.json` instead returns `{ total, icons }` where `variants` is only a `string[]` of variant keys without file paths. Match the user's query against `title` and `aliases` (case-insensitive substring or fuzzy match).
 
 Smaller categories manifest:
 
@@ -87,7 +87,7 @@ Pick the form that best matches the user's context:
 | Markdown / README / docs | `![GitHub](https://thesvg.org/icons/github/default.svg)` |
 | HTML / web project | `<img src="https://thesvg.org/icons/github/default.svg" width="32" height="32" alt="GitHub" />` |
 | React component (their project uses `@thesvg/react`) | `import { Github } from "@thesvg/react"; <Github width={24} />` |
-| Raw SVG fetched by your agent code | Fetch `https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/github/default.svg` and paste the body |
+| Raw SVG fetched by your agent code | Fetch `https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/github/default.svg` and paste the body |
 | CLI / shell user | `npx @thesvg/cli add github` |
 
 ## Light vs dark backgrounds
