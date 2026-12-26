@@ -133,7 +133,7 @@ export function BrandGlow({ hex }: { hex?: string }) {
           {tooltipText && (
             <div
               role="status"
-              className="animate-in slide-in-from-right-2 fade-in absolute top-1/2 right-full me-2.5 -translate-y-1/2 whitespace-nowrap rounded-lg border border-border/60 bg-foreground px-2.5 py-1.5 text-[11px] font-medium text-background shadow-lg duration-300"
+              className="animate-in slide-in-from-right-2 fade-in absolute top-1/2 end-full me-2.5 -translate-y-1/2 whitespace-nowrap rounded-lg border border-border/60 bg-foreground px-2.5 py-1.5 text-[11px] font-medium text-background shadow-lg duration-300"
             >
               {tooltipText}
               <span className="absolute top-1/2 start-full -translate-y-1/2 border-4 border-transparent border-s-foreground" />

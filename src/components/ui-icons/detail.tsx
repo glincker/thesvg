@@ -196,7 +196,7 @@ function LookPicker(props: { glyph: GlyphData }) {
       {box && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute start-0 top-0 z-10 rounded-2xl ring-2 ring-orange-500/70 shadow-[0_0_28px_-8px_rgba(249,115,22,0.55)] transition-[transform,width,height] duration-300 ease-out motion-reduce:transition-none"
+          className="pointer-events-none absolute left-0 top-0 z-10 rounded-2xl ring-2 ring-orange-500/70 shadow-[0_0_28px_-8px_rgba(249,115,22,0.55)] transition-[transform,width,height] duration-300 ease-out motion-reduce:transition-none"
           style={{ width: box.w, height: box.h, transform: `translate(${box.x}px, ${box.y}px)` }}
         />
       )}

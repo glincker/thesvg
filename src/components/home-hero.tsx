@@ -704,7 +704,7 @@ export function HomeHero({
       <span
         className={cn(
           "absolute top-0.5 bottom-0.5 start-0.5 w-[63px] rounded-full bg-foreground shadow-sm transition-transform duration-200 ease-out",
-          effectiveOrder === "recent" && "translate-x-[63px]"
+          effectiveOrder === "recent" && "translate-x-[63px] rtl:-translate-x-[63px]"
         )}
       />
       <span className={cn("relative z-10 flex w-[64px] items-center justify-center gap-1 text-[10px] font-medium transition-colors", effectiveOrder === "popular" ? "text-background" : "text-muted-foreground")}>

@@ -136,20 +136,20 @@ const JUMP_MS = 1100;
 
 /** The story as a list of scenes: where each starts and what to call it, for jumping and scrubbing. */
 const SCENES: (SceneMark & { at: number })[] = [
-  { label: "Intro", at: R.hero[0], pos: "start-[0%]" },
-  { label: "Our year", at: R.year[0], pos: "start-[5.5%]" },
-  { label: "Marks that moved", at: R.chapters[0], pos: "start-[9.5%]" },
-  { label: "Also on the move", at: R.moves[0], pos: "start-[25.5%]" },
-  { label: "Around the icon world", at: R.news[0], pos: "start-[31.5%]" },
-  { label: "Every icon", at: R.dots[0], pos: "start-[40%]" },
-  { label: "Month by month", at: R.growth[0], pos: "start-[51.0%]" },
-  { label: "By the numbers", at: R.nums[0], pos: "start-[59.5%]" },
-  { label: "UI icons", at: R.ui[0], pos: "start-[73.0%]" },
-  { label: "Every day we shipped", at: R.cal[0], pos: "start-[81.0%]" },
-  { label: "Search", at: R.search[0], pos: "start-[87.5%]" },
-  { label: "Documented", at: R.spot[0], pos: "start-[91.0%]" },
-  { label: "Report a logo", at: R.report[0], pos: "start-[94.7%]" },
-  { label: "Old to new", at: R.ring[0], pos: "start-[96.8%]" },
+  { label: "Intro", at: R.hero[0], pos: "left-[0%]" },
+  { label: "Our year", at: R.year[0], pos: "left-[5.5%]" },
+  { label: "Marks that moved", at: R.chapters[0], pos: "left-[9.5%]" },
+  { label: "Also on the move", at: R.moves[0], pos: "left-[25.5%]" },
+  { label: "Around the icon world", at: R.news[0], pos: "left-[31.5%]" },
+  { label: "Every icon", at: R.dots[0], pos: "left-[40%]" },
+  { label: "Month by month", at: R.growth[0], pos: "left-[51.0%]" },
+  { label: "By the numbers", at: R.nums[0], pos: "left-[59.5%]" },
+  { label: "UI icons", at: R.ui[0], pos: "left-[73.0%]" },
+  { label: "Every day we shipped", at: R.cal[0], pos: "left-[81.0%]" },
+  { label: "Search", at: R.search[0], pos: "left-[87.5%]" },
+  { label: "Documented", at: R.spot[0], pos: "left-[91.0%]" },
+  { label: "Report a logo", at: R.report[0], pos: "left-[94.7%]" },
+  { label: "Old to new", at: R.ring[0], pos: "left-[96.8%]" },
 ];
 const sceneAt = (p: number): number => {
   let idx = 0;
@@ -1196,7 +1196,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
 
   if (still) return <StillStory stats={stats} chapters={chapters} moves={moves} news={news} />;
 
-  const text = "pointer-events-none absolute bottom-[14%] start-6 z-10 max-w-md opacity-0 sm:start-24";
+  const text = "pointer-events-none absolute bottom-[14%] left-6 z-10 max-w-md opacity-0 sm:left-24";
   const kicker = "font-mono text-xs tracking-widest text-[var(--accent)]";
   const h2 = "mt-2 text-4xl leading-tight font-bold tracking-tight text-[var(--ink)] sm:text-5xl";
   const sub = "mt-4 text-[var(--muted)]";
@@ -1228,7 +1228,7 @@ export function FallScene(props: Readonly<FallSceneProps>) {
                   <img src={move.logo.src} alt="" className="h-full w-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.45)]" />
                 </div>
                 <div>
-                  <p className="font-semibold text-[var(--ink)]">{move.title} <span className="text-xs font-normal text-neutral-500">{move.date}</span>{yours.has(move.slug) ? <span className="ms-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-semibold text-neutral-950">yours</span> : null}</p>
+                  <p className="font-semibold text-[var(--ink)]">{move.title} <span className="text-xs font-normal text-neutral-500">{move.date}</span>{yours.has(move.slug) ? <span className="ml-2 rounded-full bg-orange-500 px-2 py-0.5 text-[10px] font-semibold text-neutral-950">yours</span> : null}</p>
                   <p className="text-sm text-[var(--muted)]">{move.note}</p>
                 </div>
               </div>

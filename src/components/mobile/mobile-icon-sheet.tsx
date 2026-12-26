@@ -351,7 +351,7 @@ export function MobileIconSheet() {
               <span
                 className={cn(
                   "inline-block h-5 w-5 transform rounded-full bg-background shadow-sm transition-transform",
-                  iconOpenMode === "page" ? "translate-x-5" : "translate-x-0.5",
+                  iconOpenMode === "page" ? "translate-x-5 rtl:-translate-x-5" : "translate-x-0.5 rtl:-translate-x-0.5",
                 )}
               />
             </button>
