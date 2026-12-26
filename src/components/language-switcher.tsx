@@ -56,7 +56,7 @@ export function LanguageSwitcher() {
               {t("language.count", { count: LOCALES.length, defaultValue: `${LOCALES.length} languages` })}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 py-0.5 pr-2.5 pl-1 text-xs font-medium text-foreground dark:border-white/[0.08]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 py-0.5 pe-2.5 ps-1 text-xs font-medium text-foreground dark:border-white/[0.08]">
             <Flag slug={current.flag} round className="size-4 rounded-full object-cover" />
             {current.label}
           </span>

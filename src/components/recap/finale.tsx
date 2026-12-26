@@ -28,11 +28,11 @@ interface FinaleProps {
 export function Finale({ markHexes, stars, achievements, children }: Readonly<FinaleProps>) {
   return (
     <section id="share" aria-labelledby="finale-title" className="relative isolate mt-16 overflow-hidden rounded-t-[3.5rem] bg-neutral-950 text-[#fbf8f4] sm:rounded-t-[5rem]">
-      <div className="pointer-events-none absolute -top-40 -right-40 -z-10 h-[44rem] w-[44rem] rounded-full bg-orange-500/25 blur-3xl" />
+      <div className="pointer-events-none absolute -top-40 -end-40 -z-10 h-[44rem] w-[44rem] rounded-full bg-orange-500/25 blur-3xl" />
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-orange-400/60 to-transparent" />
       <div className="mx-auto max-w-5xl px-6 pt-20 sm:px-10 sm:pt-28">
         <div className="relative min-h-[34rem]">
-          <MarkField hexes={markHexes} tone="dark" className="absolute inset-y-0 -right-[18%] -z-10 w-[85%] sm:right-0 sm:w-[56%]" />
+          <MarkField hexes={markHexes} tone="dark" className="absolute inset-y-0 -end-[18%] -z-10 w-[85%] sm:end-0 sm:w-[56%]" />
           <div className="relative max-w-xl">
             <p className="recap-reveal font-mono text-xs tracking-widest text-orange-400 uppercase">year two</p>
             <h2 id="finale-title" className="recap-reveal mt-4 text-6xl leading-[1.02] font-bold tracking-tighter sm:text-8xl">

@@ -104,7 +104,7 @@ export function YearCharts({ months, collections, total, launch }: Readonly<Year
   return (
     <section className="py-16" aria-labelledby="growth">
       <div className="relative overflow-hidden rounded-[2.5rem] bg-neutral-950 p-6 text-[#fbf8f4] sm:p-10">
-        <div className="pointer-events-none absolute -top-32 -left-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -start-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
         <p className="relative font-mono text-xs tracking-widest text-orange-400 uppercase">our year</p>
         <h2 id="growth" className="relative mt-3 text-4xl font-bold tracking-tighter sm:text-6xl">Month by month.</h2>
         <p className="relative mt-3 max-w-xl text-neutral-400">

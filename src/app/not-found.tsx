@@ -41,7 +41,7 @@ export default function NotFound() {
         </svg>
 
         {/* Floating search icon */}
-        <div className="absolute -top-2 -right-2 rounded-full border border-border bg-background p-2 shadow-lg">
+        <div className="absolute -top-2 -end-2 rounded-full border border-border bg-background p-2 shadow-lg">
           <Search className="h-5 w-5 text-orange-500" />
         </div>
       </div>

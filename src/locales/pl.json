@@ -1,0 +1,1864 @@
+{
+  "language": {
+    "label": "Język"
+  },
+  "nav": {
+    "brandIcons": "Ikony marek",
+    "uiIcons": "Ikony UI",
+    "categories": "Kategorie",
+    "flags": "Flagi",
+    "docs": "Dokumentacja",
+    "submitIcon": "Zgłoś ikonę",
+    "blog": "Blog",
+    "cdnUsage": "Użycie CDN",
+    "compare": "Porównanie"
+  },
+  "uikit": {
+    "breadcrumb": "Ścieżka nawigacji",
+    "look": {
+      "outline": "Kontur",
+      "duotone": "Dwutonowy",
+      "offset": "Przesunięty",
+      "fill": "Wypełnienie",
+      "glass": "Szkło",
+      "glassOutline": "Szklany kontur",
+      "depth": "Głębia"
+    },
+    "copy": {
+      "name": "Nazwa"
+    },
+    "copyHint": {
+      "svg": "Rysunek w Twoim stylu",
+      "name": "Nazwa ikony",
+      "cli": "Polecenie, które ją dodaje",
+      "import": "Import i użycie dla {{pkg}}",
+      "url": "Link do SVG w CDN"
+    },
+    "hero": {
+      "title": "Jeden szkielet, każdy styl",
+      "show": "Pokaż wstęp",
+      "hide": "Ukryj wstęp",
+      "badge": "Nowość w 4.0: ikony UI",
+      "intro": "Narysowane na siatce, stylizowane na żywo. Kontur, dwutonowy, wypełnienie, szkło i szklany kontur, wszystkie można tematyzować przez currentColor.",
+      "browse": "Przeglądaj ikony"
+    },
+    "nav": {
+      "allIcons": "Wszystkie ikony",
+      "favorites": "Ulubione",
+      "extensions": "Rozszerzenia",
+      "whatIsNew": "Co nowego",
+      "categories": "Kategorie",
+      "new": "Nowe",
+      "allCategories": "Wszystkie kategorie",
+      "expandSidebar": "Rozwiń panel boczny",
+      "collapseSidebar": "Zwiń panel boczny",
+      "navigation": "Nawigacja"
+    },
+    "mode": {
+      "iconType": "Typ ikon"
+    },
+    "browse": {
+      "all": "Wszystkie",
+      "allUi": "Wszystkie ikony UI",
+      "popular": "Popularne",
+      "popularHint": "Te, po które sięgniesz najpierw",
+      "bestMatches": "Najlepsze dopasowania",
+      "related": "Powiązane",
+      "relatedHint": "ta sama rodzina, synonimy i podobna pisownia",
+      "noMatch": "Brak pasujących ikon.",
+      "didYouMean": "Czy chodziło o",
+      "didYouMeanEnd": "?",
+      "tryAnother": "Spróbuj innego słowa lub wyczyść filtr.",
+      "loadingMore": "Wczytywanie kolejnych ikon",
+      "thatIsAll": "To już wszystkie: {{count}}"
+    },
+    "card": {
+      "addFavorite": "Dodaj do ulubionych",
+      "removeFavorite": "Usuń z ulubionych",
+      "backlog": "W kolejce",
+      "draft": "Szkic",
+      "clickToCopy": "Kliknij, aby skopiować {{what}}",
+      "copied": "Skopiowano",
+      "copiedWhat": "Skopiowano {{what}}",
+      "copyWhat": "Kopiuj {{what}}",
+      "downloadSvg": "Pobierz SVG",
+      "quickPreview": "Szybki podgląd",
+      "openFull": "Otwórz pełną stronę"
+    },
+    "category": {
+      "count": "Ikony: {{count}}",
+      "countNew": "Ikony: {{count}}, nowe: {{fresh}}",
+      "allIn": "Wszystkie ikony: {{name}}",
+      "others": "Inne kategorie",
+      "browseBy": "Przeglądaj według kategorii",
+      "intro": "Ikony UI: {{count}}, kategorie: {{categories}}. Każda ikona powstała na tej samej siatce i jest dostępna w każdym stylu."
+    },
+    "changelog": {
+      "intro": "Wydane dotąd ikony UI: {{count}}. Kolejne dochodzą w małych porcjach.",
+      "upcoming": "Tylko podgląd: zaplanowane porcje: {{drops}}, ikony: {{icons}}."
+    },
+    "quality": {
+      "title": "Jakość wykonania",
+      "footnote": "Ocena powstaje przy budowaniu zestawu: dopasowanie do siatki, czyste renderowanie w każdym stylu, grubość na tle reszty zestawu i kompletne metadane."
+    },
+    "code": {
+      "form": "Postać kodu",
+      "source": "Źródło",
+      "package": "Pakiet",
+      "customNote": "Własny styl dotyczy tylko kopiowanego kodu źródłowego.",
+      "copy": "Kopiuj"
+    },
+    "color": {
+      "custom": "Własny kolor",
+      "pick": "Wybierz kolor",
+      "satBright": "Nasycenie i jasność",
+      "hue": "Odcień",
+      "hex": "Kolor hex",
+      "eyedropper": "Pobierz kolor z ekranu",
+      "recent": "Ostatnie",
+      "use": "Użyj {{hex}}"
+    },
+    "ctx": {
+      "rest": "Spoczynek",
+      "hover": "Najechanie",
+      "active": "Aktywny",
+      "interactive": "Interaktywny",
+      "sameAsRest": "jak w spoczynku",
+      "showState": "Pokaż stan",
+      "pressed": "Wciśnięty",
+      "action": "Akcja",
+      "secondary": "Drugorzędny",
+      "iconButton": "Przycisk z ikoną",
+      "tab": {
+        "overview": "Przegląd",
+        "activity": "Aktywność",
+        "settings": "Ustawienia"
+      },
+      "placeholder": "Zacznij pisać, aby ustawić fokus w polu",
+      "notificationsOn": "Powiadomienia włączone",
+      "notificationsOff": "Powiadomienia wyłączone",
+      "toggleChip": "Przełącz znacznik {{n}}"
+    },
+    "detail": {
+      "iconColour": "Kolor ikony",
+      "fit": "Dopasuj",
+      "fitLower": "dopasuj",
+      "realSize": "Wróć do rzeczywistego rozmiaru",
+      "zoomFit": "Dopasuj powiększenie",
+      "previewSize": "Rozmiar podglądu",
+      "grid": "Siatka",
+      "anchors": "Punkty kontrolne",
+      "lightCanvas": "Przełącz jasne tło",
+      "looks": "Style",
+      "lineOnly": "To glif wyłącznie liniowy, więc wypełnienie, szkło i głębia używają grubszego konturu. Kontur, dwutonowy, przesunięty i szklany kontur rysują go w pełni.",
+      "allLooks": "Każdy styl rysuje ten glif w pełni.",
+      "gridValue": "24 na 24",
+      "category": "Kategoria",
+      "color": "Kolor",
+      "noTags": "Brak tagów",
+      "subtitle": "{{slug}} · ikona UI, {{category}}",
+      "rasterPicked": "Raster używa wybranego koloru.",
+      "rasterBlack": "Raster używa koloru bliskiego czerni. Wybierz kolor powyżej, aby go zmienić.",
+      "officialLogo": "Oficjalne logo marki i warianty",
+      "looksHint": "wybierz styl, a wszystko poniżej się dostosuje",
+      "inContext": "W kontekście",
+      "inContextHint": "najechanie, fokus, wciśnięcie i przełączanie działają",
+      "opticalSizes": "Rozmiary optyczne",
+      "moreIn": "Więcej w kategorii {{category}}",
+      "aboutTitle": "O ikonie {{title}}",
+      "aboutBody": "{{title}} to ikona UI z kategorii {{category}}, narysowana na siatce 24 na 24. Liczba dostępnych stylów: {{count}} ({{looks}}). Używa currentColor, więc przejmuje kolor otaczającego tekstu, a każdy styl można skopiować jako SVG, React, Vue, Svelte, HTML lub maskę CSS."
+    },
+    "docs": {
+      "quickStart": "Szybki start",
+      "props": "Właściwości",
+      "prop": "Właściwość",
+      "type": "Typ",
+      "whatItDoes": "Działanie",
+      "looks": "Style i kiedy ich używać",
+      "states": "Stany",
+      "color": "Kolor i motywy",
+      "sizes": "Rozmiary",
+      "a11y": "Dostępność",
+      "drops": "Jak rośnie zestaw"
+    },
+    "ext": {
+      "title": "Ikony UI: rozszerzenia i pakiety",
+      "intro": "Używaj ikon UI wszędzie tam, gdzie tworzysz, projektujesz i publikujesz. Ikony marek mają własną stronę.",
+      "buildOwn": "Zbuduj własne",
+      "buildOwnText": "Każdy plik ikony, manifest i jeden plik JSON na styl (wszystkie ikony w danym stylu, slug do SVG) są dostępne bez uwierzytelniania. Zbuduj wtyczkę lub przepływ pracy, a potem otwórz PR, aby trafiły na tę listę.",
+      "viewGithub": "Zobacz na GitHubie",
+      "cdnDocs": "Dokumentacja CDN"
+    },
+    "style": {
+      "button": "Styl",
+      "hint": "Dopasuj ikony do siebie: grubość, narożniki, kolor",
+      "quick": "Szybkie style",
+      "quickHint": "Kliknij Styl, aby zobaczyć wszystkie ustawienia",
+      "dialog": "Styl ikon",
+      "presets": "Gotowe style",
+      "savedTitle": "Twój zapisany styl",
+      "live": "Twój styl na żywo",
+      "preset": {
+        "house": "Domyślny",
+        "crisp": "Ostry",
+        "soft": "Łagodny",
+        "bold": "Wyrazisty",
+        "hairline": "Włosowy",
+        "float": "Unoszący się",
+        "mine": "Mój"
+      },
+      "resetNamed": "Resetuj: {{label}}",
+      "backTo": "Wróć do {{value}}",
+      "weight": "Grubość",
+      "scale": "Skala",
+      "shadow": "Cień",
+      "corners": "Narożniki",
+      "corner": {
+        "sharp": "Ostre",
+        "chamfer": "Ścięte",
+        "round": "Zaokrąglone"
+      },
+      "cut": "Cięcie",
+      "cutEnds": "Cięte końce",
+      "plainEnds": "zwykłe końce",
+      "weightChip": "grubość {{value}}",
+      "colour": "Kolor",
+      "colourAccent": "Kolor, z nadpisaniem akcentu",
+      "iconColours": "Kolory ikon",
+      "colorMode": {
+        "natural": "Naturalne",
+        "mono": "Mono"
+      },
+      "noAccent": "Bez akcentu",
+      "none": "brak",
+      "accentNamed": "Akcent {{hex}}",
+      "clickCopies": "Kliknięcie kopiuje",
+      "clickToCopy": "Kliknij ikonę, aby ją skopiować",
+      "whatCopied": "Co zostaje skopiowane",
+      "saved": "Zapisano",
+      "saveMine": "Zapisz jako mój",
+      "reset": "Resetuj"
+    }
+  },
+  "header": {
+    "home": "Strona główna theSVG",
+    "submitAria": "Zgłoś ikonę",
+    "searchPlaceholder": "Szukaj „{{brand}}”",
+    "searchIcons": "Szukaj ikon",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "searchIn": "Szukaj w",
+    "all": "Wszystkie",
+    "toggleMenu": "Przełącz menu",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "themeSystem": "Systemowy",
+    "toggleTheme": "Przełącz motyw",
+    "star": "Daj gwiazdkę",
+    "docsGuides": "Dokumentacja i poradniki",
+    "extensionsIntegrations": "Rozszerzenia i integracje",
+    "blogUpdates": "Blog i aktualności",
+    "submitAnIcon": "Zgłoś ikonę"
+  },
+  "mobile": {
+    "dock": {
+      "primary": "Główna nawigacja",
+      "browse": "Przeglądaj",
+      "favorites": "Ulubione",
+      "recents": "Ostatnie",
+      "submit": "Zgłoś",
+      "more": "Więcej",
+      "favoritesCount": "Ulubione: {{n}}"
+    },
+    "recents": {
+      "label": "Ostatnie",
+      "aria": "Ostatnio oglądane ikony",
+      "seeAll": "Zobacz wszystkie"
+    },
+    "pwa": {
+      "installIos": "Zainstaluj na iPhonie",
+      "iosSteps": "Stuknij {{share}} Udostępnij, a potem {{add}}.",
+      "iosAdd": "Do ekranu początkowego",
+      "iosAria": "Zainstaluj thesvg na iOS",
+      "installTitle": "Zainstaluj thesvg",
+      "installDesc": "Jedno stuknięcie, aby zainstalować jako aplikację na tym urządzeniu.",
+      "install": "Zainstaluj",
+      "dismiss": "Odrzuć"
+    },
+    "sheet": {
+      "close": "Zamknij"
+    },
+    "action": {
+      "title": "Akcje",
+      "copySvg": "Kopiuj SVG",
+      "downloadSvg": "Pobierz SVG",
+      "openQuickView": "Otwórz szybki podgląd",
+      "openFullPage": "Otwórz pełną stronę"
+    },
+    "search": {
+      "placeholder": "Szukaj ikon...",
+      "brands": "Marki",
+      "searching": "Wyszukiwanie...",
+      "results": "Wyniki · {{n}}",
+      "noMatch": "Brak ikon pasujących do „{{query}}”",
+      "recentSearches": "Ostatnie wyszukiwania",
+      "try": "Spróbuj"
+    },
+    "more": {
+      "tools": "Narzędzia",
+      "learn": "Dowiedz się więcej",
+      "yourIcons": "Twoje ikony",
+      "integrations": "Integracje",
+      "families": "Rodziny marek",
+      "familiesDesc": "Amazon, Google, Microsoft i inne",
+      "categoriesDesc": "Przeglądaj według tego, co robi produkt",
+      "awsDesc": "Ikony usług i zasobów",
+      "azureDesc": "Ikony Microsoft Azure",
+      "gcpDesc": "Ikony architektury GCP",
+      "k8sDesc": "Komponenty Kubernetes",
+      "flags": "Flagi państw",
+      "flagsDesc": "Flagi państw i regionów ISO",
+      "viewer": "Przeglądarka SVG",
+      "viewerDesc": "Podgląd, inspekcja i kopiowanie dowolnego SVG",
+      "extensions": "Rozszerzenia",
+      "extensionsDesc": "VS Code, Raycast, Figma, pakiet npm",
+      "docs": "Dokumentacja i poradniki",
+      "docsDesc": "CDN, React, CLI, MCP i więcej",
+      "blogDesc": "Aktualności i lista zmian",
+      "compare": "Porównaj biblioteki",
+      "recentsDesc": "Ostatnio oglądane i kopiowane",
+      "favoritesDesc": "Ikony oznaczone gwiazdką",
+      "githubDesc": "Kod źródłowy i zgłoszenia",
+      "discordDesc": "Dołącz do społeczności",
+      "npm": "Pakiet npm",
+      "npmDesc": "thesvg w npm",
+      "raycast": "Rozszerzenie Raycast",
+      "raycastDesc": "Szukaj ikon w Raycast",
+      "figma": "Wtyczka Figma",
+      "figmaDesc": "Wstawiaj ikony do pliku w Figma",
+      "vscode": "Rozszerzenie VS Code",
+      "vscodeDesc": "Szukaj i kopiuj w VS Code",
+      "tagline": "Otwarta biblioteka SVG marek"
+    },
+    "icon": {
+      "fallbackTitle": "Ikona",
+      "previewAlt": "Podgląd ikony {{title}}",
+      "brandColor": "Kolor marki",
+      "removeFavorite": "Usuń {{title}} z ulubionych",
+      "addFavorite": "Dodaj {{title}} do ulubionych",
+      "copied": "Skopiowano",
+      "license": "Licencja",
+      "unknown": "Nieznana",
+      "variants": "Warianty",
+      "collection": "Kolekcja",
+      "slug": "Slug",
+      "openFullDetails": "Otwórz pełne szczegóły",
+      "openFullDetailsDesc": "Eksport PNG, wszystkie warianty, surowy SVG, fragmenty instalacyjne",
+      "skipPreview": "Następnym razem pomiń podgląd",
+      "skipPreviewDesc": "Przechodź od razu na stronę szczegółów",
+      "loading": "Wczytywanie ikony..."
+    }
+  },
+  "footer": {
+    "headline": "Open source. Tworzone przez społeczność.",
+    "tagline": "Darmowe SVG marek dla programistów, projektantów i zespołów. Używaj ich w dowolnym projekcie, bez wymogu podawania autorstwa.",
+    "stats": {
+      "brandIcons": "Ikony marek",
+      "uiIcons": "Ikony UI",
+      "svgVariants": "Warianty SVG",
+      "collections": "Kolekcje"
+    },
+    "submitAnIcon": "Zgłoś ikonę",
+    "meetFounder": "Poznaj założyciela",
+    "columns": {
+      "product": "Produkt",
+      "resources": "Zasoby",
+      "community": "Społeczność",
+      "legal": "Informacje prawne"
+    },
+    "links": {
+      "figmaPlugin": "Wtyczka Figma",
+      "vscodeExtension": "Rozszerzenie VS Code",
+      "raycastExtension": "Rozszerzenie Raycast",
+      "issues": "Zgłoszenia",
+      "discussions": "Dyskusje",
+      "mentions": "Wzmianki",
+      "contributing": "Współtworzenie",
+      "sponsor": "Wesprzyj",
+      "legal": "Informacje prawne",
+      "privacy": "Prywatność",
+      "trademarkPolicy": "Zasady dotyczące znaków towarowych",
+      "contact": "Kontakt"
+    }
+  },
+  "sidebar": {
+    "allIcons": "Wszystkie ikony",
+    "categories": "Kategorie",
+    "favorites": "Ulubione",
+    "favoritesWithCount": "Ulubione ({{count}})",
+    "shareFavorites": "Udostępnij ulubione",
+    "shareFavoritesAria": "Kopiuj link do udostępnienia ulubionych",
+    "extensions": "Rozszerzenia",
+    "extLibraries": "Biblioteki i SDK",
+    "extEditors": "Rozszerzenia edytorów",
+    "extDesign": "Narzędzia projektowe",
+    "extDeveloper": "Narzędzia programistyczne",
+    "extAi": "AI i automatyzacja",
+    "extIntegrations": "Integracje",
+    "extFrameworks": "Komponenty dla frameworków",
+    "viewer": "Przeglądarka",
+    "new": "Nowe",
+    "docs": "Dokumentacja",
+    "blog": "Blog",
+    "submitIcon": "Zgłoś ikonę",
+    "collections": "Kolekcje",
+    "families": "Rodziny",
+    "featured": "Polecane",
+    "allFamilies": "Wszystkie rodziny",
+    "recentlyAdded": "Ostatnio dodane",
+    "popular": "Popularne",
+    "searchCategories": "Szukaj kategorii",
+    "clearCategorySearch": "Wyczyść wyszukiwanie kategorii",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "noCategoriesMatch": "Brak kategorii pasujących do „{{query}}”",
+    "noCategoriesMatchStatus": "Brak kategorii pasujących do {{query}}",
+    "categoryFoundOne": "Znaleziono 1 kategorię",
+    "categoriesFound": "Znalezione kategorie: {{count}}",
+    "expandSidebar": "Rozwiń panel boczny ({{shortcut}})",
+    "collapseSidebar": "Zwiń panel boczny ({{shortcut}})",
+    "navigation": "Nawigacja",
+    "jumpToLetterGroup": "Przejdź do kategorii według litery",
+    "jumpTo": "Przejdź do {{letter}}"
+  },
+  "chrome": {
+    "display": {
+      "aria": "Ustawienia wyświetlania. Format kopiowania {{format}}",
+      "title": "Ustawienia wyświetlania (kopiuje jako {{format}})",
+      "copyFormat": "Domyślny format kopiowania",
+      "copyFormatHint": "Używany po kliknięciu przycisku kopiowania na dowolnej karcie ikony",
+      "fmt": {
+        "svg": "Surowy kod SVG",
+        "jsx": "Komponent React",
+        "vue": "Jednoplikowy komponent Vue",
+        "cdn": "Link CDN jsDelivr",
+        "dataUri": "Data URI w Base64"
+      },
+      "preview": "Tło podglądu",
+      "previewHint": "Oceń logo na powierzchni, na której będzie używane",
+      "bg": {
+        "auto": "Automatyczne",
+        "autoDesc": "Dostosowuje się do logo, aby ciemne i jasne znaki były widoczne",
+        "light": "Jasne",
+        "lightDesc": "Zawsze jasny kafelek",
+        "dark": "Ciemne",
+        "darkDesc": "Zawsze ciemny kafelek",
+        "checker": "Szachownica",
+        "checkerDesc": "Pokazuje przezroczyste obszary"
+      },
+      "size": "Rozmiar interfejsu",
+      "sizeHint": "Powiększ tekst, ikony i kontrolki zamiast przybliżać stronę",
+      "sz": {
+        "default": "Domyślny",
+        "defaultDesc": "Standardowy rozmiar",
+        "large": "Duży",
+        "largeDesc": "O stopień większy, około 112%",
+        "larger": "Większy",
+        "largerDesc": "O dwa stopnie większy, 125%"
+      }
+    },
+    "packages": {
+      "aria": "Pakiety npm",
+      "openTitle": "Otwórz w npm",
+      "copyAria": "Kopiuj polecenie instalacji {{name}}",
+      "openAria": "Otwórz {{name}} w npm",
+      "copiedStatus": "Skopiowano polecenie instalacji {{name}}",
+      "all": "Wszystkie pakiety i polecenia instalacji",
+      "group": {
+        "brand": "Ikony marek",
+        "ui": "Ikony UI",
+        "flags": "Flagi",
+        "tools": "Narzędzia"
+      },
+      "label": {
+        "everything": "Wszystko w jednym",
+        "rawData": "Surowe dane SVG",
+        "plainJs": "Czysty JavaScript",
+        "cdnFiles": "Surowe pliki SVG dla CDN",
+        "rawManifest": "Surowe pliki i manifest",
+        "flags": "Flagi państw i regionów",
+        "cli": "Wiersz poleceń",
+        "mcp": "Serwer MCP"
+      }
+    },
+    "palette": {
+      "title": "Paleta poleceń",
+      "description": "Szukaj ikon, przejdź do kategorii lub uruchom szybką akcję",
+      "placeholder": "Szukaj ikon, kategorii, akcji...",
+      "empty": "Brak wyników.",
+      "icons": "Ikony",
+      "recent": "Ostatnie",
+      "categories": "Kategorie",
+      "quickActions": "Szybkie akcje",
+      "action": {
+        "submit": "Zgłoś ikonę",
+        "docs": "Przeczytaj dokumentację",
+        "integrations": "Przeglądaj integracje",
+        "copySvg": "Kopiuj {{title}} jako SVG",
+        "copyJsx": "Kopiuj {{title}} jako JSX"
+      },
+      "copied": "Skopiowano {{title}} jako {{format}}",
+      "copyFailed": "Nie udało się skopiować. Spróbuj ponownie.",
+      "navigate": "nawigacja",
+      "select": "wybierz",
+      "close": "zamknij"
+    },
+    "search": {
+      "placeholder": "Szukaj ikon...",
+      "aria": "Szukaj ikon",
+      "clear": "Wyczyść wyszukiwanie",
+      "brandIcons": "Ikony marek",
+      "uiIcons": "Ikony UI",
+      "flags": "Flagi",
+      "thisSection": "Ta sekcja",
+      "viewAll": "Zobacz wszystkie ({{total}})",
+      "viewAllFlags": "Zobacz wszystkie flagi ({{total}})",
+      "searching": "Wyszukiwanie…",
+      "failed": "Nie udało się wczytać wyszukiwarki. Sprawdź połączenie i spróbuj ponownie.",
+      "noMatch": "Brak ikon pasujących do „{{query}}”",
+      "submitThis": "Zgłoś tę ikonę"
+    },
+    "help": {
+      "aria": "Pomoc i wskazówki",
+      "close": "Zamknij",
+      "badge": "Pierwsze kroki",
+      "title": "Szybkie wskazówki",
+      "subtitle": "Wszystko, co możesz zrobić z theSVG",
+      "tip": {
+        "click": {
+          "title": "Kliknij dowolną ikonę",
+          "desc": "Otwórz stronę szczegółów z fragmentami kodu, wariantami i opcjami eksportu"
+        },
+        "copy": {
+          "title": "Szybkie kopiowanie",
+          "desc": "Kliknij przycisk kopiowania na karcie, aby od razu pobrać SVG"
+        },
+        "download": {
+          "title": "Pobieranie i eksport",
+          "desc": "Na stronie szczegółów pobierz SVG lub wyeksportuj PNG w rozmiarze 32-512px"
+        },
+        "search": {
+          "title": "Przeszukuj wszystko",
+          "desc": "Naciśnij Cmd+K, aby przeszukać ikony ({{total}})"
+        },
+        "fav": {
+          "title": "Zapisuj ulubione",
+          "desc": "Kliknij serce, aby zapisać ikonę. Ulubione są zawsze w panelu bocznym"
+        },
+        "use": {
+          "title": "Używaj wszędzie",
+          "desc": "npm, React, Vue, CLI, CDN lub serwer MCP dla asystentów AI"
+        }
+      },
+      "escHint": "Naciśnij {{key}}, aby zamknąć",
+      "gotIt": "Rozumiem"
+    },
+    "hint": {
+      "title": "Kliknij ikonę, aby zobaczyć szczegóły",
+      "desc": "Kopiuj kod, pobieraj, eksportuj PNG i nie tylko"
+    },
+    "star": {
+      "title": "Czy thesvg Ci się przydaje?",
+      "withStars": "Liczba programistów z gwiazdką: {{stars}}. Twoja gwiazdka pomoże innym odkryć projekt.",
+      "noStars": "Gwiazdka na GitHubie pomaga innym programistom odkryć projekt. Jest darmowy i otwarty.",
+      "cta": "Daj gwiazdkę na GitHubie"
+    },
+    "post": {
+      "label": "Nowy wpis",
+      "read": "Czytaj"
+    },
+    "common": {
+      "dismiss": "Odrzuć"
+    },
+    "flagsPill": {
+      "new": "Nowe"
+    },
+    "consent": {
+      "title": "Ustawienia plików cookie",
+      "message": "Używamy plików cookie, aby mierzyć korzystanie z witryny i naprawiać błędy, co może obejmować pomiar i personalizację reklam. Odrzuć, aby wyłączyć pliki cookie; wtedy zbieramy tylko anonimowe dane o użyciu.",
+      "accept": "Akceptuję",
+      "decline": "Odrzucam",
+      "privacy": "Szczegóły",
+      "settings": "Zmień ustawienia cookie"
+    }
+  },
+  "home": {
+    "navigation": "Nawigacja",
+    "failedToLoad": "Nie udało się wczytać ikon",
+    "failedToLoadRefresh": "Nie udało się wczytać ikon. Odśwież stronę i spróbuj ponownie.",
+    "loading": "Wczytywanie...",
+    "favCount": "Ulubione: {{count}}",
+    "comfortableView": "Widok wygodny",
+    "compactView": "Widok kompaktowy",
+    "sortBy": "Sortuj według: {{label}}",
+    "sort": {
+      "default": "Sortuj",
+      "az": "A-Z",
+      "za": "Z-A",
+      "recent": "Najnowsze",
+      "popular": "Popularne"
+    },
+    "removeCollectionFilter": "Usuń filtr kolekcji",
+    "removeCategoryFilter": "Usuń filtr kategorii",
+    "removeFavoritesFilter": "Usuń filtr ulubionych",
+    "removeSearchFilter": "Usuń filtr wyszukiwania",
+    "favorites": "Ulubione",
+    "brandsOnly": "Tylko marki",
+    "clearAll": "Wyczyść wszystko",
+    "clear": "Wyczyść",
+    "all": "Wszystkie",
+    "googleBanner": {
+      "badge": "Nowość",
+      "title": "Odświeżone ikony Google 2026 już są",
+      "body": "13 przeprojektowanych ikon produktów z nową gradientową identyfikacją. Pierwsza biblioteka, która je udostępnia.",
+      "cta": "Zobacz zestaw 2026"
+    },
+    "copyCommand": "Kopiuj polecenie: {{command}}",
+    "ago": {
+      "now": "teraz",
+      "minutes": "{{count}} min temu",
+      "hours": "{{count}} godz. temu",
+      "days": "{{count}} dn. temu",
+      "months": "{{count}} mies. temu"
+    },
+    "goToSlide": "Przejdź do slajdu {{count}}",
+    "dismissBanner": "Zamknij baner",
+    "dismiss": "Odrzuć",
+    "continue": "Kontynuuj",
+    "whereYouLeftOff": "Tam, gdzie skończono",
+    "viewAll": "Zobacz wszystkie",
+    "expandContinue": "Rozwiń sekcję kontynuacji",
+    "collapseContinue": "Zwiń sekcję kontynuacji",
+    "expand": "Rozwiń",
+    "collapse": "Zwiń",
+    "clearViewed": "Wyczyść ostatnio oglądane",
+    "clearRecents": "Wyczyść ostatnie",
+    "iconCollections": "Kolekcje ikon",
+    "showingPopularFirst": "Najpierw popularne",
+    "showingRecentFirst": "Najpierw ostatnio dodane",
+    "popular": "Popularne",
+    "recent": "Ostatnie",
+    "recentlyAdded": "Ostatnio dodane",
+    "scopedRecentlyAdded": "{{scope}} · Ostatnio dodane",
+    "scopedPopular": "{{scope}} · Popularne",
+    "popularAws": "Popularne usługi AWS",
+    "popularAzure": "Popularne usługi Azure",
+    "popularGcp": "Popularne usługi GCP",
+    "browseByCategory": "Przeglądaj według kategorii",
+    "allIcons": "Wszystkie ikony",
+    "allCollectionIcons": "Wszystkie ikony: {{collection}}",
+    "attribution": {
+      "aws": "AWS Architecture Icons udostępniane na licencji CC-BY-ND 2.0. Amazon Web Services i wszystkie powiązane znaki są znakami towarowymi Amazon.com, Inc.",
+      "azure": "Ikony Microsoft Azure udostępniane na licencji MIT. Microsoft Azure i wszystkie powiązane znaki są znakami towarowymi Microsoft Corporation.",
+      "gcp": "Ikony Google Cloud udostępniane na licencji Apache 2.0. Google Cloud i wszystkie powiązane znaki są znakami towarowymi Google LLC."
+    },
+    "google": {
+      "skip": "Przejdź do ikon",
+      "eyebrow": "Google · odświeżenie 2026",
+      "titleLine1": "Zestaw marek",
+      "titleLine2": "Workspace",
+      "icons": "ikon",
+      "gradientPerfect": "idealne gradienty",
+      "released": "wydanie",
+      "markAria": "Znak Google Workspace · otwórz stronę szczegółów",
+      "open": "Otwórz",
+      "fullSet": "Pełny zestaw",
+      "countOf": "Ikony: {{shown}} z {{total}}",
+      "filterPlaceholder": "Filtruj (Gmail, Drive, blue…)",
+      "filterAria": "Filtruj ikony Google 2026",
+      "clearFilter": "Wyczyść filtr",
+      "allGoogle": "Wszystkie ikony Google",
+      "filterByColor": "Filtruj według koloru marki",
+      "noColorIcons": "Brak ikon w kolorze {{color}} w tym zestawie",
+      "colorIcons": "Ikony w kolorze {{color}}: {{count}}",
+      "colors": {
+        "red": "Czerwony",
+        "yellow": "Żółty",
+        "green": "Zielony",
+        "blue": "Niebieski",
+        "purple": "Fioletowy",
+        "neutral": "Neutralny"
+      },
+      "gridAria": "Ikony marek Google 2026",
+      "noMatchBoth": "Brak ikon pasujących do „{{query}}” z kolorami: {{colors}}.",
+      "noMatchQuery": "Brak ikon pasujących do „{{query}}”.",
+      "noMatchColors": "Brak ikon pasujących do kolorów: {{colors}}.",
+      "clearFilters": "Wyczyść filtry"
+    },
+    "tile": {
+      "svgIcon": "Ikona SVG {{name}}",
+      "quickActions": "Szybkie akcje",
+      "copyMarkup": "Kopiuj kod SVG {{name}}",
+      "copySvg": "Kopiuj SVG",
+      "downloadFile": "Pobierz plik SVG {{name}}",
+      "downloadSvg": "Pobierz .svg",
+      "svgCopied": "Skopiowano SVG",
+      "colorCopied": "Skopiowano {{color}}",
+      "copyColor": "Kopiuj kolor {{color}}",
+      "copied": "Skopiowano"
+    },
+    "recents": {
+      "allTime": "Cały okres",
+      "today": "Dzisiaj",
+      "thisWeek": "W tym tygodniu",
+      "thisMonth": "W tym miesiącu",
+      "justNow": "przed chwilą",
+      "titleCopied": "Skopiowano {{name}}",
+      "copyFailed": "Kopiowanie nie powiodło się",
+      "deviceOnly": "Twoja aktywność, tylko na tym urządzeniu",
+      "title": "Ostatnie",
+      "viewedLabel": "obejrzane",
+      "copiedLabel": "skopiowane",
+      "searchedLabel": "wyszukane",
+      "confirmClearAll": "Wyczyścić całą ostatnią aktywność?",
+      "clearEverything": "Wyczyść wszystko",
+      "loading": "Wczytywanie ostatnich",
+      "loadFailedTitle": "Nie udało się wczytać ostatnich ikon",
+      "loadFailedBody": "Historia oglądania i kopiowania jest zapisana, tylko tym razem nie udało się jej odczytać.",
+      "retry": "Ponów",
+      "emptyTitle": "Jeszcze nic tu nie ma",
+      "emptyBody": "Przejrzyj kilka ikon, a trafią tutaj, gotowe do ponownego skopiowania i szybkiego otwarcia.",
+      "browseLibrary": "Przeglądaj bibliotekę",
+      "viewed": "Obejrzane",
+      "copySvg": "Kopiuj SVG",
+      "copy": "Kopiuj",
+      "download": "Pobierz",
+      "copied": "Skopiowane",
+      "copyAgain": "Kopiuj {{name}} ponownie",
+      "recopy": "Kopiuj ponownie",
+      "searches": "Wyszukiwania"
+    },
+    "slides": {
+      "open": {
+        "title": "Ponad {{count, number}} ikon SVG. Szukaj. Kopiuj. Publikuj.",
+        "description": "Szukaj, kopiuj i publikuj ikony marek w kilka sekund. Za darmo, open source i tworzone przez społeczność.",
+        "cta": "Rozpocznij",
+        "ctaSecondary": "Zgłoś ikonę",
+        "badge": "Ponad {{count, number}} ikon"
+      },
+      "ui": {
+        "title": "Ikony UI już są, w siedmiu stylach",
+        "description": "Ikony interfejsu narysowane na jednej siatce i stylizowane na żywo. Kopiuj za darmo.",
+        "cta": "Poznaj ikony UI",
+        "ctaSecondary": "Jak to działa",
+        "badge": "theSVG 4.0"
+      },
+      "npm": {
+        "title": "Jeden pakiet, wszystkie marki",
+        "description": "Tree-shaking, typy, podwójne ESM/CJS. Importuj dowolną ikonę bez konfiguracji.",
+        "cta": "Zobacz w npm",
+        "ctaSecondary": "Rozszerzenia"
+      },
+      "copy": {
+        "title": "SVG, JSX, CDN lub pobranie",
+        "description": "Każdy potrzebny format. Kopiuj surowy SVG, weź link CDN lub pobierz pliki. Warianty na ciemny motyw w zestawie.",
+        "cta": "Przeglądaj ikony",
+        "ctaSecondary": "Rozszerzenia",
+        "badge": "Kopiuj i publikuj"
+      },
+      "flagsNew": {
+        "title": "Flagi już są: 263 państwa i regiony",
+        "description": "Wszystkie państwa oraz Anglia, Szkocja, Katalonia i inne. Trzy kształty każdej flagi, jeden mały pakiet.",
+        "cta": "Przeglądaj flagi",
+        "ctaSecondary": "Jak używać",
+        "badge": "Nowość: flagi"
+      },
+      "aws": {
+        "title": "Wszystkie ikony AWS do Twoich diagramów",
+        "description": "Ponad 300 ikon usług, ponad 400 ikon zasobów i ikony kategorii. Przeglądaj, kopiuj i od razu używaj w diagramach architektury.",
+        "cta": "Przeglądaj usługi",
+        "ctaSecondary": "Wszystkie kategorie",
+        "badge": "Architektura AWS"
+      },
+      "awsOfficial": {
+        "title": "Oficjalne ikony architektury AWS",
+        "description": "Niezmodyfikowane pliki SVG z oficjalnego zestawu ikon AWS. Aktualizowane co kwartał. Usługi, zasoby, kategorie i grupy.",
+        "cta": "Przeglądaj wszystkie",
+        "ctaSecondary": "Zobacz licencję",
+        "badge": "Wydanie 2026-Q1"
+      },
+      "azure": {
+        "title": "626 ikon usług Azure",
+        "description": "Wszystkie ikony usług Azure do diagramów architektury. VMs, App Services, SQL, Cosmos DB i więcej. Do darmowego użytku.",
+        "cta": "Przeglądaj usługi",
+        "ctaSecondary": "Wszystkie kategorie",
+        "badge": "Microsoft Azure"
+      },
+      "azureOfficial": {
+        "title": "Oficjalne ikony architektury Azure",
+        "description": "29 kategorii ikon usług Microsoft Azure. Obliczenia, sieci, bazy danych, AI, bezpieczeństwo i więcej.",
+        "cta": "Przeglądaj wszystkie",
+        "ctaSecondary": "Zobacz licencję",
+        "badge": "Wydanie 2026-Q1"
+      },
+      "gcp": {
+        "title": "214 ikon usług GCP",
+        "description": "Ikony Google Cloud Platform do diagramów architektury. Compute Engine, BigQuery, Cloud Run, GKE i wszystkie usługi GCP.",
+        "cta": "Przeglądaj usługi",
+        "ctaSecondary": "Wszystkie kategorie",
+        "badge": "Google Cloud"
+      },
+      "gcpOfficial": {
+        "title": "Oficjalne ikony Google Cloud",
+        "description": "Darmowe ikony GCP na licencji Apache 2.0. Automatycznie podzielone na obliczenia, pamięć masową, AI, sieci i więcej.",
+        "cta": "Przeglądaj wszystkie",
+        "ctaSecondary": "Zobacz licencję",
+        "badge": "Licencja Apache 2.0"
+      },
+      "k8s": {
+        "title": "38 oficjalnych ikon Kubernetes",
+        "description": "Pods, Deployments, Services, Ingress, ConfigMaps i więcej. Pełny zestaw ikon Kubernetes od CNCF do diagramów architektury.",
+        "cta": "Przeglądaj ikony",
+        "ctaSecondary": "Wszystkie zasoby",
+        "badge": "Kubernetes"
+      },
+      "k8sOfficial": {
+        "title": "Ikony architektury Kubernetes od CNCF",
+        "description": "Oficjalne ikony z projektu Kubernetes. Darmowe na licencji Apache 2.0. Do dokumentacji, diagramów i prezentacji.",
+        "cta": "Przeglądaj wszystkie",
+        "ctaSecondary": "Zobacz licencję",
+        "badge": "Licencja Apache 2.0"
+      },
+      "flags": {
+        "title": "263 flagi państw i regionów",
+        "description": "Wszystkie państwa z ISO 3166-1 oraz Anglia, Szkocja, Walia, Katalonia, Wyspy Kanaryjskie, UE i ONZ. Trzy kształty każdej flagi: 4x3, kwadrat i koło.",
+        "cta": "Przeglądaj flagi",
+        "ctaSecondary": "Jak używać",
+        "badge": "Nowość: flagi"
+      },
+      "community": {
+        "title": "256 ikon wybranych przez społeczność",
+        "description": "Narzędzia deweloperskie, bazy danych, frameworki i platformy od społeczności open source. Do darmowego użytku, zestaw stale rośnie.",
+        "cta": "Przeglądaj ikony",
+        "ctaSecondary": "Zgłoś ikonę",
+        "badge": "Społeczność"
+      },
+      "auth": {
+        "title": "858 ikon plakietek uwierzytelniania",
+        "description": "Okrągłe plakietki usług do ekranów konfiguracji 2FA i interfejsów bezpieczeństwa konta. Giełdy, VPN, hosting, gry i więcej.",
+        "cta": "Przeglądaj plakietki",
+        "ctaSecondary": "Wszystkie kategorie",
+        "badge": "CC0, bez podawania autorstwa"
+      }
+    }
+  },
+  "pages": {
+    "common": {
+      "extensions": "Rozszerzenia",
+      "opensInNewTab": "(otwiera się w nowej karcie)"
+    },
+    "notFound": {
+      "title": "Nie znaleziono ikony",
+      "body": "Ta ikona mogła zostać przeniesiona, przemianowana albo jeszcze nie istnieje.",
+      "count": "Mamy ponad {{count}} ikon: marki, AWS, Azure i GCP. Wyszukaj to, czego potrzebujesz.",
+      "browse": "Przeglądaj ikony",
+      "aws": "Ikony AWS",
+      "azure": "Ikony Azure",
+      "gcp": "Ikony GCP",
+      "back": "Wróć na stronę główną"
+    },
+    "error": {
+      "title": "Coś poszło nie tak",
+      "body": "Wystąpił nieoczekiwany błąd. Odśwież stronę lub wróć na stronę główną.",
+      "retry": "Spróbuj ponownie",
+      "home": "Strona główna"
+    },
+    "categories": {
+      "badge": "Kategorie: {{count}}",
+      "title": "Wszystkie kategorie",
+      "intro": "Przeglądaj wszystkie kategorie ikon z kolekcji marek i architektury AWS.",
+      "brand": "Kategorie ikon marek",
+      "aws": "Kategorie architektury AWS"
+    },
+    "packages": {
+      "title": "Pakiety",
+      "intro": "Wszystko, co theSVG publikuje w npm, w jednym miejscu. Ikony marek, ikony UI i flagi to osobne pakiety, więc dodanie jednego nigdy nie obciąża pozostałych. Każdy pakiet obsługuje tree-shaking, a wersje w obrębie grupy zmieniają się razem.",
+      "groups": {
+        "brand": "Ikony marek",
+        "ui": "Ikony UI",
+        "flags": "Flagi",
+        "tools": "Narzędzia"
+      }
+    },
+    "contact": {
+      "title": "Kontakt",
+      "intro": "Masz pytanie, widzisz błąd albo chcesz zgłosić problem ze znakiem towarowym? Skorzystaj z dowolnego z poniższych kanałów.",
+      "email": {
+        "title": "E-mail",
+        "description": "Wnioski dotyczące znaków towarowych, zgłoszenia DMCA i sprawy ogólne.",
+        "note": "Odpowiadamy w ciągu 48 godzin"
+      },
+      "emails": {
+        "supportSite": "Pomoc w korzystaniu z thesvg: ikony, pobieranie, pakiety i błędy.",
+        "helloSite": "Pytania ogólne, partnerstwa i prasa.",
+        "supportStudio": "Znaki towarowe, DMCA i wnioski właścicieli marek.",
+        "helloStudio": "GLINR Studios, zespół stojący za thesvg."
+      },
+      "issues": {
+        "description": "Zgłaszaj błędy, proś o funkcje lub przesyłaj poprawki ikon.",
+        "action": "Utwórz zgłoszenie",
+        "note": "Najlepsze do spraw technicznych",
+        "title": "GitHub Issues"
+      },
+      "discussions": {
+        "description": "Zadawaj pytania, dziel się pomysłami i poznaj społeczność.",
+        "action": "Rozpocznij dyskusję",
+        "note": "Najlepsze do pytań ogólnych",
+        "title": "GitHub Discussions"
+      },
+      "trademark": {
+        "title": "Wniosek dotyczący znaku towarowego",
+        "description": "Jesteś właścicielem marki? Poproś o usunięcie lub aktualizację ikony albo dodaj zasady użycia.",
+        "action": "Złóż wniosek",
+        "note": "Prośby o usunięcie realizujemy w ciągu 24 godzin"
+      },
+      "policy": {
+        "title": "Zasady dotyczące znaków towarowych",
+        "p1": "Wszystkie logo i znaki towarowe w thesvg.org są własnością ich właścicieli. Ikony służą wyłącznie do identyfikacji i celów programistycznych. Nie jesteśmy powiązani z żadną z wymienionych marek ani przez nie popierani.",
+        "p2": "Jeśli jesteś właścicielem marki i chcesz usunąć lub zaktualizować swoją ikonę, {{email}} lub przeczytaj pełne {{policy}}. Prośby o usunięcie realizujemy w ciągu 24 godzin.",
+        "emailLink": "napisz do nas",
+        "policyLink": "Zasady dotyczące znaków towarowych"
+      }
+    },
+    "compare": {
+      "badge": "Uczciwe porównanie",
+      "title": "Porównaj biblioteki ikon marek",
+      "intro": "Porównanie siedmiu popularnych bibliotek ikon pod kątem funkcji, narzędzi i ekosystemu. Zależy nam na rzetelności, każda biblioteka ma mocne strony. Wybierz tę, która pasuje do Twojego projektu.",
+      "milestone": {
+        "badge": "Kamień milowy 2026",
+        "title": "{{count}} ikon marek w trzy miesiące",
+        "cta": "Przeczytaj wpis"
+      },
+      "table": {
+        "feature": "Funkcja"
+      },
+      "sections": {
+        "coverage": "Pokrycie ikon marek",
+        "tooling": "Narzędzia dla programistów",
+        "ecosystem": "Ekosystem i wtyczki",
+        "governance": "Zarządzanie i jakość"
+      },
+      "when": "Kiedy czego używać",
+      "faq": "Częste pytania",
+      "note": "Uwaga o rzetelności",
+      "browse": "Przeglądaj ikony ({{count}})"
+    },
+    "extensions": {
+      "title": "Rozszerzenia i integracje",
+      "subtitle": "Używaj ikon theSVG wszędzie tam, gdzie tworzysz, projektujesz i publikujesz.",
+      "newBadge": "Nowe",
+      "mentionsLink": "Zobacz, gdzie wspomniano o thesvg",
+      "jump": "Przejdź do kategorii",
+      "build": {
+        "title": "Zbuduj własne",
+        "body": "API i CDN są w pełni otwarte i nie wymagają uwierzytelniania. Zbuduj wtyczkę, rozszerzenie lub przepływ pracy, a potem otwórz PR, aby trafiły na tę listę.",
+        "github": "Zobacz na GitHubie",
+        "cdn": "Dokumentacja CDN"
+      },
+      "cat": {
+        "npm": {
+          "label": "Biblioteki i SDK",
+          "description": "Instaluj i importuj ikony marek w swoim projekcie"
+        },
+        "editors": {
+          "label": "Rozszerzenia edytorów",
+          "description": "Szukaj i wstawiaj ikony bez wychodzenia z edytora"
+        },
+        "design": {
+          "label": "Narzędzia projektowe",
+          "description": "Przeciągaj ikony marek do swoich projektów"
+        },
+        "developer": {
+          "label": "Narzędzia programistyczne",
+          "description": "CLI, CDN i API do dostępu programowego"
+        },
+        "ai": {
+          "label": "AI i automatyzacja",
+          "description": "Daj agentom AI i launcherom dostęp do ikon marek"
+        },
+        "integrations": {
+          "label": "Integracje",
+          "description": "Używaj theSVG w narzędziach no-code i kreatywnych"
+        },
+        "frameworks": {
+          "label": "Komponenty dla frameworków",
+          "description": "Natywne komponenty dla wybranego frameworka"
+        },
+        "mobile-native": {
+          "label": "Aplikacje mobilne i natywne",
+          "description": "Używaj ikon w aplikacjach na iOS, Android i wieloplatformowych"
+        }
+      },
+      "cta": {
+        "install": "Zainstaluj",
+        "buildThis": "Zbuduj to",
+        "docs": "Dokumentacja",
+        "browseLibraries": "Przeglądaj biblioteki",
+        "browseSets": "Przeglądaj zestawy",
+        "comingSoon": "Wkrótce",
+        "viewSkills": "Zobacz na skills.sh",
+        "viewSource": "Zobacz kod źródłowy",
+        "trackProgress": "Śledź postępy"
+      }
+    },
+    "mentions": {
+      "title": "Wspomniano o nas",
+      "intro": "Projekty korzystające z thesvg, listy, które go zawierają, i strony, które o nim piszą.",
+      "total": "Wzmianki: {{count}}",
+      "groups": {
+        "code": {
+          "label": "Użycie w kodzie",
+          "blurb": "Projekty, które pobierają ikony thesvg, zależą od nich lub dołączają je do swojego kodu."
+        },
+        "list": {
+          "label": "Na wybranych listach",
+          "blurb": "Katalogi i listy typu awesome, które odsyłają do thesvg."
+        },
+        "editorial": {
+          "label": "Napisali o nas",
+          "blurb": "Recenzje i artykuły."
+        },
+        "more": {
+          "label": "Więcej wzmianek"
+        }
+      },
+      "summary": {
+        "code": "Użycia w kodzie: {{count}}",
+        "list": "Wybrane listy: {{count}}",
+        "editorial": "Publikacje: {{count}}"
+      },
+      "evidence": {
+        "pr": "PR",
+        "commit": "Commit",
+        "sr": "dodający thesvg (otwiera się w nowej karcie)"
+      },
+      "invite": {
+        "title": "Znasz stronę, która wspomina o thesvg?",
+        "body": "Utwórz zgłoszenie z linkiem, a dodamy ją tutaj.",
+        "cta": "Utwórz zgłoszenie"
+      }
+    },
+    "integrations": {
+      "drawio": {
+        "title": "Biblioteki kształtów dla draw.io / diagrams.net",
+        "subtitle": "Ikony marek i narzędzi deweloperskich, gotowe do wstawienia na diagramy.",
+        "howTitle": "Jak zaimportować bibliotekę",
+        "step1": "Otwórz draw.io (lub diagrams.net) z diagramem, nad którym pracujesz.",
+        "step2": "Na dole lewego panelu Shapes kliknij ikonę siatki z etykietą \"More Shapes\".",
+        "step3": "W otwartym oknie przewiń w dół i wybierz \"Open Library from Device...\".",
+        "step4": "Wskaż pobrany plik .xml z wybraną kategorią.",
+        "step5": "Ikony pojawią się jako nowy panel w lewym pasku bocznym, gotowe do przeciągnięcia na obszar roboczy.",
+        "libraries": "Biblioteki kategorii: {{count}}",
+        "cardBlurb": "Logo marek i narzędzi z kategorii {{label}}, gotowe do przeciągnięcia na diagram.",
+        "download": "Pobierz .xml"
+      },
+      "iconCount": "Ikony: {{count}}",
+      "excalidraw": {
+        "title": "Biblioteki kształtów dla Excalidraw",
+        "intro": "Biblioteki Excalidraw do pobrania z ikonami marek i narzędzi deweloperskich, pogrupowane według kategorii, do diagramów architektury i produktów.",
+        "howTitle": "Jak zaimportować",
+        "step1": "Otwórz Excalidraw i rozwiń panel biblioteki kształtów po prawej stronie paska narzędzi.",
+        "step2": "Kliknij menu \"...\" u góry panelu biblioteki i wybierz \"Open\".",
+        "step3": "Wybierz pobrany plik .excalidrawlib.",
+        "step4": "Ikony trafią do Twojej osobistej biblioteki, gotowe do przeciągnięcia na obszar roboczy.",
+        "libraries": "Biblioteki: {{count}}",
+        "librariesNote": "Każdy plik to samodzielna biblioteka .excalidrawlib, którą można wczytać osobno.",
+        "download": "Pobierz"
+      },
+      "mermaid": {
+        "title": "Ikony marek dla Mermaid",
+        "subtitle": "Prawdziwe logo na diagramach architektury, bez hostowania obrazów.",
+        "packs": "Pakiety ikon",
+        "packMono": "Ikony monochromatyczne zgodne z currentColor. Najlepsze do diagramów z motywem.",
+        "packColor": "Ikony marek w pełnym kolorze. Najlepsze, gdy logo ma zachować kolory marki.",
+        "step1": "1. Zarejestruj pakiety",
+        "step2": "2. Użyj ikon na diagramie",
+        "footer": "Nazwy ikon odpowiadają slugom w theSVG. Przeszukaj {{library}}, aby znaleźć potrzebną ikonę.",
+        "libraryLink": "bibliotekę"
+      }
+    },
+    "submit": {
+      "title": "Zgłoś ikonę",
+      "intro": "Każda marka zasługuje na miejsce. Dodaj swój SVG, uzupełnij dane i wyślij przez GitHuba.",
+      "how": "Jak to działa",
+      "steps": {
+        "fork": {
+          "title": "Zrób fork repozytorium",
+          "description": "Zrób fork github.com/GLINCKER/thesvg i sklonuj go lokalnie."
+        },
+        "add": {
+          "title": "Dodaj pliki SVG",
+          "description": "Umieść pliki w public/icons/{slug}/, zachowując właściwe nazewnictwo."
+        },
+        "json": {
+          "title": "Zaktualizuj icons.json",
+          "description": "Dodaj swój wpis do src/data/icons.json."
+        },
+        "pr": {
+          "title": "Otwórz PR",
+          "description": "Otwórz pull request. CI sprawdzi plik SVG."
+        }
+      },
+      "requirements": {
+        "title": "Wymagania dotyczące SVG",
+        "valid": "Poprawny kod SVG/XML",
+        "size": "Plik mniejszy niż {{limit}}KB",
+        "scripts": "Bez osadzonych skryptów i odwołań zewnętrznych",
+        "viewBox": "Obecny atrybut viewBox",
+        "gradients": "Gradienty i wielokolorowe SVG mile widziane",
+        "rights": "Masz prawo do rozpowszechniania tej ikony"
+      },
+      "viewRepo": "Zobacz repozytorium",
+      "openIssues": "Otwarte zgłoszenia",
+      "schemaTitle": "Schemat wpisu ikony",
+      "form": {
+        "validation": {
+          "pass": "Wszystkie testy zaliczone",
+          "fail": "Część testów nie przeszła"
+        },
+        "preview": {
+          "title": "Podgląd",
+          "light": "Jasny",
+          "dark": "Ciemny",
+          "empty": "Tu pojawi się Twoja ikona."
+        },
+        "license": {
+          "label": "Licencja",
+          "helpOpen": "Pomóż mi wybrać",
+          "helpHide": "Ukryj",
+          "guide": "Przewodnik po licencjach",
+          "pick": "Wybierz pasującą opcję:",
+          "own": {
+            "title": "Narysowałem to samodzielnie",
+            "hint": "→ CC0 1.0"
+          },
+          "oss": {
+            "title": "Logo projektu open source na licencji MIT / Apache / BSD",
+            "hint": "→ zgodna z licencją projektu"
+          },
+          "ccby": {
+            "title": "Zestaw brandowy opublikowany wprost na CC BY",
+            "hint": "→ CC BY 4.0 (lub CC BY-SA / CC BY-ND)"
+          },
+          "other": {
+            "title": "Znak firmy, własna licencja lub brak pewności",
+            "hint": "→ Inna / własna (zweryfikujemy)"
+          },
+          "select": "Wybierz licencję...",
+          "otherLabel": "Opisz licencję",
+          "otherPlaceholder": "np. Acme Brand Guidelines v2: tylko użytek niekomercyjny",
+          "otherEmpty": "Przy wyborze opcji Inna wymagany jest krótki opis.",
+          "otherTooLong": "Opis musi być krótszy niż {{max}} znaków.",
+          "autoLabel": "Twoje zgłoszenie otrzyma automatycznie etykietę {{label}}, aby opiekun sprawdził je przed scaleniem."
+        },
+        "categories": {
+          "label": "Kategorie",
+          "search": "Wyszukaj lub dodaj kategorię",
+          "remove": "Usuń {{name}}",
+          "addCustom": "Dodaj \"{{name}}\" jako nową kategorię"
+        },
+        "file": {
+          "dropActive": "Upuść tutaj plik SVG",
+          "drop": "Przeciągnij i upuść plik SVG",
+          "hint": "lub kliknij, aby wybrać. Tylko pliki .svg, maks. {{limit}}KB",
+          "remove": "Usuń",
+          "replace": "Zastąp",
+          "pasteLabel": "Lub wklej kod SVG",
+          "usePaste": "Użyj wklejonego SVG",
+          "pastedName": "Wklejony kod"
+        },
+        "name": "Nazwa ikony",
+        "namePlaceholder": "np. Vercel",
+        "slug": "Slug (kebab-case)",
+        "slugPlaceholder": "np. vercel",
+        "website": "Adres strony",
+        "guidelines": "Adres wytycznych marki",
+        "hex": "Kolor hex marki",
+        "submit": "Wyślij przez GitHuba",
+        "copied": "Skopiowano!",
+        "copy": "Kopiuj zgłoszenie",
+        "steps": {
+          "svg": "Upuść lub wklej SVG",
+          "brand": "Marka"
+        },
+        "errors": {
+          "type": "Odrzucono {{name}}: przyjmujemy tylko pliki .svg.",
+          "empty": "Plik {{name}} jest pusty.",
+          "tooBig": "Plik {{name}} znacznie przekracza limit rozmiaru i nie został wczytany.",
+          "notSvg": "Plik {{name}} nie zawiera elementu <svg>.",
+          "read": "Nie udało się odczytać pliku {{name}}."
+        },
+        "hexPicker": "Wybierz kolor",
+        "checks": {
+          "title": "Testy",
+          "empty": "Dodaj SVG, aby uruchomić testy."
+        },
+        "large": {
+          "title": "Zbyt duży, aby wypełnić automatycznie",
+          "body": "Zgłoszenie otworzy się bez SVG. Przed utworzeniem przeciągnij do niego plik .svg.",
+          "copySvg": "Kopiuj SVG",
+          "download": "Pobierz .svg"
+        },
+        "copyFailed": "Nie udało się skopiować: przeglądarka zablokowała dostęp do schowka. Zezwól na dostęp i spróbuj ponownie.",
+        "blocked": {
+          "title": "Zanim wyślesz:",
+          "svg": "Dodaj SVG.",
+          "checks": "Popraw niezaliczone testy: {{names}}",
+          "name": "Wpisz nazwę ikony.",
+          "license": "Wybierz licencję (i opisz ją, jeśli wybrano Inną)."
+        },
+        "draft": {
+          "saved": "Szkic zapisany w tej przeglądarce.",
+          "clear": "Usuń szkic"
+        }
+      },
+      "openGithub": "Otwórz na GitHubie",
+      "pr": "Wolisz pull request? Kroki, zasady, schemat",
+      "other": {
+        "title": "Coś innego?",
+        "update": "Zaktualizuj ikonę",
+        "removal": "Poproś o usunięcie",
+        "flag": "Popraw flagę",
+        "ui": "Zaproponuj ikonę UI",
+        "owner": "Właściciel marki? Napisz na {{email}}."
+      }
+    }
+  },
+  "icon": {
+    "about": {
+      "brandColor": "Kolor marki",
+      "collection": "Część kolekcji {{name}}.",
+      "colorName": "kolor",
+      "filed": "Kategorie: {{categories}}.",
+      "flagNote": "Flaga {{title}} to publiczny symbol państwa lub regionu. Jej pokazanie nie jest stanowiskiem w sprawie suwerenności ani granic.",
+      "free": "Ikonę SVG {{title}} można bezpłatnie pobrać z theSVG.",
+      "heading": "O ikonie {{title}}",
+      "noModify": "Nie modyfikuj znaku i nie sugeruj poparcia marki.",
+      "officialAssets": "Oficjalne materiały marki:",
+      "restricted": "Użycie ograniczone warunkami właściciela: {{license}}",
+      "serviceNote": "Ikona usługi do diagramów architektury i dokumentacji.",
+      "trademark": "„{{title}}” jest znakiem towarowym swojego właściciela i jest pokazywany wyłącznie w celu identyfikacji.",
+      "use": "Używaj z React, Vue, Svelte lub zwykłym HTML przez npm, CLI albo CDN:",
+      "useLabel": "Użycie",
+      "usePersonal": "Osobiste i komercyjne",
+      "useRestricted": "Tylko identyfikacja marki, bez modyfikacji",
+      "useTrademark": "Identyfikacja i odniesienie",
+      "variantsLine": "Liczba wariantów: {{count}} ({{names}})."
+    },
+    "card": {
+      "copiedAria": "Skopiowano {{title}} {{format}}",
+      "copiedToast": "Skopiowano {{format}}!",
+      "copyAria": "Kopiuj {{title}} {{format}}",
+      "downloadSvg": "Pobierz SVG",
+      "favAdd": "Dodaj {{title}} do ulubionych",
+      "favRemove": "Usuń {{title}} z ulubionych",
+      "quickPreview": "Szybki podgląd",
+      "quickPreviewAria": "Szybki podgląd {{title}}",
+      "view": "Zobacz szczegóły ikony {{title}}"
+    },
+    "common": {
+      "beta": "Beta",
+      "copied": "Skopiowano",
+      "copy": "Kopiuj",
+      "download": "Pobierz"
+    },
+    "contribute": {
+      "issue": "Poproś przez zgłoszenie",
+      "missingBetter": "Brakuje lepszej wersji?",
+      "missingBetterGuidelines": "Brakuje lepszej wersji lub linku do wytycznych?",
+      "missingVariant": "Brakuje wariantu?",
+      "missingVariantGuidelines": "Brakuje wariantu lub linku do wytycznych?",
+      "note": "Poprawki społeczności trafiają do następnej wersji",
+      "pr": "Wyślij PR"
+    },
+    "detail": {
+      "addFavorite": "Dodaj do ulubionych",
+      "alsoAvailableAs": "Dostępne także jako",
+      "alsoKnownAs": "Znane także jako",
+      "alsoUiIcon": "Także jako ikona UI",
+      "authBadge": "Plakietka uwierzytelniania",
+      "brandGuidelines": "Wytyczne marki",
+      "brandLogo": "Logo marki",
+      "breadcrumb": "Ścieżka nawigacji",
+      "categories": "Kategorie",
+      "category": "Kategoria",
+      "compareOriginal": "Porównaj z oryginałem",
+      "currentVersion": "Obecna wersja",
+      "familyOf": "Rodzina {{title}}",
+      "glassMark": "Szklany znak do interfejsów",
+      "home": "Strona główna",
+      "license": "Licencja",
+      "partOf": "Część {{title}}",
+      "partOfGoogle": "Część Google 2026",
+      "previousVersion": "Poprzednia wersja",
+      "refresh": "Zobacz odświeżenie z {{year}} roku",
+      "relatedIn": "Powiązane w kategorii {{category}}",
+      "removeFavorite": "Usuń z ulubionych",
+      "variants": "Warianty",
+      "viewAll": "Zobacz wszystkie"
+    },
+    "download": {
+      "aria": "Pobierz SVG {{title}}",
+      "copyLabel": "kopiuj",
+      "dataUri": "Data URI",
+      "done": "Gotowe",
+      "downloadLabel": "pobierz",
+      "errCopy": "Kopiowanie nie powiodło się. Spróbuj ponownie.",
+      "errExport": "Eksport {{format}} nie powiódł się. Spróbuj ponownie.",
+      "export": "Eksportuj {{title}}",
+      "more": "Więcej formatów do pobrania",
+      "raster": "Rastrowe",
+      "vector": "Wektorowe"
+    },
+    "family": {
+      "allCategory": "Wszystkie: {{category}}",
+      "allFamilies": "Wszystkie rodziny",
+      "allIcons": "Wszystkie ikony {{title}}",
+      "allLogos": "Wszystkie logo {{title}}",
+      "badge": "{{title}} · Rodzina marek",
+      "brandFamilies": "Rodziny marek",
+      "flagshipProducts": "Flagowe produkty",
+      "flagships": "Flagowe",
+      "fullSet": "Pełny zestaw",
+      "iconsCount": "Ikony: {{count}}",
+      "indexIntro": "Oficjalne logo pogrupowane według właściciela: cała linia Amazon, Google lub Microsoft w jednym miejscu, ze wszystkimi wariantami. Liczba rodzin: {{count}}.",
+      "indexTitle": "Wszystkie produkty marek, z którymi tworzysz",
+      "jump": "Przejdź do grupy",
+      "logosCount": "Logo: {{count}}",
+      "mainLogo": "Główne logo {{title}}",
+      "moreFamilies": "Więcej rodzin marek",
+      "moreFrom": "Więcej od {{title}}",
+      "nVariants": "Warianty: {{count}}",
+      "oneVariant": "1 wariant",
+      "open": "Otwórz",
+      "showMore": "Pokaż więcej ({{count}})",
+      "statCategories": "kategorie",
+      "statLogos": "logo",
+      "statVariants": "warianty",
+      "submitMissing": "Zgłoś brakujące logo {{title}}",
+      "viewAllN": "Zobacz wszystkie ({{count}})"
+    },
+    "feedback": {
+      "helpful": "Przydatne?",
+      "no": "Ta ikona nie jest przydatna",
+      "reason": {
+        "missingVariant": "Brak wariantu",
+        "other": "Inne",
+        "outdated": "Nieaktualne logo",
+        "wrongColors": "Błędne kolory"
+      },
+      "reset": "Zresetuj swoją opinię",
+      "review": "Cieszymy się, że pomogło. Zostawisz opinię?",
+      "thanks": "Dzięki!",
+      "thanksIssue": "Dzięki, otwarto zgłoszenie",
+      "whatsWrong": "Co jest z nią nie tak?",
+      "yes": "Ta ikona jest przydatna"
+    },
+    "glow": {
+      "hint": "Przełącz poświatę tła",
+      "off": "Poświata wyłączona",
+      "on": "Poświata włączona",
+      "turnOff": "Wyłącz poświatę tła",
+      "turnOn": "Włącz poświatę tła"
+    },
+    "grid": {
+      "none": "Nie znaleziono ikon",
+      "submit": "Zgłoś tę ikonę",
+      "tryDifferent": "Spróbuj innej frazy lub kategorii"
+    },
+    "import": {
+      "loading": "Wczytywanie biblioteki ikon...",
+      "placeholder": "Importuj z biblioteki, spróbuj 'gmail 2026', 'github'...",
+      "try": "Spróbuj"
+    },
+    "inspector": {
+      "aria": "Obejrzyj {{title}} w powiększeniu",
+      "background": "Tło: {{name}}",
+      "description": "Powiększ, aby sprawdzić krawędzie i krzywe względem standardowej siatki projektowej ikon. To przeskalowana grafika wektorowa, a nie wycinek rastrowy, więc jest ostra w każdym rozmiarze.",
+      "grid": "Siatka",
+      "title": "Inspektor pikseli {{title}}",
+      "transparent": "Przezroczyste",
+      "zoomIn": "Powiększ",
+      "zoomOut": "Pomniejsz"
+    },
+    "jsdelivr": {
+      "title": "Kopiuj adres CDN jsDelivr"
+    },
+    "links": {
+      "official": "Oficjalne linki"
+    },
+    "modal": {
+      "cliCommand": "Polecenie CLI",
+      "copiedStatus": "Skopiowano {{what}}",
+      "guidelines": "Wytyczne",
+      "viewFull": "Zobacz pełne szczegóły"
+    },
+    "newBadge": {
+      "refresh": "odświeżenie {{year}}"
+    },
+    "openIn": {
+      "aria": "Otwórz SVG w edytorze",
+      "copyFor": "Kopiuj dla {{app}}",
+      "couldNot": "Nie udało się otworzyć.",
+      "downloadFor": "Pobierz dla {{app}}",
+      "hint": {
+        "codepen": "Otwórz w nowym penie z wypełnionym HTML",
+        "figma": "Skopiuj do schowka, a potem wklej na obszar roboczy Figma",
+        "filagram": "Edytuj, optymalizuj lub konwertuj w przeglądarce partnera",
+        "illustrator": "Pobierz .svg, a potem File → Open w Illustrator lub Photoshop",
+        "jsfiddle": "Otwórz w nowym fiddle z wypełnionym HTML",
+        "sketch": "Skopiuj do schowka, a potem wklej na artboard Sketch"
+      },
+      "inspect": "Sprawdź w przeglądarce SVG",
+      "open": "Otwórz w",
+      "opened": "Otwarto w nowej karcie.",
+      "targets": "Cele: {{count}}"
+    },
+    "png": {
+      "error": "Nie udało się przekonwertować tego SVG na PNG. Spróbuj innego wariantu.",
+      "title": "Eksportuj PNG"
+    },
+    "preview": {
+      "ariaCopied": "Skopiowano kod SVG",
+      "ariaCopy": "Kopiuj kod SVG {{title}}",
+      "copied": "Skopiowano!",
+      "copy": "Kliknij, aby skopiować SVG",
+      "failed": "Nie udało się skopiować"
+    },
+    "quality": {
+      "footnote": "To miara kompletności zasobów tej ikony, a nie ocena marki ani samej grafiki. Pomóż uzupełnić braki przez linki poniżej.",
+      "hint": {
+        "licenseMissing": "Nie podano licencji",
+        "linked": "Podlinkowane",
+        "meta": "Kategorie: {{count}}",
+        "metaAliases": "Aliasy, kategorie: {{count}}",
+        "noGuidelines": "Brak linku do wytycznych",
+        "onlyDefault": "Tylko wariant domyślny",
+        "variantsCount": "Warianty: {{count}}"
+      },
+      "row": {
+        "guidelines": "Wytyczne",
+        "license": "Licencja",
+        "metadata": "Metadane",
+        "variants": "Warianty"
+      },
+      "title": "Kompletność"
+    },
+    "quick": {
+      "copyCommand": "Kopiuj polecenie {{name}}",
+      "label": "Jak używać tej ikony",
+      "notOnNpm": "{{name}} nie jest jeszcze dostępne w npm. Użyj CLI lub CDN.",
+      "packageManager": "Menedżer pakietów",
+      "title": "Jak używać"
+    },
+    "variant": {
+      "dark": "Ciemny",
+      "default": "Domyślny",
+      "light": "Jasny",
+      "lockup": "Lockup",
+      "lockupDark": "Lockup ciemny",
+      "mono": "Mono",
+      "suffix": "wariant {{name}}",
+      "wordmark": "Logotyp",
+      "wordmarkDark": "Logotyp ciemny",
+      "wordmarkLight": "Logotyp jasny"
+    },
+    "viewer": {
+      "addSvg": "Dodaj SVG, aby zobaczyć informacje o pliku.",
+      "bgChecker": "Tło w szachownicę",
+      "bgDark": "Ciemne tło",
+      "bgLight": "Jasne tło",
+      "cannotRender": "Nie można wyrenderować, sprawdź składnię SVG powyżej.",
+      "chars": "zn.",
+      "clear": "Wyczyść",
+      "copySvg": "Kopiuj SVG",
+      "downloadSvg": "Pobierz .svg",
+      "elements": "Elementy",
+      "empty": "pusto",
+      "errAutoload": "Nie udało się automatycznie wczytać tej ikony.",
+      "errClipboard": "Zapis do schowka nie powiódł się.",
+      "errNoIcon": "W bibliotece nie ma ikony o slugu \"{{slug}}\".",
+      "errNotSvg": "To nie wygląda na poprawny plik SVG.",
+      "errRead": "Nie udało się odczytać pliku.",
+      "errTooLarge": "Plik jest większy niż 2 MB. Użyj mniejszego SVG.",
+      "fileInfo": "Informacje o pliku",
+      "format": "Formatuj",
+      "formatHint": "formatuj",
+      "gradients": "Gradienty",
+      "height": "Wysokość",
+      "indent": "wcięcie",
+      "invalid": "niepoprawny",
+      "lines": "w.",
+      "loading": "Wczytywanie {{slug}} z biblioteki...",
+      "masks": "Maski/przycięcia",
+      "minify": "Minifikuj",
+      "no": "Nie",
+      "openInEditor": "Otwórz w edytorze",
+      "pageIntro": "Wklej, upuść lub zaimportuj SVG. Sformatuj XML, obejrzyj na dowolnym tle, sprawdź viewBox i wymiary i otwórz w ulubionym edytorze. Wszystko działa w przeglądarce. Nic nie jest przesyłane.",
+      "pageTitle": "Przeglądarka SVG",
+      "partnerText": "Chcesz edytować, optymalizować lub konwertować do PNG, JPG, PDF albo WebP? Filagram ma narzędzia do cięższych zadań.",
+      "pasteHint": "Wklej, upuść lub zaimportuj SVG, aby zobaczyć podgląd",
+      "poweredBy": "Działa dzięki Filagram",
+      "preview": "Podgląd",
+      "size": "Rozmiar",
+      "upload": "Prześlij",
+      "valid": "poprawny svg",
+      "visit": "Odwiedź Filagram",
+      "width": "Szerokość",
+      "yes": "Tak"
+    }
+  },
+  "docs": {
+    "ui": {
+      "navLabel": "Nawigacja po dokumentacji",
+      "onThisPage": "Na tej stronie",
+      "askAi": "Zapytaj AI",
+      "openIn": "Otwórz w {{name}}",
+      "copy": "Kopiuj",
+      "copied": "Skopiowano",
+      "copyFailed": "Nie udało się skopiować",
+      "copyLinkTo": "Kopiuj link do: {{title}}",
+      "editOnGithub": "Edytuj tę stronę na GitHubie",
+      "thanks": "Dziękujemy za opinię",
+      "wasHelpful": "Czy ta strona była pomocna?",
+      "helpfulYes": "Tak, ta strona była pomocna",
+      "helpfulNo": "Nie, ta strona nie była pomocna",
+      "docsBadge": "Dokumentacja",
+      "source": "Źródło",
+      "relatedQuestions": "Powiązane pytania",
+      "seeAllFaq": "Zobacz całe FAQ"
+    },
+    "nav": {
+      "groups": {
+        "getting-started": "Pierwsze kroki",
+        "frameworks-tools": "Frameworki i narzędzia",
+        "guides": "Poradniki",
+        "reference": "Dokumentacja referencyjna"
+      },
+      "items": {
+        "overview": "Przegląd",
+        "cdn": "CDN / HTML",
+        "react": "React",
+        "vue": "Vue",
+        "svelte": "Svelte",
+        "react-native": "React Native",
+        "cli": "CLI",
+        "api": "REST API",
+        "mcp": "Asystenci AI (MCP)",
+        "recipes": "Przepisy",
+        "best-practices": "Dobre praktyki",
+        "flags": "Flagi",
+        "tricks": "Sztuczki",
+        "migration": "Migracja",
+        "faq": "FAQ"
+      }
+    },
+    "home": {
+      "heading": "Dokumentacja i poradniki",
+      "intro": "Wszystko o korzystaniu z ikon marek (ponad {{total}}): poradniki dla frameworków, praktyczne przepisy, dobre praktyki, sztuczki, przewodniki migracji i FAQ.",
+      "gettingStartedTitle": "Pierwsze kroki",
+      "gettingStartedBody": "Wybierz poradnik pasujący do sposobu, w jaki budujesz. Kilka znanych ikon w React, Vue lub Svelte: użyj odpowiedniego pakietu. Zestaw otwarty lub duży (selektor, strona katalogu): użyj poradnika CDN, nie powiększa on paczki bez względu na liczbę wyświetlanych ikon. Ikony we własnym repozytorium: użyj CLI. Podłączanie asystenta AI: zobacz poradnik MCP.",
+      "cards": {
+        "flags": "Flagi państw i regionów: kształty, rozmiary, dostępność, pomocnik locale, wyszukiwanie i przeglądarka.",
+        "recipes": "Konkretne wzorce: plakietki stosu technologicznego, selektory ikon, dostępne przyciski i więcej.",
+        "best-practices": "Rozmiary, wybór wariantu, przypinanie wersji w CDN i poprawny tryb ciemny.",
+        "tricks": "Drobne techniki: dynamiczne ikony po slugu, przekolorowanie maską CSS, wstępne ładowanie.",
+        "migration": "Migracja z Simple Icons lub svgl oraz wybór między theSVG, Iconify i Lucide.",
+        "faq": "Licencje, brakujące warianty, limity zapytań i inne częste pytania."
+      }
+    },
+    "guides": {
+      "cdn": {
+        "label": "CDN / czysty HTML",
+        "summary": "Bez instalacji i bez budowania. Skieruj tag <img> na adres CDN. Działa bez JavaScriptu."
+      },
+      "react": {
+        "label": "React",
+        "summary": "Typowane komponenty z obsługą tree-shakingu. Domyślnie działają jako Server Component, bez \"use client\"."
+      },
+      "vue": {
+        "label": "Vue",
+        "summary": "Typowane komponenty Vue 3 oparte na funkcjach render. Kompilator SFC nie jest potrzebny."
+      },
+      "svelte": {
+        "label": "Svelte",
+        "summary": "Typowane komponenty dla Svelte 4 i 5. Zwykły znacznikowy kod bez API dostępnych tylko w przeglądarce, więc renderuje się identycznie podczas SSR w SvelteKit i po stronie klienta, bez onMount i bez opakowania tylko dla klienta."
+      },
+      "react-native": {
+        "label": "React Native",
+        "summary": "Renderuje przez react-native-svg. Działa w Expo Go bez wtyczki konfiguracyjnej i bez natywnej konfiguracji."
+      },
+      "cli": {
+        "label": "CLI (kopie w repozytorium)",
+        "summary": "Kopiuje pliki ikon prosto do projektu, w stylu shadcn. Bez zależności w czasie działania."
+      },
+      "api": {
+        "label": "REST API",
+        "summary": "Statyczny JSON z cache CDN. Bez uwierzytelniania i bez dynamicznego wyszukiwania: pobierz manifest raz i filtruj po stronie klienta."
+      },
+      "mcp": {
+        "label": "Asystenci AI (MCP)",
+        "summary": "Lokalny serwer MCP (stdio), który daje asystentom AI narzędzia do wyszukiwania i pobierania ikon. Ten sam blok JSON mcpServers działa w pliku konfiguracyjnym każdego klienta zgodnego z MCP (Claude Desktop, Claude Code, Cursor, Windsurf). Położenie pliku sprawdź w dokumentacji klienta."
+      }
+    },
+    "snippets": {
+      "basic-usage": "Podstawowe użycie",
+      "automatic-dark-mode-no-js": "Automatyczny tryb ciemny (bez JS)",
+      "install": "Instalacja",
+      "usage": "Użycie",
+      "variants": "Warianty",
+      "individual-import-smallest-bundle": "Pojedynczy import (najmniejsza paczka)",
+      "nuxt-3-explicit-import-no-auto-import-config-needed": "Nuxt 3 (jawny import, bez konfiguracji auto-importu)",
+      "expo-router-screen": "Ekran Expo Router",
+      "add-one-icon": "Dodaj jedną ikonę",
+      "add-several-as-typed-jsx": "Dodaj kilka jako typowany JSX",
+      "search-the-catalog": "Przeszukaj katalog",
+      "in-a-dockerfile-ci-build-step": "W Dockerfile / kroku budowania CI",
+      "full-icon-manifest": "Pełny manifest ikon",
+      "categories-with-counts": "Kategorie z liczbą ikon",
+      "direct-svg": "Bezpośredni SVG",
+      "jsdelivr-mirror-recommended-for-high-traffic": "Kopia lustrzana jsDelivr (zalecana przy dużym ruchu)",
+      "mcp-config-claude-desktop-cursor-etc": "Konfiguracja MCP (Claude Desktop, Cursor itd.)",
+      "dynamic-icon": "Dynamiczna ikona",
+      "onerror-fallback": "Zastępnik przez onError",
+      "css-mask-recolor": "Przekolorowanie maską CSS",
+      "bulk-add": "Dodawanie zbiorcze",
+      "preload-hint": "Wskazówka preload",
+      "client-side-filter": "Filtrowanie po stronie klienta",
+      "html-jsx": "HTML / JSX",
+      "markdown-readme": "Markdown (README)",
+      "react": "React",
+      "option-a-skip-optimization-for-this-image": "Opcja A: pomiń optymalizację tego obrazu",
+      "option-b-allow-svgs-from-the-icon-domain": "Opcja B: zezwól na SVG z domeny ikon",
+      "package-json-script": "Skrypt w package.json",
+      "dockerfile": "Dockerfile",
+      "before-after": "Przed / po"
+    },
+    "bestPractices": {
+      "intro": "Rozmiary, wybór wariantu, przypinanie wersji w CDN i tryb ciemny, zrobione porządnie.",
+      "cdn-vs-components": {
+        "title": "CDN <img> do siatek, komponenty do znanego zestawu",
+        "body": "Renderujesz setki lub tysiące ikon (selektor, katalog)? Użyj wzorca CDN <img>: nie powiększa paczki bez względu na liczbę ikon. Nazwane importy z @thesvg/react, @thesvg/vue lub @thesvg/svelte zostaw dla małego, stałego zestawu ikon wskazanych wprost w kodzie, gdzie tree-shaking zachowuje tylko to, czego używasz."
+      },
+      "set-dimensions": {
+        "title": "Zawsze ustawiaj width i height",
+        "body": "Element <img> nie ma własnego rozmiaru, dopóki się nie wczyta, więc ikona bez jawnych width/height (lub zarezerwowanych proporcji) powoduje przesunięcia układu podczas ładowania. Ustaw oba atrybuty na każdej ikonie, także na tych skalowanych tylko klasami CSS."
+      },
+      "recolor-mono": {
+        "title": "Zmieniaj kolor przez wariant mono, nie filtrami CSS",
+        "body": "Ikona ma pasować do dowolnego koloru tekstu? Użyj wariantu mono w komponencie inline (dziedziczy currentColor) zamiast sztuczek z CSS filter: invert(). Filtry są stratne i nie odwzorowują dowolnych wartości hex."
+      },
+      "pin-jsdelivr": {
+        "title": "Przypnij kopię jsDelivr do wydania, nie do @latest",
+        "body": "cdn.jsdelivr.net/npm/@thesvg/static@latest/... śledzi najnowsze wydanie. W produkcji przypnij konkretną wersję (np. @thesvg/static@{{ref}}, bieżące wydanie), aby zmiana nazwy lub usunięcie w źródle nie zmieniły po cichu tego, co renderuje Twoja aplikacja."
+      },
+      "picture-dark-mode": {
+        "title": "Do trybu ciemnego użyj <picture>, nie JS",
+        "body": "Ikony z wariantami light i dark można przełączać samym zapytaniem media w CSS przez <picture>: bez JavaScriptu wykrywającego motyw i bez mignięcia złego wariantu przy hydratacji."
+      },
+      "high-traffic": {
+        "title": "Aplikacje z dużym ruchem: kopia lustrzana zamiast hotlinków na dużą skalę",
+        "body": "Ścieżka /icons/* w thesvg.org korzysta z cache CDN i jest darmowa na dużą skalę, ale aplikacje produkcyjne z bardzo dużym ruchem powinny raczej używać kopii jsDelivr lub hostować ikony samodzielnie po sklonowaniu repozytorium, aby skok ruchu u Ciebie nie zależał od dostępności thesvg.org."
+      }
+    },
+    "tricks": {
+      "intro": "Drobne techniki, które warto znać.",
+      "dynamic-slug": {
+        "title": "Renderuj dowolną ikonę po slugu bez importowania",
+        "body": "Gdy ikona jest znana dopiero w czasie działania (integracje podłączone przez użytkownika, pole w CMS), nie importuj wszystkich możliwych komponentów. Zbuduj adres CDN bezpośrednio ze sluga: działa dla każdej z ponad 6,500 ikon, bez importu zbiorczego i bez kosztu w paczce."
+      },
+      "fallback-slug": {
+        "title": "Łagodna obsługa nieznanego sluga",
+        "body": "Jeśli slug może nie istnieć w katalogu (np. pochodzi od użytkownika), po błędzie wczytywania podmień obraz na ikonę zastępczą zamiast pokazywać uszkodzony obrazek."
+      },
+      "css-mask": {
+        "title": "Przekoloruj ikonę w tagu <img> maską CSS",
+        "body": "Tag <img> nie dziedziczy currentColor tak jak komponent z SVG inline. Aby mimo to zmienić kolor samym CSS, użyj ikony jako maski zamiast obrazu tła."
+      },
+      "bulk-add": {
+        "title": "Dodaj wiele ikon jednym poleceniem",
+        "body": "Dodaj kilka ikon prosto do repozytorium jednym wywołaniem. Przydatne w CI odciętym od sieci lub gdy wolisz trzymać ikony we własnym kodzie zamiast pobierać je w czasie działania."
+      },
+      "preload": {
+        "title": "Wczytaj wstępnie główne logo, aby uniknąć mignięcia",
+        "body": "Ikona marki widoczna od razu po wczytaniu strony (główne logo, plakietka integracji nad linią przewijania) zyskuje na wskazówce preload: przeglądarka pobierze ją zawczasu, nie czekając na odkrycie tagu <img> podczas układania strony."
+      },
+      "client-search": {
+        "title": "Przeszukuj katalog po stronie klienta bez pakietu",
+        "body": "Budujesz własny selektor ikon? Pobierz manifest raz i filtruj go w pamięci: bez pakietu wyszukiwania i bez żądania sieciowego przy każdym naciśnięciu klawisza."
+      }
+    },
+    "recipes": {
+      "intro": "Konkretne wzorce, każdy pod rzeczywisty przypadek użycia.",
+      "tech-stack-badges": {
+        "title": "Rząd plakietek „zbudowane z” dla stosu technologicznego",
+        "description": "Najczęstszy przypadek: rząd logo na stronie docelowej lub w README pokazujący, z czego zbudowano produkt. Zwykłe tagi CDN <img>, bez instalacji."
+      },
+      "icon-picker": {
+        "title": "Selektor ikon z wyszukiwaniem (combobox)",
+        "description": "Pobierz manifest raz po zamontowaniu, filtruj po stronie klienta przy każdym klawiszu i renderuj wyniki z adresem CDN. Bez biblioteki wyszukiwania i bez żądań na każdy klawisz."
+      },
+      "nextjs-image": {
+        "title": "Ikony z komponentem <Image> z Next.js",
+        "description": "Wbudowany optymalizator obrazów w Next domyślnie nie rasteryzuje SVG. Wyłącz optymalizację dla obrazu albo zezwól na SVG z domeny ikon. Zwykły tag <img> jest prostszy w większości przypadków i całkowicie to omija."
+      },
+      "accessible-icon-button": {
+        "title": "Dostępny przycisk z samą ikoną",
+        "description": "Ikona bez widocznej etykiety potrzebuje dostępnej nazwy w inny sposób: aria-label z rolą lub tekstu ukrytego wizualnie, aby czytniki ekranu odczytały ją poprawnie."
+      },
+      "logo-strip-fallback": {
+        "title": "Pasek logo integracji i partnerów z zastępnikiem",
+        "description": "Katalog integracji podłączonych przez użytkownika lub zewnętrznych, gdzie slug może nie istnieć w katalogu (literówka, zmiana nazwy marki, jeszcze niedodana). Pokaż zastępnik zamiast uszkodzonego obrazka."
+      },
+      "cli-in-ci": {
+        "title": "Kopiowanie ikon w CI lub podczas budowania zamiast w czasie działania",
+        "description": "Przy budowaniu bez sieci lub gdy ikony mają trafić do artefaktu zamiast być pobierane na żądanie, uruchom CLI jako krok budowania."
+      }
+    },
+    "migration": {
+      "title": "Migracja z innych bibliotek",
+      "intro": "Pełne porównanie funkcji znajdziesz w [/compare](/compare). Poniżej krótka, praktyczna wersja.",
+      "from-simple-icons": {
+        "title": "Migracja z Simple Icons",
+        "summary": "Simple Icons oferuje tylko mono (jeden kolor, bez wariantów light, dark i wordmark), ma za sobą lata zaufania społeczności i szerokie wsparcie narzędzi. Większość slugów marek przenosi się bez zmian; główna różnica to wybór wariantu.",
+        "p1": "Aplikacje React używające komponentów react-icons z prefiksem Si (SiGithub, SiVercel) przechodzą na odpowiedni nazwany eksport z @thesvg/react (Github, Vercel).",
+        "p2": "Simple Icons dostarcza jeden znak na markę. Najbliższym odpowiednikiem jest domyślny wariant theSVG; użyj mono, jeśli zależy Ci na jednokolorowym zachowaniu znanym z Simple Icons.",
+        "p3": "Jeśli slug nie istnieje jeszcze w katalogu theSVG, poproś o niego przez /submit zamiast zakładać pełną zgodność. Pokrycie różni się w zależności od marki."
+      },
+      "from-svgl": {
+        "title": "Migracja z svgl",
+        "summary": "svgl to oparta na SvelteKit przeglądarka SVG marek z wariantami kolorowymi i logotypami, ale bez pakietu npm: kod SVG kopiuje się ręcznie. Jeśli pracujesz poza Svelte lub chcesz instalowalny pakiet, theSVG oferuje to samo oraz CLI, REST API i pakiety dla frameworków.",
+        "p1": "Ręcznie wklejany kod SVG zastępuje adres CDN lub import z pakietu: koniec z ponownym kopiowaniem po zmianie logo u źródła.",
+        "p2": "Model wariantów svgl (kolor i wordmark) odpowiada w theSVG wariantom default i wordmark; theSVG ma też mono, light i dark tam, gdzie są dostępne.",
+        "p3": "Zostajesz przy Svelte: zastąp ręcznie skopiowany kod komponentami @thesvg/svelte (zobacz poradnik Svelte powyżej), aby zyskać typy i przyszłe aktualizacje."
+      },
+      "theSVG-vs-iconify-lucide": {
+        "title": "theSVG, Iconify czy Lucide: jak wybrać",
+        "summary": "Rozwiązują różne problemy i większość projektów używa więcej niż jednej z nich. Pełna tabela porównawcza jest w /compare; w skrócie:",
+        "p1": "Logo marek (GitHub, Stripe, AWS, lista integracji): theSVG, największa kolekcja nastawiona na marki, z wieloma wariantami.",
+        "p2": "Ogólne ikony UI (strzałki, menu, ustawienia, szewrony): Lucide, nie dotyczy marek, powstał z myślą o interfejsach.",
+        "p3": "Potrzebujesz jednego API dla wielu niezależnych zestawów, marek i UI, i nie przeszkadza Ci większy agregator: Iconify.",
+        "p4": "Typowa aplikacja łączy theSVG dla logo marek z Lucide dla elementów interfejsu. Tak właśnie robi thesvg.org."
+      }
+    },
+    "faq": {
+      "intro": "Częste pytania o theSVG.",
+      "licensed": {
+        "q": "Czy te logo są oficjalnie licencjonowane przez marki?",
+        "a": "Nie. Ikony są udostępniane w ramach nominatywnego dozwolonego użytku w celu identyfikacji, a znaki marek pozostają własnością ich właścicieli. Użycie logo nie oznacza poparcia ani partnerstwa. Szczegóły w /legal i w pliku TRADEMARK.md w repozytorium."
+      },
+      "commercial": {
+        "q": "Czy mogę używać tych ikon komercyjnie?",
+        "a": "Tak, w celu identyfikacji (np. „integrujemy się z X”, plakietka stosu technologicznego, lista metod płatności), to standardowy nominatywny dozwolony użytek. Nie używaj znaku tak, by sugerował nieistniejące partnerstwo lub poparcie. W razie wątpliwości sprawdź wytyczne marki, w miarę dostępności podlinkowane przy ikonie."
+      },
+      "missing-variant": {
+        "q": "Ikonie brakuje wariantu dark, light lub wordmark. Dlaczego?",
+        "a": "Nie każda marka udostępnia wszystkie 7 wariantów. Gwarantowany jest tylko default; reszta zależy od tego, jakie czyste materiały źródłowe były dostępne przy dodawaniu ikony. Jeśli masz czyste źródło brakującego wariantu, zgłoś je."
+      },
+      "request-brand": {
+        "q": "Jak poprosić o nową markę lub zgłosić nieaktualne logo?",
+        "a": "Wyślij prośbę o ikonę lub jej aktualizację przez /submit. Wklejony kod SVG musi mieć mniej niż 50KB, poprawny viewBox i nie może zawierać tagów <script> ani osadzonych obrazów rastrowych. Formularz i bot selekcjonujący zgłoszenia poinformują, jeśli coś jest nie tak."
+      },
+      "rate-limit": {
+        "q": "Czy API ma limit zapytań?",
+        "a": "/api/registry.json i /api/categories.json to statyczne pliki z cache CDN, a nie endpointy oparte na bazie danych, więc obecnie praktycznie nie ma limitu. Przy bardzo dużej liczbie żądań wybierz kopię jsDelivr. Osobne, chronione API z wyszukiwaniem w czasie rzeczywistym i webhookami jest w planach pod adresem api.thesvg.org."
+      },
+      "ai-assistants": {
+        "q": "Czy asystenci AI mogą korzystać z theSVG bezpośrednio?",
+        "a": "Tak, przez @thesvg/mcp-server: lokalny serwer MCP, który dodajesz do konfiguracji MCP w Claude Desktop, Claude Code lub Cursor (zobacz poradnik Asystenci AI powyżej). Udostępnia narzędzia do wyszukiwania, pobierania i listowania kategorii oparte na tych samych danych co strona."
+      },
+      "which-package": {
+        "q": "Który pakiet zainstalować?",
+        "a": "Kilka znanych ikon w aplikacji React, Vue lub Svelte: użyj pakietu dla frameworka, ma typy i obsługuje tree-shaking. Zestaw otwarty lub duży (selektor, katalog): użyj wzorca CDN <img>, nie powiększa paczki bez względu na liczbę ikon. Ikony we własnym repozytorium: użyj CLI."
+      },
+      "broken-image": {
+        "q": "Ikona pokazuje uszkodzony obrazek / 404. Co jest nie tak?",
+        "a": "Prawie zawsze to błędny slug: ścieżka URL używa dokładnego sluga z /api/registry.json, który nie zawsze jest nazwą wyświetlaną marki (spacje, kropki i wielkość liter są normalizowane). Wyszukaj na stronie lub sprawdź rejestr zamiast zgadywać slug z nazwy marki."
+      },
+      "nextjs-image": {
+        "q": "Czy theSVG działa z komponentem <Image> z Next.js?",
+        "a": "Nie od razu. Wbudowany optymalizator obrazów w Next domyślnie nie rasteryzuje SVG, więc <Image> wymaga właściwości unoptimized dla danego obrazu albo ustawienia dangerouslyAllowSVG dla domeny w next.config. W większości przypadków prościej użyć zwykłego tagu <img> (lub komponentu z pakietu dla frameworka) i całkowicie ominąć optymalizator."
+      },
+      "typescript-slugs": {
+        "q": "Czy istnieje typ TypeScript z listą wszystkich slugów ikon?",
+        "a": "Nie eksportujemy typu unii wszystkich slugów. Każda ikona to osobny nazwany eksport (Github, Figma, ...), więc import nieistniejącej ikony to błąd module-not-found przy budowaniu, a nie błąd typu literału. Jeśli potrzebujesz slugów jako danych (np. z odpowiedzi API), pole slug w registry.json to zwykły string."
+      },
+      "vs-alternatives": {
+        "q": "Czym theSVG różni się od Simple Icons, svgl lub Iconify?",
+        "a": "theSVG ma więcej ikon marek, a do tego ikony dostawców chmury (AWS, Azure, GCP), których nie obejmuje żadna z alternatyw, do 7 wariantów na ikonę (color, mono, light, dark, wordmark) i szerszy zestaw narzędzi (pakiety dla frameworków, CLI, REST API, serwer MCP dla agentów AI). Simple Icons oferuje tylko mono; svgl skupia się na Svelte i nie ma pakietu npm; Iconify agreguje ponad 150 zestawów, ale nie jest nastawiony na marki. Pełne porównanie w /compare."
+      },
+      "ssr": {
+        "q": "Czy pakiety dla frameworków obsługują renderowanie po stronie serwera (SSR)?",
+        "a": "Tak. Każdy pakiet (@thesvg/react, @thesvg/vue, @thesvg/svelte) renderuje zwykły znacznikowy kod bez API dostępnych tylko w przeglądarce, więc domyślnie jest bezpieczny dla SSR, bez opakowań dla klienta i zabezpieczeń hydratacji. Komponenty @thesvg/react działają jako React Server Components bez dyrektywy \"use client\"."
+      },
+      "self-host": {
+        "q": "Czy mogę hostować ikony samodzielnie bez wzmianki o theSVG?",
+        "a": "Biblioteka ikon i narzędzia są na licencji MIT, więc samodzielne hostowanie ikon nie wymaga prawnie podawania autorstwa. Własny projekt i kod strony oraz ikony UI mają osobne licencje: możesz ich swobodnie używać, a kopia lustrzana lub klon są dozwolone, jeśli wyraźnie wskazują thesvg z logo w nawigacji i linkiem zwrotnym, zobacz /legal. Same znaki marek pozostają własnością właścicieli niezależnie od miejsca hostowania plików, zobacz /legal. Link zwrotny jest mile widziany, ale niewymagany."
+      },
+      "dark-mode-differs": {
+        "q": "Dlaczego ta sama ikona wygląda inaczej w trybie ciemnym?",
+        "a": "Jeśli wszędzie renderujesz wariant default, to oczekiwane: ma stały kolor marki i nie reaguje na motyw. Aby wariant dopasowywał się do motywu strony, użyj light/dark z elementem <picture> (zobacz Dobre praktyki powyżej) albo wariantu mono w komponencie inline, który dziedziczy currentColor."
+      }
+    },
+    "flags": {
+      "intro": "Flagi państw i regionów ({{total}}) w trzech kształtach. Zainstaluj przez `npm i @thesvg/flags` ([w npm](https://www.npmjs.com/package/@thesvg/flags)).",
+      "usageTitle": "Instrukcja użycia",
+      "browse": "Chcesz przejrzeć i wypróbować kształty, rozmiary i kolory? [Otwórz przeglądarkę flag](/collection/flags).",
+      "creditsTitle": "Autorzy i licencje",
+      "creditsBody": "Rysunki flag pochodzą z flag-icons (4x3 i kwadrat) oraz circle-flags (koło), oba na licencji MIT. Same pliki nie zawierają tekstu o autorstwie; pełne noty i mapa źródeł dla każdego pliku znajdują się w THIRD_PARTY_NOTICES.md i packages/flags/src/data/licenses.json w repozytorium. Flaga to publiczny symbol państwa lub organizacji, a jej uwzględnienie nie jest stanowiskiem w sprawie suwerenności.",
+      "fullGuide": "Pełny poradnik z właściwościami, tabelą locale oraz przykładami dla Vue, Svelte i czystego SVG: [docs/flags.md](https://github.com/glincker/thesvg/blob/main/docs/flags.md).",
+      "sections": {
+        "naming": {
+          "title": "Nazewnictwo",
+          "body": "Slug to flag- i kod ISO 3166-1 alpha-2 małymi literami (flag-us, flag-de) lub kod regionalny (flag-gb-eng, flag-es-ct, flag-eu, flag-un). Warianty: default to prostokąt 4x3, square to 1x1, oraz circle. Kategoria to Flags."
+        },
+        "search": {
+          "title": "Wyszukiwanie",
+          "body": "Flagi można znaleźć po nazwach angielskich i rodzimych, nazwach oficjalnych, kodach ISO alpha-2, alpha-3 i numerycznych, emoji, dawnych nazwach i tagach locale. Spróbuj deutschland, DEU, 276, holland, england, catalunya lub pt-BR."
+        },
+        "shape": {
+          "title": "Wybór kształtu",
+          "body": "Używaj 4x3, gdy liczą się prawdziwe proporcje, kwadratu w stałych kwadratowych polach, a koła w zwartych selektorach i znacznikach. Koło przycina brzegi szerokich flag, więc zostaw obok nazwę tekstem."
+        },
+        "accessibility": {
+          "title": "Dostępność",
+          "body": "Flagi dekoracyjne mają aria-hidden, a znaczenie niesie widoczny tekst. Podawaj title tylko wtedy, gdy flaga występuje samodzielnie; wtedy otrzymuje role=img z dostępną nazwą."
+        },
+        "language": {
+          "title": "Flaga to państwo, nie język",
+          "body": "Pokazuj obok flagi rodzimą nazwę języka i nie używaj flag jako jedynego sposobu wyboru języka. getFlagForLocale przypisuje locale do umownej flagi w celach dekoracyjnych."
+        },
+        "legal": {
+          "title": "Informacje prawne",
+          "body": "Flaga to publiczny symbol państwa lub organizacji. Jej uwzględnienie nie jest stanowiskiem w sprawie suwerenności ani granic. Zobacz notę prawną i zastrzeżenia."
+        }
+      },
+      "steps": {
+        "pick": {
+          "head": "1. Wybierz flagę.",
+          "body": "Szukaj po nazwie, kodzie ISO, emoji lub locale w [kolekcji flag](/collection/flags). Każda flaga ma własną stronę z przyciskami kopiowania i pobierania."
+        },
+        "cdn": {
+          "head": "2. Użyj bez instalowania.",
+          "body": "Podlinkuj plik z CDN: `https://cdn.jsdelivr.net/npm/@thesvg/flags/dist/svg/4x3/us.svg` albo użyj `1x1` lub `circle` zamiast `4x3`, aby uzyskać inne kształty."
+        },
+        "install": {
+          "head": "3. Lub zainstaluj pakiet.",
+          "body": "`npm i @thesvg/flags` ([strona npm](https://www.npmjs.com/package/@thesvg/flags)), a potem zaimportuj pojedynczą flagę z `@thesvg/flags/react/us`, aby do paczki trafiła tylko ona."
+        },
+        "locale": {
+          "head": "4. Przypisz flagę do locale.",
+          "body": "`getFlagForLocale(\"pt-BR\")` zwraca Brazylię do celów dekoracyjnych. Zawsze pokazuj obok nazwę języka."
+        }
+      }
+    }
+  }
+}

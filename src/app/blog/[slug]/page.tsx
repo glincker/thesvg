@@ -99,7 +99,7 @@ function processInline(text: string): string {
     .replace(
       /!\[(.*?)\]\((\/(?!\/)[^\s)]*)\)/g,
       (_match, alt: string, src: string) =>
-        `<img src="${src}" alt="${alt}" width="32" height="32" loading="lazy" decoding="async" class="mr-2 inline-block size-8 align-middle" />`,
+        `<img src="${src}" alt="${alt}" width="32" height="32" loading="lazy" decoding="async" class="me-2 inline-block size-8 align-middle" />`,
     )
     .replace(
       /\[(.+?)\]\((.+?)\)/g,
@@ -180,10 +180,10 @@ function renderMarkdown(body: string): string {
         const listHtml = items
           .map(
             (item) =>
-              `<li class="ml-4 text-sm leading-relaxed text-muted-foreground">${processInline(item.slice(2))}</li>`
+              `<li class="ms-4 text-sm leading-relaxed text-muted-foreground">${processInline(item.slice(2))}</li>`
           )
           .join("");
-        return `<ul class="my-3 list-disc space-y-1.5 pl-2">${listHtml}</ul>`;
+        return `<ul class="my-3 list-disc space-y-1.5 ps-2">${listHtml}</ul>`;
       }
       if (block.includes("|") && block.includes("---")) {
         const rows = block.split("\n").filter((r) => r.includes("|") && !r.includes("---"));
@@ -195,7 +195,7 @@ function renderMarkdown(body: string): string {
         const headerHtml = header
           .map(
             (h) =>
-              `<th class="border border-border/30 px-3 py-2 text-left text-xs font-semibold text-foreground dark:border-white/[0.06]">${processInline(h)}</th>`
+              `<th class="border border-border/30 px-3 py-2 text-start text-xs font-semibold text-foreground dark:border-white/[0.06]">${processInline(h)}</th>`
           )
           .join("");
         const bodyHtml = bodyRows
@@ -297,7 +297,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Body with sticky share sidebar */}
           <div className="relative">
             {/* Share bar - floats in the right margin, starts at body level */}
-            <div className="pointer-events-none absolute -right-16 top-0 bottom-0 hidden w-12 xl:block">
+            <div className="pointer-events-none absolute -end-16 top-0 bottom-0 hidden w-12 xl:block">
               <div className="pointer-events-auto sticky top-24">
                 <ShareButtons
                   url={`https://thesvg.org/blog/${slug}`}

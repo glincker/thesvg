@@ -31,7 +31,7 @@ export function CategoryPage({ domainId }: { domainId: string }) {
       <CategoryBanner category={domain.label} />
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold">
-          {t("uikit.category.allIn", { name: domain.label })} <span className="ml-1 font-normal text-muted-foreground">{glyphs.length}</span>
+          {t("uikit.category.allIn", { name: domain.label })} <span className="ms-1 font-normal text-muted-foreground">{glyphs.length}</span>
         </h2>
         <StyleBar />
       </div>

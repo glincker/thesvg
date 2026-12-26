@@ -44,7 +44,7 @@ function Item({ icon, label, rail, active, badge, hover = "group-hover:text-oran
   const body = (
     <>
       <UiGlyph name={icon} className={cn(ICON_SIZE.sidebar, "transition-colors", active ? inkClass : cn(rest, hover))} />
-      {rail ? <span className="sr-only">{label}</span> : <span className="flex-1 truncate text-left">{label}</span>}
+      {rail ? <span className="sr-only">{label}</span> : <span className="flex-1 truncate text-start">{label}</span>}
       {!rail && badge && <span className="text-[0.75rem] text-muted-foreground">{badge}</span>}
     </>
   );
@@ -103,7 +103,7 @@ export function SidebarNav({ onNavigate, rail = false }: { onNavigate?: () => vo
           type="button"
           onClick={toggleCats}
           aria-expanded={catsOpen}
-          className="mt-3 flex items-center gap-1.5 px-3 text-left text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
+          className="mt-3 flex items-center gap-1.5 px-3 text-start text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
         >
           <UiGlyph name="chevron-down" className={cn("h-4 w-4 transition-transform", !catsOpen && "-rotate-90")} />
           {t("uikit.nav.categories")}

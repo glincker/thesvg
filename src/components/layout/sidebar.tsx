@@ -223,7 +223,7 @@ export function Sidebar({
           mobile
             ? "flex h-full w-full flex-col bg-background pt-6"
             : cn(
-                "group/sidebar fixed top-[calc(4.25rem+var(--banner-h,0px))] left-2 z-30 hidden h-[calc(100vh-4.75rem-var(--banner-h,0px))] flex-col rounded-2xl border border-black/[0.06] bg-background/97 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08),0_0_0_1px_rgba(0,0,0,0.03)] transition-[width] duration-200 ease-in-out md:flex dark:border-white/[0.08] dark:bg-black/60 dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.05)]",
+                "group/sidebar fixed top-[calc(4.25rem+var(--banner-h,0px))] start-2 z-30 hidden h-[calc(100vh-4.75rem-var(--banner-h,0px))] flex-col rounded-2xl border border-black/[0.06] bg-background/97 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08),0_0_0_1px_rgba(0,0,0,0.03)] transition-[width] duration-200 ease-in-out md:flex dark:border-white/[0.08] dark:bg-black/60 dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.05)]",
                 collapsed ? "w-16" : "w-56",
               ),
         )}
@@ -310,7 +310,7 @@ export function Sidebar({
                               {meta?.label || col.name}
                             </span>
                           </span>
-                          <span className="ml-2 shrink-0 rounded-full bg-muted/60 px-1.5 font-mono text-[10px] text-muted-foreground/60 dark:bg-white/[0.04]">
+                          <span className="ms-2 shrink-0 rounded-full bg-muted/60 px-1.5 font-mono text-[10px] text-muted-foreground/60 dark:bg-white/[0.04]">
                             {col.count}
                           </span>
                         </button>
@@ -384,7 +384,7 @@ export function Sidebar({
                               <FamilyLogo family={family} />
                               <span className="truncate">{family.title}</span>
                             </span>
-                            <span className="ml-2 shrink-0 font-mono text-[10px] text-muted-foreground/70">
+                            <span className="ms-2 shrink-0 font-mono text-[10px] text-muted-foreground/70">
                               {family.count}
                             </span>
                           </Link>
@@ -434,7 +434,7 @@ export function Sidebar({
                       <Sparkles className="h-5 w-5 shrink-0 text-amber-500" />
                       <span className="truncate">Google 2026</span>
                     </span>
-                    <span className="ml-2 shrink-0 rounded-full bg-gradient-to-r from-fuchsia-500/90 via-orange-500/90 to-amber-400/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase leading-none tracking-wider text-white shadow-sm shadow-black/20">
+                    <span className="ms-2 shrink-0 rounded-full bg-gradient-to-r from-fuchsia-500/90 via-orange-500/90 to-amber-400/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase leading-none tracking-wider text-white shadow-sm shadow-black/20">
                       {t("sidebar.new")}
                     </span>
                   </Link>
@@ -479,7 +479,7 @@ export function Sidebar({
                   )}
                 </div>
                 <div className="relative mb-2 flex items-center">
-                  <Search className="pointer-events-none absolute left-2.5 h-4 w-4 text-muted-foreground/40" />
+                  <Search className="pointer-events-none absolute start-2.5 h-4 w-4 text-muted-foreground/40" />
                   <input
                     type="text"
                     // Form-filler extensions add attributes to inputs before React loads, which is harmless here.
@@ -489,14 +489,14 @@ export function Sidebar({
                     onFocus={() => setOpenSection(null)}
                     placeholder={t("sidebar.searchCategories")}
                     aria-label={t("sidebar.searchCategories")}
-                    className="w-full rounded-lg border border-border/50 bg-muted/30 py-1.5 pr-7 pl-8 text-xs text-foreground placeholder:text-muted-foreground/50 outline-none transition-shadow duration-200 focus:border-foreground/30 focus:bg-background focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)] dark:border-white/[0.06] dark:bg-white/[0.02] dark:focus:border-white/20 dark:focus:shadow-[0_0_0_3px_rgba(255,255,255,0.06)]"
+                    className="w-full rounded-lg border border-border/50 bg-muted/30 py-1.5 pe-7 ps-8 text-xs text-foreground placeholder:text-muted-foreground/50 outline-none transition-shadow duration-200 focus:border-foreground/30 focus:bg-background focus:shadow-[0_0_0_3px_rgba(0,0,0,0.05)] dark:border-white/[0.06] dark:bg-white/[0.02] dark:focus:border-white/20 dark:focus:shadow-[0_0_0_3px_rgba(255,255,255,0.06)]"
                   />
                   {categorySearch && (
                     <button
                       type="button"
                       onClick={() => setCategorySearch("")}
                       aria-label={t("sidebar.clearCategorySearch")}
-                      className="absolute right-2 flex h-4 w-4 items-center justify-center rounded-full text-muted-foreground/50 transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="absolute end-2 flex h-4 w-4 items-center justify-center rounded-full text-muted-foreground/50 transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <X className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -562,7 +562,7 @@ export function Sidebar({
                               />
                               <span className="truncate">{category.name}</span>
                             </span>
-                            <span className="ml-2 shrink-0 rounded-full bg-muted/50 px-1.5 font-mono text-[10px] text-muted-foreground/50 transition-colors group-hover:bg-muted/80 group-hover:text-muted-foreground/70 dark:bg-white/[0.03] dark:group-hover:bg-white/[0.06]">
+                            <span className="ms-2 shrink-0 rounded-full bg-muted/50 px-1.5 font-mono text-[10px] text-muted-foreground/50 transition-colors group-hover:bg-muted/80 group-hover:text-muted-foreground/70 dark:bg-white/[0.03] dark:group-hover:bg-white/[0.06]">
                               {category.count}
                             </span>
                           </button>
@@ -574,7 +574,7 @@ export function Sidebar({
                     <AlphabetRail
                       availableLetters={availableLetters}
                       onJump={jumpToLetter}
-                      className="sticky top-2 ml-1 shrink-0 rounded-full bg-muted/40 dark:bg-white/[0.03]"
+                      className="sticky top-2 ms-1 shrink-0 rounded-full bg-muted/40 dark:bg-white/[0.03]"
                     />
                   )}
                 </div>

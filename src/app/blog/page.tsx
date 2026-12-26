@@ -102,7 +102,7 @@ export default function BlogPage() {
             className="group relative mb-10 block overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br from-orange-500/5 via-background to-amber-500/5 transition-all duration-300 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/5 dark:border-white/[0.06] dark:from-orange-500/[0.03] dark:to-amber-500/[0.03] dark:hover:border-orange-500/20"
           >
             {/* Glow */}
-            <div className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-orange-500/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="pointer-events-none absolute -top-20 -end-20 h-60 w-60 rounded-full bg-orange-500/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
             <div className="relative p-8 sm:p-10">
               {/* Badge */}
@@ -149,14 +149,14 @@ export default function BlogPage() {
         {rest.length > 0 && (
           <div className="relative">
             {/* Vertical timeline line */}
-            <div className="absolute top-0 bottom-0 left-[19px] w-px bg-gradient-to-b from-border via-border/60 to-transparent dark:from-white/[0.08] dark:via-white/[0.04]" />
+            <div className="absolute top-0 bottom-0 start-[19px] w-px bg-gradient-to-b from-border via-border/60 to-transparent dark:from-white/[0.08] dark:via-white/[0.04]" />
 
             <div className="space-y-1">
               {rest.map((post, index) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="group relative flex gap-6 rounded-2xl py-6 pl-2 pr-4 transition-all duration-200 hover:bg-accent/30 dark:hover:bg-white/[0.02]"
+                  className="group relative flex gap-6 rounded-2xl py-6 ps-2 pe-4 transition-all duration-200 hover:bg-accent/30 dark:hover:bg-white/[0.02]"
                 >
                   {/* Timeline node */}
                   <div className="relative z-10 flex flex-col items-center">

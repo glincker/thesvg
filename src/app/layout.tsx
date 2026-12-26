@@ -37,7 +37,7 @@ const latestPost = (postsData as Post[]).sort(
 
 const inter = Inter({
   variable: "--font-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const count = getFormattedIconCount();

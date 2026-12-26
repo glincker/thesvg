@@ -122,7 +122,7 @@ export function CategorySection({ category }: { category: Category }) {
           </div>
           <h2 className="text-base font-semibold">{category.label}</h2>
         </div>
-        <p className="ml-[38px] text-sm text-muted-foreground">{category.description}</p>
+        <p className="ms-[38px] text-sm text-muted-foreground">{category.description}</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {category.items.map((item) => (

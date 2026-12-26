@@ -96,7 +96,7 @@ export function MobileSearchSheet() {
     >
       <div className="px-4 pb-3">
         <div className="relative">
-          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
+          <Search className="absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2 text-muted-foreground/60" />
           <input
             ref={inputRef}
             type="text"
@@ -105,7 +105,7 @@ export function MobileSearchSheet() {
             onChange={(e) => setLocalQuery(e.target.value)}
             placeholder={t("mobile.search.placeholder")}
             /* 16px on mobile blocks iOS auto-zoom. */
-            className="h-11 w-full rounded-xl border border-border bg-muted/40 pr-10 pl-9 text-base shadow-sm outline-none focus:border-primary/40 focus:bg-background focus:ring-1 focus:ring-ring/30 dark:border-white/[0.08] dark:bg-white/[0.04]"
+            className="h-11 w-full rounded-xl border border-border bg-muted/40 pe-10 ps-9 text-base shadow-sm outline-none focus:border-primary/40 focus:bg-background focus:ring-1 focus:ring-ring/30 dark:border-white/[0.08] dark:bg-white/[0.04]"
             aria-label={t("header.searchIcons")}
             maxLength={100}
           />
@@ -114,7 +114,7 @@ export function MobileSearchSheet() {
               type="button"
               onClick={() => setLocalQuery("")}
               aria-label={t("header.clearSearch")}
-              className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="absolute top-1/2 end-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <X className="h-4 w-4" />
             </button>
@@ -148,7 +148,7 @@ export function MobileSearchSheet() {
                   <button
                     type="button"
                     onClick={() => navigate(icon.slug)}
-                    className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-accent/50"
+                    className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start transition-colors hover:bg-accent/50"
                   >
                     <img
                       src={icon.variants.default}
@@ -183,7 +183,7 @@ export function MobileSearchSheet() {
                       <Link
                         href={entry.url}
                         onClick={() => closeSheet()}
-                        className="flex items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-accent/50"
+                        className="flex items-center gap-3 rounded-lg px-2 py-2 text-start transition-colors hover:bg-accent/50"
                       >
                         <Search className="h-4 w-4 shrink-0 text-muted-foreground/60" />
                         <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">

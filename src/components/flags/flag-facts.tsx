@@ -27,7 +27,7 @@ export function FlagFacts({ flag }: { flag: FlagEntry }) {
     ...(flag.languages?.length ? ([["Languages", flag.languages.map(languageName).join(", ")]] as [string, string][]) : []),
   ];
   return (
-    <section aria-labelledby="flag-facts" className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 md:pl-60">
+    <section aria-labelledby="flag-facts" className="mx-auto w-full max-w-5xl px-4 pb-16 pt-4 md:ps-60">
       <h2 id="flag-facts" className="text-xl font-semibold">About the {flag.name} flag</h2>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
         The {flag.name} flag is available as a free SVG in three shapes: a 4x3 rectangle, a square and a circle. Use it in apps, language pickers, country selectors and docs.

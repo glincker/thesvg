@@ -164,7 +164,7 @@ export function MobileIconSheet() {
               draggable={false}
             />
             <span
-              className="absolute top-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-background/80 px-2 py-1 font-mono text-[10px] font-semibold text-foreground backdrop-blur-md"
+              className="absolute top-2 start-2 inline-flex items-center gap-1.5 rounded-full bg-background/80 px-2 py-1 font-mono text-[10px] font-semibold text-foreground backdrop-blur-md"
               title={t("mobile.icon.brandColor")}
             >
               <span
@@ -184,7 +184,7 @@ export function MobileIconSheet() {
               }
               aria-pressed={isFavorite}
               className={cn(
-                "absolute top-2 right-2 flex h-9 w-9 items-center justify-center rounded-full border border-border/40 bg-background/80 backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                "absolute top-2 end-2 flex h-9 w-9 items-center justify-center rounded-full border border-border/40 bg-background/80 backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                 isFavorite
                   ? "text-red-500"
                   : "text-muted-foreground hover:text-foreground",

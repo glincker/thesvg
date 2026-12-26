@@ -286,7 +286,7 @@ export function StyleBar({ className }: { className?: string }) {
           aria-expanded={open}
           aria-haspopup="dialog"
           className={cn(
-            "group inline-flex h-9 items-center gap-2 rounded-full border bg-background/80 pl-1.5 pr-3 text-xs font-medium text-foreground shadow-sm backdrop-blur-xl transition-all hover:border-orange-500/50 hover:shadow-md",
+            "group inline-flex h-9 items-center gap-2 rounded-full border bg-background/80 ps-1.5 pe-3 text-xs font-medium text-foreground shadow-sm backdrop-blur-xl transition-all hover:border-orange-500/50 hover:shadow-md",
             (open || changes > 0) && "border-orange-500/60 bg-orange-500/[0.06]",
           )}
         >
@@ -354,7 +354,7 @@ export function StylePill() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="glass fixed bottom-24 right-4 z-40 inline-flex h-10 items-center gap-2 rounded-full bg-background/90 px-4 text-xs font-medium shadow-lg backdrop-blur-xl md:hidden"
+        className="glass fixed bottom-24 end-4 z-40 inline-flex h-10 items-center gap-2 rounded-full bg-background/90 px-4 text-xs font-medium shadow-lg backdrop-blur-xl md:hidden"
       >
         <UiGlyph name="sliders-horizontal" className="size-4" /> {t("uikit.style.button")}
         {changes > 0 && <span className="size-1.5 rounded-full bg-orange-500" />}
@@ -441,7 +441,7 @@ export function StyleLab(props: { className?: string; stacked?: boolean }) {
             onClick={() => ui.setClickToCopy(!ui.clickToCopy)}
             className={cn("relative h-5 w-9 rounded-full border transition-colors", ui.clickToCopy ? "border-orange-500/50 bg-orange-500/20" : "bg-muted/30")}
           >
-            <span className={cn("absolute top-0.5 size-3.5 rounded-full bg-foreground transition-all", ui.clickToCopy ? "left-[1.15rem]" : "left-0.5 bg-muted-foreground")} />
+            <span className={cn("absolute top-0.5 size-3.5 rounded-full bg-foreground transition-all", ui.clickToCopy ? "start-[1.15rem]" : "start-0.5 bg-muted-foreground")} />
           </button>
         </span>
         <span role="radiogroup" aria-label={t("uikit.style.whatCopied")} className="flex flex-wrap gap-1">
@@ -459,7 +459,7 @@ export function StyleLab(props: { className?: string; stacked?: boolean }) {
             </button>
           ))}
         </span>
-        <span className="ml-auto flex items-center gap-1.5">
+        <span className="ms-auto flex items-center gap-1.5">
           <button type="button" onClick={save} disabled={changes === 0 || isMine} className="inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 transition-colors hover:text-foreground disabled:opacity-40">
             <UiGlyph name="bookmark" className="size-3.5" /> {isMine ? t("uikit.style.saved") : t("uikit.style.saveMine")}
           </button>

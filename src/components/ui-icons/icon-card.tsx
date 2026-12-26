@@ -66,7 +66,7 @@ export function IconCard({ glyph }: { glyph: GlyphData }) {
         )}
         <Glyph nodes={glyph.nodes} variant={ui.variant} size={44} accent={ui.accent} className="transition-transform duration-200 group-hover/card:scale-110" />
         {!glyph.released && (
-          <span className={cn("absolute left-2 top-2 rounded-full border px-2 py-0.5 text-[0.75rem] font-medium", "border-foreground/15 bg-background/60 text-muted-foreground")}>
+          <span className={cn("absolute start-2 top-2 rounded-full border px-2 py-0.5 text-[0.75rem] font-medium", "border-foreground/15 bg-background/60 text-muted-foreground")}>
             {glyph.setId === "backlog" ? t("uikit.card.backlog") : t("uikit.card.draft")}
           </span>
         )}
@@ -74,7 +74,7 @@ export function IconCard({ glyph }: { glyph: GlyphData }) {
           type="button"
           aria-label={fav ? t("uikit.card.removeFavorite") : t("uikit.card.addFavorite")}
           onClick={(e) => { e.preventDefault(); ui.toggleFavorite(glyph.slug); }}
-          className={cn("absolute right-2 top-2 grid size-7 place-items-center rounded-lg text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover/card:opacity-100", fav && "text-orange-500 opacity-100")}
+          className={cn("absolute end-2 top-2 grid size-7 place-items-center rounded-lg text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover/card:opacity-100", fav && "text-orange-500 opacity-100")}
         >
           <UiGlyph name="heart" plain look={fav ? "fill" : "outline"} className="size-4" />
         </button>

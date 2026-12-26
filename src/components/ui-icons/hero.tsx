@@ -82,15 +82,15 @@ export function Hero() {
   };
   if (hidden) {
     return (
-      <button type="button" onClick={() => hide(false)} className="glass flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:text-foreground">
-        <UiGlyph name="sparkles" className="size-4 text-orange-400" /> {t("uikit.hero.title")} <span className="ml-auto">{t("uikit.hero.show")}</span>
+      <button type="button" onClick={() => hide(false)} className="glass flex w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-xs text-muted-foreground transition-colors hover:text-foreground">
+        <UiGlyph name="sparkles" className="size-4 text-orange-400" /> {t("uikit.hero.title")} <span className="ms-auto">{t("uikit.hero.show")}</span>
       </button>
     );
   }
   return (
     <section className="relative overflow-hidden rounded-3xl border p-6 pb-16 [background:radial-gradient(70%_90%_at_12%_0%,color-mix(in_oklab,var(--glow,#f97316)_14%,transparent),transparent_70%),radial-gradient(60%_80%_at_100%_100%,rgba(56,189,248,0.07),transparent_70%),var(--background)] md:p-8 md:pb-16">
       <Marquee />
-      <button type="button" aria-label={t("uikit.hero.hide")} onClick={() => hide(true)} className="absolute right-3 top-3 z-10 grid size-7 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+      <button type="button" aria-label={t("uikit.hero.hide")} onClick={() => hide(true)} className="absolute end-3 top-3 z-10 grid size-7 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
         <UiGlyph name="x" className="size-4" />
       </button>
       <div className="relative grid items-center gap-6 xl:grid-cols-[minmax(0,26rem)_1fr]">

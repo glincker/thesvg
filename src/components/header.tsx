@@ -395,7 +395,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
               bylineClassName={SHOW.byline}
               mark={<LogoMorph mode={isUi ? "ui" : "brand"} className="h-9 w-9 rounded-lg transition-transform duration-200 group-hover/logo:scale-105" />}
             />
-            <ModeSwitch mode={isUi ? "ui" : "brand"} labelClassName={SHOW.labels} className="ml-1 hidden sm:grid" onChange={(m) => router.push(m === "ui" ? "/ui" : "/")} />
+            <ModeSwitch mode={isUi ? "ui" : "brand"} labelClassName={SHOW.labels} className="ms-1 hidden sm:grid" onChange={(m) => router.push(m === "ui" ? "/ui" : "/")} />
           </div>
 
           {/* Collection switcher. "brands" is excluded - the logo already
@@ -460,10 +460,10 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
               with the historical `max-w-xl` centering. */}
           <form
             onSubmit={handleSearchSubmit}
-            className="relative order-last w-full basis-full sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:basis-auto md:min-w-[160px] xl:min-w-[260px]"
+            className="relative order-last w-full basis-full sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:basis-auto md:min-w-[160px] 2xl:min-w-[260px]"
           >
             <div className="relative w-full sm:mx-auto sm:max-w-2xl">
-              <UiGlyph name="search" className="absolute top-1/2 left-3 h-4.5 w-4.5 -translate-y-1/2 text-muted-foreground" />
+              <UiGlyph name="search" className="absolute top-1/2 start-3 h-4.5 w-4.5 -translate-y-1/2 text-muted-foreground" />
               <input
                 ref={inputRef}
                 data-global-search
@@ -476,8 +476,8 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                 /* text-base (16px) on mobile prevents iOS auto-zoom on
                    focus; sm+ keeps the historical 14px. */
                 className={cn(
-                  "h-11 w-full rounded-xl border border-border bg-muted/40 pr-12 pl-9 text-base shadow-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/40 focus:bg-background focus:shadow-[0_2px_12px_-2px_rgba(0,0,0,0.08)] focus:ring-1 focus:ring-ring/30 sm:h-9 sm:pr-16 sm:text-sm dark:border-white/[0.08] dark:bg-white/[0.04] dark:focus:border-white/[0.15] dark:focus:bg-white/[0.06] dark:focus:shadow-[0_2px_12px_-2px_rgba(0,0,0,0.3)]",
-                  scope && "2xl:pr-56",
+                  "h-11 w-full rounded-xl border border-border bg-muted/40 pe-12 ps-9 text-base shadow-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-primary/40 focus:bg-background focus:shadow-[0_2px_12px_-2px_rgba(0,0,0,0.08)] focus:ring-1 focus:ring-ring/30 sm:h-9 sm:pe-16 sm:text-sm dark:border-white/[0.08] dark:bg-white/[0.04] dark:focus:border-white/[0.15] dark:focus:bg-white/[0.06] dark:focus:shadow-[0_2px_12px_-2px_rgba(0,0,0,0.3)]",
+                  scope && "2xl:pe-56",
                 )}
                 aria-label={t("header.searchIcons")}
                 role="combobox"
@@ -491,7 +491,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                 }
                 maxLength={100}
               />
-              <div className="absolute top-1/2 right-2.5 flex -translate-y-1/2 items-center gap-1">
+              <div className="absolute top-1/2 end-2.5 flex -translate-y-1/2 items-center gap-1">
                 {scope && (
                   <button
                     type="button"
@@ -537,7 +537,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                   className="flex flex-wrap items-center gap-1.5 border-b border-border/30 px-3 py-2.5 dark:border-white/[0.06]"
                   onMouseDown={(e) => e.preventDefault()}
                 >
-                  <span className="mr-1 text-[11px] font-medium text-muted-foreground">{t("header.searchIn")}</span>
+                  <span className="me-1 text-[11px] font-medium text-muted-foreground">{t("header.searchIn")}</span>
                   {[{ id: null, label: t("header.all"), Icon: LayoutGrid, color: "text-orange-500", logo: false }, ...COLLECTIONS_LIST.map((m) => ({ id: m.id as string, label: m.heroLabel, Icon: m.icon, color: m.color, logo: LOGO_SCOPES.has(m.id) }))].map((chip) => {
                     const on = (scope ?? null) === chip.id;
                     return (
@@ -591,7 +591,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                           key={entry.url}
                           href={entry.url}
                           onClick={() => setFocused(false)}
-                          className="flex items-center gap-2.5 rounded-lg px-2 py-2 text-left transition-all duration-150 hover:translate-x-0.5 hover:bg-accent/50"
+                          className="flex items-center gap-2.5 rounded-lg px-2 py-2 text-start transition-all duration-150 hover:translate-x-0.5 hover:bg-accent/50"
                         >
                           <UiGlyph name="book-open" className="h-5 w-5 shrink-0 text-muted-foreground/60" />
                           <span className="min-w-0 flex-1 truncate text-sm text-foreground">{entry.title}</span>
@@ -692,7 +692,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                           key={meta.id}
                           href={`/collection/${meta.id}`}
                           onClick={() => setFocused(false)}
-                          className="group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-all duration-150 hover:translate-x-0.5 hover:bg-accent/50"
+                          className="group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start transition-all duration-150 hover:translate-x-0.5 hover:bg-accent/50"
                         >
                           <meta.icon className={`h-4 w-4 shrink-0 ${meta.color}`} />
                           <span className="flex-1 text-sm font-medium text-foreground">{meta.label}</span>
@@ -717,7 +717,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                         key={item.href}
                         href={item.href}
                         onClick={() => setFocused(false)}
-                        className="group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left transition-all duration-150 hover:translate-x-0.5 hover:bg-accent/50"
+                        className="group flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-start transition-all duration-150 hover:translate-x-0.5 hover:bg-accent/50"
                       >
                         <UiGlyph name={item.icon} className="h-4 w-4 text-muted-foreground/60" />
                         <span className="flex-1 text-xs text-muted-foreground hover:text-foreground">{item.label}</span>
@@ -749,7 +749,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
           {/* Right: actions. On mobile we keep only Submit + GitHub +
               theme toggle so the top row stays slim and the search row
               below can claim the full width. */}
-          <div className="ml-auto flex shrink-0 items-center gap-0.5 rounded-xl border bg-background/50 px-1.5 py-1 sm:ml-0 sm:gap-1">
+          <div className="ms-auto flex shrink-0 items-center gap-0.5 rounded-xl border bg-background/50 px-1.5 py-1 sm:ms-0 sm:gap-1">
             <Link
               href="/docs"
               className={cn(
@@ -764,7 +764,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
 
             <SubmitButton />
 
-            <div className="ml-1 flex items-center gap-0.5 border-l border-border/60 pl-2 sm:gap-1">
+            <div className="ms-1 flex items-center gap-0.5 border-s border-border/60 ps-2 sm:gap-1">
               <HeaderOverflowMenu stars={stars} showFigmaBadge={showFigmaBadge} />
               <PackagesMenu lead={isUi ? "ui" : isFlags ? "flags" : "brand"} />
               <Tooltip>
@@ -811,7 +811,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                   {showFigmaBadge && (
                     <span
                       aria-hidden="true"
-                      className="absolute -top-0.5 -right-0.5 flex h-2 w-2"
+                      className="absolute -top-0.5 -end-0.5 flex h-2 w-2"
                     >
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-500/60 opacity-75" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
@@ -869,7 +869,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
                     {t("header.star", { defaultValue: "Star" })}
                   </span>
                   {stars !== null && (
-                    <span className={cn("h-full items-center gap-1 border-l border-amber-500/30 bg-amber-500/[0.14] px-2 tabular-nums text-amber-700 dark:border-amber-400/25 dark:bg-amber-400/[0.12] dark:text-amber-300", SHOW.starCount)}>
+                    <span className={cn("h-full items-center gap-1 border-s border-amber-500/30 bg-amber-500/[0.14] px-2 tabular-nums text-amber-700 dark:border-amber-400/25 dark:bg-amber-400/[0.12] dark:text-amber-300", SHOW.starCount)}>
                       <UiGlyph name="star" className="h-3.5 w-3.5 fill-current text-amber-500 transition-transform duration-200 group-hover/star:scale-125 group-focus-visible/star:scale-125 motion-reduce:transition-none motion-reduce:group-hover/star:scale-100" aria-hidden="true" />
                       {formatStarCount(stars)}
                     </span>

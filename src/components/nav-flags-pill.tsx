@@ -17,7 +17,7 @@ export function NavFlagsPill({ active, label, labelClassName }: Readonly<{ activ
         active ? "border-transparent bg-foreground text-background shadow-sm" : "border-border bg-background text-foreground shadow-sm hover:border-orange-500/40 hover:bg-accent hover:shadow-md",
       )}
     >
-      <span aria-hidden="true" className="flex items-center pr-0.5">
+      <span aria-hidden="true" className="flex items-center pe-0.5">
         {SAMPLE.map((code, i) => (
           <img
             key={code}
@@ -26,7 +26,7 @@ export function NavFlagsPill({ active, label, labelClassName }: Readonly<{ activ
             width={16}
             height={16}
             decoding="async"
-            className={cn("size-4 rounded-full bg-white ring-1", active ? "ring-background/60" : "ring-foreground/15", i > 0 && "-ml-1")}
+            className={cn("size-4 rounded-full bg-white ring-1", active ? "ring-background/60" : "ring-foreground/15", i > 0 && "-ms-1")}
           />
         ))}
       </span>

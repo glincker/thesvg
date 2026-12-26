@@ -177,7 +177,7 @@ export function IconDetail({ icon, onClose }: IconDetailProps) {
 
             {/* Hex color */}
             {icon.hex && icon.hex !== "000000" && (
-              <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-background/60 px-2 py-0.5 backdrop-blur-sm">
+              <div className="absolute top-3 end-3 flex items-center gap-1.5 rounded-full bg-background/60 px-2 py-0.5 backdrop-blur-sm">
                 <div
                   className="h-2.5 w-2.5 rounded-full ring-1 ring-border/20"
                   style={{ backgroundColor: `#${icon.hex}` }}
@@ -201,7 +201,7 @@ export function IconDetail({ icon, onClose }: IconDetailProps) {
                 });
               }}
               className={cn(
-                "absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-full bg-background/60 backdrop-blur-sm transition-colors",
+                "absolute top-3 start-3 flex h-7 w-7 items-center justify-center rounded-full bg-background/60 backdrop-blur-sm transition-colors",
                 isFavorite
                   ? "text-red-500"
                   : "text-muted-foreground hover:text-red-500"
@@ -330,7 +330,7 @@ export function IconDetail({ icon, onClose }: IconDetailProps) {
               )}
             >
               <Terminal className="h-3.5 w-3.5 shrink-0 text-orange-500/70" />
-              <code className="flex-1 truncate text-left font-mono text-[11px] text-muted-foreground">
+              <code className="flex-1 truncate text-start font-mono text-[11px] text-muted-foreground">
                 npx @thesvg/cli add {icon.slug}
               </code>
               {copiedFormat === "cli" ? (

@@ -169,16 +169,16 @@ export function DownloadMenu({
         disabled={busy.has("svg")}
         aria-label={t("icon.download.aria", { title })}
         className={cn(
-          "h-9 rounded-r-none border-r border-background/20 px-3 transition-all duration-300",
+          "h-9 rounded-e-none border-e border-background/20 px-3 transition-all duration-300",
           done && "bg-emerald-600 hover:bg-emerald-600",
         )}
       >
         {done ? (
-          <Check className="mr-1.5 h-4 w-4" />
+          <Check className="me-1.5 h-4 w-4" />
         ) : busy.has("svg") ? (
-          <Busy className="mr-1.5 h-4 w-4" />
+          <Busy className="me-1.5 h-4 w-4" />
         ) : (
-          <Download className="mr-1.5 h-4 w-4" />
+          <Download className="me-1.5 h-4 w-4" />
         )}
         {done ? t("icon.download.done") : t("icon.common.download")}
       </Button>
@@ -189,7 +189,7 @@ export function DownloadMenu({
               type="button"
               size="sm"
               aria-label={t("icon.download.more")}
-              className="h-9 rounded-l-none px-2"
+              className="h-9 rounded-s-none px-2"
             >
               <ChevronDown className="h-4 w-4" />
             </Button>
@@ -231,7 +231,7 @@ export function DownloadMenu({
                 onClick={handleSvgDownload}
                 disabled={busy.has("svg")}
                 className={cn(
-                  "group flex flex-col items-start gap-1 rounded-lg border border-border/40 bg-card/30 px-2.5 py-2 text-left transition-all hover:border-border hover:bg-card hover:shadow-sm disabled:opacity-50",
+                  "group flex flex-col items-start gap-1 rounded-lg border border-border/40 bg-card/30 px-2.5 py-2 text-start transition-all hover:border-border hover:bg-card hover:shadow-sm disabled:opacity-50",
                   busy.has("svg") && "border-border bg-card",
                 )}
               >
@@ -254,7 +254,7 @@ export function DownloadMenu({
                 onClick={handleCopyDataUri}
                 disabled={busy.has("uri")}
                 className={cn(
-                  "group flex flex-col items-start gap-1 rounded-lg border border-border/40 bg-card/30 px-2.5 py-2 text-left transition-all hover:border-border hover:bg-card hover:shadow-sm disabled:opacity-50",
+                  "group flex flex-col items-start gap-1 rounded-lg border border-border/40 bg-card/30 px-2.5 py-2 text-start transition-all hover:border-border hover:bg-card hover:shadow-sm disabled:opacity-50",
                   busy.has("uri") && "border-border bg-card",
                 )}
               >

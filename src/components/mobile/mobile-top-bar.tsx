@@ -72,7 +72,7 @@ export function MobileTopBar() {
         />
 
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" />
+          <Search className="pointer-events-none absolute top-1/2 start-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground/70" />
           <input
             ref={inputRef}
             type="text"
@@ -86,7 +86,7 @@ export function MobileTopBar() {
                Stronger 1px border so the input reads as an input, not
                a chip, against the glass top bar. Inner highlight on
                focus communicates active state without screaming. */
-            className="h-9 w-full rounded-full border border-foreground/15 bg-muted/50 pr-8 pl-8 text-base text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] outline-none transition-all placeholder:text-sm placeholder:text-muted-foreground/70 focus:border-orange-500/60 focus:bg-background focus:ring-[3px] focus:ring-orange-500/20 md:text-sm md:placeholder:text-sm dark:border-white/[0.14] dark:bg-white/[0.06] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:placeholder:text-muted-foreground/60 dark:focus:border-orange-500/70 dark:focus:bg-white/[0.08]"
+            className="h-9 w-full rounded-full border border-foreground/15 bg-muted/50 pe-8 ps-8 text-base text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] outline-none transition-all placeholder:text-sm placeholder:text-muted-foreground/70 focus:border-orange-500/60 focus:bg-background focus:ring-[3px] focus:ring-orange-500/20 md:text-sm md:placeholder:text-sm dark:border-white/[0.14] dark:bg-white/[0.06] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] dark:placeholder:text-muted-foreground/60 dark:focus:border-orange-500/70 dark:focus:bg-white/[0.08]"
           />
           <Suspense fallback={null}>
             <MobileSearchShortcut focusSearch={focusSearch} />
@@ -96,7 +96,7 @@ export function MobileTopBar() {
               type="button"
               onClick={() => onChange("")}
               aria-label={t("header.clearSearch")}
-              className="absolute top-1/2 right-1 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="absolute top-1/2 end-1 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <X className="h-4 w-4" />
             </button>

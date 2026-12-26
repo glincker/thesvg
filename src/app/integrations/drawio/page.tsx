@@ -112,7 +112,7 @@ export default function DrawioIntegrationPage() {
                 </div>
                 <h2 className="text-lg font-semibold"><T k="pages.integrations.drawio.howTitle" fallback="How to import a library" /></h2>
               </div>
-              <ol className="ml-[38px] space-y-2 text-sm text-muted-foreground">
+              <ol className="ms-[38px] space-y-2 text-sm text-muted-foreground">
                 {IMPORT_STEPS.map((step, i) => (
                   <li key={step} className="flex gap-3">
                     <span className="shrink-0 font-mono text-xs text-foreground/50">

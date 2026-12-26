@@ -124,7 +124,7 @@ export function MobileBottomDock() {
               </span>
               {badge !== null && (
                 <span
-                  className="absolute top-0.5 right-2 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-orange-500 px-1 font-mono text-[9px] font-bold text-white shadow-sm"
+                  className="absolute top-0.5 end-2 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-orange-500 px-1 font-mono text-[9px] font-bold text-white shadow-sm"
                   aria-label={t("mobile.dock.favoritesCount", { n: badge })}
                 >
                   {badge > 99 ? "99+" : badge}

@@ -53,7 +53,7 @@ export function DocsAskAi({ pageTitle }: Readonly<{ pageTitle: string }>) {
         <ChevronDown className={cn("h-3 w-3 transition-transform", open && "rotate-180")} />
       </button>
       {open && (
-        <div className="absolute right-0 z-20 mt-1.5 w-44 overflow-hidden rounded-xl border border-border/60 bg-background shadow-lg dark:border-white/[0.1] dark:bg-[#0f0f10]">
+        <div className="absolute end-0 z-20 mt-1.5 w-44 overflow-hidden rounded-xl border border-border/60 bg-background shadow-lg dark:border-white/[0.1] dark:bg-[#0f0f10]">
           {AI_TARGETS.map((target) => (
             <a
               key={target.label}

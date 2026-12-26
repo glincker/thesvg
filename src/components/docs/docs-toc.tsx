@@ -48,13 +48,13 @@ export function DocsToc({ items }: Readonly<{ items: DocsTocItem[] }>) {
       <p className="mb-2 px-2 text-[10px] font-semibold tracking-widest text-muted-foreground/60 uppercase">
         {t("docs.ui.onThisPage", { defaultValue: "On this page" })}
       </p>
-      <div className="flex flex-col gap-0.5 border-l border-border/40 dark:border-white/[0.06]">
+      <div className="flex flex-col gap-0.5 border-s border-border/40 dark:border-white/[0.06]">
         {items.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
             className={cn(
-              "-ml-px border-l px-3 py-1 text-xs transition-colors",
+              "-ml-px border-s px-3 py-1 text-xs transition-colors",
               active === item.id
                 ? "border-orange-500 font-medium text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"

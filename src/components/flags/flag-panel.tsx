@@ -94,7 +94,7 @@ export function FlagPanel({ tile, similar, variant, onSelect, onClose }: Props) 
                   const r = readableOn(c.hex);
                   return (
                     <li key={c.hex}>
-                      <button type="button" onClick={() => copy(d.hex, d.hex)} aria-label={`Copy ${d.hex}, ${c.share} percent of the flag`} className="flex w-full flex-col gap-1 rounded-lg border border-border/40 p-2 text-left text-[11px] outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+                      <button type="button" onClick={() => copy(d.hex, d.hex)} aria-label={`Copy ${d.hex}, ${c.share} percent of the flag`} className="flex w-full flex-col gap-1 rounded-lg border border-border/40 p-2 text-start text-[11px] outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
                         <svg viewBox="0 0 100 28" preserveAspectRatio="none" className="h-7 w-full rounded" role="img" aria-label={`${d.hex} swatch`}>
                           <rect width="100" height="28" fill={d.hex} />
                         </svg>

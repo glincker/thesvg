@@ -91,7 +91,7 @@ const CONTACT_CHANNELS = [
 
 export default function ContactPage() {
   return (
-    <div className="md:pl-58">
+    <div className="md:ps-58">
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <div className="mb-10">
           <h1 className="mb-2 text-2xl font-bold tracking-tight"><T k="pages.contact.title" fallback="Contact" /></h1>
