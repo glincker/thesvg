@@ -1,5 +1,11 @@
 # @thesvg/solid
 
+## 4.1.11
+
+### Patch Changes
+
+- fix: draw the GLINR mark with its official keycap outline and layers ([#1841](https://github.com/glincker/thesvg/issues/1841))
+
 ## 4.1.10
 
 ### Patch Changes
