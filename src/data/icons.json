@@ -140037,6 +140037,23 @@
     "collection": "brands"
   },
   {
+    "slug": "seonix",
+    "title": "Seonix",
+    "aliases": [],
+    "hex": "A835F6",
+    "categories": [
+      "AI",
+      "Software"
+    ],
+    "variants": {
+      "default": "/icons/seonix/default.svg"
+    },
+    "license": "Trademark",
+    "url": "https://seonix.ai",
+    "dateAdded": "2026-12-22",
+    "collection": "brands"
+  },
+  {
     "slug": "seoul-broadcasting-system",
     "title": "Seoul Broadcasting System",
     "aliases": [],
@@ -142009,6 +142026,22 @@
     "url": "https://github.com/slint-ui/slint/blob/10ae5cd60ab3fcd01ef89a300c97e2e0952bc750/logo/slint-logo-full-dark.png",
     "guidelines": "https://github.com/slint-ui/slint/blob/master/logo/README.md",
     "dateAdded": "2026-03-07",
+    "collection": "brands"
+  },
+  {
+    "slug": "smarfle",
+    "title": "Smarfle",
+    "aliases": [],
+    "hex": "2563EB",
+    "categories": [
+      "Productivity"
+    ],
+    "variants": {
+      "default": "/icons/smarfle/default.svg"
+    },
+    "license": "brand-use",
+    "url": "https://www.smarfle.com",
+    "dateAdded": "2026-12-21",
     "collection": "brands"
   },
   {
