@@ -1,14 +1,13 @@
 name: Optimize SVGs
 
-# Runs SVGO on icon SVGs added/changed under public/icons/** and commits
-# the optimized output back automatically. Complements validate-svg.yml,
+# Runs SVGO on icon SVGs added/changed under public/icons/**. On same-repo PRs
+# it commits the optimized output back; on main (protected) it only warns. Complements validate-svg.yml,
 # which only checks size/well-formedness -- this workflow does the actual
 # cleanup so contributors don't have to run SVGO locally.
 #
 # Fork PRs can't receive a pushed-back commit (GITHUB_TOKEN has no write
 # access to someone else's fork), so those fail the check with
-# instructions instead; optimization still happens automatically once the
-# PR is merged to main, via the push trigger below.
+# instructions instead.
 
 on:
   push:
@@ -86,7 +85,8 @@ jobs:
       - name: Commit optimized SVGs
         if: |
           steps.changed.outputs.files != '' &&
-          (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
         uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
         with:
           commit_message: "chore: optimize svg assets"
@@ -104,6 +104,15 @@ jobs:
             echo "SVGO made no changes; all changed SVGs are already optimized."
             exit 0
           fi
-          echo "::error::One or more SVGs are not optimized. Run 'npx svgo -f public/icons --multipass' locally, commit, and push. (This also runs automatically right after the PR is merged.)"
+          echo "::error::One or more SVGs are not optimized. Run 'npx svgo -f public/icons --multipass' locally, commit, and push."
           git diff --stat
           exit 1
+
+      - name: Warn about unoptimized SVGs on main
+        if: steps.changed.outputs.files != '' && github.event_name == 'push'
+        run: |
+          if ! git diff --quiet -- 'public/icons/**/*.svg'; then
+            git diff --name-only -- 'public/icons/**/*.svg' | while IFS= read -r f; do
+              echo "::warning file=$f::Not SVGO-optimized. Optimize it in a pull request."
+            done
+          fi
