@@ -1746,3 +1746,20 @@ html {
     animation: music-eq 900ms ease-in-out infinite;
   }
 }
+
+/* Code, snippets and SVG source read left to right in every language. */
+pre,
+code,
+kbd,
+samp {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Copy that is still English keeps its punctuation in place inside a right to left page. */
+@layer base {
+  [dir="rtl"] :is(h1, h2, h3, p) {
+    unicode-bidi: plaintext;
+    text-align: match-parent;
+  }
+}

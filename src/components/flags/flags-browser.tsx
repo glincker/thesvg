@@ -164,7 +164,7 @@ export function FlagsBrowser({ tiles, syncUrl = true }: Props) {
           <div className="mb-4 flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <div className="relative min-w-0 flex-1">
-                <UiGlyph name="search" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <UiGlyph name="search" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   type="search"
                   value={state.q}
@@ -172,7 +172,7 @@ export function FlagsBrowser({ tiles, syncUrl = true }: Props) {
                   onChange={(e) => { loadAliases(); update({ q: e.target.value }); }}
                   placeholder="Search by name, native name, ISO code, emoji or locale"
                   aria-label="Search flags"
-                  className="pl-9"
+                  className="ps-9"
                 />
               </div>
               <button
@@ -238,7 +238,7 @@ export function FlagsBrowser({ tiles, syncUrl = true }: Props) {
               {filtersActive ? (
                 <button type="button" onClick={() => update({ q: "", region: "all", colors: [], near: "" })} className="underline">Clear filters</button>
               ) : null}
-              <span className="ml-auto text-muted-foreground" role="status" aria-live="polite" data-testid="result-count">
+              <span className="ms-auto text-muted-foreground" role="status" aria-live="polite" data-testid="result-count">
                 {results.length} of {tiles.length} flags
               </span>
             </div>

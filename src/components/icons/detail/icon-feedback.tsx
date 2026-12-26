@@ -267,7 +267,7 @@ export function IconFeedback({ slug, title }: Readonly<{ slug: string; title: st
   return (
     <div
       className={cn(
-        "fixed right-4 z-40 flex flex-col items-end gap-2",
+        "fixed end-4 z-40 flex flex-col items-end gap-2",
         "bottom-[max(76px,calc(var(--safe-bottom)+76px))] lg:bottom-6",
       )}
     >
@@ -281,7 +281,7 @@ export function IconFeedback({ slug, title }: Readonly<{ slug: string; title: st
               key={reason}
               type="button"
               onClick={() => pickReason(reason)}
-              className="rounded-lg px-2 py-1.5 text-left text-xs text-foreground transition-colors hover:bg-accent"
+              className="rounded-lg px-2 py-1.5 text-start text-xs text-foreground transition-colors hover:bg-accent"
             >
               {t(`icon.feedback.reason.${REASON_KEYS[reason]}`)}
             </button>

@@ -45,7 +45,7 @@ export function Transport(p: Readonly<TransportProps>) {
   };
   const shown = p.open;
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 pb-0">
+    <div dir="ltr" className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-2 pb-0">
       <div
         role="toolbar"
         aria-label="Recap playback"

@@ -665,25 +665,25 @@ export function HomeHero({
   // are baked in as Tailwind arbitrary-value classes (not inline styles)
   // since this is a small fixed set known at build time.
   const FLOAT_POSITIONS = [
-    { position: "top-[8%] right-[5%]", entranceDelay: "[animation-delay:0s]", size: "h-10 w-10", opacity: "opacity-25", floatTiming: "[animation-delay:0s] [animation-duration:4s]" },
-    { position: "top-[20%] right-[18%]", entranceDelay: "[animation-delay:0.08s]", size: "h-8 w-8", opacity: "opacity-20", floatTiming: "[animation-delay:0.8s] [animation-duration:4.5s]" },
-    { position: "top-[55%] right-[3%]", entranceDelay: "[animation-delay:0.16s]", size: "h-9 w-9", opacity: "opacity-15", floatTiming: "[animation-delay:1.6s] [animation-duration:5s]" },
-    { position: "top-[40%] right-[22%]", entranceDelay: "[animation-delay:0.24s]", size: "h-7 w-7", opacity: "opacity-20", floatTiming: "[animation-delay:2.4s] [animation-duration:5.5s]" },
-    { position: "top-[70%] right-[15%]", entranceDelay: "[animation-delay:0.32s]", size: "h-11 w-11", opacity: "opacity-15", floatTiming: "[animation-delay:0.4s] [animation-duration:6s]" },
-    { position: "top-[15%] right-[30%]", entranceDelay: "[animation-delay:0.4s]", size: "h-6 w-6", opacity: "opacity-10", floatTiming: "[animation-delay:1.2s] [animation-duration:6.5s]" },
+    { position: "top-[8%] end-[5%]", entranceDelay: "[animation-delay:0s]", size: "h-10 w-10", opacity: "opacity-25", floatTiming: "[animation-delay:0s] [animation-duration:4s]" },
+    { position: "top-[20%] end-[18%]", entranceDelay: "[animation-delay:0.08s]", size: "h-8 w-8", opacity: "opacity-20", floatTiming: "[animation-delay:0.8s] [animation-duration:4.5s]" },
+    { position: "top-[55%] end-[3%]", entranceDelay: "[animation-delay:0.16s]", size: "h-9 w-9", opacity: "opacity-15", floatTiming: "[animation-delay:1.6s] [animation-duration:5s]" },
+    { position: "top-[40%] end-[22%]", entranceDelay: "[animation-delay:0.24s]", size: "h-7 w-7", opacity: "opacity-20", floatTiming: "[animation-delay:2.4s] [animation-duration:5.5s]" },
+    { position: "top-[70%] end-[15%]", entranceDelay: "[animation-delay:0.32s]", size: "h-11 w-11", opacity: "opacity-15", floatTiming: "[animation-delay:0.4s] [animation-duration:6s]" },
+    { position: "top-[15%] end-[30%]", entranceDelay: "[animation-delay:0.4s]", size: "h-6 w-6", opacity: "opacity-10", floatTiming: "[animation-delay:1.2s] [animation-duration:6.5s]" },
   ];
 
   // Proof slide: real logos stay legible, so larger tiles, full opacity and a
   // tighter right-hand band that clears the copy at 1024 to 1440.
   const PROOF_POSITIONS = [
-    { position: "top-[7%] right-[4%]", entranceDelay: "[animation-delay:0s]", size: "h-12 w-12", opacity: "opacity-100", floatTiming: "[animation-delay:0s] [animation-duration:4s]" },
-    { position: "top-[12%] right-[21%]", entranceDelay: "[animation-delay:0.08s]", size: "h-10 w-10", opacity: "opacity-100", floatTiming: "[animation-delay:0.8s] [animation-duration:4.5s]" },
-    { position: "top-[36%] right-[11%]", entranceDelay: "[animation-delay:0.16s]", size: "h-11 w-11", opacity: "opacity-100", floatTiming: "[animation-delay:1.6s] [animation-duration:5s]" },
-    { position: "top-[40%] right-[27%]", entranceDelay: "[animation-delay:0.24s]", size: "h-9 w-9", opacity: "opacity-100", floatTiming: "[animation-delay:2.4s] [animation-duration:5.5s]" },
-    { position: "top-[60%] right-[3%]", entranceDelay: "[animation-delay:0.32s]", size: "h-10 w-10", opacity: "opacity-100", floatTiming: "[animation-delay:0.4s] [animation-duration:6s]" },
-    { position: "top-[62%] right-[19%]", entranceDelay: "[animation-delay:0.4s]", size: "h-12 w-12", opacity: "opacity-100", floatTiming: "[animation-delay:1.2s] [animation-duration:6.5s]" },
-    { position: "top-[8%] right-[36%]", entranceDelay: "[animation-delay:0.48s]", size: "h-9 w-9", opacity: "opacity-100", floatTiming: "[animation-delay:2s] [animation-duration:5s]" },
-    { position: "top-[78%] right-[9%]", entranceDelay: "[animation-delay:0.56s]", size: "h-9 w-9", opacity: "opacity-100", floatTiming: "[animation-delay:2.8s] [animation-duration:5.5s]" },
+    { position: "top-[7%] end-[4%]", entranceDelay: "[animation-delay:0s]", size: "h-12 w-12", opacity: "opacity-100", floatTiming: "[animation-delay:0s] [animation-duration:4s]" },
+    { position: "top-[12%] end-[21%]", entranceDelay: "[animation-delay:0.08s]", size: "h-10 w-10", opacity: "opacity-100", floatTiming: "[animation-delay:0.8s] [animation-duration:4.5s]" },
+    { position: "top-[36%] end-[11%]", entranceDelay: "[animation-delay:0.16s]", size: "h-11 w-11", opacity: "opacity-100", floatTiming: "[animation-delay:1.6s] [animation-duration:5s]" },
+    { position: "top-[40%] end-[27%]", entranceDelay: "[animation-delay:0.24s]", size: "h-9 w-9", opacity: "opacity-100", floatTiming: "[animation-delay:2.4s] [animation-duration:5.5s]" },
+    { position: "top-[60%] end-[3%]", entranceDelay: "[animation-delay:0.32s]", size: "h-10 w-10", opacity: "opacity-100", floatTiming: "[animation-delay:0.4s] [animation-duration:6s]" },
+    { position: "top-[62%] end-[19%]", entranceDelay: "[animation-delay:0.4s]", size: "h-12 w-12", opacity: "opacity-100", floatTiming: "[animation-delay:1.2s] [animation-duration:6.5s]" },
+    { position: "top-[8%] end-[36%]", entranceDelay: "[animation-delay:0.48s]", size: "h-9 w-9", opacity: "opacity-100", floatTiming: "[animation-delay:2s] [animation-duration:5s]" },
+    { position: "top-[78%] end-[9%]", entranceDelay: "[animation-delay:0.56s]", size: "h-9 w-9", opacity: "opacity-100", floatTiming: "[animation-delay:2.8s] [animation-duration:5.5s]" },
   ];
 
   // Sliding switch between the two orders. "auto" picks popular-first for
@@ -703,8 +703,8 @@ export function HomeHero({
     >
       <span
         className={cn(
-          "absolute top-0.5 bottom-0.5 left-0.5 w-[63px] rounded-full bg-foreground shadow-sm transition-transform duration-200 ease-out",
-          effectiveOrder === "recent" && "translate-x-[63px]"
+          "absolute top-0.5 bottom-0.5 start-0.5 w-[63px] rounded-full bg-foreground shadow-sm transition-transform duration-200 ease-out",
+          effectiveOrder === "recent" && "translate-x-[63px] rtl:-translate-x-[63px]"
         )}
       />
       <span className={cn("relative z-10 flex w-[64px] items-center justify-center gap-1 text-[10px] font-medium transition-colors", effectiveOrder === "popular" ? "text-background" : "text-muted-foreground")}>
@@ -775,8 +775,8 @@ export function HomeHero({
           carousel already looks right below md and from lg upward. */}
       <div className="relative md:hidden lg:block">
         {/* Bottom shadow layer for lifted effect */}
-        <div className="absolute -bottom-2 left-4 right-4 h-8 rounded-3xl bg-black/5 blur-xl dark:bg-black/30" />
-        <div className="absolute -bottom-1 left-8 right-8 h-4 rounded-2xl bg-black/[0.03] blur-md dark:bg-black/20" />
+        <div className="absolute -bottom-2 start-4 end-4 h-8 rounded-3xl bg-black/5 blur-xl dark:bg-black/30" />
+        <div className="absolute -bottom-1 start-8 end-8 h-4 rounded-2xl bg-black/[0.03] blur-md dark:bg-black/20" />
 
         <div
           ref={heroRef}
@@ -793,7 +793,7 @@ export function HomeHero({
           {/* One-shot light sweep on slide change, purely decorative. */}
           <div
             key={`shimmer-${currentSlide}`}
-            className="animate-hero-shimmer pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent dark:via-white/10"
+            className="animate-hero-shimmer pointer-events-none absolute inset-y-0 start-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent dark:via-white/10"
           />
 
           {/* Min-height reserves space so rotating slide titles/descriptions
@@ -882,9 +882,9 @@ export function HomeHero({
 
           {/* Decorative blobs - the first one drifts slowly for an ambient,
               alive backdrop instead of a static painted gradient. */}
-          <div className={`pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full ${slide.blob} opacity-80 blur-3xl transition-colors duration-700`} />
-          <div className={`pointer-events-none absolute -bottom-14 -right-14 h-52 w-52 rounded-full ${slide.blob} opacity-70 blur-2xl transition-colors duration-700`} />
-          <div className={`pointer-events-none absolute top-1/2 left-1/3 h-40 w-40 -translate-y-1/2 rounded-full ${slide.blob} opacity-30 blur-3xl transition-colors duration-700`} />
+          <div className={`pointer-events-none absolute -top-24 -end-24 h-80 w-80 rounded-full ${slide.blob} opacity-80 blur-3xl transition-colors duration-700`} />
+          <div className={`pointer-events-none absolute -bottom-14 -end-14 h-52 w-52 rounded-full ${slide.blob} opacity-70 blur-2xl transition-colors duration-700`} />
+          <div className={`pointer-events-none absolute top-1/2 start-1/3 h-40 w-40 -translate-y-1/2 rounded-full ${slide.blob} opacity-30 blur-3xl transition-colors duration-700`} />
 
           {/* Floating scattered icons - outer div plays a one-shot staggered
               entrance (opacity 0->1) whenever the slide's logo set changes,
@@ -893,22 +893,22 @@ export function HomeHero({
           {/* The recap orb and dots live outside the wide-only layer below, so a phone or a folded screen still gets them: a faded backdrop on a narrow card, the full orb from tablet up. */}
           {slide.recap && <DriftDots className="pointer-events-none absolute inset-0 -z-0 opacity-80" />}
           {slide.recap && markHexes && (
-            <MarkField key={`recap-${currentSlide}`} hexes={markHexes} tone="dark" className="hero-fade-in pointer-events-auto absolute -right-[14%] -bottom-[9%] h-[38%] w-[62%] opacity-60 @md:top-0 @md:right-0 @md:bottom-0 @md:h-auto @md:w-[46%] @md:opacity-60 @3xl:opacity-100" />
+            <MarkField key={`recap-${currentSlide}`} hexes={markHexes} tone="dark" className="hero-fade-in pointer-events-auto absolute -end-[14%] -bottom-[9%] h-[38%] w-[62%] opacity-60 @md:top-0 @md:end-0 @md:bottom-0 @md:h-auto @md:w-[46%] @md:opacity-60 @3xl:opacity-100" />
           )}
 
           <div className="pointer-events-none absolute inset-0 hidden @5xl:block">
             {slide.flags && (
-              <div key={`flags-${currentSlide}`} className="hero-fade-in absolute -right-6 top-1/2 -translate-y-1/2">
+              <div key={`flags-${currentSlide}`} className="hero-fade-in absolute -end-6 top-1/2 -translate-y-1/2">
                 <FlagsHeroVisual />
               </div>
             )}
             {slide.ui && (
-              <div key={`ui-${currentSlide}`} className="hero-fade-in absolute right-10 top-1/2 -translate-y-1/2 xl:right-16">
+              <div key={`ui-${currentSlide}`} className="hero-fade-in absolute end-10 top-1/2 -translate-y-1/2 xl:end-16">
                 <UiHeroPreview />
               </div>
             )}
             {rowsMode && (
-              <div key={`rows-${currentSlide}`} className="hero-fade-in absolute -right-6 top-1/2 -translate-y-1/2">
+              <div key={`rows-${currentSlide}`} className="hero-fade-in absolute -end-6 top-1/2 -translate-y-1/2">
                 <IconRowsVisual
                   icons={rowIcons}
                   tilt={currentSlide % 2 === 0 ? "left" : "right"}
@@ -981,7 +981,7 @@ export function HomeHero({
               />
               {/* Active glow fill */}
               {i === currentSlide && !isPaused && (
-                <div data-recap={Boolean(collectionSlides[i]?.recap)} onAnimationEnd={advanceSlide} className="animate-progress absolute inset-y-0 left-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] data-[recap=true]:[animation-duration:60000ms] [animation-name:progress] [animation-timing-function:linear]" />
+                <div data-recap={Boolean(collectionSlides[i]?.recap)} onAnimationEnd={advanceSlide} className="animate-progress absolute inset-y-0 start-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] data-[recap=true]:[animation-duration:60000ms] [animation-name:progress] [animation-timing-function:linear]" />
               )}
             </button>
           ))}
@@ -1143,7 +1143,7 @@ export function HomeHero({
       {collections.length > 1 && (
         <div className="relative">
           <div
-            className="scrollbar-none flex snap-x items-center gap-0.5 overflow-x-auto rounded-2xl border border-border/50 bg-muted/30 p-1 pr-8 dark:border-white/[0.08] dark:bg-white/[0.03]"
+            className="scrollbar-none flex snap-x items-center gap-0.5 overflow-x-auto rounded-2xl border border-border/50 bg-muted/30 p-1 pe-8 dark:border-white/[0.08] dark:bg-white/[0.03]"
             role="tablist"
             aria-label={t("home.iconCollections")}
           >
@@ -1183,7 +1183,7 @@ export function HomeHero({
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-2xl bg-gradient-to-l from-background to-transparent"
+            className="pointer-events-none absolute inset-y-0 end-0 w-10 rounded-e-2xl bg-gradient-to-l from-background to-transparent"
           />
         </div>
       )}
@@ -1219,7 +1219,7 @@ export function HomeHero({
                 onCollectionSelect(activeCollection);
                 onCategorySelect(cat.name);
               }}
-              className="group flex items-center justify-between rounded-xl border border-border/40 bg-card/50 px-4 py-3 text-left transition-all hover:border-border hover:bg-card hover:shadow-md dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/[0.1] dark:hover:bg-white/[0.04]"
+              className="group flex items-center justify-between rounded-xl border border-border/40 bg-card/50 px-4 py-3 text-start transition-all hover:border-border hover:bg-card hover:shadow-md dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/[0.1] dark:hover:bg-white/[0.04]"
             >
               <span className="text-sm font-medium text-foreground">{cat.name}</span>
               <span className="rounded-full bg-muted/60 px-2 py-0.5 font-mono text-[10px] text-muted-foreground dark:bg-white/[0.04]">

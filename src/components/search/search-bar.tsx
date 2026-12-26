@@ -42,7 +42,7 @@ export function SearchBar({
 
   return (
     <div className="relative w-full">
-      <Search className="absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+      <Search className="absolute top-1/2 start-2.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
       <input
         ref={inputRef}
         data-global-search
@@ -59,10 +59,10 @@ export function SearchBar({
           }
         }}
         placeholder={t("chrome.search.placeholder")}
-        className="h-9 w-full rounded-lg border border-border/60 bg-card/60 pr-20 pl-9 text-sm backdrop-blur-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-ring focus:bg-card focus:ring-1 focus:ring-ring"
+        className="h-9 w-full rounded-lg border border-border/60 bg-card/60 pe-20 ps-9 text-sm backdrop-blur-sm outline-none transition-all placeholder:text-muted-foreground/50 focus:border-ring focus:bg-card focus:ring-1 focus:ring-ring"
         aria-label={t("chrome.search.aria")}
       />
-      <div className="absolute top-1/2 right-2.5 flex -translate-y-1/2 items-center gap-1.5">
+      <div className="absolute top-1/2 end-2.5 flex -translate-y-1/2 items-center gap-1.5">
         {value && (
           <button
             type="button"

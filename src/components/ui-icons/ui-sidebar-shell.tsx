@@ -31,7 +31,7 @@ export function UiSidebarShell({ children }: { children: React.ReactNode }) {
     <>
       <aside
         className={cn(
-          "group/sidebar fixed top-[calc(4.25rem+var(--banner-h,0px))] left-2 z-30 hidden h-[calc(100vh-4.75rem-var(--banner-h,0px))] rounded-2xl border border-black/[0.06] bg-background/90 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-[width] duration-200 ease-in-out md:block dark:border-white/[0.08] dark:bg-black/60 dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)]",
+          "group/sidebar fixed top-[calc(4.25rem+var(--banner-h,0px))] start-2 z-30 hidden h-[calc(100vh-4.75rem-var(--banner-h,0px))] rounded-2xl border border-black/[0.06] bg-background/90 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-[width] duration-200 ease-in-out md:block dark:border-white/[0.08] dark:bg-black/60 dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)]",
           collapsed ? "w-16" : "w-56",
         )}
       >
@@ -46,7 +46,7 @@ export function UiSidebarShell({ children }: { children: React.ReactNode }) {
           <SidebarNav onNavigate={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
-      <div className={cn("transition-[padding] duration-200 ease-in-out", collapsed ? "md:pl-21" : "md:pl-59")}>{children}</div>
+      <div className={cn("transition-[padding] duration-200 ease-in-out", collapsed ? "md:ps-21" : "md:ps-59")}>{children}</div>
     </>
   );
 }

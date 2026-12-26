@@ -85,7 +85,7 @@ export function CategoryPicker({
       )}
 
       <div className="relative">
-        <UiGlyph name="search" className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+        <UiGlyph name="search" className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           id="category-search"
           role="combobox"
@@ -97,7 +97,7 @@ export function CategoryPicker({
           maxLength={MAX_CUSTOM_LENGTH}
           value={query}
           placeholder={t("pages.submit.form.categories.search", { defaultValue: "Search or add a category" })}
-          className="pl-8"
+          className="ps-8"
           onChange={(e) => {
             setQuery(e.target.value);
             setActive(0);

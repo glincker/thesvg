@@ -157,7 +157,7 @@ export function ColorPicker({ value, onChange, active }: { value: string; onChan
         className={cn("size-4 rounded-full border-2 bg-[conic-gradient(from_0deg,#f43f5e,#f59e0b,#84cc16,#06b6d4,#6366f1,#d946ef,#f43f5e)]", active ? "border-foreground bg-none bg-[var(--cur)]" : "border-transparent")}
       />
       {open && (
-        <div ref={pop} role="dialog" aria-label={t("uikit.color.pick")} className={cn("absolute right-0 z-50 w-[232px] rounded-2xl border bg-popover p-3 shadow-2xl", above ? "bottom-full mb-2" : "top-full mt-2")}>
+        <div ref={pop} role="dialog" aria-label={t("uikit.color.pick")} className={cn("absolute end-0 z-50 w-[232px] rounded-2xl border bg-popover p-3 shadow-2xl", above ? "bottom-full mb-2" : "top-full mt-2")}>
           <div
             ref={area}
             role="slider"

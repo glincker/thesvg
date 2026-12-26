@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function StackPage() {
   return (
-    <div className="md:pl-58">
+    <div className="md:ps-58">
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <div className="mb-8">
           <h1 className="mb-2 text-2xl font-bold tracking-tight">{TITLE}</h1>

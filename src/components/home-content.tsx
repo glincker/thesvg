@@ -427,7 +427,7 @@ export function HomeContent({ categoryCounts, count, heroData, markHexes, collec
       </Sheet>
 
       {/* Main content area */}
-      <div className={cn("transition-[padding] duration-200 ease-in-out", collapsed ? "md:pl-21" : "md:pl-59")}>
+      <div className={cn("transition-[padding] duration-200 ease-in-out", collapsed ? "md:ps-21" : "md:ps-59")}>
         {children ? (
           <div className="mx-auto max-w-7xl px-3 py-4 sm:px-4">{children}</div>
         ) : hero ? (
@@ -469,7 +469,7 @@ export function HomeContent({ categoryCounts, count, heroData, markHexes, collec
                       ? `${activeCount.toLocaleString()}`
                       : `${filtered.length.toLocaleString()}/${activeCount.toLocaleString()}`}
                   {categoryParam && (
-                    <span className="ml-1 font-medium text-foreground">{categoryParam}</span>
+                    <span className="ms-1 font-medium text-foreground">{categoryParam}</span>
                   )}
                 </p>
 

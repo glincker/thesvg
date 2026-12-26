@@ -344,7 +344,7 @@ export function IconDetailPage({
               themeSrcs={themeSwap && lightArt && darkArt ? { light: lightArt, dark: darkArt } : undefined}
             />
             {icon.hex && icon.hex !== "000000" && (
-              <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full border border-border/40 bg-background/70 px-2.5 py-1 backdrop-blur-sm">
+              <div className="absolute top-3 end-3 flex items-center gap-1.5 rounded-full border border-border/40 bg-background/70 px-2.5 py-1 backdrop-blur-sm">
                 <div
                   className="h-3 w-3 rounded-full ring-1 ring-border/30"
                   style={{ backgroundColor: `#${icon.hex}` }}
@@ -358,7 +358,7 @@ export function IconDetailPage({
               type="button"
               onClick={() => toggleFavorite(icon.slug)}
               className={cn(
-                "absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full border border-border/40 bg-background/70 backdrop-blur-sm transition-colors",
+                "absolute top-3 start-3 flex h-8 w-8 items-center justify-center rounded-full border border-border/40 bg-background/70 backdrop-blur-sm transition-colors",
                 isFavorite
                   ? "text-red-500"
                   : "text-muted-foreground hover:text-red-500",
@@ -382,7 +382,7 @@ export function IconDetailPage({
                 <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                   {t("icon.detail.license")}
                 </span>
-                <span className="min-w-0 text-right text-xs text-muted-foreground [overflow-wrap:anywhere]">
+                <span className="min-w-0 text-end text-xs text-muted-foreground [overflow-wrap:anywhere]">
                   {icon.license}
                 </span>
               </div>
@@ -787,9 +787,9 @@ export function IconDetailPage({
           </div>
           <dl className="grid h-fit grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-border/40 bg-background/40 p-4 text-xs dark:border-white/[0.06]">
             <dt className="text-muted-foreground">{t("icon.detail.license")}</dt>
-            <dd className="text-right font-medium text-foreground">{icon.license}</dd>
+            <dd className="text-end font-medium text-foreground">{icon.license}</dd>
             <dt className="text-muted-foreground">{t("icon.detail.variants")}</dt>
-            <dd className="text-right font-medium text-foreground">{variants.length}</dd>
+            <dd className="text-end font-medium text-foreground">{variants.length}</dd>
             {icon.hex && icon.hex !== "000" ? (
               <>
                 <dt className="text-muted-foreground">{t("icon.about.brandColor")}</dt>
@@ -800,7 +800,7 @@ export function IconDetailPage({
               </>
             ) : null}
             <dt className="text-muted-foreground">{t("icon.about.useLabel")}</dt>
-            <dd className="text-right text-foreground">
+            <dd className="text-end text-foreground">
               {restricted ? t("icon.about.useRestricted") : icon.license === "Trademark" ? t("icon.about.useTrademark") : t("icon.about.usePersonal")}
             </dd>
           </dl>

@@ -58,7 +58,7 @@ export function SpotlightPanel({ data }: { data: SpotlightData }) {
       <RingCard index={0} className="w-72">
         <p className={`${MONO} mb-2 text-[var(--muted)]`}>Issue #1741 · icons</p>
         <div className="rounded-2xl rounded-bl-sm bg-orange-400 px-4 py-3 text-base font-semibold text-neutral-900 shadow-md">Icon update: support mono for C# (csharp)</div>
-        <div className="mt-2 ml-6 rounded-2xl bg-white/90 px-4 py-2 text-sm text-neutral-700 shadow">Missing variant: light, dark, mono or wordmark</div>
+        <div className="mt-2 ms-6 rounded-2xl bg-white/90 px-4 py-2 text-sm text-neutral-700 shadow">Missing variant: light, dark, mono or wordmark</div>
       </RingCard>
       <RingCard index={1} className="w-56">
         <div className="rounded-2xl p-3 border border-[var(--glass-line)] bg-[var(--glass)] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_24px_60px_-24px_rgba(10,10,10,0.45)]">
@@ -118,7 +118,7 @@ export function SpotlightPanel({ data }: { data: SpotlightData }) {
 export function SearchPanel({ searches }: { searches: SearchPanelData[] }) {
   return (
     <div data-panel="search" className="invisible absolute inset-0 opacity-0">
-      <div className="absolute inset-x-0 top-[17%] bottom-[16%] flex flex-col items-center justify-center gap-10 px-4 sm:pl-[22%]">
+      <div className="absolute inset-x-0 top-[17%] bottom-[16%] flex flex-col items-center justify-center gap-10 px-4 sm:ps-[22%]">
         <div className={`flex w-[min(40rem,92vw)] items-center gap-3 rounded-[1.75rem] px-6 py-5 font-mono text-lg text-[var(--ink)] ${GLASS_TILE} shadow-[0_0_60px_rgba(249,115,22,0.3)]`}>
           <span className="text-[var(--accent)]">&gt;</span>
           <span data-typed="" className="flex-1" />
@@ -200,14 +200,14 @@ export function CalendarPanel({ data }: { data: CalendarPanelData }) {
 export function ReportPanel() {
   return (
     <div data-panel="report" className="invisible absolute inset-0 opacity-0">
-      <div className="absolute top-1/2 right-[6%] left-[6%] flex -translate-y-1/2 justify-end sm:left-[40%]">
+      <div className="absolute top-1/2 end-[6%] start-[6%] flex -translate-y-1/2 justify-end sm:start-[40%]">
         <div data-report-card className="w-full max-w-lg rounded-2xl bg-neutral-900 p-5 font-mono text-sm text-neutral-200 shadow-2xl will-change-transform">
           <div className="flex items-center justify-between text-xs text-neutral-500">
             <span>github · theSVG · new issue</span>
             <span className="text-orange-400">ICON UPDATE</span>
           </div>
           <p className="mt-4 text-neutral-500">Title</p>
-          <p className="mt-1 min-h-6 text-neutral-100"><span data-r-typed="" /><span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-orange-500 align-middle" /></p>
+          <p className="mt-1 min-h-6 text-neutral-100"><span data-r-typed="" /><span className="ms-0.5 inline-block h-4 w-1.5 animate-pulse bg-orange-500 align-middle" /></p>
           <p className="mt-4 text-neutral-500">What needs updating?</p>
           <p className="mt-1 text-neutral-300">Missing variant (light, dark, mono, wordmark)</p>
           <div className="mt-5 flex flex-wrap gap-3">
@@ -299,7 +299,7 @@ export function NumbersPanel({ slams }: { slams: NumberSlam[] }) {
               <span className="absolute -top-1.5 left-1/2 size-3 rounded-full bg-[var(--accent)] shadow-[0_0_18px_var(--accent)]" />
             </span>
             <span className="absolute inset-[20%] rounded-full border border-[var(--accent)]/20 motion-safe:animate-[spin_62s_linear_infinite_reverse]">
-              <span className="absolute top-1/2 -right-1 size-2 rounded-full bg-[var(--ink)]/70" />
+              <span className="absolute top-1/2 -end-1 size-2 rounded-full bg-[var(--ink)]/70" />
             </span>
           </span>
           {n.icon && (

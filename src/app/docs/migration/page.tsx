@@ -38,7 +38,7 @@ export default function MigrationPage() {
             <p className="mb-3 max-w-2xl text-xs leading-relaxed text-muted-foreground">
               <T k={`docs.migration.${guide.id}.summary`} fallback={guide.summary} />
             </p>
-            <ul className="mb-3 list-disc space-y-1 pl-4 text-xs leading-relaxed text-muted-foreground">
+            <ul className="mb-3 list-disc space-y-1 ps-4 text-xs leading-relaxed text-muted-foreground">
               {guide.points.map((point, i) => (
                 <li key={point}>
                   <T k={`docs.migration.${guide.id}.p${i + 1}`} fallback={point} />

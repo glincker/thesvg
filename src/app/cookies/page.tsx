@@ -46,7 +46,7 @@ export default function CookiesPage() {
               <div className="overflow-x-auto rounded-lg border border-border/40 dark:border-white/[0.06]">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b border-border/30 bg-muted/20 text-left text-foreground">
+                    <tr className="border-b border-border/30 bg-muted/20 text-start text-foreground">
                       {["Name", "Provider", "Purpose", "Duration"].map((heading) => (
                         <th key={heading} scope="col" className="px-4 py-2.5 font-medium">{heading}</th>
                       ))}

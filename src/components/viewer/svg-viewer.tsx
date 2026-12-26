@@ -255,10 +255,10 @@ export function SvgViewer() {
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
               </div>
-              <span className="ml-2 font-mono text-[11px] text-neutral-400">
+              <span className="ms-2 font-mono text-[11px] text-neutral-400">
                 {title}.svg
               </span>
-              <div className="ml-auto flex items-center gap-1">
+              <div className="ms-auto flex items-center gap-1">
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -310,7 +310,7 @@ export function SvgViewer() {
               <div
                 ref={gutterRef}
                 aria-hidden="true"
-                className="hidden max-h-[18rem] overflow-hidden border-r border-white/[0.04] bg-white/[0.015] py-3 pr-3 pl-3 text-right font-mono text-[11px] leading-[1.55] text-neutral-500/60 select-none sm:block"
+                className="hidden max-h-[18rem] overflow-hidden border-e border-white/[0.04] bg-white/[0.015] py-3 pe-3 ps-3 text-end font-mono text-[11px] leading-[1.55] text-neutral-500/60 select-none sm:block"
               >
                 {Array.from({ length: lineCount }).map((_, i) => (
                   <div key={i}>{i + 1}</div>
@@ -465,7 +465,7 @@ export function SvgViewer() {
         </div>
 
         {/* Right: metadata + actions + deep links — sticky on desktop */}
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-1">
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pe-1">
           <div className="rounded-2xl border border-border/60 bg-card/30 p-4">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               {t("icon.viewer.fileInfo")}
@@ -582,7 +582,7 @@ function Row({
       </dt>
       <dd
         className={cn(
-          "truncate text-right text-xs text-foreground",
+          "truncate text-end text-xs text-foreground",
           mono && "font-mono text-[11px]",
         )}
         title={value}

@@ -47,7 +47,7 @@ export function Launch() {
 
       <H id="props"><T k="uikit.docs.props" fallback="Props" /></H>
       <div className="mt-3 overflow-hidden rounded-xl border">
-        <table className="w-full text-left text-sm">
+        <table className="w-full text-start text-sm">
           <thead className="bg-card/60 text-[0.75rem] uppercase tracking-wider text-muted-foreground">
             <tr><th className="px-4 py-2 font-medium"><T k="uikit.docs.prop" fallback="Prop" /></th><th className="px-4 py-2 font-medium"><T k="uikit.docs.type" fallback="Type" /></th><th className="px-4 py-2 font-medium"><T k="uikit.docs.whatItDoes" fallback="What it does" /></th></tr>
           </thead>
@@ -92,7 +92,7 @@ export function Launch() {
       <p className="mt-2 text-sm text-muted-foreground">The icons are drawn on a 24 by 24 grid for 16 to 48 pixels. Below 16 detail gets crowded, above 48 every stroke shows, so use bigger sizes for illustration only. Glass and depth are best at 20 and above.</p>
 
       <H id="a11y"><T k="uikit.docs.a11y" fallback="Accessibility" /></H>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
+      <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm text-muted-foreground">
         <li>An icon next to a text label is decoration. Leave off <code className="font-mono text-xs">aria-label</code> and it is hidden from screen readers.</li>
         <li>An icon button with no text needs an <code className="font-mono text-xs">aria-label</code> on the button.</li>
         <li>Never rely on color alone for status. The fill look and the shape carry the meaning too.</li>

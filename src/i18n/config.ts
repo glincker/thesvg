@@ -2,7 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import en from "@/locales/en.json";
-import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY, matchLocale, type LocaleCode } from "./locales";
+import { DEFAULT_LOCALE, LOCALE_STORAGE_KEY, matchLocale, directionFor, type LocaleCode } from "./locales";
 
 type Bundle = Record<string, unknown>;
 
@@ -19,6 +19,8 @@ const LOADERS: Record<Exclude<LocaleCode, "en">, () => Promise<{ default: Bundle
   tr: () => import("@/locales/tr.json"),
   hi: () => import("@/locales/hi.json"),
   vi: () => import("@/locales/vi.json"),
+  pl: () => import("@/locales/pl.json"),
+  ar: () => import("@/locales/ar.json"),
 };
 
 // Always starts in English so the static HTML and first client render match;
@@ -38,6 +40,7 @@ export async function setLocale(code: LocaleCode): Promise<void> {
   }
   await i18n.changeLanguage(code);
   document.documentElement.lang = code;
+  document.documentElement.dir = directionFor(code);
   try {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, code);
   } catch {

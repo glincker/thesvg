@@ -113,17 +113,17 @@ function Preview(props: { glyph: GlyphData }) {
             type="button"
             aria-label={ui.favorites.includes(props.glyph.slug) ? t("uikit.card.removeFavorite") : t("uikit.card.addFavorite")}
             onClick={() => ui.toggleFavorite(props.glyph.slug)}
-            className="glass absolute left-3 top-3 grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground [transform:translateZ(30px)]"
+            className="glass absolute start-3 top-3 grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground [transform:translateZ(30px)]"
           >
             <UiGlyph name="heart" look={ui.favorites.includes(props.glyph.slug) ? "fill" : "outline"} className={cn("size-3.5", ui.favorites.includes(props.glyph.slug) && "text-orange-500")} />
           </button>
           {ui.accent || !naturalName ? (
-            <span className="glass absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] text-muted-foreground [transform:translateZ(30px)]">
+            <span className="glass absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] text-muted-foreground [transform:translateZ(30px)]">
               <span className={cn("size-2 rounded-full", ui.accent ? "" : "bg-foreground")} ref={(el) => { el?.style.setProperty("background-color", ui.accent || ""); }} />
               {ui.accent || "currentColor"}
             </span>
           ) : (
-            <span role="radiogroup" aria-label={t("uikit.detail.iconColour")} className="glass absolute right-3 top-3 inline-flex items-center gap-0.5 rounded-full p-0.5 text-[0.75rem] [transform:translateZ(30px)]">
+            <span role="radiogroup" aria-label={t("uikit.detail.iconColour")} className="glass absolute end-3 top-3 inline-flex items-center gap-0.5 rounded-full p-0.5 text-[0.75rem] [transform:translateZ(30px)]">
               {([["mono", "currentColor", ""], ["natural", naturalName, natural]] as const).map(([mode, label, cls]) => (
                 <button
                   key={mode}
@@ -139,12 +139,12 @@ function Preview(props: { glyph: GlyphData }) {
               ))}
             </span>
           )}
-          <span className="glass absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-[0.75rem] capitalize text-foreground [transform:translateZ(30px)]">{look(ui.variant)} · {fit ? t("uikit.detail.fitLower") : `${px}px`}</span>
+          <span className="glass absolute bottom-3 start-3 rounded-full px-2.5 py-1 text-[0.75rem] capitalize text-foreground [transform:translateZ(30px)]">{look(ui.variant)} · {fit ? t("uikit.detail.fitLower") : `${px}px`}</span>
           <button
             type="button"
             aria-label={zoom === "fit" ? t("uikit.detail.realSize") : t("uikit.detail.zoomFit")}
             onClick={() => { setZoom(zoom === "fit" ? 96 : "fit"); setGrid(false); setAnchors(false); }}
-            className="glass absolute bottom-3 right-3 grid size-8 place-items-center rounded-full text-orange-500 transition-colors hover:text-orange-400 [transform:translateZ(30px)]"
+            className="glass absolute bottom-3 end-3 grid size-8 place-items-center rounded-full text-orange-500 transition-colors hover:text-orange-400 [transform:translateZ(30px)]"
           >
             <UiGlyph name="search" className="size-4" />
           </button>
@@ -227,9 +227,9 @@ function Coverage({ glyph }: { glyph: GlyphData }) {
   const full = lineOnly ? 4 : VARIANTS.length;
   return (
     <div className="glass rounded-2xl">
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-2 px-4 py-3 text-left text-xs">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-2 px-4 py-3 text-start text-xs">
         <span className="font-medium">{t("uikit.detail.looks")}</span>
-        <span className="ml-auto text-muted-foreground">{full}/{VARIANTS.length}</span>
+        <span className="ms-auto text-muted-foreground">{full}/{VARIANTS.length}</span>
         <UiGlyph name="chevron-down" className={cn("size-3.5 text-muted-foreground transition-transform", open && "rotate-180")} />
       </button>
       {open && (
@@ -295,10 +295,10 @@ export function Detail({ glyph }: { glyph: GlyphData }) {
           </div>
           <div className="flex min-w-0 flex-col gap-3">
             <dl className="glass grid grid-cols-2 gap-y-2.5 rounded-2xl p-4 text-xs">
-              <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.grid")}</dt><dd className="text-right">{t("uikit.detail.gridValue")}</dd>
-              <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.looks")}</dt><dd className="text-right">{VARIANTS.length}</dd>
-              <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.category")}</dt><dd className="text-right">{glyph.category}</dd>
-              <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.color")}</dt><dd className="text-right">{ui.accent || (ui.colorMode === "natural" && defaultColorName(glyph.slug)) || "currentColor"}</dd>
+              <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.grid")}</dt><dd className="text-end">{t("uikit.detail.gridValue")}</dd>
+              <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.looks")}</dt><dd className="text-end">{VARIANTS.length}</dd>
+              <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.category")}</dt><dd className="text-end">{glyph.category}</dd>
+              <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.color")}</dt><dd className="text-end">{ui.accent || (ui.colorMode === "natural" && defaultColorName(glyph.slug)) || "currentColor"}</dd>
             </dl>
             <Coverage glyph={glyph} />
             <UiQualityCard glyph={glyph} />

@@ -181,7 +181,7 @@ export function CommandPalette() {
                 >
                   <IconThumb icon={icon} />
                   <span className="truncate">{icon.title}</span>
-                  <span className="ml-auto truncate text-xs text-muted-foreground">
+                  <span className="ms-auto truncate text-xs text-muted-foreground">
                     {icon.categories[0]}
                   </span>
                 </CommandItem>
@@ -226,7 +226,7 @@ export function CommandPalette() {
                   >
                     <Folder />
                     <span className="truncate">{category.name}</span>
-                    <span className="ml-auto text-xs text-muted-foreground">{category.count}</span>
+                    <span className="ms-auto text-xs text-muted-foreground">{category.count}</span>
                   </CommandItem>
                 ))}
               </CommandGroup>

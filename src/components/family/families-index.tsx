@@ -46,7 +46,7 @@ export function FamiliesIndex({ families }: { families: FamilyIndexItem[] }) {
                 {f.logos.map((src, i) => (
                   <span
                     key={src}
-                    className="-ml-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-border/70 bg-background p-2.5 shadow-sm first:ml-0"
+                    className="-ms-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-border/70 bg-background p-2.5 shadow-sm first:ms-0"
                     style={{ zIndex: f.logos.length - i }}
                   >
                     <img src={src} alt="" loading="lazy" className="h-full w-full object-contain" />

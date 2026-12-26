@@ -178,7 +178,7 @@ export const IconCard = memo(function IconCard({
           aria-label={isFavorite ? t("icon.card.favRemove", { title: icon.title }) : t("icon.card.favAdd", { title: icon.title })}
           aria-pressed={isFavorite}
           className={cn(
-            "absolute top-1.5 right-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            "absolute top-1.5 end-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
             isFavorite
               ? "text-red-500 opacity-100"
               : "text-muted-foreground opacity-0 hover:text-red-500 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -207,7 +207,7 @@ export const IconCard = memo(function IconCard({
             ) : (
               <img src={forcedVariantSrc ?? icon.variants.default} alt="" className="h-full w-full object-contain" loading="lazy" decoding="async" />
             )}
-            <NewBadge slug={icon.slug} className="absolute -top-1 -right-1 scale-90" />
+            <NewBadge slug={icon.slug} className="absolute -top-1 -end-1 scale-90" />
           </div>
           <span className="w-full truncate text-center text-[10px] font-medium text-foreground">{icon.title}</span>
         </Link>
@@ -234,7 +234,7 @@ export const IconCard = memo(function IconCard({
         aria-label={isFavorite ? t("icon.card.favRemove", { title: icon.title }) : t("icon.card.favAdd", { title: icon.title })}
         aria-pressed={isFavorite}
         className={cn(
-          "absolute top-2.5 right-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          "absolute top-2.5 end-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           isFavorite
             ? "text-red-500 opacity-100"
             : "text-muted-foreground opacity-0 hover:text-red-500 group-hover:opacity-100 group-focus-within:opacity-100"
@@ -271,7 +271,7 @@ export const IconCard = memo(function IconCard({
           data-preview={previewBackground}
           data-tone={tileTone}
         >
-          <NewBadge slug={icon.slug} className="absolute top-2 left-2.5" />
+          <NewBadge slug={icon.slug} className="absolute top-2 start-2.5" />
           {needsThemeSwap && !forcedVariantSrc ? (
             <>
               <img

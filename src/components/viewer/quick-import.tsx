@@ -186,7 +186,7 @@ export function QuickImport({ onImport, className }: QuickImportProps) {
                     onMouseEnter={() => setActiveIndex(i)}
                     onClick={() => loadIcon(icon)}
                     className={cn(
-                      "flex w-full items-center gap-3 px-3 py-1.5 text-left text-xs transition-colors",
+                      "flex w-full items-center gap-3 px-3 py-1.5 text-start text-xs transition-colors",
                       i === activeIndex
                         ? "bg-accent text-accent-foreground"
                         : "text-foreground",
@@ -202,7 +202,7 @@ export function QuickImport({ onImport, className }: QuickImportProps) {
                     </div>
                     <span className="flex-1 truncate">
                       <span className="font-medium">{icon.title}</span>
-                      <span className="ml-2 font-mono text-[10px] text-muted-foreground/70">
+                      <span className="ms-2 font-mono text-[10px] text-muted-foreground/70">
                         {icon.slug}
                       </span>
                     </span>

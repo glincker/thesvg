@@ -78,7 +78,7 @@ export function LicenseField({
                 onLicenseChange(s.id);
                 setHelpOpen(false);
               }}
-              className="block w-full rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent"
+              className="block w-full rounded-md px-2 py-1.5 text-start transition-colors hover:bg-accent"
             >
               <strong>{t(`pages.submit.form.license.${s.key}.title`, { defaultValue: s.title })}</strong>{" "}
               <span className="text-muted-foreground">{t(`pages.submit.form.license.${s.key}.hint`, { defaultValue: s.hint })}</span>

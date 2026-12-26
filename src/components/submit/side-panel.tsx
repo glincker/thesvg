@@ -184,7 +184,7 @@ export function SidePanel({
         {blockers.length > 0 && (
           <div id="submit-blockers" className="text-xs text-muted-foreground">
             <p className="font-medium">{t("pages.submit.form.blocked.title", { defaultValue: "Before you can submit:" })}</p>
-            <ul className="list-disc pl-4">
+            <ul className="list-disc ps-4">
               {blockers.map((reason) => (
                 <li key={reason}>{reason}</li>
               ))}

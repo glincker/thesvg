@@ -129,14 +129,14 @@ export function BrandGlow({ hex }: { hex?: string }) {
         </div>
       )}
       {ready && (
-        <div className="fixed top-[calc(5rem+var(--banner-h,0px))] right-3 z-40 sm:right-5 md:top-[calc(4.75rem+var(--banner-h,0px))]">
+        <div className="fixed top-[calc(5rem+var(--banner-h,0px))] end-3 z-40 sm:end-5 md:top-[calc(4.75rem+var(--banner-h,0px))]">
           {tooltipText && (
             <div
               role="status"
-              className="animate-in slide-in-from-right-2 fade-in absolute top-1/2 right-full mr-2.5 -translate-y-1/2 whitespace-nowrap rounded-lg border border-border/60 bg-foreground px-2.5 py-1.5 text-[11px] font-medium text-background shadow-lg duration-300"
+              className="animate-in slide-in-from-right-2 fade-in absolute top-1/2 end-full me-2.5 -translate-y-1/2 whitespace-nowrap rounded-lg border border-border/60 bg-foreground px-2.5 py-1.5 text-[11px] font-medium text-background shadow-lg duration-300"
             >
               {tooltipText}
-              <span className="absolute top-1/2 left-full -translate-y-1/2 border-4 border-transparent border-l-foreground" />
+              <span className="absolute top-1/2 start-full -translate-y-1/2 border-4 border-transparent border-s-foreground" />
             </div>
           )}
           <button
@@ -152,7 +152,7 @@ export function BrandGlow({ hex }: { hex?: string }) {
             </span>
             <span
               className={cn(
-                "absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full ring-2 ring-card transition-colors",
+                "absolute -top-0.5 -end-0.5 h-2 w-2 rounded-full ring-2 ring-card transition-colors",
                 enabled ? "bg-green-500" : "bg-muted-foreground/40"
               )}
               aria-hidden="true"

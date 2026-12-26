@@ -74,7 +74,7 @@ function OverflowItems({ stars, showFigmaBadge }: Readonly<HeaderOverflowMenuPro
           <DropdownMenuItem render={<a href={withUtm("https://www.figma.com/community/plugin/1612997159050367763", "header")} {...external} aria-label={showFigmaBadge ? "Open the Figma plugin (new)" : "Open the Figma plugin"} />}>
             {brandImg("figma")}
             Figma
-            {showFigmaBadge && <span aria-hidden="true" className="ml-auto size-2 rounded-full bg-orange-500" />}
+            {showFigmaBadge && <span aria-hidden="true" className="ms-auto size-2 rounded-full bg-orange-500" />}
           </DropdownMenuItem>
           <DropdownMenuItem render={<a href={withUtm("https://marketplace.visualstudio.com/items?itemName=glincker.thesvg", "header")} {...external} aria-label="Install the VS Code extension" />}>
             {brandImg("visual-studio-code")}
@@ -96,7 +96,7 @@ function OverflowItems({ stars, showFigmaBadge }: Readonly<HeaderOverflowMenuPro
           <img src="/icons/github/default.svg" alt="" width={16} height={16} className="size-4 dark:invert" />
           {t("header.star", { defaultValue: "Star" })}
           {stars !== null && (
-            <span className="ml-auto inline-flex items-center gap-1 tabular-nums text-amber-600 dark:text-amber-300">
+            <span className="ms-auto inline-flex items-center gap-1 tabular-nums text-amber-600 dark:text-amber-300">
               <UiGlyph name="star" className="size-3.5 fill-current text-amber-500" aria-hidden="true" />
               {formatStarCountExact(stars)}
             </span>

@@ -66,7 +66,7 @@ export function SidebarNavItem({
         <span className="sr-only">{label}</span>
       ) : (
         <>
-          <span className="flex-1 truncate text-left">{label}</span>
+          <span className="flex-1 truncate text-start">{label}</span>
           {trailing}
         </>
       )}

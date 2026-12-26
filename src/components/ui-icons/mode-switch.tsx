@@ -44,8 +44,8 @@ export function ModeSwitch({ mode, onChange, className, labelClassName }: { mode
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-lg bg-foreground shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-          mode === "ui" && "translate-x-full",
+          "absolute inset-y-0.5 start-0.5 w-[calc(50%-2px)] rounded-lg bg-foreground shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          mode === "ui" && "translate-x-full rtl:-translate-x-full",
         )}
       />
       {seg("brand", t("nav.brandIcons"), <TheSVGMark className="size-4" />)}

@@ -107,7 +107,7 @@ export function IconInspectorModal({ title, src }: IconInspectorModalProps) {
         render={
           <button
             type="button"
-            className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-orange-500/10 text-orange-500 shadow-sm ring-1 ring-orange-500/20 backdrop-blur-sm transition-all hover:scale-105 hover:bg-orange-500/20"
+            className="absolute end-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-orange-500/10 text-orange-500 shadow-sm ring-1 ring-orange-500/20 backdrop-blur-sm transition-all hover:scale-105 hover:bg-orange-500/20"
             aria-label={t("icon.inspector.aria", { title })}
           />
         }
@@ -160,7 +160,7 @@ export function IconInspectorModal({ title, src }: IconInspectorModalProps) {
               />
             )}
           </div>
-          <span className="absolute bottom-2 left-2 rounded-md bg-background/80 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
+          <span className="absolute bottom-2 start-2 rounded-md bg-background/80 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground backdrop-blur-sm">
             {zoom}px
           </span>
         </div>

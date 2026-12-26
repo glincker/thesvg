@@ -439,7 +439,7 @@ function MoreFamilies({ others }: { others: OtherFamily[] }) {
                 {f.logos.map((src, i) => (
                   <span
                     key={src}
-                    className="-ml-2 flex h-10 w-10 items-center justify-center rounded-xl border border-border/70 bg-background p-1.5 shadow-sm first:ml-0"
+                    className="-ms-2 flex h-10 w-10 items-center justify-center rounded-xl border border-border/70 bg-background p-1.5 shadow-sm first:ms-0"
                     style={{ zIndex: f.logos.length - i }}
                   >
                     <img
@@ -496,7 +496,7 @@ export function FamilyView(props: FamilyViewProps) {
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3 sm:mt-10">
         <h2 className="text-xl font-semibold tracking-tight text-foreground/80">
           {t("icon.family.fullSet")}
-          <span className="ml-3 text-sm font-normal text-muted-foreground">
+          <span className="ms-3 text-sm font-normal text-muted-foreground">
             {t("icon.family.iconsCount", { count: props.total })}
           </span>
         </h2>
@@ -551,7 +551,7 @@ export function FamilyView(props: FamilyViewProps) {
                 className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground"
               >
                 {sectionLabel(section)}
-                <span className="ml-2 text-xs font-normal text-muted-foreground">
+                <span className="ms-2 text-xs font-normal text-muted-foreground">
                   {section.icons.length}
                 </span>
               </h3>
@@ -574,7 +574,7 @@ export function FamilyView(props: FamilyViewProps) {
             />
             {section.icons.length > COLLAPSE_ABOVE && (
               <details className="group/more mt-2">
-                <summary className="ml-1 inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-foreground group-open/more:hidden [&::-webkit-details-marker]:hidden">
+                <summary className="ms-1 inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-sm transition-colors hover:bg-accent hover:text-foreground group-open/more:hidden [&::-webkit-details-marker]:hidden">
                   {t("icon.family.showMore", { count: section.icons.length - VISIBLE_TILES })}
                 </summary>
                 <TileGrid icons={section.icons.slice(VISIBLE_TILES)} />

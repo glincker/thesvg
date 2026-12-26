@@ -19,7 +19,7 @@ export function DocsSidebar() {
       // these in sync if that breakpoint ever changes again.
       className="sticky top-20 hidden h-fit w-52 shrink-0 md:top-[calc(4.25rem+var(--banner-h,0px)+1rem)] md:block"
     >
-      <div className="max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto pr-2 pb-8">
+      <div className="max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto pe-2 pb-8">
         {DOCS_NAV.map((group) => (
           <div key={group.title}>
             <p className="mb-1.5 px-2 text-[10px] font-semibold tracking-widest text-muted-foreground/60 uppercase">

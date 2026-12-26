@@ -9,7 +9,7 @@ import { dismissConsentBanner, openConsentBanner, setConsent } from "@/lib/conse
 
 // Sits above the mobile dock on small screens and the help button on large ones.
 const POSITION =
-  "fixed right-4 bottom-[calc(6rem+var(--safe-bottom))] z-[60] border border-border bg-card shadow-lg motion-safe:animate-in motion-safe:fade-in md:right-5 md:bottom-5 lg:bottom-20";
+  "fixed end-4 bottom-[calc(6rem+var(--safe-bottom))] z-[60] border border-border bg-card shadow-lg motion-safe:animate-in motion-safe:fade-in md:end-5 md:bottom-5 lg:bottom-20";
 
 export function ConsentBanner() {
   const { t } = useT();

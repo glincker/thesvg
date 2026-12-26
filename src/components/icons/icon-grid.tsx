@@ -158,7 +158,7 @@ export function IconGrid({ icons, view = "comfortable" }: IconGridProps) {
             key={virtualRow.key}
             data-index={virtualRow.index}
             ref={rowVirtualizer.measureElement}
-            className={cn("absolute top-0 left-0 grid w-full", gridColsClass)}
+            className={cn("absolute top-0 start-0 grid w-full", gridColsClass)}
             style={{
               transform: `translateY(${virtualRow.start - scrollMargin}px)`,
             }}

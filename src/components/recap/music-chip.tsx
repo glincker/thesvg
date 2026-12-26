@@ -45,17 +45,17 @@ export function MusicChip({ music }: Readonly<{ music: Pick<RecapMusic, "status"
       onClick={toggle}
       aria-pressed={playing}
       aria-label={`${playing ? "Mute" : "Play"} the music, ${MUSIC_TITLE} by ${MUSIC_ARTIST}`}
-      className="group absolute bottom-9 left-3 z-30 flex h-9 items-center rounded-full border border-[var(--glass-line)] bg-[var(--glass)] px-3 text-left text-xs text-[var(--ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_14px_40px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-400 focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:outline-none sm:left-5"
+      className="group absolute bottom-9 start-3 z-30 flex h-9 items-center rounded-full border border-[var(--glass-line)] bg-[var(--glass)] px-3 text-start text-xs text-[var(--ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_14px_40px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-400 focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:outline-none sm:start-5"
     >
       <span className="relative flex size-4 shrink-0 items-center justify-center">
         {status === "blocked" || status === "waiting" ? <span className="absolute -inset-1.5 animate-ping rounded-full bg-orange-400/40 motion-reduce:hidden" /> : null}
         <Equalizer live={playing} />
       </span>
       <span className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${reveal}`}>
-        <span className="ml-2.5 block text-[11px] leading-tight font-semibold">
+        <span className="ms-2.5 block text-[11px] leading-tight font-semibold">
           {MUSIC_TITLE} <span className="font-normal text-[var(--muted)]">by {MUSIC_ARTIST}</span>
         </span>
-        <span className="ml-2.5 block text-[10px] leading-tight text-[var(--muted)] tabular-nums">{line}</span>
+        <span className="ms-2.5 block text-[10px] leading-tight text-[var(--muted)] tabular-nums">{line}</span>
       </span>
     </button>
   );
