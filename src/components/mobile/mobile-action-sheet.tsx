@@ -105,7 +105,7 @@ export function MobileActionSheet() {
               type="button"
               onClick={handleCopySvg}
               disabled={!icon}
-              className="flex w-full items-center gap-3 py-3 text-left disabled:opacity-50"
+              className="flex w-full items-center gap-3 py-3 text-start disabled:opacity-50"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
                 <Copy className="h-4 w-4" />
@@ -120,7 +120,7 @@ export function MobileActionSheet() {
               type="button"
               onClick={handleDownload}
               disabled={!icon}
-              className="flex w-full items-center gap-3 py-3 text-left disabled:opacity-50"
+              className="flex w-full items-center gap-3 py-3 text-start disabled:opacity-50"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
                 <Download className="h-4 w-4" />
@@ -135,7 +135,7 @@ export function MobileActionSheet() {
               type="button"
               onClick={handleOpenDetail}
               disabled={!icon}
-              className="flex w-full items-center gap-3 py-3 text-left disabled:opacity-50"
+              className="flex w-full items-center gap-3 py-3 text-start disabled:opacity-50"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
                 <ExternalLink className="h-4 w-4" />
@@ -151,7 +151,7 @@ export function MobileActionSheet() {
                 href={`/icon/${slug}`}
                 prefetch={false}
                 onClick={closeSheet}
-                className="flex w-full items-center gap-3 py-3 text-left"
+                className="flex w-full items-center gap-3 py-3 text-start"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground">
                   <ExternalLink className="h-4 w-4" />

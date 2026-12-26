@@ -110,7 +110,7 @@ export function ContributionCta({
   return (
     <div className="group/cta relative overflow-hidden rounded-xl border border-dashed border-border/60 bg-muted/30 p-4 transition-colors duration-200 hover:border-orange-500/30 hover:bg-orange-500/[0.03]">
       <div
-        className="pointer-events-none absolute -top-8 -right-8 h-20 w-20 rounded-full bg-orange-500/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover/cta:opacity-100"
+        className="pointer-events-none absolute -top-8 -end-8 h-20 w-20 rounded-full bg-orange-500/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover/cta:opacity-100"
         aria-hidden="true"
       />
       <div className="relative mb-3 flex items-center gap-2.5">

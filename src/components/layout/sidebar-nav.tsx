@@ -103,7 +103,7 @@ export function SidebarNav({
             aria-label={favoritesLabel}
             className={cn(
               "group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-accent/80 hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-              favoriteCount > 0 && "pr-9",
+              favoriteCount > 0 && "pe-9",
               isFavoritesActive &&
                 "bg-gradient-to-r from-accent/80 to-accent/40 text-accent-foreground font-medium shadow-sm shadow-black/[0.03] dark:from-white/[0.08] dark:to-white/[0.04] dark:shadow-black/20",
             )}
@@ -116,7 +116,7 @@ export function SidebarNav({
                 isFavoritesActive && "fill-red-500 text-red-500",
               )}
             />
-            <span className="flex-1 text-left">{t("sidebar.favorites")}</span>
+            <span className="flex-1 text-start">{t("sidebar.favorites")}</span>
             {favoriteCount > 0 && (
               <span className="rounded-full bg-red-500/10 px-1.5 font-mono text-[10px] font-semibold text-red-500 dark:bg-red-500/15">
                 {favoriteCount}
@@ -146,7 +146,7 @@ export function SidebarNav({
               }}
               title={t("sidebar.shareFavorites")}
               aria-label={t("sidebar.shareFavoritesAria")}
-              className="absolute top-1/2 right-3 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground/70 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="absolute top-1/2 end-3 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground/70 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {favoritesShareCopied ? (
                 <Check className="h-3.5 w-3.5 text-green-500" />
@@ -181,7 +181,7 @@ export function SidebarNav({
             )}
           >
             <Blocks className={cn(ICON_SIZE.sidebar, "shrink-0 text-muted-foreground transition-all duration-200 group-hover:scale-110 group-hover:text-orange-500", isExtensionsPage && "text-orange-500")} />
-            <span className="flex-1 text-left">{t("sidebar.extensions")}</span>
+            <span className="flex-1 text-start">{t("sidebar.extensions")}</span>
             <ChevronRight
               className={cn(
                 "h-3.5 w-3.5 shrink-0 text-muted-foreground/50 transition-transform duration-200",
@@ -193,7 +193,7 @@ export function SidebarNav({
           <div
             id="extensions-menu"
             className={cn(
-              "ml-3 flex flex-col gap-0.5 overflow-hidden border-l border-border/30 pl-3 transition-all duration-300 dark:border-white/[0.06]",
+              "ms-3 flex flex-col gap-0.5 overflow-hidden border-s border-border/30 ps-3 transition-all duration-300 dark:border-white/[0.06]",
               extensionsExpanded ? "mt-0.5 max-h-96 opacity-100" : "max-h-0 opacity-0",
             )}
           >

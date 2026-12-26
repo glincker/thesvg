@@ -121,7 +121,7 @@ export function QualityPanel({
         type="button"
         onClick={toggle}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 p-3 text-left transition-colors hover:bg-accent/50"
+        className="flex w-full items-center justify-between gap-2 p-3 text-start transition-colors hover:bg-accent/50"
       >
         <div className="flex items-center gap-2">
           <UiGlyph name="list-checks" className="h-4 w-4 text-muted-foreground" />

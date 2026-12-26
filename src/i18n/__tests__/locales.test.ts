@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import en from "@/locales/en.json";
-import { LOCALES, matchLocale } from "../locales";
+import { directionFor, LOCALES, matchLocale } from "../locales";
 
 function keyPaths(obj: Record<string, unknown>, prefix = ""): string[] {
   return Object.entries(obj).flatMap(([k, v]) =>
@@ -46,5 +46,14 @@ describe("matchLocale", () => {
     expect(matchLocale("sv")).toBeNull();
     expect(matchLocale("")).toBeNull();
     expect(matchLocale(undefined)).toBeNull();
+  });
+});
+
+describe("directionFor", () => {
+  it("marks right to left languages only", () => {
+    expect(directionFor("ar")).toBe("rtl");
+    expect(directionFor("ar-EG")).toBe("rtl");
+    expect(directionFor("pl")).toBe("ltr");
+    expect(directionFor(undefined)).toBe("ltr");
   });
 });

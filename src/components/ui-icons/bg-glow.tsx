@@ -83,13 +83,13 @@ export function BgGlow() {
       <div ref={root} aria-hidden="true" className={cn("pointer-events-none fixed inset-0 -z-10 overflow-hidden transition-opacity duration-500", on ? "opacity-100" : "opacity-0")}>
         {/* The whole stack fades to nothing on every side, so there is no edge to crop. */}
         <div ref={layer} className="absolute inset-x-0 top-0 h-[720px] will-change-[opacity,transform] [mask-image:radial-gradient(ellipse_75%_90%_at_50%_0%,#000_25%,transparent_72%)]">
-          <div className="absolute -left-[8%] top-[-12%] size-[560px] rounded-full opacity-[0.3] blur-[90px] [background:radial-gradient(circle,var(--glow,#f97316),transparent_68%)] dark:opacity-[0.3]" />
-          <div className="absolute left-[34%] top-[-18%] size-[620px] rounded-full opacity-[0.24] blur-[100px] [background:radial-gradient(circle,color-mix(in_oklab,var(--glow,#f97316)_55%,#fbbf24),transparent_68%)] dark:opacity-[0.22]" />
-          <div className="absolute -right-[6%] top-[-10%] size-[520px] rounded-full opacity-[0.18] blur-[90px] [background:radial-gradient(circle,color-mix(in_oklab,var(--glow,#f97316)_30%,#38bdf8),transparent_68%)] dark:opacity-[0.2]" />
+          <div className="absolute -start-[8%] top-[-12%] size-[560px] rounded-full opacity-[0.3] blur-[90px] [background:radial-gradient(circle,var(--glow,#f97316),transparent_68%)] dark:opacity-[0.3]" />
+          <div className="absolute start-[34%] top-[-18%] size-[620px] rounded-full opacity-[0.24] blur-[100px] [background:radial-gradient(circle,color-mix(in_oklab,var(--glow,#f97316)_55%,#fbbf24),transparent_68%)] dark:opacity-[0.22]" />
+          <div className="absolute -end-[6%] top-[-10%] size-[520px] rounded-full opacity-[0.18] blur-[90px] [background:radial-gradient(circle,color-mix(in_oklab,var(--glow,#f97316)_30%,#38bdf8),transparent_68%)] dark:opacity-[0.2]" />
           <div className="grain-glow absolute inset-0">
-            <div className="absolute -left-[8%] top-[-12%] size-[560px] rounded-full opacity-[0.3] blur-[90px] [background:radial-gradient(circle,var(--glow,#f97316),transparent_68%)] dark:opacity-[0.3]" />
-            <div className="absolute left-[34%] top-[-18%] size-[620px] rounded-full opacity-[0.24] blur-[100px] [background:radial-gradient(circle,color-mix(in_oklab,var(--glow,#f97316)_55%,#fbbf24),transparent_68%)] dark:opacity-[0.22]" />
-            <div className="absolute -right-[6%] top-[-10%] size-[520px] rounded-full opacity-[0.18] blur-[90px] [background:radial-gradient(circle,color-mix(in_oklab,var(--glow,#f97316)_30%,#38bdf8),transparent_68%)] dark:opacity-[0.2]" />
+            <div className="absolute -start-[8%] top-[-12%] size-[560px] rounded-full opacity-[0.3] blur-[90px] [background:radial-gradient(circle,var(--glow,#f97316),transparent_68%)] dark:opacity-[0.3]" />
+            <div className="absolute start-[34%] top-[-18%] size-[620px] rounded-full opacity-[0.24] blur-[100px] [background:radial-gradient(circle,color-mix(in_oklab,var(--glow,#f97316)_55%,#fbbf24),transparent_68%)] dark:opacity-[0.22]" />
+            <div className="absolute -end-[6%] top-[-10%] size-[520px] rounded-full opacity-[0.18] blur-[90px] [background:radial-gradient(circle,color-mix(in_oklab,var(--glow,#f97316)_30%,#38bdf8),transparent_68%)] dark:opacity-[0.2]" />
           </div>
         </div>
         <div className="grain absolute inset-0 opacity-[0.05] mix-blend-overlay dark:opacity-[0.07]" />
@@ -101,10 +101,10 @@ export function BgGlow() {
         aria-pressed={on}
         aria-label={on ? "Turn off background effects" : "Turn on background effects"}
         title={on ? "Turn off background effects" : "Turn on background effects"}
-        className="fixed right-4 top-20 z-40 grid size-8 place-items-center rounded-full border bg-card/90 text-muted-foreground shadow-sm backdrop-blur-sm transition-colors hover:text-foreground"
+        className="fixed end-4 top-20 z-40 grid size-8 place-items-center rounded-full border bg-card/90 text-muted-foreground shadow-sm backdrop-blur-sm transition-colors hover:text-foreground"
       >
         <UiGlyph name="sparkles" className={cn("size-3.5", on && "fill-orange-500 text-orange-500")} />
-        <span className={cn("absolute -right-0.5 -top-0.5 size-2 rounded-full ring-2 ring-card", on ? "bg-green-500" : "bg-muted-foreground/40")} />
+        <span className={cn("absolute -end-0.5 -top-0.5 size-2 rounded-full ring-2 ring-card", on ? "bg-green-500" : "bg-muted-foreground/40")} />
       </button>
     </>
   );

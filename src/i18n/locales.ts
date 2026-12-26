@@ -22,9 +22,20 @@ export const LOCALES = [
   { code: "tr", label: "Türkçe", flag: "flag-tr" },
   { code: "hi", label: "हिन्दी", flag: "flag-in" },
   { code: "vi", label: "Tiếng Việt", flag: "flag-vn" },
+  { code: "pl", label: "Polski", flag: "flag-pl" },
+  { code: "ar", label: "العربية", flag: "flag-sa" },
 ] as const satisfies readonly LocaleMeta[];
 
 export type LocaleCode = (typeof LOCALES)[number]["code"];
+
+// Primary language subtags written right to left.
+const RTL_LANGUAGES = new Set(["ar", "he", "fa", "ur", "ps", "sd", "ug", "yi", "dv"]);
+
+export type TextDirection = "ltr" | "rtl";
+
+export function directionFor(code: string | null | undefined): TextDirection {
+  return RTL_LANGUAGES.has((code ?? "").split(/[-_]/)[0].toLowerCase()) ? "rtl" : "ltr";
+}
 
 const CODES: readonly string[] = LOCALES.map((l) => l.code);
 

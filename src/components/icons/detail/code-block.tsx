@@ -154,7 +154,7 @@ export function CodeBlock({ svgContent, slug, title, activeVariant, variants }: 
           type="button"
           onClick={handleCopy}
           className={cn(
-            "absolute top-2 right-3 z-10 flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium transition-colors",
+            "absolute top-2 end-3 z-10 flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-medium transition-colors",
             copied
               ? "bg-green-500/10 text-green-600 dark:text-green-400"
               : "bg-orange-500/15 text-orange-400 backdrop-blur-sm hover:bg-orange-500/25 hover:text-orange-300"
@@ -164,7 +164,7 @@ export function CodeBlock({ svgContent, slug, title, activeVariant, variants }: 
           {copied ? t("icon.common.copied") : t("icon.common.copy")}
         </button>
         <div className="bg-zinc-950">
-          <pre className="max-h-36 overflow-auto px-4 py-3 pr-16 font-mono text-[11px] leading-5 text-zinc-300">
+          <pre className="max-h-36 overflow-auto px-4 py-3 pe-16 font-mono text-[11px] leading-5 text-zinc-300">
             <code className="block whitespace-pre-wrap break-all">
               {renderCode}
             </code>

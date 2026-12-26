@@ -120,7 +120,7 @@ export function AlphabetRail({ availableLetters, onJump, className }: AlphabetRa
             {dragging && isActive && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-5 z-50 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background shadow-lg"
+                className="pointer-events-none absolute top-1/2 end-5 z-50 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background shadow-lg"
               >
                 {letter}
               </span>

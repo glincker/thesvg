@@ -185,7 +185,7 @@ export function PackagesMenu({ lead }: { lead: PackageEntry["group"] }) {
                 type="button"
                 onClick={() => copy(featured.name)}
                 aria-label={t("chrome.packages.copyAria", { name: featured.name })}
-                className="group flex w-full items-center gap-3 rounded-xl border border-orange-500/25 bg-orange-500/[0.06] px-3 py-2.5 text-left transition-colors outline-none hover:border-orange-500/45 hover:bg-orange-500/10 focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex w-full items-center gap-3 rounded-xl border border-orange-500/25 bg-orange-500/[0.06] px-3 py-2.5 text-start transition-colors outline-none hover:border-orange-500/45 hover:bg-orange-500/10 focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <img src="/icon.svg" alt="" width={28} height={28} className="size-7 shrink-0 dark:hidden" />
                 <img src="/icon-dark.svg" alt="" width={28} height={28} className="hidden size-7 shrink-0 dark:block" />
@@ -229,7 +229,7 @@ export function PackagesMenu({ lead }: { lead: PackageEntry["group"] }) {
                           type="button"
                           onClick={() => copy(p.name)}
                           aria-label={t("chrome.packages.copyAria", { name: p.name })}
-                          className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <PackageMark pkg={p} />
                           <span className="min-w-0 flex-1">
@@ -251,7 +251,7 @@ export function PackagesMenu({ lead }: { lead: PackageEntry["group"] }) {
                           rel="noopener noreferrer"
                           aria-label={t("chrome.packages.openAria", { name: p.name })}
                           title={t("chrome.packages.openTitle")}
-                          className="mr-1 inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground/60 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                          className="me-1 inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground/60 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <UiGlyph name="external-link" className="size-4" />
                         </a>

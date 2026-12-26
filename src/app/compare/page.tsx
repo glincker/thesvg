@@ -274,7 +274,7 @@ export default function ComparePage() {
 
           {/* Milestone banner */}
           <div className="relative mb-10 overflow-hidden rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.06] via-background to-amber-500/[0.05] p-5 sm:p-7 dark:border-emerald-500/15">
-            <div className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-emerald-500/10 blur-3xl" />
+            <div className="pointer-events-none absolute -top-12 -end-12 h-40 w-40 rounded-full bg-emerald-500/10 blur-3xl" />
             <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -343,7 +343,7 @@ export default function ComparePage() {
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b border-border/20 dark:border-white/[0.04]">
-                          <th className="sticky left-0 z-10 bg-background px-4 py-3 text-left text-xs font-medium text-muted-foreground">
+                          <th className="sticky start-0 z-10 bg-background px-4 py-3 text-start text-xs font-medium text-muted-foreground">
                             <T k="pages.compare.table.feature" fallback="Feature" />
                           </th>
                           {COLUMNS.map((col) => (
@@ -370,7 +370,7 @@ export default function ComparePage() {
                                 : ""
                             }
                           >
-                            <td className="sticky left-0 z-10 bg-background px-4 py-2.5">
+                            <td className="sticky start-0 z-10 bg-background px-4 py-2.5">
                               <span className="text-xs text-foreground">{item.feature}</span>
                               {item.note && (
                                 <span className="mt-0.5 block text-[10px] leading-tight text-muted-foreground/60">

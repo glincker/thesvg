@@ -47,7 +47,7 @@ export function ViewBubble() {
       role="status"
       aria-live="polite"
       aria-hidden={!visible}
-      className={`absolute right-3 bottom-16 z-30 flex items-center gap-3 rounded-2xl border border-[var(--glass-line)] bg-[var(--glass)] py-2.5 pr-2.5 pl-3.5 text-xs text-[var(--ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_14px_40px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-500 motion-reduce:transition-none sm:right-5 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+      className={`absolute end-3 bottom-16 z-30 flex items-center gap-3 rounded-2xl border border-[var(--glass-line)] bg-[var(--glass)] py-2.5 pe-2.5 ps-3.5 text-xs text-[var(--ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_14px_40px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-500 motion-reduce:transition-none sm:end-5 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
     >
       <span className="relative flex size-2.5">
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-orange-400/70 motion-reduce:hidden" />

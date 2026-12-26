@@ -106,7 +106,7 @@ export function SidebarShell({ children, categoryCounts, collections = [] }: Sid
       <div
         className={cn(
           "transition-[padding] duration-200 ease-in-out",
-          collapsed ? "md:pl-21" : "md:pl-59",
+          collapsed ? "md:ps-21" : "md:ps-59",
         )}
       >
         {children}

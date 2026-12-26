@@ -168,8 +168,8 @@ export default function LegalPage() {
                 <table className="w-full text-xs">
                   <thead>
                     <tr className="border-b border-border/30 bg-muted/20 dark:border-white/[0.04]">
-                      <th className="px-4 py-2.5 text-left font-medium text-foreground">License</th>
-                      <th className="px-4 py-2.5 text-left font-medium text-foreground">Meaning</th>
+                      <th className="px-4 py-2.5 text-start font-medium text-foreground">License</th>
+                      <th className="px-4 py-2.5 text-start font-medium text-foreground">Meaning</th>
                     </tr>
                   </thead>
                   <tbody>

@@ -60,7 +60,7 @@ export function AnnouncementBanner() {
     <div ref={ref} role="region" aria-label="Announcement" className="sticky top-0 z-[60] overflow-hidden bg-neutral-950 text-neutral-100">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_8rem_at_20%_-40%,rgba(249,115,22,0.55),transparent),radial-gradient(40rem_8rem_at_85%_140%,rgba(251,146,60,0.35),transparent)]" />
       <DriftDots className="pointer-events-none absolute inset-0" />
-      <div className="banner-sheen pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="banner-sheen pointer-events-none absolute inset-y-0 start-0 w-1/4 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-2.5 text-sm">
         <span className="inline-flex items-center gap-2">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-5 shrink-0">

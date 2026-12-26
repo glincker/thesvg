@@ -116,7 +116,7 @@ export function Browse() {
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-sm font-semibold">
-              {t("uikit.browse.bestMatches")}<span className="ml-2 font-normal text-muted-foreground">{bestCount}</span>
+              {t("uikit.browse.bestMatches")}<span className="ms-2 font-normal text-muted-foreground">{bestCount}</span>
             </h2>
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
@@ -127,8 +127,8 @@ export function Browse() {
           {list.length > bestCount && shown > bestCount && (
             <>
               <h2 className="mt-2 text-sm font-semibold">
-                {t("uikit.browse.related")}<span className="ml-2 font-normal text-muted-foreground">{list.length - bestCount}</span>
-                <span className="ml-2 text-xs font-normal text-muted-foreground">{t("uikit.browse.relatedHint")}</span>
+                {t("uikit.browse.related")}<span className="ms-2 font-normal text-muted-foreground">{list.length - bestCount}</span>
+                <span className="ms-2 text-xs font-normal text-muted-foreground">{t("uikit.browse.relatedHint")}</span>
               </h2>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
                 {rest.slice(bestCount, shown).map((g) => (
@@ -143,7 +143,7 @@ export function Browse() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-sm font-semibold">
               {ui.onlyFavorites ? t("uikit.nav.favorites") : ui.category === "All" ? t("uikit.browse.allUi") : ui.category}
-              <span className="ml-2 font-normal text-muted-foreground">{list.length}</span>
+              <span className="ms-2 font-normal text-muted-foreground">{list.length}</span>
             </h2>
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">

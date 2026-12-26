@@ -158,7 +158,7 @@ export function Footer() {
   const collectionCount = getCollections().length;
 
   return (
-    <footer className="mt-16 pb-6 md:pl-58">
+    <footer className="mt-16 pb-6 md:ps-58">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* CTA Banner */}
         <div className="mb-6 rounded-2xl border border-orange-500/20 bg-gradient-to-br from-orange-50/30 via-background to-background p-6 dark:border-orange-500/15 dark:from-orange-500/[0.04] dark:via-background dark:to-background sm:p-8">
@@ -270,7 +270,7 @@ export function Footer() {
                 </a>
                 project
               </p>
-              <ul className="-ml-1.5 flex flex-wrap items-center gap-0.5" aria-label="theSVG on the web">
+              <ul className="-ms-1.5 flex flex-wrap items-center gap-0.5" aria-label="theSVG on the web">
                 {SOCIALS.map((item) => (
                   <li key={item.label}>
                     <a
@@ -326,7 +326,7 @@ export function Footer() {
                 href={withUtm("https://thegdsks.com", "footer")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-orange-500/25 bg-orange-500/[0.06] py-1 pl-1 pr-3 text-xs font-medium text-foreground transition-colors hover:border-orange-500/40 hover:bg-orange-500/10"
+                className="group mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-orange-500/25 bg-orange-500/[0.06] py-1 ps-1 pe-3 text-xs font-medium text-foreground transition-colors hover:border-orange-500/40 hover:bg-orange-500/10"
               >
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500/15">
                   <UiGlyph name="heart" className="size-3 text-orange-500" />

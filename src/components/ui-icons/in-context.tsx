@@ -122,7 +122,7 @@ function Surface({ dark }: { dark: boolean }) {
           className={cn("group relative inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-sm transition-colors", hoverBg)}
         >
           <StateGlyph size={22} />
-          {bell && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-orange-500" />}
+          {bell && <span className="absolute end-1.5 top-1.5 size-2 rounded-full bg-orange-500" />}
           <span className={bell ? "" : "opacity-60"}>{bell ? t("uikit.ctx.notificationsOn") : t("uikit.ctx.notificationsOff")}</span>
         </button>
         {chips.map((on, i) => (
@@ -154,7 +154,7 @@ export function InContext({ glyph }: { glyph: GlyphData }) {
   return (
     <Ctx.Provider value={{ glyph, map, force, accent: ui.accent }}>
       <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-2 glass rounded-xl px-4 py-2">
-        <span className="text-[0.75rem] text-muted-foreground">{t("uikit.ctx.rest")} <span className="ml-1 rounded-md border px-1.5 py-0.5 capitalize text-foreground">{look(ui.variant)}</span></span>
+        <span className="text-[0.75rem] text-muted-foreground">{t("uikit.ctx.rest")} <span className="ms-1 rounded-md border px-1.5 py-0.5 capitalize text-foreground">{look(ui.variant)}</span></span>
         <label className="flex items-center gap-2 text-[0.75rem] text-muted-foreground">
           {t("uikit.ctx.hover")}
           <select value={hover} onChange={(e) => setHover(e.target.value as Variant | "same")} className="rounded-lg border bg-background/60 px-2 py-1 text-xs capitalize text-foreground outline-none focus:border-ring">
@@ -163,7 +163,7 @@ export function InContext({ glyph }: { glyph: GlyphData }) {
           </select>
         </label>
         <Pick label={t("uikit.ctx.active")} value={active} onChange={setActive} />
-        <div className="ml-auto flex items-center gap-1 rounded-lg border p-0.5" role="group" aria-label={t("uikit.ctx.showState")}>
+        <div className="ms-auto flex items-center gap-1 rounded-lg border p-0.5" role="group" aria-label={t("uikit.ctx.showState")}>
           {(["live", "rest", "hover", "active"] as const).map((f) => (
             <button key={f} type="button" onClick={() => setForce(f)} className={cn("rounded-md px-2.5 py-1 text-xs capitalize text-muted-foreground transition-colors hover:text-foreground", force === f && "bg-foreground text-background hover:text-background")}>
               {t(`uikit.ctx.${f === "live" ? "interactive" : f}`)}

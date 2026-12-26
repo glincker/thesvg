@@ -71,7 +71,7 @@ export function ContentSkeleton() {
 /** Grid route skeleton for the browse surfaces (home, category, collection). */
 export function BrowseSkeleton() {
   return (
-    <div aria-hidden className="md:pl-58">
+    <div aria-hidden className="md:ps-58">
       <div className="mx-auto max-w-7xl px-3 py-4 sm:px-4">
         <Pulse className="mb-4 h-6 w-32" />
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5 xl:grid-cols-6">

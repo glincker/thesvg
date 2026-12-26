@@ -409,7 +409,7 @@ export default function ExtensionsPage() {
             </p>
             <Link
               href="/extensions/mentions"
-              className="group mt-4 inline-flex items-center gap-2 rounded-full border border-border/40 bg-card/30 py-1 pl-1 pr-3 text-xs font-medium text-muted-foreground transition-colors hover:border-border/70 hover:text-foreground dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/[0.1]"
+              className="group mt-4 inline-flex items-center gap-2 rounded-full border border-border/40 bg-card/30 py-1 ps-1 pe-3 text-xs font-medium text-muted-foreground transition-colors hover:border-border/70 hover:text-foreground dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/[0.1]"
             >
               <span className="rounded-full bg-orange-500/10 px-2 py-0.5 text-orange-500">
                 <T k="pages.extensions.newBadge" fallback="New" />

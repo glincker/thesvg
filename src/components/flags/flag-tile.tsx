@@ -81,7 +81,7 @@ function FlagTileImpl({ tile, variant, size, starred, tabIndex, onOpen, onToggle
         aria-pressed={starred}
         aria-label={starred ? `Remove ${tile.name} from starred` : `Star ${tile.name}`}
         onClick={() => onToggleStar(tile.code)}
-        className={cn("absolute right-1.5 top-1.5 rounded-md p-1 text-muted-foreground opacity-0 outline-none transition-opacity hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover:opacity-100", starred && "text-amber-500 opacity-100")}
+        className={cn("absolute end-1.5 top-1.5 rounded-md p-1 text-muted-foreground opacity-0 outline-none transition-opacity hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover:opacity-100", starred && "text-amber-500 opacity-100")}
       >
         <UiGlyph name="star" className="size-4" />
       </button>

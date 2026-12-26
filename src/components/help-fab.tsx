@@ -108,7 +108,7 @@ export function HelpFab({ iconCount }: { iconCount: string }) {
   return (
     <>
       {/* FAB button with pulse ring */}
-      <div className="fixed right-5 bottom-5 z-40 hidden lg:block">
+      <div className="fixed end-5 bottom-5 z-40 hidden lg:block">
         <button
           onClick={handleOpen}
           className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-card/90 text-muted-foreground shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:border-orange-500/40 hover:text-orange-500 hover:shadow-xl hover:shadow-orange-500/10 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50 focus-visible:ring-offset-2 dark:border-white/10 dark:bg-white/5"
@@ -155,8 +155,8 @@ export function HelpFab({ iconCount }: { iconCount: string }) {
             <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/[0.05]" />
 
             {/* Background decorative blobs - animated */}
-            <div className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 animate-pulse rounded-full bg-orange-500/8 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 animate-pulse rounded-full bg-violet-500/8 blur-3xl" style={{ animationDelay: "1s" }} />
+            <div className="pointer-events-none absolute -top-20 -end-20 h-60 w-60 animate-pulse rounded-full bg-orange-500/8 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-20 -start-20 h-60 w-60 animate-pulse rounded-full bg-violet-500/8 blur-3xl" style={{ animationDelay: "1s" }} />
             <div className="pointer-events-none absolute top-1/2 left-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/5 blur-3xl" />
 
             {/* Content */}
@@ -164,7 +164,7 @@ export function HelpFab({ iconCount }: { iconCount: string }) {
               {/* Close */}
               <button
                 onClick={handleClose}
-                className="absolute top-4 right-4 rounded-xl p-2 text-zinc-500 transition-all duration-200 hover:bg-white/10 hover:text-zinc-300 hover:rotate-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20"
+                className="absolute top-4 end-4 rounded-xl p-2 text-zinc-500 transition-all duration-200 hover:bg-white/10 hover:text-zinc-300 hover:rotate-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/20"
                 aria-label={t("chrome.help.close")}
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -181,7 +181,7 @@ export function HelpFab({ iconCount }: { iconCount: string }) {
               </div>
 
               {/* Tips - scrollable on mobile */}
-              <div ref={scrollRef} className="grid max-h-[50vh] gap-2 overflow-y-auto pr-1 sm:max-h-none sm:gap-2.5">
+              <div ref={scrollRef} className="grid max-h-[50vh] gap-2 overflow-y-auto pe-1 sm:max-h-none sm:gap-2.5">
                 {TIPS.map((tip, index) => (
                   <div
                     key={tip.id}

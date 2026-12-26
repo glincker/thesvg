@@ -51,7 +51,7 @@ interface Props {
 
 const rowClass = (active: boolean) =>
   cn(
-    "group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-all duration-150",
+    "group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-start transition-all duration-150",
     active ? "bg-accent text-accent-foreground" : "text-foreground hover:bg-accent/50",
   );
 
@@ -110,7 +110,7 @@ export function SearchGroups(p: Props) {
           <div key={g.id} className="min-w-0 px-2 py-1.5">
             <div className="flex items-center justify-between px-2 py-1">
               <p className="text-[0.75rem] font-medium uppercase tracking-wider text-muted-foreground/60">
-                {g.title} <span className="ml-1 text-muted-foreground/40">{g.total.toLocaleString()}</span>
+                {g.title} <span className="ms-1 text-muted-foreground/40">{g.total.toLocaleString()}</span>
               </p>
               {gi === 0 && <span className="rounded-full bg-orange-500/10 px-1.5 py-px text-[0.6875rem] font-medium text-orange-500">{t("chrome.search.thisSection")}</span>}
             </div>
@@ -157,13 +157,13 @@ export function SearchGroups(p: Props) {
     <div className={cn("grid", two && "sm:grid-cols-[1.35fr_1fr]")}>
       {renderGroup(placed[0], 0)}
       {hasRight && (
-        <div className="flex min-w-0 flex-col border-t border-border/30 bg-muted/20 sm:border-l sm:border-t-0 dark:border-white/[0.05] dark:bg-white/[0.015]">
+        <div className="flex min-w-0 flex-col border-t border-border/30 bg-muted/20 sm:border-s sm:border-t-0 dark:border-white/[0.05] dark:bg-white/[0.015]">
           {second && second.rows.length > 0 ? renderGroup(second, 1) : null}
       {flagRows.length > 0 && (
         <div className="min-w-0 px-2 py-1.5">
           <div className="flex items-center justify-between px-2 py-1">
             <p className="text-[0.75rem] font-medium uppercase tracking-wider text-muted-foreground/60">
-              {t("chrome.search.flags")} <span className="ml-1 text-muted-foreground/40">{p.flagTotal.toLocaleString()}</span>
+              {t("chrome.search.flags")} <span className="ms-1 text-muted-foreground/40">{p.flagTotal.toLocaleString()}</span>
             </p>
           </div>
           {flagRows.map((r) => {

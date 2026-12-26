@@ -79,7 +79,7 @@ function ActionRow({
     <button
       type="button"
       onClick={() => onClick(target)}
-      className="group flex w-full items-center justify-between gap-2 rounded-lg border border-border/40 bg-card/40 px-3 py-2 text-left text-xs transition-colors hover:border-border hover:bg-card"
+      className="group flex w-full items-center justify-between gap-2 rounded-lg border border-border/40 bg-card/40 px-3 py-2 text-start text-xs transition-colors hover:border-border hover:bg-card"
     >
       <span className="flex items-center gap-2.5">
         <TargetIcon id={target.id} />
