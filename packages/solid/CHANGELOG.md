@@ -1,5 +1,11 @@
 # @thesvg/solid
 
+## 4.1.10
+
+### Patch Changes
+
+- [#1830](https://github.com/glincker/thesvg/pull/1830) [`0379b2b`](https://github.com/glincker/thesvg/commit/0379b2b05b9ef121f9a92a4747ad6c2de0381308) Thanks [@thegdsks](https://github.com/thegdsks)! - Add 14 brand icons and update Ladybird to its new mark (the old one stays as ladybird-legacy).
+
 ## 4.1.9
 
 ### Patch Changes
