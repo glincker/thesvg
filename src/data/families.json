@@ -2,7 +2,7 @@
   {
     "slug": "google",
     "title": "Google",
-    "count": 103,
+    "count": 104,
     "logo": "/icons/google/default.svg",
     "logoDark": null,
     "tone": "neutral"
@@ -28,7 +28,7 @@
     "title": "Amazon",
     "count": 18,
     "logo": "/icons/amazon/default.svg",
-    "logoDark": null,
+    "logoDark": "/icons/amazon/dark.svg",
     "tone": "neutral"
   },
   {
@@ -141,7 +141,7 @@
     "count": 4,
     "logo": "/icons/anthropic/light.svg",
     "logoDark": "/icons/anthropic/dark.svg",
-    "tone": "dark"
+    "tone": "light"
   },
   {
     "slug": "oracle",
