@@ -105,7 +105,7 @@ export function SidebarNav({ onNavigate, rail = false }: { onNavigate?: () => vo
           aria-expanded={catsOpen}
           className="mt-3 flex items-center gap-1.5 px-3 text-start text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
         >
-          <UiGlyph name="chevron-down" className={cn("h-4 w-4 transition-transform", !catsOpen && "-rotate-90")} />
+          <UiGlyph name="chevron-down" className={cn("h-4 w-4 transition-transform", !catsOpen && "-rotate-90 [&:dir(rtl)]:rotate-90")} />
           {t("uikit.nav.categories")}
         </button>
       )}

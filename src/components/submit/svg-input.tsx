@@ -171,6 +171,7 @@ export function SvgInput({
           </label>
           <Textarea
             id="svg-paste"
+            dir="ltr"
             value={pasted}
             spellCheck={false}
             placeholder={'<svg viewBox="0 0 24 24">...</svg>'}

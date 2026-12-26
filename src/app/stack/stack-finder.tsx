@@ -124,6 +124,7 @@ export function StackFinder() {
         </label>
         <textarea
           id={inputId}
+          dir="ltr"
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={STACK_MAX_INPUT_CHARS}
@@ -240,6 +241,7 @@ export function StackFinder() {
               </label>
               <textarea
                 id={unmatchedId}
+                dir="ltr"
                 readOnly
                 rows={Math.min(8, result.unmatched.length)}
                 value={result.unmatched.join("\n")}

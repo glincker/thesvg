@@ -306,7 +306,7 @@ export function SvgViewer() {
             </div>
 
             {/* Editor body with line gutter */}
-            <div className="relative flex">
+            <div dir="ltr" className="relative flex">
               <div
                 ref={gutterRef}
                 aria-hidden="true"
