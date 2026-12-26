@@ -5668,6 +5668,25 @@
     "dateAdded": "2026-05-05"
   },
   {
+    "slug": "apidly",
+    "title": "Apidly",
+    "aliases": [
+      "Apidly Cloud"
+    ],
+    "hex": "6D5BFF",
+    "categories": [
+      "Cloud",
+      "AI"
+    ],
+    "variants": {
+      "default": "/icons/apidly/default.svg"
+    },
+    "license": "brand-use",
+    "url": "https://apidly.com",
+    "dateAdded": "2026-12-27",
+    "collection": "brands"
+  },
+  {
     "slug": "apidog",
     "title": "Apidog",
     "aliases": [],
