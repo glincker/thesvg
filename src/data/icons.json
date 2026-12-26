@@ -4721,7 +4721,7 @@
     "slug": "antigravity-google",
     "title": "Antigravity (Google)",
     "aliases": [],
-    "hex": "fff",
+    "hex": "3186FF",
     "categories": [
       "DevTool",
       "AI",
@@ -87728,7 +87728,7 @@
     "slug": "google-antigravity",
     "title": "Google Antigravity",
     "aliases": [],
-    "hex": "000000",
+    "hex": "3186FF",
     "categories": [
       "Google",
       "Software"
@@ -87738,7 +87738,7 @@
       "wordmark": "/icons/google-antigravity/wordmark.svg"
     },
     "license": "MIT",
-    "url": "https://www.google.com/antigravity",
+    "url": "https://antigravity.google",
     "dateAdded": "2026-03-07",
     "collection": "brands",
     "family": "google"
