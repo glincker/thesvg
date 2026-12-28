@@ -154035,7 +154035,7 @@
     ],
     "variants": {
       "default": "/icons/twynsa/default.svg",
-      "light": "/icons/twynsa/light.svg",
+      "dark": "/icons/twynsa/dark.svg",
       "mono": "/icons/twynsa/mono.svg"
     },
     "license": "brand-use",
