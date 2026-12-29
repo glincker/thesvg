@@ -42,8 +42,8 @@ async function expectQueryRejected(client, args) {
   if (threw) {
     assert.match(
       String(threw.message ?? threw),
-      /200/,
-      `Expected max-length validation error mentioning 200, got: ${threw}`
+      /at most 200 characters/i,
+      `Expected max-length validation error, got: ${threw}`
     );
     return;
   }
@@ -54,7 +54,7 @@ async function expectQueryRejected(client, args) {
     "Expected oversized query to be rejected with an error"
   );
   const text = (result?.content ?? []).map((c) => c.text ?? "").join("\n");
-  assert.match(text, /200/);
+  assert.match(text, /at most 200 characters/i);
 }
 
 test("search_icons rejects oversized brand and UI queries immediately without blocking ping", async () => {
@@ -97,7 +97,7 @@ test("searchUiIcons rejects oversized queries before fetching the UI index", asy
   try {
     await assert.rejects(
       () => searchUiIcons("a".repeat(201)),
-      (err) => err instanceof RangeError && /200/.test(err.message)
+      (err) => err instanceof RangeError && /at most 200 characters/i.test(err.message)
     );
     assert.equal(fetchCalled, false);
   } finally {
