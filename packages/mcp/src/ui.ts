@@ -12,6 +12,9 @@ export const DEFAULT_LOOK = "outline";
 
 const FETCH_TIMEOUT_MS = 10_000;
 
+// Caps Fuse.js Bitap pattern chunking so an oversized query cannot stall the event loop.
+export const MAX_QUERY_LENGTH = 200;
+
 export interface UiIcon {
   slug: string;
   title: string;
@@ -96,6 +99,11 @@ export function buildUiUrl(slug: string, look: string): string {
 }
 
 export async function searchUiIcons(query: string, limit = 20): Promise<UiIcon[]> {
+  if (query.length > MAX_QUERY_LENGTH) {
+    throw new RangeError(
+      `Search query must be at most ${MAX_QUERY_LENGTH} characters.`
+    );
+  }
   const index = await loadUiIndex();
   if (!fuseCache) {
     fuseCache = new Fuse(index.icons, {

@@ -77,6 +77,14 @@ describe("UI tools", () => {
     await uiSearch("pulse", 5);
     expect(calls.filter((u) => u === UI_INDEX_URL)).toHaveLength(1);
   });
+
+  it("rejects oversized UI search queries without fetching the index", async () => {
+    const calls = stubFetch();
+    const res = await uiSearch("a".repeat(201), 5);
+    expect(res.isError).toBe(true);
+    expect(textOf(res)).toContain("200");
+    expect(calls).toHaveLength(0);
+  });
 });
 
 describe("UI fetch failure", () => {

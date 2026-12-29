@@ -15,6 +15,9 @@ import rawIcons from "./icons.json";
 // this is the same CDN the browser itself uses.
 export const ICON_CDN_BASE = "https://thesvg.org/icons";
 
+// Caps Fuse.js Bitap pattern chunking so an oversized query cannot stall the Worker.
+export const MAX_QUERY_LENGTH = 200;
+
 export interface RawIcon {
   slug: string;
   title: string;
@@ -104,6 +107,11 @@ function getFuse(icons: IconEntry[]): Fuse<IconEntry> {
 
 /** Fuzzy search by slug, name, or alias. Mirrors packages/mcp's ranking. */
 export function searchIcons(query: string, limit = 20): SearchResult[] {
+  if (query.length > MAX_QUERY_LENGTH) {
+    throw new RangeError(
+      `Search query must be at most ${MAX_QUERY_LENGTH} characters.`
+    );
+  }
   const icons = loadIcons();
   const fuse = getFuse(icons);
   return fuse.search(query, { limit }).map((r) => ({

@@ -6,7 +6,7 @@ import Fuse from "fuse.js";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import path from "path";
-import { DEFAULT_LOOK } from "./ui.js";
+import { DEFAULT_LOOK, MAX_QUERY_LENGTH } from "./ui.js";
 import { flagHintLines } from "./flag-hint.js";
 import { uiCategories, uiGet, uiLooks, uiSearch, uiUrl } from "./ui-tools.js";
 
@@ -131,7 +131,14 @@ function findIcon(slug: string): IconEntry | undefined {
 
 // --- Search ---
 
+export { MAX_QUERY_LENGTH };
+
 export function searchIcons(query: string, limit = 20): SearchResult[] {
+  if (query.length > MAX_QUERY_LENGTH) {
+    throw new RangeError(
+      `Search query must be at most ${MAX_QUERY_LENGTH} characters.`
+    );
+  }
   query = query.trim().replace(/^#(?=[0-9a-f]{3,6}$)/i, "");
   const fuse = getFuse();
   const results = fuse.search(query, { limit });
@@ -177,7 +184,15 @@ server.tool(
   "search_icons",
   "Search for brand SVG icons from thesvg.org by name or slug. Returns matching icons with slug, name, variants, and categories. Use get_icon or get_icon_url to retrieve the actual SVG.",
   {
-    query: z.string().describe("Brand name or partial slug to search for"),
+    query: z
+      .string()
+      .max(
+        MAX_QUERY_LENGTH,
+        `Search query must be at most ${MAX_QUERY_LENGTH} characters.`
+      )
+      .describe(
+        `Brand name or partial slug to search for (max ${MAX_QUERY_LENGTH} characters)`
+      ),
     limit: z
       .number()
       .int()

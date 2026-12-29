@@ -7,12 +7,12 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 
 const serverPath = fileURLToPath(new URL("../dist/index.js", import.meta.url));
-const stubPath = fileURLToPath(new URL("./stub-fetch.mjs", import.meta.url));
+const stubUrl = new URL("./stub-fetch.mjs", import.meta.url).href;
 
 async function withServer(ui, run) {
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: ["--import", stubPath, serverPath],
+    args: ["--import", stubUrl, serverPath],
     env: { ...process.env, THESVG_TEST_UI: ui },
   });
   const client = new Client({ name: "test", version: "0.0.0" });

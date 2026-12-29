@@ -60,6 +60,15 @@ describe("searchIcons", () => {
       categories: expect.any(Array),
     });
   });
+
+  it("accepts a query at the 200-character boundary", () => {
+    expect(() => searchIcons("a".repeat(200), 5)).not.toThrow();
+  });
+
+  it("rejects queries longer than 200 characters with a RangeError", () => {
+    expect(() => searchIcons("a".repeat(201), 5)).toThrow(RangeError);
+    expect(() => searchIcons("a".repeat(10_000), 5)).toThrow(/200/);
+  });
 });
 
 describe("findIcon", () => {
