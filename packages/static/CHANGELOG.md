@@ -1,5 +1,11 @@
 # @thesvg/static
 
+## 4.1.12
+
+### Patch Changes
+
+- feat: add GitHub, Proton, Automattic, Canonical, KDE and Mozilla families ([#1868](https://github.com/glincker/thesvg/issues/1868))
+
 ## 4.1.11
 
 ### Patch Changes
