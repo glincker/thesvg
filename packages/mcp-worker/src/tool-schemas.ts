@@ -4,6 +4,17 @@
 // SonarCloud's duplication check (rightly) flagged.
 
 import { z } from "zod";
+import { MAX_QUERY_LENGTH } from "./icons-data";
+
+export const searchQuerySchema = z
+  .string()
+  .max(
+    MAX_QUERY_LENGTH,
+    `Search query must be at most ${MAX_QUERY_LENGTH} characters.`
+  )
+  .describe(
+    `Brand name or partial slug to search for (max ${MAX_QUERY_LENGTH} characters)`
+  );
 
 export const SLUG_DESCRIPTION =
   "Icon slug identifier (e.g. 'github', 'stripe', 'openai'). Use search_icons to find slugs.";

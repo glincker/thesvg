@@ -36,7 +36,7 @@ import {
   type RateLimitBinding,
 } from "./rate-limit";
 import { textResult, errorResult, findIconOrNotFound } from "./tool-helpers";
-import { slugAndVariantSchema } from "./tool-schemas";
+import { searchQuerySchema, slugAndVariantSchema } from "./tool-schemas";
 import { DEFAULT_LOOK } from "./ui-data";
 import { uiCategories, uiGet, uiLooks, uiSearch, uiUrl } from "./ui-tools";
 
@@ -98,7 +98,7 @@ function createServer(): McpServer {
       description:
         "Search for brand SVG icons from thesvg.org by name, slug, or alias. Returns matching icons with slug, name, variants, and categories, plus a visual thumbnail grid. Use get_icon or get_icon_url to retrieve the actual SVG.",
       inputSchema: z.object({
-        query: z.string().describe("Brand name or partial slug to search for"),
+        query: searchQuerySchema,
         limit: z
           .number()
           .int()
