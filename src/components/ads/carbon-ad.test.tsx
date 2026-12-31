@@ -75,6 +75,25 @@ describe("CarbonAd", () => {
     expect(scripts[0]).toBe(script);
   });
 
+  it("keeps the newer unit when an earlier page's request fails late", async () => {
+    const CarbonAd = await load("ABC123");
+    vi.useFakeTimers();
+    window.history.pushState({}, "", "/slow");
+    const first = render(<CarbonAd />);
+    act(() => vi.runAllTimers());
+    const stale = screen.getByTestId("carbon-slot").querySelector("script");
+    first.unmount();
+    window.history.pushState({}, "", "/next");
+    const second = render(<CarbonAd />);
+    act(() => vi.runAllTimers());
+    const current = screen.getByTestId("carbon-slot").querySelector("script");
+    if (stale) fireEvent.error(stale);
+    second.unmount();
+    render(<CarbonAd />);
+    act(() => vi.runAllTimers());
+    expect(screen.getByTestId("carbon-slot").querySelector("script")).toBe(current);
+  });
+
   it("shows the development preview without zone ids", async () => {
     vi.stubEnv("NODE_ENV", "development");
     const CarbonAd = await load("");
