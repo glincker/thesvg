@@ -14,7 +14,7 @@ import {
 import { useRecentsStore } from "@/lib/stores/recents-store";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/use-t";
-import { withListGridAd } from "@/components/list-grid-ad";
+import { GridAd } from "@/components/ads/grid-ad";
 
 interface Props {
   icons: IconEntry[];
@@ -311,18 +311,22 @@ export function Google2026Landing({ icons }: Props) {
           <div
             id="g26-grid"
             ref={gridRef}
-            className="g26-grid grid-flow-dense max-sm:[&>.contents>*]:order-first"
+            className="g26-grid"
             role="list"
             aria-label={t("home.google.gridAria")}
           >
-            {withListGridAd(filtered.map((icon, idx) => (
+            {/* First cell: on screen at once on phones, and keyboard order matches. */}
+            <div role="listitem" className="contents">
+              <GridAd />
+            </div>
+            {filtered.map((icon, idx) => (
               <Google2026Tile
                 key={icon.slug}
                 icon={icon}
                 delay={Math.min(idx * 30, 360)}
                 cleanTitle={cleanTitle}
               />
-            )), "div")}
+            ))}
           </div>
         ) : (
           <div className="g26-empty" role="status">

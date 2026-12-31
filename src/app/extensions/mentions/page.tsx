@@ -173,7 +173,7 @@ function MentionCard({ mention }: { mention: Mention }) {
 
 function FirstWithAd({ first, children }: { first: boolean; children: ReactNode }) {
   // Above the list on phones: the first section is taller than the three screens the ad must show within.
-  return first ? <AdAside className="flex-col-reverse">{children}</AdAside> : children;
+  return first ? <AdAside adFirst>{children}</AdAside> : children;
 }
 
 export default function MentionsPage() {

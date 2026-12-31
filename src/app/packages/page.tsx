@@ -22,7 +22,7 @@ function readPackage(dir: string): { version: string; description: string } {
 }
 
 function FirstWithAd({ first, children }: { first: boolean; children: ReactNode }) {
-  return first ? <AdAside className="flex-col-reverse">{children}</AdAside> : children;
+  return first ? <AdAside adFirst>{children}</AdAside> : children;
 }
 
 export default function PackagesPage() {
