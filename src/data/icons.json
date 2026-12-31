@@ -2257,6 +2257,26 @@
     "collection": "brands"
   },
   {
+    "slug": "aider",
+    "title": "Aider",
+    "aliases": [
+      "aider chat"
+    ],
+    "hex": "14B014",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/aider/default.svg",
+      "mono": "/icons/aider/mono.svg"
+    },
+    "license": "Apache-2.0",
+    "url": "https://aider.chat",
+    "dateAdded": "2026-12-30",
+    "collection": "brands"
+  },
+  {
     "slug": "aihubmix",
     "title": "AiHubMix (推理时代)",
     "aliases": [],
@@ -95596,7 +95616,31 @@
     "url": "https://imgurinc.com/press",
     "guidelines": "https://help.imgur.com/hc/en-us/articles/202062878-Trademark-Use-Policy",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "supersedes": "imgur-2018"
+  },
+  {
+    "slug": "imgur-2018",
+    "title": "Imgur (2018)",
+    "aliases": [
+      "imgur legacy",
+      "imgur old logo"
+    ],
+    "hex": "1BB76E",
+    "categories": [
+      "Social",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/imgur-2018/default.svg",
+      "mono": "/icons/imgur-2018/mono.svg",
+      "wordmarkLight": "/icons/imgur-2018/wordmark-light.svg"
+    },
+    "license": "Trademark",
+    "url": "https://imgur.com",
+    "dateAdded": "2026-12-30",
+    "collection": "brands",
+    "supersededBy": "imgur"
   },
   {
     "slug": "imhex",
@@ -114462,6 +114506,28 @@
     "url": "https://momentjs.com",
     "dateAdded": "2026-06-29",
     "collection": "community"
+  },
+  {
+    "slug": "mondadori",
+    "title": "Mondadori",
+    "aliases": [
+      "gruppo mondadori",
+      "arnoldo mondadori editore"
+    ],
+    "hex": "B41223",
+    "categories": [
+      "Media"
+    ],
+    "variants": {
+      "default": "/icons/mondadori/default.svg",
+      "mono": "/icons/mondadori/mono.svg",
+      "wordmark": "/icons/mondadori/wordmark.svg",
+      "wordmarkLight": "/icons/mondadori/wordmark-light.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.mondadori.it",
+    "dateAdded": "2026-12-30",
+    "collection": "brands"
   },
   {
     "slug": "monday",
