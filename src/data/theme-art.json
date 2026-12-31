@@ -60,10 +60,6 @@
   "light": "/icons/mondelez-international/default.svg",
   "dark": "/icons/mondelez-international/light.svg"
  },
- "native-instruments": {
-  "light": "/icons/native-instruments/default.svg",
-  "dark": "/icons/native-instruments/light.svg"
- },
  "nintendo": {
   "light": "/icons/nintendo/default.svg",
   "dark": "/icons/nintendo/light.svg"
@@ -86,9 +82,6 @@
  "tesla": {
   "light": "/icons/tesla/default.svg",
   "dark": "/icons/tesla/default.svg"
- },
- "voicemod": {
-  "dark": "/icons/voicemod/light.svg"
  },
  "volta": {
   "light": "/icons/volta/dark.svg",

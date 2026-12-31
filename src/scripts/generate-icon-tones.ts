@@ -46,6 +46,11 @@ writeFileSync(out, JSON.stringify(tones, null, 1) + "\n");
 const dark = Object.values(tones).filter((t) => t === "dark").length;
 console.log(`[icon-tones] ${scanned} icons scanned: ${dark} dark, ${Object.keys(tones).length - dark} light`);
 
+function filtered(file: string): boolean {
+  const path = join(publicDir, file);
+  return existsSync(path) && readFileSync(path, "utf8").includes("<filter");
+}
+
 // First candidate that does not vanish on the surface; none means keep the named file.
 function visible(candidates: Array<string | undefined>, vanishing: "light" | "dark"): string | undefined {
   return candidates.find((c) => c && existsSync(join(publicDir, c)) && toneFromSvg(readFileSync(join(publicDir, c), "utf8")) !== vanishing);
@@ -58,8 +63,9 @@ for (const { slug, variants } of icons) {
   const onDark = dark || base;
   if (onLight === onDark) continue;
   const fix: { light?: string; dark?: string } = {};
-  const forLight = visible([onLight, base, onDark], "light");
-  const forDark = visible([onDark, base, onLight], "dark");
+  // A filter repaints the file, so its fills say nothing: leave the named file alone.
+  const forLight = filtered(onLight) ? undefined : visible([onLight, base, onDark], "light");
+  const forDark = filtered(onDark) ? undefined : visible([onDark, base, onLight], "dark");
   if (forLight && forLight !== onLight) fix.light = forLight;
   if (forDark && forDark !== onDark) fix.dark = forDark;
   if (fix.light || fix.dark) art[slug] = fix;
