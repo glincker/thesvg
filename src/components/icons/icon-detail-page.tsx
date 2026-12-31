@@ -47,14 +47,23 @@ import type { IconTone } from "@/lib/icon-tone";
 // The preview already invites interaction with hover:scale-105, so a click
 // must do something: copy the SVG markup with a visible confirmation. Kept as
 // a leaf so its transient state does not re-render the whole detail page.
-/** A related logo that stays visible in both themes. Default art on a tone plate: light/dark file names are not consistent enough to swap on. */
+/** A related logo: the file that reads on each theme, with an outline shadow when there is only one that does not. */
 function RelatedArt({ icon }: { icon: IconEntry }) {
+  const art = themeArt(icon);
+  const swaps = art.light !== art.dark;
   return (
     <div
       className="icon-preview-bg relative flex h-12 w-12 items-center justify-center rounded-xl p-2.5 transition-transform group-hover:scale-105"
-      data-tone={(iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral"}
+      data-tone={swaps ? "neutral" : ((iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral")}
     >
-      <img src={icon.variants.default} alt={icon.title} className="h-full w-full object-contain" />
+      {swaps ? (
+        <>
+          <img src={art.light} alt={icon.title} className="h-full w-full object-contain dark:hidden" />
+          <img src={art.dark} alt={icon.title} className="hidden h-full w-full object-contain dark:block" />
+        </>
+      ) : (
+        <img src={art.light} alt={icon.title} className="h-full w-full object-contain" />
+      )}
     </div>
   );
 }

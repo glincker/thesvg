@@ -349,35 +349,16 @@ html {
   background-color: oklch(0.25 0.007 260);
 }
 
-/* White plate behind artwork that would vanish: near-black marks in dark mode, near-white marks in light mode.
-   Temporary until generated light variants replace it; the artwork itself is never touched. */
-.dark .icon-preview-bg[data-tone="dark"]::before,
-.icon-preview-bg[data-tone="light"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 50%;
-  height: min(60%, 3rem);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 0.75rem;
+/* An outline shadow that follows the shape, for artwork that would vanish: near-black marks in dark mode,
+   near-white marks in light mode. No plate, and the artwork itself is never touched. */
+.dark .icon-preview-bg[data-tone="dark"] img {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.8)) drop-shadow(0 0 7px rgb(255 255 255 / 0.28));
 }
-/* Large tiles (icon detail page) carry a bigger plate; the extra selector beats the base size above. */
-.icon-preview-bg[data-size="lg"][data-tone]::before {
-  height: min(72%, 10rem);
-  border-radius: 1.25rem;
+.icon-preview-bg[data-tone="light"] img {
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.55)) drop-shadow(0 1px 5px rgb(0 0 0 / 0.25));
 }
-.dark .icon-preview-bg[data-tone="dark"]::before {
-  background: oklch(0.97 0.002 260);
-  box-shadow: 0 1px 2px oklch(0 0 0 / 0.35);
-}
-.icon-preview-bg[data-tone="light"]::before {
-  background: oklch(0.3 0.008 260);
-  box-shadow: 0 1px 2px oklch(0 0 0 / 0.18);
-}
-.dark .icon-preview-bg[data-tone="light"]::before {
-  content: none;
+.dark .icon-preview-bg[data-tone="light"] img {
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
