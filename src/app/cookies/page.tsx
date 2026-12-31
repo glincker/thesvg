@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { BarChart3, Database, Shield } from "@/components/own-icons";
+import { BarChart3, Database, Globe, Shield } from "@/components/own-icons";
 import { ConsentSettingsButton } from "@/components/consent/consent-settings-button";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { Section } from "@/components/legal/policy";
@@ -28,7 +28,7 @@ export default function CookiesPage() {
           <div className="mb-10">
             <h1 className="mb-2 text-2xl font-bold sm:text-3xl">Cookie Policy</h1>
             <p className="text-muted-foreground">Cookies and browser storage on thesvg.org.</p>
-            <p className="mt-2 text-xs text-muted-foreground/70">Effective date: 2026-12-05</p>
+            <p className="mt-2 text-xs text-muted-foreground/70">Effective date: 2026-12-30</p>
           </div>
 
           <div className="space-y-10">
@@ -67,6 +67,15 @@ export default function CookiesPage() {
               <p>
                 Unless you decline, Google may also set advertising cookies for ads
                 measurement and personalisation.
+              </p>
+            </Section>
+
+            <Section id="advertising" icon={Globe} title="Advertising cookies">
+              <p>
+                Icon pages show one ad from Carbon. Carbon may set session cookies
+                (_bsap_daycap, _bsap_lifecap) to limit how often you see the same ad,
+                and may use cookies on its own domains. This ad does not depend on
+                your analytics choice. You can block these cookies in your browser.
               </p>
             </Section>
 

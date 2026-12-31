@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { AdAside } from "@/components/ads/ad-aside";
 import { UiGlyph } from "@/components/ui-glyph";
 import { GROUP_TITLES, PACKAGES, installCommand, npmUrl } from "@/lib/packages-list";
 import { T } from "@/components/t";
@@ -19,6 +21,10 @@ function readPackage(dir: string): { version: string; description: string } {
   }
 }
 
+function FirstWithAd({ first, children }: { first: boolean; children: ReactNode }) {
+  return first ? <AdAside>{children}</AdAside> : children;
+}
+
 export default function PackagesPage() {
   const groups = (["brand", "ui", "flags", "tools"] as const).map((g) => ({
     id: g,
@@ -30,9 +36,10 @@ export default function PackagesPage() {
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
         <T k="pages.packages.intro" fallback="Everything theSVG publishes to npm, in one place. Brand icons, UI icons and flags are separate packages, so adding one never makes the other heavier. Every package is tree-shakeable and versions move together within each group." />
       </p>
-      {groups.map((g) => (
+      {groups.map((g, index) => (
         <section key={g.id} className="mt-8">
           <h2 className="mb-3 text-sm font-semibold"><T k={`pages.packages.groups.${g.id}`} fallback={GROUP_TITLES[g.id]} /></h2>
+          <FirstWithAd first={index === 0}>
           <div className="grid gap-2 sm:grid-cols-2">
             {g.items.map((p) => (
               <div key={p.name} className="flex flex-col gap-2 rounded-2xl border bg-card/50 p-4">
@@ -53,6 +60,7 @@ export default function PackagesPage() {
               </div>
             ))}
           </div>
+          </FirstWithAd>
         </section>
       ))}
     </div>

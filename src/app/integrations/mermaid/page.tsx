@@ -3,6 +3,7 @@ import { Network } from "@/components/own-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCategoryCounts } from "@/lib/icons";
+import { AdAside } from "@/components/ads/ad-aside";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { T } from "@/components/t";
 import { RichT } from "@/app/contact/rich-t";
@@ -103,6 +104,7 @@ export default function MermaidIntegrationPage() {
 
           <section className="mb-10">
             <h2 className="mb-4 text-base font-semibold"><T k="pages.integrations.mermaid.packs" fallback="Icon packs" /></h2>
+            <AdAside>
             <div className="grid gap-3 sm:grid-cols-2">
               {PACKS.map((pack) => (
                 <div
@@ -117,6 +119,7 @@ export default function MermaidIntegrationPage() {
                 </div>
               ))}
             </div>
+            </AdAside>
           </section>
 
           <section className="mb-10">

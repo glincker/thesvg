@@ -137,7 +137,7 @@ export default async function CollectionPage({ params }: PageProps) {
               {collectionItemCount} country and region flags in three shapes. Install with <code>pnpm add @thesvg/flags</code> (<a className="underline" href="https://www.npmjs.com/package/@thesvg/flags" target="_blank" rel="noopener noreferrer">on npm</a>).{" "}
               <Link href="/docs/flags" className="underline">Read the guide</Link>.
             </p>
-            <FlagsBrowser tiles={getFlagTiles()} />
+            <FlagsBrowser tiles={getFlagTiles()} ad />
           </HomeContent>
         </BrowseSuspense>
       </>

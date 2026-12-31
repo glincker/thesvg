@@ -742,7 +742,7 @@
         "description": "Search, copy, and ship brand icons in seconds. Free, open-source, and community-driven.",
         "cta": "Get Started",
         "ctaSecondary": "Submit an Icon",
-        "badge": "{{count, number}}+ icons"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "UI icons are here, in seven looks",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Part of Google 2026",
       "previousVersion": "Previous version",
       "refresh": "See the {{year}} refresh",
+      "relatedIcons": "Related icons",
       "relatedIn": "Related in {{category}}",
       "removeFavorite": "Remove from favorites",
       "variants": "Variants",

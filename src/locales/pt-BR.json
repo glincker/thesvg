@@ -742,7 +742,7 @@
         "description": "Busque, copie e publique ícones de marcas em segundos. Grátis, de código aberto e feito pela comunidade.",
         "cta": "Começar",
         "ctaSecondary": "Enviar um ícone",
-        "badge": "{{count, number}}+ ícones"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "Os ícones de interface chegaram, em sete estilos",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Parte do Google 2026",
       "previousVersion": "Versão anterior",
       "refresh": "Ver o redesign de {{year}}",
+      "relatedIcons": "Ícones relacionados",
       "relatedIn": "Relacionados em {{category}}",
       "removeFavorite": "Remover dos favoritos",
       "variants": "Variantes",

@@ -4,6 +4,8 @@ import { useCallback, useLayoutEffect, useMemo, useRef, useState, useSyncExterna
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { IconEntry } from "@/lib/icons";
 import { Search } from "@/components/own-icons";
+import { GridAd } from "@/components/ads/grid-ad";
+import { AD_CELL, adRows } from "@/lib/ads-rows";
 import { IconCard } from "./icon-card";
 import { IconDetail } from "./icon-detail";
 import { cn } from "@/lib/utils";
@@ -14,6 +16,8 @@ type ViewMode = "compact" | "comfortable";
 interface IconGridProps {
   icons: IconEntry[];
   view?: ViewMode;
+  /** Off where the page already shows its one ad. */
+  ad?: boolean;
 }
 
 /**
@@ -74,12 +78,12 @@ const ROW_HEIGHT_ESTIMATE: Record<ViewMode, number> = {
   comfortable: 196,
 };
 
-export function IconGrid({ icons, view = "comfortable" }: IconGridProps) {
+export function IconGrid({ icons, view = "comfortable", ad = true }: IconGridProps) {
   const { t } = useT();
   const [selectedIcon, setSelectedIcon] = useState<IconEntry | null>(null);
   const parentRef = useRef<HTMLDivElement>(null);
   const columns = useColumnCount(view);
-  const rowCount = Math.ceil(icons.length / columns);
+  const packed = useMemo(() => adRows(icons, columns, ad), [icons, columns, ad]);
 
   // The virtualizer needs to know how far the grid's top edge sits from the
   // top of the document (window scroll is relative to the document, not to
@@ -97,7 +101,7 @@ export function IconGrid({ icons, view = "comfortable" }: IconGridProps) {
   }, [icons, view]);
 
   const rowVirtualizer = useWindowVirtualizer({
-    count: rowCount,
+    count: packed.length,
     estimateSize: () => ROW_HEIGHT_ESTIMATE[view],
     overscan: 4,
     scrollMargin,
@@ -110,15 +114,10 @@ export function IconGrid({ icons, view = "comfortable" }: IconGridProps) {
       ? "grid-cols-3 gap-1.5 sm:grid-cols-4 sm:gap-2 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8"
       : "grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5 xl:grid-cols-6";
 
-  const rows = useMemo(() => {
-    return virtualRows.map((virtualRow) => ({
-      virtualRow,
-      rowIcons: icons.slice(
-        virtualRow.index * columns,
-        virtualRow.index * columns + columns
-      ),
-    }));
-  }, [virtualRows, icons, columns]);
+  const rows = useMemo(
+    () => virtualRows.map((virtualRow) => ({ virtualRow, cells: packed[virtualRow.index] ?? [] })),
+    [virtualRows, packed],
+  );
 
   const handleSelect = useCallback((icon: IconEntry) => {
     setSelectedIcon(icon);
@@ -153,7 +152,7 @@ export function IconGrid({ icons, view = "comfortable" }: IconGridProps) {
         className="relative w-full"
         style={{ height: rowVirtualizer.getTotalSize() }}
       >
-        {rows.map(({ virtualRow, rowIcons }) => (
+        {rows.map(({ virtualRow, cells }) => (
           <div
             key={virtualRow.key}
             data-index={virtualRow.index}
@@ -163,15 +162,19 @@ export function IconGrid({ icons, view = "comfortable" }: IconGridProps) {
               transform: `translateY(${virtualRow.start - scrollMargin}px)`,
             }}
           >
-            {rowIcons.map((icon, i) => (
-              <IconCard
-                key={icon.slug}
-                icon={icon}
-                onSelect={handleSelect}
-                compact={view === "compact"}
-                entranceDelay={i}
-              />
-            ))}
+            {cells.map((cell, i) =>
+              cell === AD_CELL ? (
+                <GridAd key={AD_CELL} />
+              ) : (
+                <IconCard
+                  key={cell.slug}
+                  icon={cell}
+                  onSelect={handleSelect}
+                  compact={view === "compact"}
+                  entranceDelay={i}
+                />
+              )
+            )}
           </div>
         ))}
       </div>

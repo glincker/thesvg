@@ -742,7 +742,7 @@
         "description": "브랜드 아이콘을 몇 초 만에 검색하고 복사하고 배포하세요. 무료, 오픈 소스, 커뮤니티 기반입니다.",
         "cta": "시작하기",
         "ctaSecondary": "아이콘 제출",
-        "badge": "{{count, number}}개 이상의 아이콘"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "UI 아이콘이 나왔습니다, 일곱 가지 스타일로",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Google 2026의 일부",
       "previousVersion": "이전 버전",
       "refresh": "{{year}}년 리뉴얼 보기",
+      "relatedIcons": "관련 아이콘",
       "relatedIn": "{{category}} 관련 아이콘",
       "removeFavorite": "즐겨찾기에서 제거",
       "variants": "변형",

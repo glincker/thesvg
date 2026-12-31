@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import { Fragment, Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Github } from "@/components/own-icons";
 import type { Metadata } from "next";
 import { getCategoryCounts, getIconBySlug } from "@/lib/icons";
+import { AdAside } from "@/components/ads/ad-aside";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { MENTIONS, type Mention } from "@/lib/mentions";
 import { cn } from "@/lib/utils";
@@ -169,6 +171,11 @@ function MentionCard({ mention }: { mention: Mention }) {
   );
 }
 
+function FirstWithAd({ first, children }: { first: boolean; children: ReactNode }) {
+  // Above the list on phones: the first section is taller than the three screens the ad must show within.
+  return first ? <AdAside className="flex-col-reverse">{children}</AdAside> : children;
+}
+
 export default function MentionsPage() {
   const categoryCounts = getCategoryCounts();
   const sections = GROUPS.map((g) => ({
@@ -213,7 +220,7 @@ export default function MentionsPage() {
 
           {/* Groups */}
           <div className="space-y-12">
-            {visible.map((section) => (
+            {visible.map((section, index) => (
               <section key={section.id} aria-labelledby={`m-${section.id}`}>
                 <div className="mb-4 flex items-center gap-2">
                   <h2
@@ -232,11 +239,13 @@ export default function MentionsPage() {
                     <T k={`pages.mentions.groups.${section.id}.blurb`} fallback={section.blurb} />
                   </p>
                 ) : null}
+                <FirstWithAd first={index === 0}>
                 <ul className="grid grid-flow-dense gap-3 md:grid-cols-2 xl:grid-cols-3">
                   {section.items.map((mention) => (
                     <MentionCard key={mention.url} mention={mention} />
                   ))}
                 </ul>
+                </FirstWithAd>
               </section>
             ))}
           </div>

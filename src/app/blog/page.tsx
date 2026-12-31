@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Rss, Sparkles } from "@/components/own-icons";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { getCategoryCounts } from "@/lib/icons";
+import { AdAside } from "@/components/ads/ad-aside";
 import postsData from "@/data/posts.json";
 import { withUtm } from "@/lib/external-link";
 
@@ -97,9 +98,10 @@ export default function BlogPage() {
 
         {/* Featured post - large card */}
         {featured && (
+          <AdAside className="mb-10">
           <Link
             href={`/blog/${featured.slug}`}
-            className="group relative mb-10 block overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br from-orange-500/5 via-background to-amber-500/5 transition-all duration-300 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/5 dark:border-white/[0.06] dark:from-orange-500/[0.03] dark:to-amber-500/[0.03] dark:hover:border-orange-500/20"
+            className="group relative block h-full overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br from-orange-500/5 via-background to-amber-500/5 transition-all duration-300 hover:border-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/5 dark:border-white/[0.06] dark:from-orange-500/[0.03] dark:to-amber-500/[0.03] dark:hover:border-orange-500/20"
           >
             {/* Glow */}
             <div className="pointer-events-none absolute -top-20 -end-20 h-60 w-60 rounded-full bg-orange-500/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
@@ -143,6 +145,7 @@ export default function BlogPage() {
               </div>
             </div>
           </Link>
+          </AdAside>
         )}
 
         {/* Timeline posts */}

@@ -186,7 +186,7 @@ export function StackFinder() {
           </p>
 
           {result.matches.length > 0 && (
-            <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            <ul className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
               {result.matches.map((m) => {
                 const slug = m.icon.slug;
                 const options = availableVariants(m.icon.variants);

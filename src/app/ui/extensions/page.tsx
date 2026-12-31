@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CarbonAd } from "@/components/ads/carbon-ad";
 import { UiGlyph } from "@/components/ui-glyph";
 import { CategorySection, type Category } from "@/components/extensions/cards";
 import { withUtm } from "@/lib/external-link";
@@ -71,12 +72,18 @@ const CATEGORIES: Category[] = [
 
 export default function UiExtensionsPage() {
   return (
-    <div className="mx-auto max-w-6xl py-2">
-      <div className="mb-8">
+    // From lg the ad has its own sticky column, so the cards go two across there until xl.
+    <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] content-start py-2 lg:max-w-[1408px] lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-x-8">
+      <header className="mb-8 min-w-0 lg:col-start-1">
         <h1 className="mb-2 text-2xl font-bold sm:text-3xl"><T k="uikit.ext.title" fallback="UI icons: extensions and packages" /></h1>
         <p className="text-muted-foreground"><T k="uikit.ext.intro" fallback="Use the UI icons everywhere you build, design and ship. The brand icons have their own page." /></p>
-      </div>
+      </header>
 
+      <aside className="mb-8 empty:hidden lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0 lg:self-start">
+        <CarbonAd />
+      </aside>
+
+      <div className="min-w-0 lg:col-start-1 lg:max-xl:[&_section>div]:grid-cols-2">
       <nav aria-label="Jump to category" className="mb-12 flex flex-wrap gap-2">
         {CATEGORIES.map((category) => (
           <a key={category.id} href={`#${category.id}`} className="inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-card/30 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-border/70 hover:text-foreground">
@@ -127,6 +134,7 @@ export default function UiExtensionsPage() {
             </a>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

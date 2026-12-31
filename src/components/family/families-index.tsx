@@ -1,5 +1,6 @@
 "use client";
 
+import { AdBanner } from "@/components/ads/ad-banner";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "@/components/own-icons";
@@ -31,7 +32,8 @@ export function FamiliesIndex({ families }: { families: FamilyIndexItem[] }) {
         </p>
       </header>
 
-      <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <AdBanner className="mt-8" />
+      <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {families.map((f) => (
           <li key={f.slug} style={accentStyle(f.accents[0], f.accents[1])}>
             <Link

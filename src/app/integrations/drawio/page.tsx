@@ -3,6 +3,7 @@ import { Download, FolderTree, ListChecks } from "@/components/own-icons";
 import type { Metadata } from "next";
 import { getCategoryCounts } from "@/lib/icons";
 import { DRAWIO_LIBRARIES, type DrawioLibraryDef } from "@/lib/drawio-libraries";
+import { AdAside } from "@/components/ads/ad-aside";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import libraryCounts from "@/data/drawio-library-counts.json";
 import { T } from "@/components/t";
@@ -104,7 +105,8 @@ export default function DrawioIntegrationPage() {
           </p>
 
           {/* How to import */}
-          <div className="mb-12 overflow-hidden rounded-xl border border-border/40 bg-card/30 dark:border-white/[0.06] dark:bg-white/[0.02]">
+          <AdAside className="mb-12">
+          <div className="h-full overflow-hidden rounded-xl border border-border/40 bg-card/30 dark:border-white/[0.06] dark:bg-white/[0.02]">
             <div className="p-6 sm:p-8">
               <div className="mb-4 flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/80 text-foreground/80">
@@ -124,6 +126,7 @@ export default function DrawioIntegrationPage() {
               </ol>
             </div>
           </div>
+          </AdAside>
 
           {/* Libraries grid */}
           <section>

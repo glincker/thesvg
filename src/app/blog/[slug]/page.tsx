@@ -7,6 +7,7 @@ import { ShareButtons } from "@/components/blog/share-buttons";
 import { GithubStarCard } from "@/components/blog/github-star-card";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import { getCategoryCounts } from "@/lib/icons";
+import { CarbonAd } from "@/components/ads/carbon-ad";
 import postsData from "@/data/posts.json";
 import { withUtm } from "@/lib/external-link";
 
@@ -30,6 +31,7 @@ const posts = postsData as Post[];
 
 // Posts without their own cover fall back to the site card so the page always has og:image.
 const DEFAULT_COVER = "/og-image.png";
+const SIDE_POSTS = 4;
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -238,8 +240,8 @@ export default async function BlogPostPage({ params }: PageProps) {
     <>
       <JsonLd data={jsonLd} />
       <SidebarShell categoryCounts={getCategoryCounts()}>
-        <div className="mx-auto max-w-2xl px-4 py-8">
-          <article>
+        <div className="mx-auto grid max-w-2xl grid-cols-1 px-4 py-8 xl:max-w-none xl:grid-cols-[minmax(0,42rem)_15rem] xl:justify-center xl:gap-x-12 2xl:grid-cols-[minmax(0,42rem)_18rem]">
+          <div className="min-w-0">
             <Link
               href="/blog"
               className="mb-6 inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
@@ -294,20 +296,38 @@ export default async function BlogPostPage({ params }: PageProps) {
             />
           ) : null}
 
-          {/* Body with sticky share sidebar */}
-          <div className="relative">
-            {/* Share bar - floats in the right margin, starts at body level */}
-            <div className="pointer-events-none absolute -end-16 top-0 bottom-0 hidden w-12 xl:block">
-              <div className="pointer-events-auto sticky top-24">
-                <ShareButtons
-                  url={`https://thesvg.org/blog/${slug}`}
-                  title={post.title}
-                  tags={post.tags}
-                  vertical
-                />
-              </div>
-            </div>
+          </div>
 
+          {/* Right column on wide screens; on smaller ones it sits between the cover and the text. */}
+          <aside className="mb-8 min-w-0 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:mb-0">
+            <div className="flex flex-col gap-6 xl:sticky xl:top-24">
+              <div className="w-full max-w-sm empty:hidden xl:max-w-none">
+                <CarbonAd key={slug} />
+              </div>
+              <div className="hidden xl:block">
+                <ShareButtons url={`https://thesvg.org/blog/${slug}`} title={post.title} tags={post.tags} />
+              </div>
+              <nav aria-label="More posts" className="hidden border-t border-border/40 pt-4 xl:block dark:border-white/[0.06]">
+                <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">More posts</h2>
+                <ul className="space-y-3">
+                  {posts
+                    .filter((other) => other.slug !== slug)
+                    .slice(0, SIDE_POSTS)
+                    .map((other) => (
+                      <li key={other.slug}>
+                        <Link href={`/blog/${other.slug}`} className="line-clamp-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+                          {other.title}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </nav>
+            </div>
+          </aside>
+
+          <article className="min-w-0 xl:col-start-1">
+          {/* Body */}
+          <div>
             <div dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }} />
 
             <GithubStarCard />

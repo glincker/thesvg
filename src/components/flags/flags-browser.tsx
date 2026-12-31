@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { UiGlyph } from "@/components/ui-glyph";
 import { cn } from "@/lib/utils";
+import { withListGridAd } from "@/components/list-grid-ad";
 import { COLOR_FAMILIES, DEFAULT_STATE, REGIONS, filterTiles, parseState, toParams, type BrowserState, type FlagTile, type FlagVariantKey, type SortKey } from "@/lib/flags-browser/model";
 import { FLAGS_RECENT_MAX, FLAGS_STAR_MAX, FLAG_SIZES, type FlagSize } from "@/lib/flags-browser/config";
 import { isHex } from "@/lib/flags-browser/color";
@@ -25,9 +26,11 @@ interface Props {
   tiles: FlagTile[];
   /** Keep the URL in step with the filters. Off when embedded in a docs page. */
   syncUrl?: boolean;
+  /** One ad card in the flag grid. Off where the host page places its own. */
+  ad?: boolean;
 }
 
-export function FlagsBrowser({ tiles, syncUrl = true }: Props) {
+export function FlagsBrowser({ tiles, syncUrl = true, ad = false }: Props) {
   const [state, setState] = useState<BrowserState>(DEFAULT_STATE);
   const [ready, setReady] = useState(false);
   const [colorsOpen, setColorsOpen] = useState(false);
@@ -147,6 +150,10 @@ export function FlagsBrowser({ tiles, syncUrl = true }: Props) {
   const colorsShown = colorsOpen || colorCount > 0;
   const filtersActive = state.q !== "" || state.region !== "all" || state.colors.length > 0 || state.near !== "";
 
+  const cards = results.map((t) => (
+    <FlagTileCard key={t.code} tile={t} variant={state.variant} size={state.size} starred={starred.includes(t.code)} tabIndex={t.code === rovingCode ? 0 : -1} onOpen={openFlag} onToggleStar={toggleStar} />
+  ));
+
   return (
     <div data-testid="flags-browser" data-ready={ready}>
       <YourFlagCard tiles={tiles} variant={state.variant} onOpen={openFlag} />
@@ -256,11 +263,9 @@ export function FlagsBrowser({ tiles, syncUrl = true }: Props) {
               ref={gridRef}
               onKeyDown={onGridKeyDown}
               aria-label="Flags"
-              className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
+              className="grid grid-flow-dense grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
             >
-              {results.map((t) => (
-                <FlagTileCard key={t.code} tile={t} variant={state.variant} size={state.size} starred={starred.includes(t.code)} tabIndex={t.code === rovingCode ? 0 : -1} onOpen={openFlag} onToggleStar={toggleStar} />
-              ))}
+              {ad ? withListGridAd(cards) : cards}
             </ul>
           )}
           <p className="mt-3 text-[11px] text-muted-foreground">Arrow keys move between flags, Enter opens the flag page, S stars the focused flag, C copies its SVG, D downloads it and Q opens a quick view.</p>

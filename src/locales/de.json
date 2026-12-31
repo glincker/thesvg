@@ -742,7 +742,7 @@
         "description": "Markenicons in Sekunden suchen, kopieren und ausliefern. Kostenlos, Open Source und von der Community getragen.",
         "cta": "Loslegen",
         "ctaSecondary": "Icon einreichen",
-        "badge": "{{count, number}}+ Icons"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "UI-Icons sind da, in sieben Looks",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Teil von Google 2026",
       "previousVersion": "Vorherige Version",
       "refresh": "Das {{year}}-Redesign ansehen",
+      "relatedIcons": "Ähnliche Icons",
       "relatedIn": "Ähnlich in {{category}}",
       "removeFavorite": "Aus Favoriten entfernen",
       "variants": "Varianten",

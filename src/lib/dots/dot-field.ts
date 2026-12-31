@@ -12,7 +12,7 @@ export interface DotInput {
   collectionCounts: number[];
 }
 
-export type Layout = "cloud" | "mark" | "spiral" | "ring" | "clusters" | "sphere" | "helix" | "torus" | "cube" | "star" | "wave" | "vortex" | "knot";
+export type Layout = "cloud" | "mist" | "mark" | "spiral" | "ring" | "clusters" | "sphere" | "helix" | "torus" | "cube" | "star" | "wave" | "vortex" | "knot";
 
 export interface DotFrame {
   time: number;
@@ -47,6 +47,7 @@ const DRIFT_VARIANCE = 0.012;
 const POINTER_RADIUS = 0.2;
 const POINTER_PUSH = 0.1;
 const GRAY_SAT = 0.14;
+const MIST_REACH = 1.2;
 const SPIRAL_TURNS = 0.0105;
 /** On a dark stage every brand colour is lifted to a luminous version of itself, and greys become warm cream. */
 const LIFT_MIN_LIGHTNESS = 0.6;
@@ -253,6 +254,12 @@ export function createDotField(input: DotInput) {
       const theta = a2[i] * TAU + time * 0.05 * (a1[i] - 0.5);
       out.x = Math.cos(theta) * r * 1.5;
       out.y = Math.sin(theta) * r * 0.9;
+    } else if (kind === "mist") {
+      // A small round haze, dense in the middle and thin at the rim, so it has no outline and fits a tight canvas.
+      const r = MIST_REACH * a1[i] ** 1.3;
+      const theta = a2[i] * TAU + time * 0.08 + r;
+      out.x = Math.cos(theta) * r;
+      out.y = Math.sin(theta) * r;
     } else if (kind === "mark") {
       const onBand = a1[i] >= MARK_FILL_SHARE;
       // Like a river: the middle of the strip runs fastest, the edges lag, and each dot drifts a little differently.

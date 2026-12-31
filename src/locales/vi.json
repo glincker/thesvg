@@ -742,7 +742,7 @@
         "description": "Bạn có thể lấy biểu tượng thương hiệu trong vài giây. Thư viện miễn phí, có mã nguồn mở và do cộng đồng phát triển.",
         "cta": "Bắt đầu",
         "ctaSecondary": "Đóng góp biểu tượng",
-        "badge": "Hơn {{count, number}} biểu tượng"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "Biểu tượng giao diện đã có mặt với bảy phong cách",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Thuộc Google 2026",
       "previousVersion": "Phiên bản trước",
       "refresh": "Xem diện mạo {{year}}",
+      "relatedIcons": "Biểu tượng liên quan",
       "relatedIn": "Biểu tượng liên quan trong {{category}}",
       "removeFavorite": "Xóa khỏi danh sách yêu thích",
       "variants": "Các phiên bản",

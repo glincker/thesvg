@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 
 import { getCategoryCounts } from "@/lib/icons";
 import { EXCALIDRAW_LIBRARIES } from "@/lib/excalidraw-libraries";
+import { AdAside } from "@/components/ads/ad-aside";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
 import libraryCounts from "@/data/excalidraw-library-counts.json";
 import { T } from "@/components/t";
@@ -77,7 +78,8 @@ export default function ExcalidrawIntegrationPage() {
           </div>
 
           {/* How to import */}
-          <div className="mb-12 overflow-hidden rounded-xl border border-border/40 bg-card/30 dark:border-white/[0.06] dark:bg-white/[0.02]">
+          <AdAside className="mb-12">
+          <div className="h-full overflow-hidden rounded-xl border border-border/40 bg-card/30 dark:border-white/[0.06] dark:bg-white/[0.02]">
             <div className="p-6 sm:p-8">
               <div className="mb-4 flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500/10 text-orange-500">
@@ -97,6 +99,7 @@ export default function ExcalidrawIntegrationPage() {
               </ol>
             </div>
           </div>
+          </AdAside>
 
           {/* Libraries grid */}
           <div className="mb-4">

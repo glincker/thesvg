@@ -22,6 +22,7 @@ import { StatCard } from "./stat-card";
 import { Section } from "./section";
 import { IconGridSkeleton } from "@/components/skeletons";
 import { useT } from "@/i18n/use-t";
+import { CarbonAd } from "@/components/ads/carbon-ad";
 
 type TimeWindow = "all" | "today" | "week" | "month";
 
@@ -267,138 +268,142 @@ export function RecentsPage() {
         )}
       </header>
 
-      {(!hydrated || resolving) && (
-        <div role="status" aria-label={t("home.recents.loading")}>
-          <IconGridSkeleton count={12} className="py-4" />
-        </div>
-      )}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+        <div className="min-w-0 space-y-6">
+          {(!hydrated || resolving) && (
+            <div role="status" aria-label={t("home.recents.loading")}>
+              <IconGridSkeleton count={12} className="py-4" />
+            </div>
+          )}
 
-      {manifestFailed && (
-        <div className="relative overflow-hidden rounded-3xl border border-dashed border-border/60 bg-gradient-to-br from-card/40 to-card/10 px-6 py-20 text-center dark:border-white/[0.08]">
-          <h2 className="text-lg font-semibold text-foreground">
-            {t("home.recents.loadFailedTitle")}
-          </h2>
-          <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-            {t("home.recents.loadFailedBody")}
-          </p>
-          <button
-            type="button"
-            onClick={() => setReloadToken((t) => t + 1)}
-            className="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all hover:scale-[1.02] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95"
-          >
-            {t("home.recents.retry")}
-          </button>
-        </div>
-      )}
-
-      {isEmpty && (
-        <div className="relative overflow-hidden rounded-3xl border border-dashed border-border/60 bg-gradient-to-br from-card/40 to-card/10 px-6 py-20 text-center dark:border-white/[0.08]">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(249,115,22,0.08),transparent_60%)]" />
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-500/10 ring-1 ring-inset ring-orange-500/20">
-            <Sparkles className="h-6 w-6 text-orange-500" />
-          </div>
-          <h2 className="text-lg font-semibold text-foreground">
-            {t("home.recents.emptyTitle")}
-          </h2>
-          <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-            {t("home.recents.emptyBody")}
-          </p>
-          <Link
-            href="/"
-            className="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all hover:scale-[1.02] hover:opacity-90 active:scale-95"
-          >
-            {t("home.recents.browseLibrary")}
-          </Link>
-        </div>
-      )}
-
-      {hydrated && totalEntries > 0 && (
-        <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-          {/* Left column: viewed (hero) */}
-          <div className="space-y-6">
-            {viewedIcons.length > 0 && (
-              <Section
-                title={t("home.recents.viewed")}
-                icon={<Eye className="h-3.5 w-3.5" />}
-                count={viewedIcons.length}
-                onClear={clearViewed}
+          {manifestFailed && (
+            <div className="relative overflow-hidden rounded-3xl border border-dashed border-border/60 bg-gradient-to-br from-card/40 to-card/10 px-6 py-20 text-center dark:border-white/[0.08]">
+              <h2 className="text-lg font-semibold text-foreground">
+                {t("home.recents.loadFailedTitle")}
+              </h2>
+              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+                {t("home.recents.loadFailedBody")}
+              </p>
+              <button
+                type="button"
+                onClick={() => setReloadToken((t) => t + 1)}
+                className="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all hover:scale-[1.02] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95"
               >
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                  {viewedIcons.map(({ entry, ts }) => (
-                    <article
-                      key={entry.slug}
-                      className="group relative overflow-hidden rounded-2xl border border-border/40 bg-card/60 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/[0.15]"
-                    >
-                      <Link
-                        href={`/icon/${entry.slug}`}
-                        onClick={() =>
-                          capture("recents_clicked", {
-                            kind: "viewed",
-                            slug: entry.slug,
-                            source: "recents_page",
-                          })
-                        }
-                        className="flex flex-col items-center gap-3 p-4"
-                      >
-                        <div
-                          className={cn(
-                            "flex h-16 w-16 items-center justify-center rounded-xl",
-                            logoPlateClass(entry.slug),
-                          )}
-                        >
-                          <img
-                            src={entry.variants.default}
-                            alt=""
-                            className={cn(
-                              "h-14 w-14 object-contain transition-transform duration-200 group-hover:scale-110",
-                              logoImgClass(entry.slug),
-                            )}
-                            loading="lazy"
-                          />
-                        </div>
-                        <div className="w-full text-center">
-                          <p className="line-clamp-1 text-sm font-medium text-foreground">
-                            {entry.title}
-                          </p>
-                          <p className="text-[11px] text-muted-foreground/70">
-                            {timeAgo(ts, t)}
-                          </p>
-                        </div>
-                      </Link>
-                      <div className="absolute inset-x-2 bottom-2 flex translate-y-2 items-center justify-center gap-1.5 opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCopyAgain(entry, "svg");
-                          }}
-                          aria-label={t("home.recents.copySvg")}
-                          title={t("home.recents.copySvg")}
-                          className="flex h-7 flex-1 items-center justify-center gap-1 rounded-lg bg-foreground/95 text-[11px] font-medium text-background backdrop-blur-sm transition-transform active:scale-95"
-                        >
-                          <Copy className="h-3.5 w-3.5" />
-                          {t("home.recents.copy")}
-                        </button>
-                        <a
-                          href={entry.variants.default}
-                          download={`${entry.slug}.svg`}
-                          onClick={(e) => e.stopPropagation()}
-                          aria-label={t("home.recents.download")}
-                          title={t("home.recents.download")}
-                          className="flex h-7 w-7 items-center justify-center rounded-lg bg-card/95 text-foreground backdrop-blur-sm transition-transform hover:bg-accent active:scale-95"
-                        >
-                          <Download className="h-3.5 w-3.5" />
-                        </a>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </Section>
-            )}
-          </div>
+                {t("home.recents.retry")}
+              </button>
+            </div>
+          )}
 
-          {/* Right column: copied + searches */}
-          <aside className="space-y-6">
+          {isEmpty && (
+            <div className="relative overflow-hidden rounded-3xl border border-dashed border-border/60 bg-gradient-to-br from-card/40 to-card/10 px-6 py-20 text-center dark:border-white/[0.08]">
+              <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(249,115,22,0.08),transparent_60%)]" />
+              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-500/10 ring-1 ring-inset ring-orange-500/20">
+                <Sparkles className="h-6 w-6 text-orange-500" />
+              </div>
+              <h2 className="text-lg font-semibold text-foreground">
+                {t("home.recents.emptyTitle")}
+              </h2>
+              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
+                {t("home.recents.emptyBody")}
+              </p>
+              <Link
+                href="/"
+                className="mt-6 inline-flex items-center gap-1.5 rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all hover:scale-[1.02] hover:opacity-90 active:scale-95"
+              >
+                {t("home.recents.browseLibrary")}
+              </Link>
+            </div>
+          )}
+
+          {hydrated && totalEntries > 0 && (
+            <>
+              {viewedIcons.length > 0 && (
+                <Section
+                  title={t("home.recents.viewed")}
+                  icon={<Eye className="h-3.5 w-3.5" />}
+                  count={viewedIcons.length}
+                  onClear={clearViewed}
+                >
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                    {viewedIcons.map(({ entry, ts }) => (
+                      <article
+                        key={entry.slug}
+                        className="group relative overflow-hidden rounded-2xl border border-border/40 bg-card/60 transition-all hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:border-white/[0.15]"
+                      >
+                        <Link
+                          href={`/icon/${entry.slug}`}
+                          onClick={() =>
+                            capture("recents_clicked", {
+                              kind: "viewed",
+                              slug: entry.slug,
+                              source: "recents_page",
+                            })
+                          }
+                          className="flex flex-col items-center gap-3 p-4"
+                        >
+                          <div
+                            className={cn(
+                              "flex h-16 w-16 items-center justify-center rounded-xl",
+                              logoPlateClass(entry.slug),
+                            )}
+                          >
+                            <img
+                              src={entry.variants.default}
+                              alt=""
+                              className={cn(
+                                "h-14 w-14 object-contain transition-transform duration-200 group-hover:scale-110",
+                                logoImgClass(entry.slug),
+                              )}
+                              loading="lazy"
+                            />
+                          </div>
+                          <div className="w-full text-center">
+                            <p className="line-clamp-1 text-sm font-medium text-foreground">
+                              {entry.title}
+                            </p>
+                            <p className="text-[11px] text-muted-foreground/70">
+                              {timeAgo(ts, t)}
+                            </p>
+                          </div>
+                        </Link>
+                        <div className="absolute inset-x-2 bottom-2 flex translate-y-2 items-center justify-center gap-1.5 opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleCopyAgain(entry, "svg");
+                            }}
+                            aria-label={t("home.recents.copySvg")}
+                            title={t("home.recents.copySvg")}
+                            className="flex h-7 flex-1 items-center justify-center gap-1 rounded-lg bg-foreground/95 text-[11px] font-medium text-background backdrop-blur-sm transition-transform active:scale-95"
+                          >
+                            <Copy className="h-3.5 w-3.5" />
+                            {t("home.recents.copy")}
+                          </button>
+                          <a
+                            href={entry.variants.default}
+                            download={`${entry.slug}.svg`}
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={t("home.recents.download")}
+                            title={t("home.recents.download")}
+                            className="flex h-7 w-7 items-center justify-center rounded-lg bg-card/95 text-foreground backdrop-blur-sm transition-transform hover:bg-accent active:scale-95"
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </Section>
+              )}
+            </>
+          )}
+        </div>
+
+        <aside className="space-y-6">
+          <CarbonAd variant="strip" />
+          {hydrated && totalEntries > 0 && (
+            <>
             {copiedIcons.length > 0 && (
               <Section
                 title={t("home.recents.copied")}
@@ -491,9 +496,10 @@ export function RecentsPage() {
                 </div>
               </Section>
             )}
-          </aside>
-        </div>
-      )}
+            </>
+          )}
+        </aside>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { AdAside } from "@/components/ads/ad-aside";
 import { CategorySection, type Category } from "@/components/extensions/cards";
 
 // Button labels that repeat across cards; item descriptions stay English because they are product copy.
@@ -47,9 +48,15 @@ export function ExtensionsCategories({ categories }: Readonly<{ categories: Cate
       </nav>
 
       <div className="space-y-14">
-        {translated.map((category) => (
-          <CategorySection key={category.id} category={category} />
-        ))}
+        {translated.map((category, index) =>
+          index === 0 ? (
+            <AdAside key={category.id}>
+              <CategorySection category={category} />
+            </AdAside>
+          ) : (
+            <CategorySection key={category.id} category={category} />
+          ),
+        )}
       </div>
     </>
   );

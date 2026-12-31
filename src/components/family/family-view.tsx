@@ -12,6 +12,7 @@ import type { IconTone } from "@/lib/icon-tone";
 import iconTones from "@/data/icon-tones.json";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/use-t";
+import { withListGridAd } from "@/components/list-grid-ad";
 
 export interface FamilySection {
   /** English title, also the anchor id. Generated titles carry a kind so the label can be translated. */
@@ -390,17 +391,18 @@ function Tile({ icon, index }: { icon: IconEntry; index: number }) {
 function TileGrid({
   icons,
   className,
+  ad = false,
 }: {
   icons: IconEntry[];
   className?: string;
+  ad?: boolean;
 }) {
+  const tiles = icons.map((icon, i) => <Tile key={icon.slug} icon={icon} index={i} />);
   return (
     <ul
-      className={`grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 ${className ?? ""}`}
+      className={`grid grid-flow-dense grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 ${className ?? ""}`}
     >
-      {icons.map((icon, i) => (
-        <Tile key={icon.slug} icon={icon} index={i} />
-      ))}
+      {ad ? withListGridAd(tiles) : tiles}
     </ul>
   );
 }
@@ -538,7 +540,7 @@ export function FamilyView(props: FamilyViewProps) {
         className="mt-8 space-y-12"
         style={accentStyle(props.accents[0], props.accents[1])}
       >
-        {all.map((section) => (
+        {all.map((section, index) => (
           <section
             key={section.title}
             id={slugId(section.title)}
@@ -566,6 +568,7 @@ export function FamilyView(props: FamilyViewProps) {
               )}
             </div>
             <TileGrid
+              ad={index === 0}
               icons={
                 section.icons.length > COLLAPSE_ABOVE
                   ? section.icons.slice(0, VISIBLE_TILES)

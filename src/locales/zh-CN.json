@@ -742,7 +742,7 @@
         "description": "几秒钟内搜索、复制并发布品牌图标。免费、开源，由社区驱动。",
         "cta": "开始使用",
         "ctaSecondary": "提交图标",
-        "badge": "{{count, number}}+ 个图标"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "UI 图标来了，共七种风格",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "属于 Google 2026",
       "previousVersion": "旧版本",
       "refresh": "查看 {{year}} 年新版",
+      "relatedIcons": "相关图标",
       "relatedIn": "{{category}} 相关图标",
       "removeFavorite": "取消收藏",
       "variants": "变体",

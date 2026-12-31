@@ -742,7 +742,7 @@
         "description": "Cherchez, copiez et livrez des icônes de marques en quelques secondes. Gratuit, open source et porté par la communauté.",
         "cta": "Commencer",
         "ctaSecondary": "Soumettre une icône",
-        "badge": "{{count, number}}+ icônes"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "Les icônes d’interface arrivent, en sept styles",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Fait partie de Google 2026",
       "previousVersion": "Version précédente",
       "refresh": "Voir la refonte {{year}}",
+      "relatedIcons": "Icônes associées",
       "relatedIn": "Dans la même catégorie, {{category}}",
       "removeFavorite": "Retirer des favoris",
       "variants": "Variantes",

@@ -67,6 +67,9 @@ jobs:
           NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
           # Public counter code for the recap visitor count, not a secret.
           NEXT_PUBLIC_GOATCOUNTER_CODE: gdsks
+          # Ad zone ids are repository secrets, which forks do not inherit, so only this site serves ads.
+          NEXT_PUBLIC_CARBON_SERVE: ${{ secrets.NEXT_PUBLIC_CARBON_SERVE }}
+          NEXT_PUBLIC_CARBON_PLACEMENT: ${{ secrets.NEXT_PUBLIC_CARBON_PLACEMENT }}
           # Sign the registry and embed copy-detection markers in the published build.
           THESVG_REGISTRY_SIGNING_KEY: ${{ secrets.THESVG_REGISTRY_SIGNING_KEY }}
           THESVG_CANARY_SECRET: ${{ secrets.THESVG_CANARY_SECRET }}

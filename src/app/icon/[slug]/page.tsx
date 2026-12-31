@@ -2,13 +2,13 @@ import { Suspense } from "react";
 import { variantCdnUrl } from "@/lib/variant-url";
 import { JsonLd } from "@/components/json-ld";
 import { notFound } from "next/navigation";
-import { getAllIcons, getIconBySlug, getIconsByCategory, getCategoryCounts } from "@/lib/icons";
+import { getAllIcons, getIconBySlug, getCategoryCounts } from "@/lib/icons";
 import { IconPageClient } from "@/components/icons/icon-page-client";
 import { categoryUrl } from "@/lib/categories";
+import { getRelatedIcons } from "@/lib/related-icons";
 import { getFamilyMembers, getFamilySlugFor, pickFamilySiblings } from "@/lib/families";
 import type { Metadata } from "next";
 import IconLoading from "./loading";
-import { ProvenancePanel } from "@/components/icons/detail/provenance-panel";
 import { FlagFacts } from "@/components/flags/flag-facts";
 import { FlagPalette } from "@/components/flags/flag-palette";
 import { flagSeo, getFlagBySlug } from "@/lib/flag-seo";
@@ -174,12 +174,8 @@ function resolveIconPageData(icon: NonNullable<ReturnType<typeof getIconBySlug>>
         }
       : null;
 
-  const primaryCategory = icon.categories[0] ?? null;
-  const relatedIcons = primaryCategory
-    ? getIconsByCategory(primaryCategory)
-        .filter((rel) => rel.slug !== icon.slug)
-        .slice(0, 8)
-    : [];
+  // Family members already sit in the "More from" strip, so related skips them.
+  const relatedIcons = getRelatedIcons(icon, family?.members.map((m) => m.slug));
 
   let versionCounterpartSlug: string | null = null;
   let versionCounterpartYear: string | null = null;
@@ -411,7 +407,6 @@ export default async function IconPage({ params }: PageProps) {
           lineageIcon={lineageIcon}
           badgeCounterpart={badgeCounterpart}
           headerExtra={icon.collection === "flags" && getFlagBySlug(slug) ? <FlagPalette colors={getFlagBySlug(slug)!.colors} name={icon.title} /> : undefined}
-          footer={<ProvenancePanel icon={icon} />}
         />
         {icon.collection === "flags" && getFlagBySlug(slug) ? <FlagFacts flag={getFlagBySlug(slug)!} /> : null}
       </Suspense>

@@ -77,6 +77,20 @@ UI icons are a separate section from brand icons (`/ui`, `@thesvg/ui*`). They sh
 - Brand icons and UI icons are tested separately: `pnpm test:brand` and `pnpm test:ui`. A change to one side should not need the other side's tests.
 - Package builds for `@thesvg/ui-*` go through `scripts/ui/package-builder.mjs`. Do not copy a generator into a package.
 
+## Ad Rules
+
+- One Carbon ad per page, and no other ad network or paid banner anywhere on the site.
+- The ad never sits between the preview, variants, download or copy actions. On small screens it goes below the Completeness card.
+- From `2xl` up, the ad leads the right column with related icons under it, as the Cover unit when the window is at least 900px tall and the compact unit when shorter. Below that it is the compact unit in the left column, because Cover changes height with the artwork and pushes content around.
+- On the home page it is always the compact unit, inserted as a card in the top grid for every visitor (no icon is removed). Never on its own row on desktop, never beside the hero or Continue.
+- Brand browse, search and category grids and the UI icon grids use the same cell (`components/ads/grid-ad`, `lib/ads-rows`). Its position is fixed, never random. A loaded unit is reused while the path stays the same.
+- A grid cell is only for tiles of one size. Above grids whose cards vary in height, use the full-width row (`components/ads/ad-banner`).
+- On content pages it sits inside the content, beside the first block at the same height (`components/ads/ad-aside`), or in a real side column. Never floating beside a page title.
+- It must be visible without scrolling at 1366x768, and within three screen heights on mobile.
+- Never hide, remove or cover any part of the ad, and never self-host its script. Check floating widgets against it.
+- The ad may ride along in a sticky side column. No floating, overlay, popup or auto-refreshing ads.
+- Zone ids come from `NEXT_PUBLIC_CARBON_*`, set only in the production deploy. `next dev` shows a placeholder and requests nothing unless `NEXT_PUBLIC_CARBON_DEV=1`, which loads real ads up to `NEXT_PUBLIC_CARBON_DEV_HOURLY_LIMIT` (default 5) per browser. Never switch it on for automated browser runs: each new profile starts a fresh count.
+
 ## Code Quality Rules
 
 ### TypeScript

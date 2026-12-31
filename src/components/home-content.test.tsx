@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import CollectionPage from "@/app/collection/[name]/page";
 import Home from "@/app/page";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getIconBySlug } from "@/lib/icons";
@@ -38,7 +39,10 @@ it("renders hero collections before fetching the catalog when the browse grid ne
   const popular = screen.getByRole("heading", { name: "Popular" }).closest("section")!;
   expect(popular.querySelector("a[href='/icon/github']")).toBeTruthy();
 
-  fireEvent.click(screen.getByRole("tab", { name: /^AWS\s*\d/ }));
+  expect(screen.getByRole("link", { name: /^AWS\s*\d/ }).getAttribute("href")).toBe("/collection/aws");
+  cleanup();
+  const awsPage = await CollectionPage({ params: Promise.resolve({ name: "aws" }) });
+  await act(async () => { render(<TooltipProvider>{awsPage}</TooltipProvider>); });
   const awsPopular = screen.getByRole("heading", { name: /popular.*AWS/i }).closest("section")!;
   expect(awsPopular.querySelector("a[href='/icon/aws-aws-lambda']")).toBeTruthy();
   expect(fetch).not.toHaveBeenCalledWith("/api/icons-full.json", expect.anything());
