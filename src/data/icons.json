@@ -141840,6 +141840,26 @@
     "collection": "brands"
   },
   {
+    "slug": "skillsmp",
+    "title": "SkillsMP",
+    "aliases": [
+      "Skills Marketplace"
+    ],
+    "hex": "E59D3B",
+    "categories": [
+      "AI",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/skillsmp/default.svg",
+      "dark": "/icons/skillsmp/dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://skillsmp.com/",
+    "dateAdded": "2026-12-29",
+    "collection": "brands"
+  },
+  {
     "slug": "skoda",
     "title": "Skoda",
     "aliases": [
