@@ -61,7 +61,8 @@ export function CarbonAd({ variant = "side" }: Readonly<{ variant?: keyof typeof
     const node = slot.current;
     if (!node || !src || (IS_DEV && !DEV_ADS)) return;
     const key = `${src}|${window.location.pathname}`;
-    const reused = loaded?.key === key && loaded.holder.querySelector("#carbonads") ? loaded.holder : null;
+    // A unit still on its way counts too, so a remount mid-load does not ask for a second one.
+    const reused = loaded?.key === key && loaded.holder.hasChildNodes() ? loaded.holder : null;
     const holder = reused ?? document.createElement("div");
     node.appendChild(holder);
     // Deferred so a mount that is torn down at once (Strict Mode, hydration, fast navigation) never requests an ad.
@@ -77,7 +78,14 @@ export function CarbonAd({ variant = "side" }: Readonly<{ variant?: keyof typeof
           script.id = "_carbonads_js";
           script.async = true;
           script.src = src;
-          script.onerror = () => setBlocked(true);
+          script.onerror = () => {
+            loaded = null;
+            setBlocked(true);
+          };
+          // Carbon draws nowhere if the page dropped the holder first, so do not keep that one.
+          script.onload = () => {
+            if (!holder.isConnected) loaded = null;
+          };
           loaded = { key, holder };
           holder.appendChild(script);
         });
@@ -87,8 +95,8 @@ export function CarbonAd({ variant = "side" }: Readonly<{ variant?: keyof typeof
     };
   }, [src]);
 
-  // A blocked script leaves no empty gap.
-  if (!src || blocked) return null;
+  // A blocked script leaves no empty gap. The development preview needs no zone ids.
+  if (blocked || (!src && !held)) return null;
   return (
     <div
       ref={slot}

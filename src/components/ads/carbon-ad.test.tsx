@@ -52,10 +52,33 @@ describe("CarbonAd", () => {
     const CarbonAd = await load("ABC123");
     vi.useFakeTimers();
     for (const expected of [1, 0]) {
+      // A new page each time, since one page reuses its unit.
+      window.history.pushState({}, "", `/cap-${expected}`);
       render(<CarbonAd />);
       act(() => vi.runAllTimers());
       expect(screen.getByTestId("carbon-slot").querySelectorAll("script")).toHaveLength(expected);
       cleanup();
     }
+  });
+
+  it("asks once when it is remounted before the unit arrives", async () => {
+    const CarbonAd = await load("ABC123");
+    vi.useFakeTimers();
+    const first = render(<CarbonAd />);
+    act(() => vi.runAllTimers());
+    const script = screen.getByTestId("carbon-slot").querySelector("script");
+    first.unmount();
+    render(<CarbonAd />);
+    act(() => vi.runAllTimers());
+    const scripts = screen.getByTestId("carbon-slot").querySelectorAll("script");
+    expect(scripts).toHaveLength(1);
+    expect(scripts[0]).toBe(script);
+  });
+
+  it("shows the development preview without zone ids", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const CarbonAd = await load("");
+    render(<CarbonAd />);
+    expect(screen.getByTestId("carbon-slot").textContent).toContain("Preview");
   });
 });

@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/button";
 import { UiGlyph } from "@/components/ui-glyph";
 import { useConsentBanner } from "@/components/consent/use-consent-banner";
 import { useT } from "@/i18n/use-t";
-import { coversAdSlot } from "@/components/consent/covers-ad-slot";
+import { coversAd, pickCardSpot, type CardSpot } from "@/components/consent/covers-ad-slot";
 import { dismissConsentBanner, openConsentBanner, setConsent } from "@/lib/consent";
+import { cn } from "@/lib/utils";
 
 // Above the mobile dock on small screens.
 const SURFACE =
@@ -16,25 +17,36 @@ const SURFACE =
 const PILL = "end-4 md:end-5 lg:bottom-20";
 // A card in the end corner: a centred bar can cover the ad on wide screens.
 const PANEL = "inset-x-4 mx-auto max-w-sm overflow-hidden rounded-2xl md:mx-0";
-const PANEL_END = "md:start-auto md:end-5";
-const PANEL_START = "md:start-5 md:end-auto";
+const SPOTS: Record<CardSpot, string> = {
+  end: "md:start-auto md:end-5",
+  start: "md:start-5 md:end-auto",
+  top: "bottom-auto top-20 md:start-auto md:end-5 md:bottom-auto",
+};
 
 export function ConsentBanner() {
   const { t } = useT();
   const view = useConsentBanner();
   const panel = useRef<HTMLElement>(null);
-  const [atStart, setAtStart] = useState(false);
+  const [spot, setSpot] = useState<CardSpot>("end");
+  const [pillCovers, setPillCovers] = useState(false);
 
-  // An ad must never be covered, so the card changes corner when one sits underneath.
+  // An ad must never be covered: the card moves, and the pill steps out of sight until it has passed.
   useEffect(() => {
-    if (view !== "expanded") return;
-    const place = () => panel.current && setAtStart(coversAdSlot(panel.current));
+    if (view === "hidden") return;
+    const place = () => {
+      const node = panel.current;
+      if (!node) return;
+      if (view === "expanded") setSpot(pickCardSpot(node));
+      else setPillCovers(coversAd(node));
+    };
     const observer = new ResizeObserver(place);
     observer.observe(document.body);
     window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, { capture: true, passive: true });
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, { capture: true });
     };
   }, [view]);
 
@@ -48,7 +60,11 @@ export function ConsentBanner() {
 
   if (view === "collapsed") {
     return (
-      <section aria-label={t("chrome.consent.title")} className={`${SURFACE} ${PILL} flex items-center gap-1 rounded-full p-1`}>
+      <section
+        ref={panel}
+        aria-label={t("chrome.consent.title")}
+        className={cn(SURFACE, PILL, "flex items-center gap-1 rounded-full p-1", pillCovers && "invisible")}
+      >
         <Button variant="ghost" size="sm" className="rounded-full" aria-expanded={false} onClick={openConsentBanner}>
           {t("chrome.consent.title")}
         </Button>
@@ -61,7 +77,7 @@ export function ConsentBanner() {
     <section
       ref={panel}
       aria-label={t("chrome.consent.title")}
-      className={`${SURFACE} ${PANEL} ${atStart ? PANEL_START : PANEL_END}`}
+      className={cn(SURFACE, PANEL, SPOTS[spot])}
     >
       <div className="flex flex-1 items-start gap-3 p-4">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 ring-1 ring-orange-500/20">

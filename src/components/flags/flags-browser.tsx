@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { UiGlyph } from "@/components/ui-glyph";
 import { cn } from "@/lib/utils";
 import { withListGridAd } from "@/components/list-grid-ad";
+import { verticalNeighbor } from "@/lib/flags-browser/grid-nav";
 import { COLOR_FAMILIES, DEFAULT_STATE, REGIONS, filterTiles, parseState, toParams, type BrowserState, type FlagTile, type FlagVariantKey, type SortKey } from "@/lib/flags-browser/model";
 import { FLAGS_RECENT_MAX, FLAGS_STAR_MAX, FLAG_SIZES, type FlagSize } from "@/lib/flags-browser/config";
 import { isHex } from "@/lib/flags-browser/color";
@@ -101,13 +102,13 @@ export function FlagsBrowser({ tiles, syncUrl = true, ad = false }: Props) {
     const code = target.dataset.flagButton!;
     const i = results.findIndex((t) => t.code === code);
     const buttons = [...(gridRef.current?.querySelectorAll<HTMLElement>("[data-flag-button]") ?? [])];
-    const firstTop = buttons[0]?.getBoundingClientRect().top;
-    const columns = Math.max(1, buttons.filter((b) => b.getBoundingClientRect().top === firstTop).length);
     let next = -1;
     if (e.key === "ArrowRight") next = i + 1;
     else if (e.key === "ArrowLeft") next = i - 1;
-    else if (e.key === "ArrowDown") next = i + columns;
-    else if (e.key === "ArrowUp") next = i - columns;
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      const dest = verticalNeighbor(buttons, target, e.key === "ArrowDown" ? 1 : -1);
+      next = dest ? results.findIndex((t) => t.code === dest.dataset.flagButton) : i;
+    }
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = results.length - 1;
     else if (e.key.toLowerCase() === "s" && !e.metaKey && !e.ctrlKey) { toggleStar(code); e.preventDefault(); return; }
