@@ -73,13 +73,14 @@ export function getFamilySummaries(): FamilySummary[] {
 
 /**
  * The family an icon belongs to, as the parent slug, or null when it has
- * none (or its family is too small to have a page).
+ * none (or its family is too small to have a page). An icon that heads its
+ * own family (GitHub, inside Microsoft) resolves to that one.
  */
 export function getFamilySlugFor(icon: IconEntry): string | null {
-  const slug = icon.family ?? icon.slug;
-  const children = getFamilyChildren(slug);
-  if (children.length + 1 < FAMILY_MIN_MEMBERS) return null;
-  return getIconBySlug(slug) ? slug : null;
+  const hasPage = (slug: string) =>
+    getFamilyChildren(slug).length + 1 >= FAMILY_MIN_MEMBERS && !!getIconBySlug(slug);
+  if (hasPage(icon.slug)) return icon.slug;
+  return icon.family && hasPage(icon.family) ? icon.family : null;
 }
 
 /** How many siblings the icon page needs; the full list lives on the family page. */
@@ -193,6 +194,7 @@ export const FAMILY_FEATURED: Record<string, string[]> = {
   sony: ["playstation", "crunchyroll"],
   xai: ["x", "grok", "twitter"],
   anthropic: ["claude", "claude-code"],
+  github: ["github-copilot", "github-actions", "npm", "githubcodespaces"],
   vercel: ["nextdotjs", "turborepo", "v0", "nuxt"],
   jetbrains: ["intellij-idea", "pycharm", "webstorm", "rider"],
   elastic: ["elasticsearch", "kibana", "logstash", "beats"],
@@ -230,6 +232,7 @@ export const FAMILY_THEME: Record<string, FamilyTheme> = {
   oracle: { tagline: "Databases, Java and cloud", accents: ["#F80000", "#5B5B5B"] },
   sony: { tagline: "Play, watch and listen", accents: ["#0070D1", "#6E6E73"] },
   xai: { tagline: "X, Grok and the xAI stack", accents: ["#6E6E73", "#1D9BF0"] },
+  github: { tagline: "Code, CI and packages", accents: ["#8250DF", "#2DA44E"] },
   anthropic: { tagline: "Claude and the tools around it", accents: ["#D97757", "#6E6E73"] },
   vercel: { tagline: "Frameworks, tooling and the platform", accents: ["#7928CA", "#0070F3"] },
   jetbrains: { tagline: "An IDE for every language", accents: ["#FE315D", "#7866FF"] },

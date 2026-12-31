@@ -7719,7 +7719,8 @@
     "license": "MIT",
     "url": "https://atom.io/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "atomgit",
@@ -54192,7 +54193,8 @@
     "license": "CC0-1.0",
     "url": "https://dependabot.com",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "dependencyci",
@@ -86226,7 +86228,8 @@
     "license": "CC0-1.0",
     "url": "https://github.com/features/actions",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "github-badge",
@@ -86263,7 +86266,8 @@
     "license": "MIT",
     "url": "https://github.com/features/copilot",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "github-pages",
@@ -86281,7 +86285,8 @@
     "license": "CC0-1.0",
     "url": "https://pages.github.com",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "github-sponsors",
@@ -86299,7 +86304,8 @@
     "license": "CC0-1.0",
     "url": "https://github.com/sponsors",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "githubcodespaces",
@@ -86319,7 +86325,8 @@
     "license": "MIT",
     "url": "",
     "collection": "brands",
-    "dateAdded": "2026-05-05"
+    "dateAdded": "2026-05-05",
+    "family": "github"
   },
   {
     "slug": "gitignoredotio",
@@ -119741,7 +119748,8 @@
     "url": "https://www.npmjs.com/",
     "guidelines": "https://docs.npmjs.com/policies/logos-and-usage",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "npm-badge",

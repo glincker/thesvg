@@ -64,6 +64,14 @@
     "tone": "neutral"
   },
   {
+    "slug": "github",
+    "title": "GitHub",
+    "count": 9,
+    "logo": "/icons/github/light.svg",
+    "logoDark": "/icons/github/dark.svg",
+    "tone": "dark"
+  },
+  {
     "slug": "meta",
     "title": "Meta",
     "count": 8,

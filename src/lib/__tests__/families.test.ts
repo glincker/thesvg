@@ -21,12 +21,19 @@ describe("brand families", () => {
     expect(bad.map((i) => i.slug)).toEqual([]);
   });
 
-  it("never nests: a parent has no family of its own", () => {
-    const parents = new Set(
-      getAllIcons().flatMap((i) => (i.family ? [i.family] : [])),
-    );
-    const nested = [...parents].filter((p) => getIconBySlug(p)?.family);
-    expect(nested).toEqual([]);
+  it("nests at most one level", () => {
+    const parentOf = (slug: string) => getIconBySlug(slug)?.family;
+    const deep = getAllIcons().filter((i) => {
+      const grandparent = i.family && parentOf(i.family);
+      return grandparent && parentOf(grandparent);
+    });
+    expect(deep.map((i) => i.slug)).toEqual([]);
+  });
+
+  it("resolves a nested parent to its own family", () => {
+    const github = getIconBySlug("github");
+    expect(github?.family).toBe("microsoft");
+    expect(github && getFamilySlugFor(github)).toBe("github");
   });
 
   it("only gives a family page to parents with enough members", () => {
