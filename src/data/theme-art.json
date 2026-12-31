@@ -1,0 +1,97 @@
+{
+ "aero": {
+  "light": "/icons/aero/dark.svg",
+  "dark": "/icons/aero/default.svg"
+ },
+ "affirm": {
+  "light": "/icons/affirm/default.svg",
+  "dark": "/icons/affirm/default.svg"
+ },
+ "afterpay": {
+  "light": "/icons/afterpay/dark.svg",
+  "dark": "/icons/afterpay/default.svg"
+ },
+ "alaska-airlines": {
+  "light": "/icons/alaska-airlines/default.svg"
+ },
+ "avid": {
+  "light": "/icons/avid/default.svg"
+ },
+ "bridex": {
+  "light": "/icons/bridex/default.svg",
+  "dark": "/icons/bridex/light.svg"
+ },
+ "chase": {
+  "light": "/icons/chase/default.svg"
+ },
+ "chime": {
+  "light": "/icons/chime/default.svg"
+ },
+ "earmark": {
+  "light": "/icons/earmark/dark.svg",
+  "dark": "/icons/earmark/default.svg"
+ },
+ "gevernova": {
+  "light": "/icons/gevernova/default.svg",
+  "dark": "/icons/gevernova/default.svg"
+ },
+ "glincker-legacy": {
+  "light": "/icons/glincker-legacy/default.svg"
+ },
+ "hulu": {
+  "light": "/icons/hulu/dark.svg",
+  "dark": "/icons/hulu/default.svg"
+ },
+ "kraken": {
+  "light": "/icons/kraken/default.svg"
+ },
+ "marqeta": {
+  "light": "/icons/marqeta/default.svg",
+  "dark": "/icons/marqeta/default.svg"
+ },
+ "mastra": {
+  "light": "/icons/mastra/default.svg",
+  "dark": "/icons/mastra/light.svg"
+ },
+ "miro": {
+  "light": "/icons/miro/default.svg"
+ },
+ "mondelez-international": {
+  "light": "/icons/mondelez-international/default.svg",
+  "dark": "/icons/mondelez-international/light.svg"
+ },
+ "native-instruments": {
+  "light": "/icons/native-instruments/default.svg",
+  "dark": "/icons/native-instruments/light.svg"
+ },
+ "nintendo": {
+  "light": "/icons/nintendo/default.svg",
+  "dark": "/icons/nintendo/light.svg"
+ },
+ "paramount": {
+  "light": "/icons/paramount/default.svg"
+ },
+ "plaid": {
+  "light": "/icons/plaid/default.svg",
+  "dark": "/icons/plaid/light.svg"
+ },
+ "pnj": {
+  "light": "/icons/pnj/default.svg",
+  "dark": "/icons/pnj/default.svg"
+ },
+ "prusa-research": {
+  "light": "/icons/prusa-research/default.svg",
+  "dark": "/icons/prusa-research/light.svg"
+ },
+ "tesla": {
+  "light": "/icons/tesla/default.svg",
+  "dark": "/icons/tesla/default.svg"
+ },
+ "voicemod": {
+  "dark": "/icons/voicemod/light.svg"
+ },
+ "volta": {
+  "light": "/icons/volta/dark.svg",
+  "dark": "/icons/volta/default.svg"
+ }
+}

@@ -1,3 +1,4 @@
+import { themeArt } from "@/lib/theme-art";
 import type { ReactNode } from "react";
 import { Fragment, Suspense } from "react";
 import Link from "next/link";
@@ -61,8 +62,8 @@ function Logo({ slug, className }: { slug: string; className: string }) {
   if (!icon) return null;
   return (
     <>
-      <img src={icon.variants.light || icon.variants.default} alt="" className={cn(className, "dark:hidden")} />
-      <img src={icon.variants.dark || icon.variants.default} alt="" className={cn(className, "hidden dark:block")} />
+      <img src={themeArt(icon).light} alt="" className={cn(className, "dark:hidden")} />
+      <img src={themeArt(icon).dark} alt="" className={cn(className, "hidden dark:block")} />
     </>
   );
 }

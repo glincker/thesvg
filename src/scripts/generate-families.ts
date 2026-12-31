@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { currentOnly } from "../lib/family-current";
 import { iconTone } from "../lib/icon-tone";
+import { themeArt } from "../lib/theme-art";
 
 interface Entry {
   slug: string;
@@ -54,14 +55,10 @@ const families = [...counts]
     count: f.count,
     // Light-theme source; the dark source is only set when it differs, the
     // same light/dark rule the icon grid uses.
-    logo: f.parent!.variants.light ?? f.parent!.variants.default ?? "",
+    logo: themeArt(f.parent!).light,
     // Used by the sidebar to keep near-black or near-white logos visible
     // in the other theme without importing the full registry.
-    logoDark:
-      f.parent!.variants.dark &&
-      f.parent!.variants.dark !== (f.parent!.variants.light ?? f.parent!.variants.default)
-        ? f.parent!.variants.dark
-        : null,
+    logoDark: themeArt(f.parent!).dark !== themeArt(f.parent!).light ? themeArt(f.parent!).dark : null,
     tone: toneMap[f.slug] ?? iconTone(f.parent!.hex),
   }))
   .sort((a, b) => b.count - a.count || a.title.localeCompare(b.title));

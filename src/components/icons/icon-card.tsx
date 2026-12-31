@@ -1,5 +1,6 @@
 "use client";
 
+import { themeArt } from "@/lib/theme-art";
 import { memo, useCallback, useRef, useState, type CSSProperties } from "react";
 import { Check, Copy, Download, Eye, Heart } from "@/components/own-icons";
 import Link from "next/link";
@@ -138,8 +139,7 @@ export const IconCard = memo(function IconCard({
   const formatLabel = FORMAT_LABELS.get(defaultCopyFormat) || defaultCopyFormat.toUpperCase();
 
   // Theme-aware variant: `light` is for light backgrounds, `dark` for dark backgrounds
-  const lightSrc = icon.variants.light || icon.variants.default;
-  const darkSrc = icon.variants.dark || icon.variants.default;
+  const { light: lightSrc, dark: darkSrc } = themeArt(icon);
   const needsThemeSwap = lightSrc !== darkSrc;
   // Preview tile: user preference, or in "auto" a tone picked from the brand
   // colour so near-black and near-white marks stay visible. Icons that ship

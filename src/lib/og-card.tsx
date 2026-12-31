@@ -1,3 +1,4 @@
+import { themeArt } from "@/lib/theme-art";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getIconBySlug } from "@/lib/icons";
@@ -36,7 +37,7 @@ export async function svgDataUri(path: string): Promise<string | null> {
 export async function logoUri(slug: string): Promise<string | null> {
   const icon = getIconBySlug(slug);
   if (!icon) return null;
-  const rel = icon.variants.light || icon.variants.default;
+  const rel = themeArt(icon).light;
   return svgDataUri(rel.replace(/^\//, ""));
 }
 

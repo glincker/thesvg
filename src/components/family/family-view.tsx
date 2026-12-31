@@ -1,5 +1,6 @@
 "use client";
 
+import { themeArt } from "@/lib/theme-art";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowUpRight, BookOpen, LayoutGrid, Plus } from "@/components/own-icons";
@@ -80,8 +81,7 @@ function Logo({
   className?: string;
   chip?: boolean;
 }) {
-  const lightSrc = icon.variants.light || icon.variants.default;
-  const darkSrc = icon.variants.dark || icon.variants.default;
+  const { light: lightSrc, dark: darkSrc } = themeArt(icon);
   const swap = lightSrc !== darkSrc;
   const tone = swap ? "neutral" : toneFor(icon);
   const imgBase = "h-full w-full object-contain";

@@ -1,5 +1,6 @@
 "use client";
 
+import { themeArt } from "@/lib/theme-art";
 import { CarbonAd } from "@/components/ads/carbon-ad";
 import { uiMarkForBrand } from "@/lib/brand-ui-links";
 import { ShieldCheck, Users } from "@/components/own-icons";
@@ -301,8 +302,8 @@ export function IconDetailPage({
   // Icons that ship their own light and dark artwork show the one made for the current theme, so they need no plate.
   // The wordmark swaps the same way through its own light and dark files.
   const isWordmark = activeVariant === "wordmark";
-  const lightArt = isWordmark ? icon.variants.wordmarkLight : icon.variants.light || icon.variants.default;
-  const darkArt = isWordmark ? icon.variants.wordmarkDark : icon.variants.dark || icon.variants.default;
+  const lightArt = isWordmark ? icon.variants.wordmarkLight : themeArt(icon).light;
+  const darkArt = isWordmark ? icon.variants.wordmarkDark : themeArt(icon).dark;
   const themeSwap = (activeVariant === "default" || isWordmark) && Boolean(lightArt) && Boolean(darkArt) && lightArt !== darkArt;
   // Tiles that show the raw file (variant strip, PNG export) need the plate even when the big preview swaps.
   const artTone: IconTone = variantTone(activeVariant, (iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral");

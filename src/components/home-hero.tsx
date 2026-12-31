@@ -1,5 +1,6 @@
 "use client";
 
+import { themeArt } from "@/lib/theme-art";
 import { withBrand } from "@/components/brand-name";
 import { MarkField } from "@/components/mark-field";
 import { DriftDots } from "@/lib/dots";
@@ -612,7 +613,7 @@ export function HomeHero({
       const entry = data.slideIcons[slug];
       if (entry) {
         const img = new Image();
-        img.src = entry.variants.light || entry.variants.default;
+        img.src = themeArt(entry).light;
       }
     }
   }, [currentSlide, collectionSlides, heroVisible, data.slideIcons]);
@@ -824,8 +825,8 @@ export function HomeHero({
                         aria-label={a.label}
                         className={cn("flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 bg-background/70 p-2 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-white/10 dark:bg-white/[0.06]", logoPlateClass(a.slug))}
                       >
-                        <img src={icon.variants.light || icon.variants.default} alt="" className="h-full w-full object-contain dark:hidden" />
-                        <img src={icon.variants.dark || icon.variants.default} alt="" className="hidden h-full w-full object-contain dark:block" />
+                        <img src={themeArt(icon).light} alt="" className="h-full w-full object-contain dark:hidden" />
+                        <img src={themeArt(icon).dark} alt="" className="hidden h-full w-full object-contain dark:block" />
                       </a>
                     </li>
                   ))}
@@ -893,8 +894,8 @@ export function HomeHero({
               const adopter = slide.adopters?.find((a) => a.slug === icon.slug);
               const tile = (
                 <div className={cn(pos.size, "rounded-xl border border-border/40 bg-background/70 p-1.5 shadow-lg shadow-black/5 dark:border-white/10 dark:bg-white/[0.06] dark:shadow-black/20", logoPlateClass(icon.slug))}>
-                  <img src={icon.variants.light || icon.variants.default} alt="" className={cn("h-full w-full object-contain dark:hidden", logoImgClass(icon.slug))} />
-                  <img src={icon.variants.dark || icon.variants.default} alt="" className={cn("hidden h-full w-full object-contain dark:block", logoImgClass(icon.slug))} />
+                  <img src={themeArt(icon).light} alt="" className={cn("h-full w-full object-contain dark:hidden", logoImgClass(icon.slug))} />
+                  <img src={themeArt(icon).dark} alt="" className={cn("hidden h-full w-full object-contain dark:block", logoImgClass(icon.slug))} />
                 </div>
               );
               if (adopter) {
@@ -924,8 +925,8 @@ export function HomeHero({
                 >
                 <div className={`animate-float ${pos.opacity} ${pos.floatTiming}`}>
                   <div className={`${pos.size} rounded-xl border border-white/10 ${slide.collection === "aws" ? "bg-[#ff9900]/10 dark:bg-[#ff9900]/5" : slide.collection === "azure" ? "bg-[#0078d4]/10 dark:bg-[#0078d4]/5" : slide.collection === "gcp" ? "bg-[#4285f4]/10 dark:bg-[#4285f4]/5" : "bg-background/30"} p-1.5 shadow-lg shadow-black/5 dark:border-white/5 dark:shadow-black/20`}>
-                    <img src={icon.variants.light || icon.variants.default} alt="" className="h-full w-full object-contain dark:hidden" />
-                    <img src={icon.variants.dark || icon.variants.default} alt="" className="hidden h-full w-full object-contain dark:block" />
+                    <img src={themeArt(icon).light} alt="" className="h-full w-full object-contain dark:hidden" />
+                    <img src={themeArt(icon).dark} alt="" className="hidden h-full w-full object-contain dark:block" />
                   </div>
                 </div>
                 </div>
