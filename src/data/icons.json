@@ -96700,6 +96700,32 @@
     "collection": "brands"
   },
   {
+    "slug": "instabox",
+    "title": "InstaBox",
+    "aliases": [],
+    "hex": "000000",
+    "categories": [
+      "AI",
+      "Cloud",
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/instabox/default.svg",
+      "mono": "/icons/instabox/mono.svg",
+      "light": "/icons/instabox/light.svg",
+      "dark": "/icons/instabox/dark.svg",
+      "wordmark": "/icons/instabox/wordmark.svg",
+      "wordmarkLight": "/icons/instabox/wordmark-light.svg",
+      "wordmarkDark": "/icons/instabox/wordmark-dark.svg",
+      "lockup": "/icons/instabox/lockup.svg",
+      "lockupDark": "/icons/instabox/lockup-dark.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://instabox.sh",
+    "collection": "brands",
+    "dateAdded": "2026-12-31"
+  },
+  {
     "slug": "instacart",
     "title": "Instacart",
     "aliases": [],
