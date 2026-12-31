@@ -44,8 +44,7 @@ env:
   NODE_VERSION: "20"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: icon-stats-snapshot
@@ -53,6 +52,9 @@ concurrency:
 
 jobs:
   snapshot:
+    permissions:
+      contents: write
+      pull-requests: write
     name: Fetch and snapshot icon stats
     runs-on: ubuntu-latest
     steps:

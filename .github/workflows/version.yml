@@ -5,8 +5,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
@@ -17,6 +16,9 @@ env:
 
 jobs:
   version:
+    permissions:
+      contents: write
+      pull-requests: write
     name: Version
     runs-on: ubuntu-latest
     # Skip version commits to avoid infinite loops

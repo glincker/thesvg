@@ -8,10 +8,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   publish:
+    permissions:
+      contents: write
     name: Publish to VS Code Marketplace
     runs-on: ubuntu-latest
     steps:

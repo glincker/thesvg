@@ -10,8 +10,15 @@ concurrency:
   group: actionlint-${{ github.head_ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   actionlint:
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
     name: Validate workflow files
     runs-on: ubuntu-latest
     steps:

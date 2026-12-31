@@ -17,6 +17,9 @@ concurrency:
   group: check-${{ github.head_ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   NODE_VERSION: "^22.22.2"
 
