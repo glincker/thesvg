@@ -1,8 +1,12 @@
 /** Flags ship in their own package, so any flag result points there rather than at the generic icon packages. */
-const pascal = (code: string): string => code.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("");
+const VALID_CODE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+const pascal = (code: string): string => code.split("-").map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join("");
 
 export function flagCode(slug: string): string | undefined {
-  return slug.startsWith("flag-") ? slug.slice("flag-".length) : undefined;
+  if (!slug.startsWith("flag-")) return undefined;
+  const code = slug.slice("flag-".length);
+  return VALID_CODE.test(code) ? code : undefined;
 }
 
 /** Lines to append to a tool answer when any slug is a flag; empty otherwise. */
