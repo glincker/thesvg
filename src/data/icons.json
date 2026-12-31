@@ -7719,7 +7719,8 @@
     "license": "MIT",
     "url": "https://atom.io/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "atomgit",
@@ -44623,7 +44624,8 @@
     "license": "Apache-2.0",
     "url": "https://juju.is",
     "dateAdded": "2026-03-09",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "canonical"
   },
   {
     "slug": "canonical-landscape",
@@ -44640,7 +44642,8 @@
     "license": "Proprietary",
     "url": "https://ubuntu.com/landscape",
     "dateAdded": "2026-03-09",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "canonical"
   },
   {
     "slug": "canonical-microcloud",
@@ -44657,7 +44660,8 @@
     "license": "AGPL-3.0",
     "url": "https://canonical.com/microcloud",
     "dateAdded": "2026-03-09",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "canonical"
   },
   {
     "slug": "canonical-multipass",
@@ -44674,7 +44678,8 @@
     "license": "GPL-3.0",
     "url": "https://multipass.run",
     "dateAdded": "2026-03-09",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "canonical"
   },
   {
     "slug": "canva",
@@ -54192,7 +54197,8 @@
     "license": "CC0-1.0",
     "url": "https://dependabot.com",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "dependencyci",
@@ -62492,7 +62498,8 @@
     "url": "https://www.mozilla.org/en-US/firefox/",
     "guidelines": "https://mozilla.design/firefox/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "mozilla"
   },
   {
     "slug": "firefox-browser",
@@ -62510,7 +62517,8 @@
     "license": "CC0-1.0",
     "url": "https://mozilla.design/firefox/logos-usage/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "mozilla"
   },
   {
     "slug": "fireship",
@@ -86226,7 +86234,8 @@
     "license": "CC0-1.0",
     "url": "https://github.com/features/actions",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "github-badge",
@@ -86263,7 +86272,8 @@
     "license": "MIT",
     "url": "https://github.com/features/copilot",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "github-pages",
@@ -86281,7 +86291,8 @@
     "license": "CC0-1.0",
     "url": "https://pages.github.com",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "github-sponsors",
@@ -86299,7 +86310,8 @@
     "license": "CC0-1.0",
     "url": "https://github.com/sponsors",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "githubcodespaces",
@@ -86319,7 +86331,8 @@
     "license": "MIT",
     "url": "",
     "collection": "brands",
-    "dateAdded": "2026-05-05"
+    "dateAdded": "2026-05-05",
+    "family": "github"
   },
   {
     "slug": "gitignoredotio",
@@ -90060,7 +90073,8 @@
     "license": "CC0-1.0",
     "url": "https://automattic.com/press/brand-materials/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "automattic"
   },
   {
     "slug": "graylog",
@@ -101261,7 +101275,8 @@
     "license": "GPL-2.0-or-later",
     "url": "https://apps.kde.org/kdeconnect/",
     "dateAdded": "2026-06-16",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "kde"
   },
   {
     "slug": "kde-discover",
@@ -101278,7 +101293,8 @@
     "license": "GPL-2.0-or-later",
     "url": "https://apps.kde.org/discover/",
     "dateAdded": "2026-06-16",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "kde"
   },
   {
     "slug": "kde-neon",
@@ -101296,7 +101312,8 @@
     "license": "CC0-1.0",
     "url": "https://community.kde.org/Neon",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "kde"
   },
   {
     "slug": "kde-plasma",
@@ -101315,7 +101332,8 @@
     "url": "https://kde.org/stuff/clipart/",
     "guidelines": "https://kde.org/stuff/clipart/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "kde"
   },
   {
     "slug": "kdenlive",
@@ -101334,7 +101352,8 @@
     "url": "https://kdenlive.org/trademark-logo/",
     "guidelines": "https://kdenlive.org/trademark-logo/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "kde"
   },
   {
     "slug": "keda",
@@ -103234,7 +103253,8 @@
     "license": "CC0-1.0",
     "url": "https://krita.org/en/about/press/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "kde"
   },
   {
     "slug": "kroger",
@@ -104443,7 +104463,8 @@
     "url": "https://launchpad.net",
     "guidelines": "https://design.ubuntu.com/brand",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "canonical"
   },
   {
     "slug": "launchrock",
@@ -108321,7 +108342,8 @@
     "url": "https://design.ubuntu.com/resources",
     "guidelines": "https://design.ubuntu.com/brand/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "canonical"
   },
   {
     "slug": "macos",
@@ -110519,7 +110541,8 @@
     "license": "CC0-1.0",
     "url": "https://github.com/mdn/yari/blob/77e6cda02f7013219e9da27a00b9424085e60fdb/client/src/assets/mdn-logo.svg",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "mozilla"
   },
   {
     "slug": "mdx",
@@ -119741,7 +119764,8 @@
     "url": "https://www.npmjs.com/",
     "guidelines": "https://docs.npmjs.com/policies/logos-and-usage",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "github"
   },
   {
     "slug": "npm-badge",
@@ -128646,7 +128670,8 @@
     "license": "brand-use",
     "url": "https://getpocket.com",
     "collection": "brands",
-    "dateAdded": "2026-05-05"
+    "dateAdded": "2026-05-05",
+    "family": "mozilla"
   },
   {
     "slug": "pocket-base",
@@ -128681,7 +128706,8 @@
     "license": "CC0-1.0",
     "url": "https://blog.pocketcasts.com/press/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "automattic"
   },
   {
     "slug": "pocket-id",
@@ -130893,7 +130919,8 @@
     "url": "https://proton.me/authenticator",
     "guidelines": "https://proton.me/media/kit",
     "dateAdded": "2026-06-28",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "proton"
   },
   {
     "slug": "proton-badge",
@@ -130928,7 +130955,8 @@
     "license": "CC0-1.0",
     "url": "https://proton.me/media/kit",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "proton"
   },
   {
     "slug": "proton-drive",
@@ -130946,7 +130974,8 @@
     "license": "CC0-1.0",
     "url": "https://proton.me/media/kit",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "proton"
   },
   {
     "slug": "proton-mail",
@@ -130966,7 +130995,8 @@
     "url": "https://mail.proton.me",
     "guidelines": "https://proton.me/media/kit",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "proton"
   },
   {
     "slug": "proton-meet",
@@ -130985,7 +131015,8 @@
     "url": "https://meet.proton.me",
     "guidelines": "https://proton.me/media/kit",
     "dateAdded": "2026-06-28",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "proton"
   },
   {
     "slug": "proton-pass",
@@ -131004,7 +131035,8 @@
     "url": "https://pass.proton.me",
     "guidelines": "https://proton.me/media/kit",
     "dateAdded": "2026-06-28",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "proton"
   },
   {
     "slug": "proton-vpn",
@@ -131024,7 +131056,8 @@
     "url": "https://protonvpn.com",
     "guidelines": "https://proton.me/media/kit",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "proton"
   },
   {
     "slug": "protondb",
@@ -141472,7 +141505,8 @@
     "license": "CC0-1.0",
     "url": "https://en.wikipedia.org/wiki/File:Simplenote_logo.svg",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "automattic"
   },
   {
     "slug": "simplex",
@@ -142390,7 +142424,8 @@
     "license": "CC-BY-SA-3.0",
     "url": "https://design.ubuntu.com/resources",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "canonical"
   },
   {
     "slug": "snapdragon",
@@ -150748,7 +150783,8 @@
     "license": "CC0-1.0",
     "url": "https://design.thunderbird.net/resources/logo",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "mozilla"
   },
   {
     "slug": "thunderpick-badge",
@@ -153617,7 +153653,8 @@
     "url": "https://www.tumblr.com/logo",
     "guidelines": "https://www.tumblr.com/logo",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "automattic"
   },
   {
     "slug": "tumblr-badge",
@@ -154546,7 +154583,8 @@
     "url": "https://ubuntu.com/",
     "guidelines": "https://design.ubuntu.com/brand",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "canonical"
   },
   {
     "slug": "ubuntu-badge",
@@ -161802,7 +161840,8 @@
     "url": "https://woocommerce.com/style-guide",
     "guidelines": "https://woocommerce.com/trademark-guidelines",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "automattic"
   },
   {
     "slug": "woodpecker",
@@ -161859,7 +161898,8 @@
     "url": "https://wordpress.org/",
     "guidelines": "https://wordpress.org/about/logos/",
     "dateAdded": "2026-03-07",
-    "collection": "brands"
+    "collection": "brands",
+    "family": "automattic"
   },
   {
     "slug": "wordpress-badge",

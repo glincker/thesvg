@@ -64,10 +64,34 @@
     "tone": "neutral"
   },
   {
+    "slug": "canonical",
+    "title": "Canonical",
+    "count": 9,
+    "logo": "/icons/canonical/default.svg",
+    "logoDark": null,
+    "tone": "neutral"
+  },
+  {
+    "slug": "github",
+    "title": "GitHub",
+    "count": 9,
+    "logo": "/icons/github/light.svg",
+    "logoDark": "/icons/github/dark.svg",
+    "tone": "dark"
+  },
+  {
     "slug": "meta",
     "title": "Meta",
     "count": 8,
     "logo": "/icons/meta/default.svg",
+    "logoDark": null,
+    "tone": "neutral"
+  },
+  {
+    "slug": "proton",
+    "title": "Proton",
+    "count": 8,
+    "logo": "/icons/proton/default.svg",
     "logoDark": null,
     "tone": "neutral"
   },
@@ -78,6 +102,14 @@
     "logo": "/icons/vercel/light.svg",
     "logoDark": "/icons/vercel/dark.svg",
     "tone": "light"
+  },
+  {
+    "slug": "automattic",
+    "title": "Automattic",
+    "count": 7,
+    "logo": "/icons/automattic/default.svg",
+    "logoDark": null,
+    "tone": "neutral"
   },
   {
     "slug": "bytedance",
@@ -96,12 +128,28 @@
     "tone": "dark"
   },
   {
+    "slug": "kde",
+    "title": "KDE",
+    "count": 7,
+    "logo": "/icons/kde/default.svg",
+    "logoDark": null,
+    "tone": "neutral"
+  },
+  {
     "slug": "elastic",
     "title": "Elastic",
     "count": 6,
     "logo": "/icons/elastic/default.svg",
     "logoDark": null,
     "tone": "neutral"
+  },
+  {
+    "slug": "mozilla",
+    "title": "Mozilla",
+    "count": 6,
+    "logo": "/icons/mozilla/default.svg",
+    "logoDark": null,
+    "tone": "dark"
   },
   {
     "slug": "tencent",
