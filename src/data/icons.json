@@ -154141,6 +154141,26 @@
     "collection": "auth-badges"
   },
   {
+    "slug": "twynsa",
+    "title": "Twynsa",
+    "aliases": [],
+    "hex": "121417",
+    "categories": [
+      "Social",
+      "Platform"
+    ],
+    "variants": {
+      "default": "/icons/twynsa/default.svg",
+      "dark": "/icons/twynsa/dark.svg",
+      "mono": "/icons/twynsa/mono.svg"
+    },
+    "license": "brand-use",
+    "url": "https://twynsa.com/",
+    "guidelines": "https://twynsa.com/brand",
+    "dateAdded": "2026-12-28",
+    "collection": "brands"
+  },
+  {
     "slug": "ty",
     "title": "ty",
     "aliases": [],
