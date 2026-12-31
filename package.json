@@ -50,7 +50,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
-    "html-to-image": "^1.11.13",
+    "html-to-image": "^2.3.59",
     "jsdom": "^31.3.0",
     "playwright": "^1.66.1",
     "tailwindcss": "^4.3.5",
