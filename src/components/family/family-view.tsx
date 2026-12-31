@@ -12,7 +12,7 @@ import type { IconTone } from "@/lib/icon-tone";
 import iconTones from "@/data/icon-tones.json";
 import { cn } from "@/lib/utils";
 import { useT } from "@/i18n/use-t";
-import { withListGridAd } from "@/components/list-grid-ad";
+import { AdAside } from "@/components/ads/ad-aside";
 
 export interface FamilySection {
   /** English title, also the anchor id. Generated titles carry a kind so the label can be translated. */
@@ -391,18 +391,15 @@ function Tile({ icon, index }: { icon: IconEntry; index: number }) {
 function TileGrid({
   icons,
   className,
-  ad = false,
 }: {
   icons: IconEntry[];
   className?: string;
-  ad?: boolean;
 }) {
-  const tiles = icons.map((icon, i) => <Tile key={icon.slug} icon={icon} index={i} />);
   return (
     <ul
-      className={`grid grid-flow-dense grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 ${className ?? ""}`}
+      className={`grid grid-cols-2 gap-1 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 ${className ?? ""}`}
     >
-      {ad ? withListGridAd(tiles) : tiles}
+      {icons.map((icon, i) => <Tile key={icon.slug} icon={icon} index={i} />)}
     </ul>
   );
 }
@@ -493,7 +490,10 @@ export function FamilyView(props: FamilyViewProps) {
 
   return (
     <div className="mx-auto w-full max-w-7xl px-3 py-5 sm:px-6 sm:py-8">
-      <Hero {...props} />
+      {/* Beside the hero, so it is on screen at once; under it on phones. */}
+      <AdAside>
+        <Hero {...props} />
+      </AdAside>
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-3 sm:mt-10">
         <h2 className="text-xl font-semibold tracking-tight text-foreground/80">
@@ -540,7 +540,7 @@ export function FamilyView(props: FamilyViewProps) {
         className="mt-8 space-y-12"
         style={accentStyle(props.accents[0], props.accents[1])}
       >
-        {all.map((section, index) => (
+        {all.map((section) => (
           <section
             key={section.title}
             id={slugId(section.title)}
@@ -568,7 +568,6 @@ export function FamilyView(props: FamilyViewProps) {
               )}
             </div>
             <TileGrid
-              ad={index === 0}
               icons={
                 section.icons.length > COLLAPSE_ABOVE
                   ? section.icons.slice(0, VISIBLE_TILES)

@@ -311,7 +311,7 @@ export function Google2026Landing({ icons }: Props) {
           <div
             id="g26-grid"
             ref={gridRef}
-            className="g26-grid grid-flow-dense"
+            className="g26-grid grid-flow-dense max-sm:[&>.contents>*]:order-first"
             role="list"
             aria-label={t("home.google.gridAria")}
           >

@@ -2,23 +2,15 @@ import { UiGlyph } from "@/components/ui-glyph";
 import { TheSVGMark } from "@/components/icons/the-svg-mark";
 import { BrandLockup } from "@/components/brand-lockup";
 import Link from "next/link";
-import { DriftDots } from "@/lib/dots";
 import {
   TRADEMARK_POLICY_URL,
   TRENDSHIFT_BADGE_SRC,
   TRENDSHIFT_URL,
 } from "@/lib/constants";
 import { withUtm } from "@/lib/external-link";
-import {
-  getIconCount,
-  getVariantCount,
-  getCollections,
-} from "@/lib/icons";
-import { AnimatedCounter } from "@/components/footer-counter";
 import { T } from "@/components/t";
 import { FooterLanguages } from "@/components/footer-languages";
 import { ConsentSettingsButton } from "@/components/consent/consent-settings-button";
-import uiManifest from "@/data/ui-icons.json";
 
 interface FooterLink {
   label: string;
@@ -125,128 +117,30 @@ function FooterColumn({ title, titleKey, links }: { title: string; titleKey: str
   );
 }
 
-function StatItem({
-  icon,
-  value,
-  label,
-}: {
-  icon: React.ReactNode;
-  value: number;
-  label: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-500/10 dark:bg-orange-500/10">
-        {icon}
-      </div>
-      <div>
-        <AnimatedCounter value={value} className="text-sm font-semibold text-foreground" />
-        <p className="text-xs text-muted-foreground">{label}</p>
-      </div>
-    </div>
-  );
-}
-
 /** The real GitHub brand icon, not our UI mark: the footer links to GitHub itself. */
 function GithubMark({ className }: { className: string }) {
   return <img src="/icons/github/mono.svg" alt="" aria-hidden="true" width={18} height={18} className={`${className} dark:invert`} />;
 }
 
 export function Footer() {
-  const iconCount = getIconCount();
-  const uiIconCount = uiManifest.icons.length;
-  const variantCount = getVariantCount();
-  const collectionCount = getCollections().length;
-
   return (
     <footer className="mt-16 pb-6 md:ps-58">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        {/* CTA Banner */}
-        <div className="mb-6 rounded-2xl border border-orange-500/20 bg-gradient-to-br from-orange-50/30 via-background to-background p-6 dark:border-orange-500/15 dark:from-orange-500/[0.04] dark:via-background dark:to-background sm:p-8">
-          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="text-lg font-semibold text-foreground">
-                <T k="footer.headline" fallback="Open source. Community driven." />
-              </h2>
-              <p className="mt-1 max-w-md text-sm text-muted-foreground">
-                <T k="footer.tagline" fallback="Free brand SVGs for developers, designers, and teams. Use them in any project, no attribution required." />
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-x-8 gap-y-4">
-              <StatItem
-                icon={<UiGlyph name="layers" className="size-5 text-orange-500" />}
-                value={iconCount}
-                label={<T k="footer.stats.brandIcons" fallback="Brand Icons" />}
-              />
-              <StatItem
-                icon={<UiGlyph name="shapes" className="size-5 text-orange-500" />}
-                value={uiIconCount}
-                label={<T k="footer.stats.uiIcons" fallback="UI Icons" />}
-              />
-              <StatItem
-                icon={<UiGlyph name="package" className="size-5 text-orange-500" />}
-                value={variantCount}
-                label={<T k="footer.stats.svgVariants" fallback="SVG Variants" />}
-              />
-              <StatItem
-                icon={<UiGlyph name="download" className="size-5 text-orange-500" />}
-                value={collectionCount}
-                label={<T k="footer.stats.collections" fallback="Collections" />}
-              />
-            </div>
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/submit"
-              className="inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
-            >
-              <T k="footer.submitAnIcon" fallback="Submit an Icon" />
-            </Link>
-            <a
-              href={withUtm("https://github.com/GLINCKER/thesvg", "footer")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-border/60 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground dark:border-white/[0.1]"
-            >
-              <GithubMark className="h-4 w-4" />
-              Star on GitHub
-            </a>
-            <a
-              href={TRENDSHIFT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={TRENDSHIFT_BADGE_SRC}
-                alt="glincker/thesvg | Trendshift"
-                width={250}
-                height={55}
-                loading="lazy"
-                className="h-[55px] w-[250px]"
-              />
-            </a>
-          </div>
+        {/* Our own promos stay plain text links: the sponsor's placement policy allows nothing bigger. */}
+        <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 px-1 text-sm text-muted-foreground">
+          <Link href="/submit" className="underline-offset-4 hover:text-foreground hover:underline">
+            <T k="footer.submitAnIcon" fallback="Submit an Icon" />
+          </Link>
+          <a href={withUtm("https://github.com/GLINCKER/thesvg", "footer")} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-foreground hover:underline">
+            Star on GitHub
+          </a>
+          <Link href="/recap/2026" className="underline-offset-4 hover:text-foreground hover:underline">
+            2026 Recap
+          </Link>
+          <a href={TRENDSHIFT_URL} target="_blank" rel="noopener noreferrer" className="ms-auto inline-flex items-center">
+            <img src={TRENDSHIFT_BADGE_SRC} alt="glincker/thesvg | Trendshift" width={182} height={40} loading="lazy" className="h-10 w-auto" />
+          </a>
         </div>
-
-        {/* Wears the recap's own colors, so it reads the same in both themes. */}
-        <Link
-          href="/recap/2026"
-          className="group relative mb-6 flex items-center gap-3 overflow-hidden rounded-2xl border border-orange-500/30 bg-[#0a0a0a] px-4 py-3 text-sm transition-[border-color,box-shadow] hover:border-orange-400/70 hover:shadow-[0_0_28px_-6px_rgba(249,115,22,0.55)]"
-        >
-          <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_180%_at_100%_50%,rgba(249,115,22,0.38),transparent_70%),radial-gradient(30%_160%_at_0%_50%,rgba(249,115,22,0.16),transparent_70%)]" />
-          <DriftDots className="pointer-events-none absolute inset-0" />
-          <span aria-hidden="true" className="banner-sheen pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-          <TheSVGMark className="relative size-6 shrink-0" />
-          <span className="relative min-w-0 flex-1 text-[#fbf8f4]/70">
-            <span className="font-semibold text-[#fbf8f4]">Our <span className="text-orange-400">2026</span> recap.</span> Every icon and 20 logo changes in 90 seconds.
-          </span>
-          <span className="recap-cta relative inline-flex shrink-0 items-center gap-1 rounded-full bg-orange-500 px-3 py-1.5 text-xs font-semibold text-[#0a0a0a] transition-colors group-hover:bg-orange-400">
-            Watch
-            <UiGlyph name="arrow-right" plain className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </Link>
 
         {/* Main footer card */}
         <div className="rounded-2xl border border-border/40 bg-card/30 p-8 dark:border-white/[0.06] dark:bg-white/[0.02] sm:p-10 lg:p-12">

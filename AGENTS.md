@@ -79,6 +79,7 @@ UI icons are a separate section from brand icons (`/ui`, `@thesvg/ui*`). They sh
 
 ## Ad Rules
 
+- Our own promos (recap, submit, star) are logos or text links only, never banners.
 - One Carbon ad per page, and no other ad network or paid banner anywhere on the site.
 - The ad never sits between the preview, variants, download or copy actions. On small screens it goes below the Completeness card.
 - From `2xl` up, the ad leads the right column with related icons under it, as the Cover unit when the window is at least 900px tall and the compact unit when shorter. Below that it is the compact unit in the left column, because Cover changes height with the artwork and pushes content around.

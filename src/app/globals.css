@@ -1732,20 +1732,3 @@ samp {
     text-align: match-parent;
   }
 }
-
-/* Attention effects for the footer recap card. */
-@keyframes cta-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
-  70% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
-}
-@keyframes banner-sheen {
-  from { transform: translateX(-120%) skewX(-18deg); }
-  to { transform: translateX(520%) skewX(-18deg); }
-}
-.recap-cta { animation: cta-pulse 2.4s ease-out infinite; }
-.banner-sheen { animation: banner-sheen 5.5s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .recap-cta,
-  .banner-sheen { animation: none; }
-}

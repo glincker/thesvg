@@ -50,7 +50,7 @@ export function ExtensionsCategories({ categories }: Readonly<{ categories: Cate
       <div className="space-y-14">
         {translated.map((category, index) =>
           index === 0 ? (
-            <AdAside key={category.id}>
+            <AdAside key={category.id} className="flex-col-reverse">
               <CategorySection category={category} />
             </AdAside>
           ) : (
