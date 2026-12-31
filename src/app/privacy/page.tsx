@@ -34,7 +34,7 @@ export default function PrivacyPage() {
               Covers the thesvg.org website and the thesvg browser extension.
             </p>
             <p className="mt-2 text-xs text-muted-foreground/70">
-              Effective date: 2026-12-05
+              Effective date: 2026-12-30
             </p>
           </div>
 
@@ -77,6 +77,16 @@ export default function PrivacyPage() {
               <ConsentSettingsButton />
             </Section>
 
+            <Section id="advertising" icon={Globe} title="Advertising">
+              <p>
+                Icon pages show one ad from Carbon, run by BuySellAds, to help fund
+                the project. Loading it sends Carbon your IP address, browser details
+                and the page address. Carbon and its advertisers may use cookies and
+                measurement pixels. See the{" "}
+                <ExternalPolicyLink href="https://www.carbonads.net/privacy">Carbon privacy policy</ExternalPolicyLink>.
+              </p>
+            </Section>
+
             <Section id="you-send" icon={Mail} title="Information you send us">
               <p>
                 If you email us, we receive your address and message and use them to
@@ -97,6 +107,9 @@ export default function PrivacyPage() {
               <ul className="list-inside list-disc space-y-1">
                 <li>
                   <ExternalPolicyLink href="https://policies.google.com/privacy">Google</ExternalPolicyLink>: analytics
+                </li>
+                <li>
+                  <ExternalPolicyLink href="https://www.carbonads.net/privacy">Carbon (BuySellAds)</ExternalPolicyLink>: advertising
                 </li>
                 <li>
                   <ExternalPolicyLink href="https://posthog.com/privacy">PostHog</ExternalPolicyLink>: product analytics and error reports

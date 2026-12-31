@@ -749,7 +749,7 @@ export function Header({ collectionCounts, githubStars = null }: HeaderProps) {
           {/* Right: actions. On mobile we keep only Submit + GitHub +
               theme toggle so the top row stays slim and the search row
               below can claim the full width. */}
-          <div className="ms-auto flex shrink-0 items-center gap-0.5 rounded-xl border bg-background/50 px-1.5 py-1 sm:ms-0 sm:gap-1">
+          <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:ms-0 sm:gap-1">
             <Link
               href="/docs"
               className={cn(

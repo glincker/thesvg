@@ -742,7 +742,7 @@
         "description": "Marka simgelerini saniyeler içinde ara, kopyala ve yayınla. Ücretsiz, açık kaynak ve topluluk odaklı.",
         "cta": "Başla",
         "ctaSecondary": "Simge gönder",
-        "badge": "{{count, number}}+ simge"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "UI simgeleri geldi, yedi farklı görünümle",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Google 2026'nın parçası",
       "previousVersion": "Önceki sürüm",
       "refresh": "{{year}} yenilemesini gör",
+      "relatedIcons": "Benzer simgeler",
       "relatedIn": "{{category}} kategorisinden benzerler",
       "removeFavorite": "Favorilerden kaldır",
       "variants": "Varyantlar",

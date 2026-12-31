@@ -16,8 +16,6 @@ interface IconPageClientProps {
   lineageIcon: IconEntry | null;
   badgeCounterpart: IconEntry | null;
   headerExtra?: React.ReactNode;
-  /** Server-rendered content placed inside the sidebar shell so it shares the page content offset. */
-  footer?: React.ReactNode;
 }
 
 /**
@@ -37,7 +35,6 @@ export function IconPageClient({
   lineageIcon,
   badgeCounterpart,
   headerExtra,
-  footer,
 }: IconPageClientProps) {
   return (
     <SidebarShell categoryCounts={categoryCounts}>
@@ -52,7 +49,6 @@ export function IconPageClient({
         badgeCounterpart={badgeCounterpart}
         headerExtra={headerExtra}
       />
-      {footer}
     </SidebarShell>
   );
 }

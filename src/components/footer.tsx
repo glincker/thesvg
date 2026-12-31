@@ -2,6 +2,7 @@ import { UiGlyph } from "@/components/ui-glyph";
 import { TheSVGMark } from "@/components/icons/the-svg-mark";
 import { BrandLockup } from "@/components/brand-lockup";
 import Link from "next/link";
+import { DriftDots } from "@/lib/dots";
 import {
   TRADEMARK_POLICY_URL,
   TRENDSHIFT_BADGE_SRC,
@@ -228,6 +229,24 @@ export function Footer() {
             </a>
           </div>
         </div>
+
+        {/* Wears the recap's own colors, so it reads the same in both themes. */}
+        <Link
+          href="/recap/2026"
+          className="group relative mb-6 flex items-center gap-3 overflow-hidden rounded-2xl border border-orange-500/30 bg-[#0a0a0a] px-4 py-3 text-sm transition-[border-color,box-shadow] hover:border-orange-400/70 hover:shadow-[0_0_28px_-6px_rgba(249,115,22,0.55)]"
+        >
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_180%_at_100%_50%,rgba(249,115,22,0.38),transparent_70%),radial-gradient(30%_160%_at_0%_50%,rgba(249,115,22,0.16),transparent_70%)]" />
+          <DriftDots className="pointer-events-none absolute inset-0" />
+          <span aria-hidden="true" className="banner-sheen pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <TheSVGMark className="relative size-6 shrink-0" />
+          <span className="relative min-w-0 flex-1 text-[#fbf8f4]/70">
+            <span className="font-semibold text-[#fbf8f4]">Our <span className="text-orange-400">2026</span> recap.</span> Every icon and 20 logo changes in 90 seconds.
+          </span>
+          <span className="recap-cta relative inline-flex shrink-0 items-center gap-1 rounded-full bg-orange-500 px-3 py-1.5 text-xs font-semibold text-[#0a0a0a] transition-colors group-hover:bg-orange-400">
+            Watch
+            <UiGlyph name="arrow-right" plain className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
 
         {/* Main footer card */}
         <div className="rounded-2xl border border-border/40 bg-card/30 p-8 dark:border-white/[0.06] dark:bg-white/[0.02] sm:p-10 lg:p-12">

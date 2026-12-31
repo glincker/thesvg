@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { GLYPHS } from "@/lib/ui-icons/glyphs";
 import { closest, rankTiered } from "@/lib/ui-icons/search";
 import { searchableOf } from "@/lib/ui-icons/searchable";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/ui-icons/utils";
 import { CategoryBanner } from "./category-banner";
 import { Hero } from "./hero";
 import { useT } from "@/i18n/use-t";
+import { withGridAd } from "@/components/ads/grid-ad";
 import { IconCard } from "./icon-card";
 import { StyleBar } from "./lab";
 import { useUi } from "./ui-state";
@@ -21,7 +22,7 @@ const PAGE = 48;
 /** One row of card placeholders under the grid while the next batch is on its way. */
 function Skeletons() {
   return (
-    <div aria-hidden className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
+    <div aria-hidden className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
       {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className="h-[176px] animate-pulse rounded-2xl border border-border/40 bg-muted-foreground/[0.06]" />
       ))}
@@ -76,6 +77,9 @@ export function Browse() {
   }, [rest.length, shown]);
   useEffect(() => { setShown(PAGE); }, [ui.query, ui.category, ui.set, ui.onlyFavorites]);
 
+  // The popular grid takes the ad when it shows; otherwise the first results grid does.
+  const firstGrid = (cards: ReactNode[]) => (popular.length > 0 ? cards : withGridAd(cards));
+
   return (
     <div className="mx-auto flex w-full min-w-0 flex-col gap-4">
       {ui.query.trim() ? null : ui.category !== "All" && ui.set === "all" && !ui.onlyFavorites ? <CategoryBanner category={ui.category} /> : <Hero />}
@@ -105,10 +109,8 @@ export function Browse() {
             <h2 className="text-sm font-semibold">{t("uikit.browse.popular")}</h2>
             <span className="text-xs text-muted-foreground">{t("uikit.browse.popularHint")}</span>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
-            {popular.map((g) => (
-              <IconCard key={g.slug} glyph={g} />
-            ))}
+          <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
+            {withGridAd(popular.map((g) => <IconCard key={g.slug} glyph={g} />))}
           </div>
         </section>
       )}
@@ -119,10 +121,8 @@ export function Browse() {
               {t("uikit.browse.bestMatches")}<span className="ms-2 font-normal text-muted-foreground">{bestCount}</span>
             </h2>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
-            {rest.slice(0, Math.min(shown, bestCount)).map((g) => (
-              <IconCard key={g.slug} glyph={g} />
-            ))}
+          <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
+            {firstGrid(rest.slice(0, Math.min(shown, bestCount)).map((g) => <IconCard key={g.slug} glyph={g} />))}
           </div>
           {list.length > bestCount && shown > bestCount && (
             <>
@@ -130,7 +130,7 @@ export function Browse() {
                 {t("uikit.browse.related")}<span className="ms-2 font-normal text-muted-foreground">{list.length - bestCount}</span>
                 <span className="ms-2 text-xs font-normal text-muted-foreground">{t("uikit.browse.relatedHint")}</span>
               </h2>
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
+              <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
                 {rest.slice(bestCount, shown).map((g) => (
                   <IconCard key={g.slug} glyph={g} />
                 ))}
@@ -146,10 +146,8 @@ export function Browse() {
               <span className="ms-2 font-normal text-muted-foreground">{list.length}</span>
             </h2>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
-            {rest.slice(0, shown).map((g) => (
-              <IconCard key={g.slug} glyph={g} />
-            ))}
+          <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
+            {firstGrid(rest.slice(0, shown).map((g) => <IconCard key={g.slug} glyph={g} />))}
           </div>
         </>
       )}

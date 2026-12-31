@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { CarbonAd } from "@/components/ads/carbon-ad";
 import { defaultColorHex, defaultColorName, defaultColorOf } from "@/lib/ui-icons/default-color";
 import { brandForUiMark } from "@/lib/brand-ui-links";
 import { renderIcon } from "@/lib/ui-icons/engine";
@@ -257,6 +258,16 @@ function CommandRow(props: { tag: string; text: string }) {
   );
 }
 
+function RelatedIcons({ items }: { items: GlyphData[] }) {
+  const ui = useUi();
+  return items.map((g) => (
+    <Link key={g.slug} href={`/ui/${g.slug}`} title={g.slug} className="flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border bg-card/60 p-2.5 transition-colors hover:border-foreground/25">
+      <Glyph nodes={g.nodes} variant={ui.variant} size={30} accent={ui.accent} className="text-foreground" />
+      <span className="w-full truncate text-center text-[0.75rem] text-muted-foreground">{g.slug}</span>
+    </Link>
+  ));
+}
+
 export function Detail({ glyph }: { glyph: GlyphData }) {
   const ui = useUi();
   const { t, look, locale } = useLabels();
@@ -288,28 +299,47 @@ export function Detail({ glyph }: { glyph: GlyphData }) {
         <span className="text-foreground">{glyph.slug}</span>
       </nav>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
-        <aside className="grid gap-3 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] lg:sticky lg:top-[4.4rem] lg:flex lg:flex-col lg:self-start">
-          <div className="mx-auto w-full max-w-[260px] sm:mx-0 sm:max-w-none">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,260px)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,260px)_minmax(0,1fr)_15rem]">
+        {/* One ad: under the quality card below 2xl, at the top of its own right column from 2xl. `contents` and order-* move it without a second copy. */}
+        <aside className="grid gap-3 sm:grid-cols-[minmax(0,220px)_minmax(0,1fr)] sm:content-start lg:sticky lg:top-[4.4rem] lg:flex lg:max-h-[calc(100dvh-5rem)] lg:flex-col lg:self-start lg:overflow-y-auto lg:*:shrink-0 lg:[scrollbar-width:thin] 2xl:contents">
+          <div className="contents 2xl:sticky 2xl:top-[4.4rem] 2xl:col-start-1 2xl:row-start-1 2xl:flex 2xl:min-w-0 2xl:flex-col 2xl:gap-3 2xl:self-start">
+          <div className="mx-auto w-full max-w-[260px] sm:row-span-3 sm:mx-0 sm:max-w-none">
             <Preview glyph={glyph} />
           </div>
-          <div className="flex min-w-0 flex-col gap-3">
+          <div className="order-1 flex min-w-0 flex-col gap-3 empty:hidden">
+            <Coverage glyph={glyph} />
+            <UiQualityCard glyph={glyph} />
+          </div>
+          <div className="order-3 flex min-w-0 flex-col gap-3">
             <dl className="glass grid grid-cols-2 gap-y-2.5 rounded-2xl p-4 text-xs">
               <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.grid")}</dt><dd className="text-end">{t("uikit.detail.gridValue")}</dd>
               <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.looks")}</dt><dd className="text-end">{VARIANTS.length}</dd>
               <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.category")}</dt><dd className="text-end">{glyph.category}</dd>
               <dt className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground">{t("uikit.detail.color")}</dt><dd className="text-end">{ui.accent || (ui.colorMode === "natural" && defaultColorName(glyph.slug)) || "currentColor"}</dd>
             </dl>
-            <Coverage glyph={glyph} />
-            <UiQualityCard glyph={glyph} />
             <div className="glass flex flex-wrap gap-1.5 rounded-2xl p-4">
               {glyph.tags.slice(0, 8).map((t) => <span key={t} className="rounded-full border px-2.5 py-0.5 text-[0.75rem] text-muted-foreground">{t}</span>)}
               {glyph.tags.length === 0 && <span className="text-xs text-muted-foreground">{t("uikit.detail.noTags")}</span>}
             </div>
           </div>
+          </div>
+          <div className="order-2 flex min-w-0 flex-col gap-4 2xl:sticky 2xl:top-[4.4rem] 2xl:col-start-3 2xl:row-start-1 2xl:self-start">
+            <div className="empty:hidden">
+              <CarbonAd key={glyph.slug} />
+            </div>
+            {related.length > 0 && (
+              <div className="hidden 2xl:block">
+                <Section title={t("uikit.detail.moreIn", { category: glyph.category })}>
+                  <div className="grid grid-cols-3 gap-2">
+                    <RelatedIcons items={related} />
+                  </div>
+                </Section>
+              </div>
+            )}
+          </div>
         </aside>
 
-        <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5 2xl:col-start-2 2xl:row-start-1">
           <header className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h1 className="text-2xl font-bold capitalize tracking-tight">{title}</h1>
@@ -368,16 +398,13 @@ export function Detail({ glyph }: { glyph: GlyphData }) {
           </Section>
 
           {related.length > 0 && (
-            <Section title={t("uikit.detail.moreIn", { category: glyph.category })}>
-              <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
-                {related.map((g) => (
-                  <Link key={g.slug} href={`/ui/${g.slug}`} title={g.slug} className="flex flex-col items-center gap-1.5 rounded-2xl border bg-card/60 p-2.5 transition-colors hover:border-foreground/25">
-                    <Glyph nodes={g.nodes} variant={ui.variant} size={30} accent={ui.accent} className="text-foreground" />
-                    <span className="w-full truncate text-center text-[0.75rem] text-muted-foreground">{g.slug}</span>
-                  </Link>
-                ))}
-              </div>
-            </Section>
+            <div className="2xl:hidden">
+              <Section title={t("uikit.detail.moreIn", { category: glyph.category })}>
+                <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
+                  <RelatedIcons items={related} />
+                </div>
+              </Section>
+            </div>
           )}
 
           <section className="rounded-2xl border bg-card/40 p-5 text-sm leading-relaxed text-muted-foreground">

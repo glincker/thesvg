@@ -290,7 +290,7 @@ export function StyleBar({ className }: { className?: string }) {
             (open || changes > 0) && "border-orange-500/60 bg-orange-500/[0.06]",
           )}
         >
-          {hint && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-orange-500/60 animate-ping" />}
+          {hint && <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-orange-500/60 animate-pulse" />}
           <span className="flex items-center gap-1 rounded-full bg-muted/70 px-2 py-1">
             {PREVIEW.slice(0, 3).map((slug) => {
               const g = GLYPH_BY_SLUG.get(slug);

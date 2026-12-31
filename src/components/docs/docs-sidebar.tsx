@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DOCS_NAV, docsNavGroupKey, docsNavItemKey } from "@/lib/docs-nav";
 import { useT } from "@/i18n/use-t";
+import { CarbonAd } from "@/components/ads/carbon-ad";
 import { DocsBrandIcon } from "@/components/docs/docs-nav-icon";
 import { cn } from "@/lib/utils";
 
@@ -12,14 +13,16 @@ export function DocsSidebar() {
   const { t } = useT();
 
   return (
-    <nav
-      aria-label={t("docs.ui.navLabel", { defaultValue: "Docs navigation" })}
+    <div
       // Precise offset clears the desktop header, which switches on at the
       // same md: breakpoint (see fix/tablet-foldable-breakpoint) - keep
       // these in sync if that breakpoint ever changes again.
-      className="sticky top-20 hidden h-fit w-52 shrink-0 md:top-[calc(4.25rem+var(--banner-h,0px)+1rem)] md:block"
+      className="flex w-full shrink-0 flex-col gap-3 md:sticky md:top-[calc(4.25rem+var(--banner-h,0px)+1rem)] md:max-h-[calc(100vh-8rem-var(--banner-h,0px))] md:w-52 md:self-start"
     >
-      <div className="max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto pe-2 pb-8">
+      <nav
+        aria-label={t("docs.ui.navLabel", { defaultValue: "Docs navigation" })}
+        className="hidden min-h-0 space-y-6 overflow-y-auto pe-2 pb-2 md:block"
+      >
         {DOCS_NAV.map((group) => (
           <div key={group.title}>
             <p className="mb-1.5 px-2 text-[10px] font-semibold tracking-widest text-muted-foreground/60 uppercase">
@@ -51,7 +54,11 @@ export function DocsSidebar() {
             </div>
           </div>
         ))}
+      </nav>
+      {/* One instance for every width: pinned under the nav on desktop, above the page on mobile. */}
+      <div className="mx-auto w-full max-w-xs shrink-0 empty:hidden md:max-w-none">
+        <CarbonAd key={pathname} variant="card" />
       </div>
-    </nav>
+    </div>
   );
 }

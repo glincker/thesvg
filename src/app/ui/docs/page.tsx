@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CarbonAd } from "@/components/ads/carbon-ad";
 import { Snippet } from "@/components/ui-icons/snippet";
 import { T } from "@/components/t";
 
@@ -28,9 +29,18 @@ function H({ id, children }: { id: string; children: React.ReactNode }) {
 
 export default function DocsPage() {
   return (
-    <div className="mx-auto w-full max-w-[860px] pb-10">
+    // From lg the ad has its own sticky column; below that it follows the intro.
+    <div className="mx-auto grid w-full max-w-[860px] grid-cols-[minmax(0,1fr)] content-start gap-x-8 pb-10 lg:max-w-[1116px] lg:grid-cols-[minmax(0,1fr)_14rem]">
+      <header className="min-w-0 lg:col-start-1">
       <h1 className="text-3xl font-bold tracking-tight"><T k="nav.docs" fallback="Docs" /></h1>
       <p className="mt-2 text-sm text-muted-foreground">Everything you need to use the UI icons in an app. Every icon page also has copy-ready code for React, Vue, Svelte, HTML and CSS.</p>
+      </header>
+
+      <aside className="mt-6 empty:hidden lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start">
+        <CarbonAd />
+      </aside>
+
+      <div className="min-w-0 lg:col-start-1">
 
       <H id="start"><T k="uikit.docs.quickStart" fallback="Quick start" /></H>
       <p className="mt-2 text-sm text-muted-foreground">Install the package for your framework, or add a single icon with the CLI.</p>
@@ -101,6 +111,7 @@ export function Launch() {
 
       <H id="drops"><T k="uikit.docs.drops" fallback="How the set grows" /></H>
       <p className="mt-2 text-sm text-muted-foreground">The set is released in small drops. <Link href="/ui/changelog" className="text-orange-400 underline-offset-2 hover:underline">What is new</Link> lists every drop with the real count.</p>
+      </div>
     </div>
   );
 }

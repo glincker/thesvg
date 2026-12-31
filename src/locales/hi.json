@@ -742,7 +742,7 @@
         "description": "ब्रांड आइकन को सेकंडों में खोजें, कॉपी करें और शिप करें। मुफ़्त, ओपन-सोर्स और समुदाय-संचालित।",
         "cta": "शुरू करें",
         "ctaSecondary": "आइकन सबमिट करें",
-        "badge": "{{count, number}}+ आइकन"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "UI आइकन आ गए हैं, सात लुक में",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Google 2026 का हिस्सा",
       "previousVersion": "पिछला संस्करण",
       "refresh": "{{year}} का नया रूप देखें",
+      "relatedIcons": "संबंधित आइकन",
       "relatedIn": "{{category}} में संबंधित",
       "removeFavorite": "पसंदीदा से हटाएँ",
       "variants": "वेरिएंट",

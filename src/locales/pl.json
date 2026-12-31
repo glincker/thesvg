@@ -742,7 +742,7 @@
         "description": "Szukaj, kopiuj i publikuj ikony marek w kilka sekund. Za darmo, open source i tworzone przez społeczność.",
         "cta": "Rozpocznij",
         "ctaSecondary": "Zgłoś ikonę",
-        "badge": "Ponad {{count, number}} ikon"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "Ikony UI już są, w siedmiu stylach",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "Część Google 2026",
       "previousVersion": "Poprzednia wersja",
       "refresh": "Zobacz odświeżenie z {{year}} roku",
+      "relatedIcons": "Powiązane ikony",
       "relatedIn": "Powiązane w kategorii {{category}}",
       "removeFavorite": "Usuń z ulubionych",
       "variants": "Warianty",

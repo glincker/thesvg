@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { AdBanner } from "@/components/ads/ad-banner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Shapes } from "@/components/own-icons";
@@ -133,6 +134,7 @@ export default function CategoriesPage() {
                 </span>
                 <div className="h-px flex-1 bg-border/40 dark:bg-white/[0.04]" />
               </div>
+              <AdBanner />
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {brandCategories.map((cat) => (
                   <CategoryCard

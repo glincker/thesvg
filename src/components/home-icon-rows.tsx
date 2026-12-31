@@ -19,17 +19,22 @@ interface IconRowsVisualProps {
   /** Positive tilts clockwise; alternating it between slides keeps the carousel from feeling repeated. */
   tilt: "left" | "right";
   tileClass: string;
-  plateClass: (slug: string) => string;
+  plateClass: (slug: string, icon: HeroVisualIcon) => string;
+  /** Overrides the default box, for rows used as a card background. */
+  className?: string;
+  /** Adds a third copy after each row, for boxes wider than one copy, which would otherwise show a gap as the row drifts. */
+  wide?: boolean;
 }
 
 /** Angled rows of this collection's icons drifting in opposite directions. Each tile links to its page; the repeated half is hidden from assistive tech. */
-export function IconRowsVisual({ icons, tilt, tileClass, plateClass }: IconRowsVisualProps) {
+export function IconRowsVisual({ icons, tilt, tileClass, plateClass, className, wide = false }: IconRowsVisualProps) {
   if (icons.length === 0) return null;
   return (
     <DriftScene
       className={cn(
         "relative h-[20rem] w-[32rem] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)] xl:w-[38rem]",
         tilt === "left" ? "-rotate-[8deg]" : "rotate-[8deg]",
+        className,
       )}
     >
       <div className="flex h-full flex-col justify-center gap-3">
@@ -38,8 +43,9 @@ export function IconRowsVisual({ icons, tilt, tileClass, plateClass }: IconRowsV
           const items = Array.from({ length: PER_ROW }, (_, i) => icons[(row.index + i * ROWS.length) % icons.length]);
           return (
             <div key={row.index} className="flags-row relative flex w-max gap-3 hover:z-20" data-dir={row.dir} data-speed={row.speed}>
-              {[0, 1].map((copy) => (
-                <ul key={copy} className="flex shrink-0 gap-3" aria-hidden={copy === 1 ? true : undefined}>
+              {/* The third copy sits outside the row's own width, which the drift distance is measured from. */}
+              {(wide ? [0, 1, 2] : [0, 1]).map((copy) => (
+                <ul key={copy} className={cn("flex shrink-0 gap-3", copy === 2 && "absolute left-full top-0 ml-3 w-max")} aria-hidden={copy > 0 ? true : undefined}>
                   {items.map((icon, i) => (
                     <li key={`${copy}-${i}`} className="group/tile relative">
                       <Link
@@ -47,7 +53,7 @@ export function IconRowsVisual({ icons, tilt, tileClass, plateClass }: IconRowsV
                         prefetch={false}
                         tabIndex={-1}
                         aria-label={icon.title}
-                        className={cn("pointer-events-auto grid place-items-center rounded-2xl border shadow-lg shadow-black/10 transition-transform duration-200 hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400", row.tile, tileClass, plateClass(icon.slug))}
+                        className={cn("pointer-events-auto grid place-items-center rounded-2xl border shadow-lg shadow-black/10 transition-transform duration-200 hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400", row.tile, tileClass, plateClass(icon.slug, icon))}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={icon.variants.light || icon.variants.default} alt="" loading="lazy" decoding="async" className={cn(row.img, "object-contain dark:hidden")} />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check, ExternalLink, Mail, Shield, ShieldCheck, X } from "@/components/own-icons";
 import { getCategoryCounts } from "@/lib/icons";
 import { SidebarShell } from "@/components/layout/sidebar-shell";
+import { CarbonAd } from "@/components/ads/carbon-ad";
 import { withUtm } from "@/lib/external-link";
 
 export const metadata: Metadata = {
@@ -213,12 +214,15 @@ export default function BrandPage() {
               </a>
               <span className="self-center text-xs text-muted-foreground">9 SVG files and 2 PNGs, about 20 KB.</span>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className={`flex h-48 items-center justify-center bg-white ${PANEL}`}>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className={`flex min-h-48 items-center justify-center bg-white ${PANEL}`}>
                 <img src="/icon.svg" alt="thesvg mark on paper" className="h-24 w-auto" />
               </div>
-              <div className={`flex h-48 items-center justify-center bg-neutral-950 ${PANEL}`}>
+              <div className={`flex min-h-48 items-center justify-center bg-neutral-950 ${PANEL}`}>
                 <img src="/icon-dark.svg" alt="thesvg mark on black" className="h-24 w-auto" />
+              </div>
+              <div className="min-w-0 empty:hidden sm:col-span-2 lg:col-span-1">
+                <CarbonAd variant="card" />
               </div>
             </div>
           </header>

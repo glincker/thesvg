@@ -441,6 +441,16 @@ html {
   100% { opacity: 1; transform: translateY(0); }
 }
 
+/* Theme change: the old page holds still while the new one is revealed (lib/theme-reveal). */
+.theme-reveal::view-transition-old(root),
+.theme-reveal::view-transition-new(root) {
+  animation: none;
+}
+/* Hidden until the script grows it, so the new theme never flashes in whole for a frame. */
+.theme-reveal::view-transition-new(root) {
+  clip-path: circle(0);
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
@@ -1689,47 +1699,6 @@ html {
   display: none;
 }
 
-/* Promotional pulse for the recap call to action and the announcement bar. */
-@keyframes cta-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
-  70% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
-}
-@keyframes banner-sheen {
-  from { transform: translateX(-120%) skewX(-18deg); }
-  to { transform: translateX(260%) skewX(-18deg); }
-}
-.recap-cta {
-  animation: cta-pulse 2.4s ease-out infinite;
-}
-.banner-sheen {
-  animation: banner-sheen 5.5s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .recap-cta,
-  .banner-sheen {
-    animation: none;
-  }
-}
-
-/* The recap banner click: a dark circle grows from the pointer, then fades once the recap has loaded under it. */
-@keyframes recap-portal {
-  from { clip-path: circle(0px at var(--x) var(--y)); }
-  to { clip-path: circle(160vmax at var(--x) var(--y)); }
-}
-.recap-portal {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--x) var(--y), #3a1706 0%, #07080c 45%);
-  clip-path: circle(0px at var(--x) var(--y));
-  animation: recap-portal 700ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
-  transition: opacity 500ms ease;
-}
-.recap-portal-out {
-  opacity: 0;
-}
 
 /* Equalizer bars in the recap music chip, still when reduced motion is asked for. */
 @keyframes music-eq {
@@ -1762,4 +1731,21 @@ samp {
     unicode-bidi: plaintext;
     text-align: match-parent;
   }
+}
+
+/* Attention effects for the footer recap card. */
+@keyframes cta-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+@keyframes banner-sheen {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(520%) skewX(-18deg); }
+}
+.recap-cta { animation: cta-pulse 2.4s ease-out infinite; }
+.banner-sheen { animation: banner-sheen 5.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .recap-cta,
+  .banner-sheen { animation: none; }
 }

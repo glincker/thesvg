@@ -1,5 +1,6 @@
 "use client";
 
+import { AdBanner } from "@/components/ads/ad-banner";
 import Link from "next/link";
 import { useMemo } from "react";
 import { DOMAINS, GLYPHS, USED_DOMAINS } from "@/lib/ui-icons/glyphs";
@@ -7,6 +8,7 @@ import { cn } from "@/lib/ui-icons/utils";
 import { CategoryBanner } from "./category-banner";
 import { THEMES, TONES, domainGlyphs } from "./category-theme";
 import { Glyph } from "./glyph";
+import { withGridAd } from "@/components/ads/grid-ad";
 import { IconCard } from "./icon-card";
 import { StyleBar } from "./lab";
 import { useT } from "@/i18n/use-t";
@@ -35,10 +37,8 @@ export function CategoryPage({ domainId }: { domainId: string }) {
         </h2>
         <StyleBar />
       </div>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
-        {glyphs.map((g) => (
-          <IconCard key={g.slug} glyph={g} />
-        ))}
+      <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(148px,1fr))] gap-3">
+        {withGridAd(glyphs.map((g) => <IconCard key={g.slug} glyph={g} />))}
       </div>
       <section aria-label={t("uikit.category.others")} className="mt-4">
         <h2 className="mb-2 text-sm font-semibold">{t("uikit.category.others")}</h2>
@@ -75,6 +75,7 @@ export function CategoriesIndex() {
           {t("uikit.category.intro", { count: GLYPHS.length, categories: cards.length })}
         </p>
       </div>
+      <AdBanner className="" />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map(({ domain, glyphs }) => {
           const theme = THEMES[domain.id];

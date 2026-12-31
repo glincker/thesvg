@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdBanner } from "@/components/ads/ad-banner";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -300,6 +301,7 @@ export default function ComparePage() {
           </div>
 
           {/* Library summary cards */}
+          <AdBanner />
           <div className="mb-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {LIBRARIES.map((lib) => (
               <div

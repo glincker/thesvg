@@ -1,6 +1,9 @@
 "use client";
 
+import { CarbonAd } from "@/components/ads/carbon-ad";
 import { uiMarkForBrand } from "@/lib/brand-ui-links";
+import { ShieldCheck, Users } from "@/components/own-icons";
+import { getProvenance } from "@/lib/provenance";
 import { UiGlyph } from "@/components/ui-glyph";
 import { requiresUnmodifiedSvg } from "@/lib/license-terms.mjs";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -154,6 +157,16 @@ interface IconDetailPageProps {
   headerExtra?: React.ReactNode;
 }
 
+// Hostname only so long paths never blow the layout; the full URL stays in title.
+function FactLink({ href }: { href: string }) {
+  const host = URL.canParse(href) ? new URL(href).hostname.replace(/^www\./i, "") : href;
+  return (
+    <a href={href} title={href} target="_blank" rel="noopener noreferrer" className="block truncate font-medium text-foreground underline underline-offset-2">
+      {host}
+    </a>
+  );
+}
+
 export function IconDetailPage({
   icon,
   relatedIcons = [],
@@ -169,6 +182,8 @@ export function IconDetailPage({
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const restricted = requiresUnmodifiedSvg(icon.license);
+  const provenance = getProvenance(icon);
+  const official = provenance.status === "official";
 
   // Read variant from URL param, fallback to "default"
   const variantParam = searchParams.get("variant");
@@ -282,8 +297,58 @@ export function IconDetailPage({
   const previewEdge = themeSwap ? "" : edgeShadowClass(artTone);
   const previewTint = useMemo(() => brandGlowColor(icon.hex), [icon.hex]);
 
+  // Name the category only when every icon shown is in it; otherwise the heading stays generic.
+  const relatedCard = (limit: number, className: string, columns: string) => {
+    const shown = relatedIcons.slice(0, limit);
+    if (shown.length === 0) return null;
+    const category =
+      primaryCategory && shown.every((rel) => rel.categories.includes(primaryCategory))
+        ? primaryCategory
+        : null;
+    const viewAllHref = category ? categoryUrl(category) : family ? `/family/${family.slug}` : null;
+    return (
+      <div className={className}>
+        <div className="mb-3 flex items-center justify-between">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            {category ? t("icon.detail.relatedIn", { category }) : t("icon.detail.relatedIcons")}
+          </p>
+          {viewAllHref && (
+            <Link
+              href={viewAllHref}
+              className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {t("icon.detail.viewAll")}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+        </div>
+        <div className={cn("grid gap-2", columns)}>
+          {shown.map((rel) => (
+            <Link
+              key={rel.slug}
+              href={`/icon/${rel.slug}`}
+              prefetch={false}
+              className="group flex min-w-0 flex-col items-center gap-1.5 rounded-xl px-1 py-2 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <div className="icon-preview-bg flex h-12 w-12 items-center justify-center rounded-xl p-2.5 transition-transform group-hover:scale-105">
+                <img
+                  src={rel.variants.default}
+                  alt={rel.title}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <span className="line-clamp-2 w-full text-center text-[10px] font-medium leading-tight [overflow-wrap:anywhere] text-muted-foreground transition-colors group-hover:text-foreground">
+                {rel.title}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <div className="relative mx-auto max-w-5xl px-4 py-8 sm:px-6 2xl:max-w-[88rem] 2xl:pe-16">
       <BrandGlow hex={icon.hex} />
       {/* Breadcrumb */}
       <nav
@@ -316,9 +381,10 @@ export function IconDetailPage({
       </nav>
 
       {/* Main two-column layout */}
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[272px_minmax(0,1fr)_15rem] 2xl:gap-6">
         {/* Left column: large preview - sticky on desktop */}
-        <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-20 md:h-fit">
+        <div className="flex min-w-0 flex-col gap-4 md:sticky md:top-20 md:h-fit 2xl:contents">
+        <div className="contents 2xl:sticky 2xl:top-[calc(5rem+var(--banner-h,0px))] 2xl:row-start-1 2xl:flex 2xl:max-h-[calc(100dvh-6rem-var(--banner-h,0px))] 2xl:min-w-0 2xl:flex-col 2xl:gap-3 2xl:overflow-y-auto 2xl:[scrollbar-width:thin] 2xl:*:shrink-0 2xl:self-start 2xl:col-start-1">
           {/* Preview card. `--icon-tint` is a deliberate, narrow exception to
               the Tailwind-only rule: it carries a per-icon color derived at
               runtime from each icon's own hex, one of thousands of distinct
@@ -375,63 +441,36 @@ export function IconDetailPage({
 
           <QualityScoreCard icon={icon} />
 
-          {/* Quick metadata */}
-          <div className="rounded-xl border border-border/60 bg-card p-3 shadow-sm space-y-2.5">
+          <div className="order-2 flex flex-col gap-4 empty:hidden">
+          {/* Details: license, variant count and categories in one card */}
+          <div className="space-y-2.5 rounded-xl border border-border/60 bg-card p-3 shadow-sm">
             {icon.license && (
               <div className="flex items-start justify-between gap-3">
-                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  {t("icon.detail.license")}
-                </span>
-                <span className="min-w-0 text-end text-xs text-muted-foreground [overflow-wrap:anywhere]">
-                  {icon.license}
-                </span>
+                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{t("icon.detail.license")}</span>
+                <span className="min-w-0 text-end text-xs text-muted-foreground [overflow-wrap:anywhere]">{icon.license}</span>
               </div>
             )}
             {variants.length > 1 && (
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  {t("icon.detail.variants")}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {variants.length}
-                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{t("icon.detail.variants")}</span>
+                <span className="text-xs text-muted-foreground">{variants.length}</span>
               </div>
             )}
             {icon.categories.length > 0 && (
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  {t("icon.detail.category")}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {icon.categories[0]}
-                </span>
+              <div className="border-t border-border/40 pt-2.5">
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{t("icon.detail.categories")}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {icon.categories.map((cat) => (
+                    <Link key={cat} href={categoryUrl(cat)}>
+                      <Badge variant="secondary" className="cursor-pointer text-[10px] transition-colors hover:bg-accent hover:text-accent-foreground">
+                        {cat}
+                      </Badge>
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
           </div>
-
-          {/* Categories */}
-          {icon.categories.length > 0 && (
-            <div className="rounded-xl border border-border/60 bg-card p-3 shadow-sm">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                {t("icon.detail.categories")}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {icon.categories.map((cat) => (
-                  <Link
-                    key={cat}
-                    href={categoryUrl(cat)}
-                  >
-                    <Badge
-                      variant="secondary"
-                      className="cursor-pointer text-[10px] transition-colors hover:bg-accent hover:text-accent-foreground"
-                    >
-                      {cat}
-                    </Badge>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Aliases */}
           {icon.aliases.length > 0 && (
@@ -516,9 +555,10 @@ export function IconDetailPage({
               <ArrowUpRight className="h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" />
             </Link>
           )}
+          </div>
 
           {/* Website + Guidelines links */}
-          <div className="space-y-1.5">
+          <div className="order-3 space-y-1.5">
             {icon.url &&
               (() => {
                 const hostname = new URL(icon.url).hostname.replace(
@@ -556,20 +596,32 @@ export function IconDetailPage({
             )}
             <IconLinksRow links={icon.links} source="icon_detail" />
           </div>
+        </div>
 
-          {/* Contribution CTA in sidebar - combines the variant/asset ask
-              with the guidelines-link ask into one box when both are missing,
-              instead of two separate dashed boxes. */}
-          <ContributionCta
-            slug={icon.slug}
-            title={icon.title}
-            hasMultipleVariants={variants.length > 1}
-            guidelinesMissing={!icon.guidelines}
-          />
+          {/* From 2xl: sticky column with the ad and related icons. Below that, `contents` and order-* fold it into the left column. */}
+          <div className="contents 2xl:sticky 2xl:top-[calc(5rem+var(--banner-h,0px))] 2xl:row-start-1 2xl:flex 2xl:min-w-0 2xl:flex-col 2xl:gap-4 2xl:self-start 2xl:col-start-3">
+            <div className="order-1 empty:hidden">
+              <CarbonAd key={icon.slug} />
+            </div>
+
+            {relatedCard(6, "order-4 hidden 2xl:block", "grid-cols-3")}
+
+            {/* Contribution CTA in sidebar - combines the variant/asset ask
+                with the guidelines-link ask into one box when both are missing,
+                instead of two separate dashed boxes. */}
+            <div className="order-3 2xl:hidden">
+              <ContributionCta
+                slug={icon.slug}
+                title={icon.title}
+                hasMultipleVariants={variants.length > 1}
+                guidelinesMissing={!icon.guidelines}
+              />
+            </div>
+          </div>
         </div>
 
         {/* Right column: info + actions */}
-        <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-5 2xl:col-start-2 2xl:row-start-1">
           {/* Title + slug + download + jsDelivr */}
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
             <div className="min-w-0">
@@ -709,52 +761,39 @@ export function IconDetailPage({
 
           <IconFeedback slug={icon.slug} title={icon.title} />
 
-          {/* Related icons - inline in right column */}
-          {relatedIcons.length > 0 && primaryCategory && (
-            <div>
-              <div className="mb-3 flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  {t("icon.detail.relatedIn", { category: primaryCategory })}
-                </p>
-                <Link
-                  href={categoryUrl(primaryCategory)}
-                  className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {t("icon.detail.viewAll")}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-              <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-6">
-                {relatedIcons.slice(0, 12).map((rel) => (
-                  <Link
-                    key={rel.slug}
-                    href={`/icon/${rel.slug}`}
-                    prefetch={false}
-                    className="group flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card p-2.5 shadow-sm transition-all hover:border-foreground/20 hover:bg-accent hover:shadow-md"
-                  >
-                    <div className="icon-preview-bg flex h-10 w-10 items-center justify-center rounded-lg p-1.5">
-                      <img
-                        src={rel.variants.default}
-                        alt={rel.title}
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                    <span className="line-clamp-1 w-full text-center text-[9px] font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-                      {rel.title}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+          {relatedCard(12, "2xl:hidden", "grid-cols-4 sm:grid-cols-5 md:grid-cols-6")}
+
+          <div className="hidden 2xl:block">
+            <ContributionCta
+              slug={icon.slug}
+              title={icon.title}
+              hasMultipleVariants={variants.length > 1}
+              guidelinesMissing={!icon.guidelines}
+            />
+          </div>
         </div>
       </div>
 
-      {/* About: crawlable text, a compact facts list and a quiet trademark note, all in one card */}
+      {/* About and provenance in one card: crawlable text, facts, then the trademark note */}
       <section className="mt-10 rounded-2xl border border-border/40 bg-card/30 dark:border-white/[0.06] dark:bg-white/[0.02]">
-        <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="flex flex-col gap-5 p-5 sm:p-6">
           <div>
-            <h2 className="mb-2 text-sm font-semibold text-foreground">{t("icon.about.heading", { title: icon.title })}</h2>
+            <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h2 className="text-sm font-semibold text-foreground">{t("icon.about.heading", { title: icon.title })}</h2>
+              {provenance.status && (
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium",
+                    official
+                      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                      : "border-border text-muted-foreground",
+                  )}
+                >
+                  {official ? <ShieldCheck className="h-3 w-3" aria-hidden="true" /> : <Users className="h-3 w-3" aria-hidden="true" />}
+                  {official ? "Official brand asset" : "Community contributed"}
+                </span>
+              )}
+            </div>
             <div className="space-y-2 text-sm leading-relaxed text-muted-foreground">
               <p>
                 {t("icon.about.free", { title: icon.title })}
@@ -785,48 +824,64 @@ export function IconDetailPage({
               )}
             </div>
           </div>
-          <dl className="grid h-fit grid-cols-[auto_1fr] gap-x-4 gap-y-2 rounded-xl border border-border/40 bg-background/40 p-4 text-xs dark:border-white/[0.06]">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-xl border border-border/40 bg-background/40 p-4 text-xs dark:border-white/[0.06] sm:grid-cols-4">
+          <div className="min-w-0 space-y-1">
             <dt className="text-muted-foreground">{t("icon.detail.license")}</dt>
-            <dd className="text-end font-medium text-foreground">{icon.license}</dd>
+            <dd className="font-medium text-foreground">{icon.license}</dd>
+          </div>
+          <div className="min-w-0 space-y-1">
             <dt className="text-muted-foreground">{t("icon.detail.variants")}</dt>
-            <dd className="text-end font-medium text-foreground">{variants.length}</dd>
-            {icon.hex && icon.hex !== "000" ? (
-              <>
-                <dt className="text-muted-foreground">{t("icon.about.brandColor")}</dt>
-                <dd className="flex items-center justify-end gap-1.5 font-mono font-medium text-foreground">
-                  <span className="size-3 rounded-full ring-1 ring-border/40" style={{ backgroundColor: `#${icon.hex}` }} />
-                  #{icon.hex}
-                </dd>
-              </>
-            ) : null}
+            <dd className="font-medium text-foreground">{variants.length}</dd>
+          </div>
+          {icon.hex && icon.hex !== "000" ? (
+            <div className="min-w-0 space-y-1">
+              <dt className="text-muted-foreground">{t("icon.about.brandColor")}</dt>
+              <dd className="flex items-center gap-1.5 font-mono font-medium text-foreground">
+                <span className="size-3 rounded-full ring-1 ring-border/40" style={{ backgroundColor: `#${icon.hex}` }} />
+                #{icon.hex}
+              </dd>
+            </div>
+          ) : null}
+          {provenance.sourceUrl && (
+            <div className="min-w-0 space-y-1">
+              <dt className="text-muted-foreground">Source</dt>
+              <dd className="min-w-0"><FactLink href={provenance.sourceUrl} /></dd>
+            </div>
+          )}
+          {provenance.guidelinesUrl && (
+            <div className="min-w-0 space-y-1">
+              <dt className="text-muted-foreground">Brand guidelines</dt>
+              <dd className="min-w-0"><FactLink href={provenance.guidelinesUrl} /></dd>
+            </div>
+          )}
+          {provenance.dateAdded && (
+            <div className="min-w-0 space-y-1">
+              <dt className="text-muted-foreground">Date added</dt>
+              <dd className="font-medium text-foreground">{provenance.dateAdded}</dd>
+            </div>
+          )}
+          <div className="min-w-0 space-y-1">
             <dt className="text-muted-foreground">{t("icon.about.useLabel")}</dt>
-            <dd className="text-end text-foreground">
+            <dd className="text-foreground">
               {restricted ? t("icon.about.useRestricted") : icon.license === "Trademark" ? t("icon.about.useTrademark") : t("icon.about.usePersonal")}
             </dd>
+          </div>
           </dl>
         </div>
         <p className="border-t border-border/40 px-5 py-3 text-xs leading-relaxed text-muted-foreground dark:border-white/[0.06] sm:px-6">
           {icon.collection === "flags"
             ? t("icon.about.flagNote", { title: icon.title })
             : `${t("icon.about.trademark", { title: icon.title })}${icon.license === "Trademark" || restricted ? ` ${t("icon.about.noModify")}` : ""}${restricted ? ` ${t("icon.about.restricted", { license: icon.license })}` : ""}`}{" "}
-          {icon.url &&
-            (() => {
-              try {
-                const urlObj = new URL(icon.url);
-                if (urlObj.protocol !== "http:" && urlObj.protocol !== "https:") return null;
-                return (
-                  <>
-                    {t("icon.about.officialAssets")}{" "}
-                    <a href={withUtm(urlObj.toString(), "icon_detail")} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
-                      {urlObj.hostname.replace(/^www\./, "")}
-                    </a>
-                    .
-                  </>
-                );
-              } catch {
-                return null;
-              }
-            })()}
+          {provenance.status && (
+            <>
+              {official
+                ? "Official means the brand publishes guidelines. It does not prove this exact file came from them."
+                : "Community contributed means we have no brand guidelines on file for this logo."}{" "}
+              <Link href="/brand#verify" className="text-foreground underline underline-offset-2">
+                Check you are on thesvg.org
+              </Link>
+            </>
+          )}
         </p>
       </section>
     </div>

@@ -742,7 +742,7 @@
         "description": "ابحث عن أيقونات العلامات التجارية وانسخها وانشرها في ثوانٍ. مجانية ومفتوحة المصدر ويقودها المجتمع.",
         "cta": "ابدأ الآن",
         "ctaSecondary": "إرسال أيقونة",
-        "badge": "أكثر من {{count, number}} أيقونة"
+        "badge": "Open Source"
       },
       "ui": {
         "title": "أيقونات الواجهة هنا بسبعة مظاهر",
@@ -1300,6 +1300,7 @@
       "partOfGoogle": "جزء من Google 2026",
       "previousVersion": "الإصدار السابق",
       "refresh": "اطّلع على تحديث {{year}}",
+      "relatedIcons": "أيقونات ذات صلة",
       "relatedIn": "ذات صلة في {{category}}",
       "removeFavorite": "إزالة من المفضلة",
       "variants": "المتغيرات",

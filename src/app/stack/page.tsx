@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CarbonAd } from "@/components/ads/carbon-ad";
 import { StackFinder } from "./stack-finder";
 
 const TITLE = "Paste your stack";
@@ -27,7 +28,14 @@ export default function StackPage() {
           <h1 className="mb-2 text-2xl font-bold tracking-tight">{TITLE}</h1>
           <p className="text-sm leading-relaxed text-muted-foreground">{DESCRIPTION}</p>
         </div>
-        <StackFinder />
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+          <div className="min-w-0 flex-1">
+            <StackFinder />
+          </div>
+          <aside className="w-full max-w-sm empty:hidden lg:sticky lg:top-20 lg:w-56 lg:shrink-0">
+            <CarbonAd variant="card" />
+          </aside>
+        </div>
       </div>
     </div>
   );

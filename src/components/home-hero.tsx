@@ -1,10 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { withBrand } from "@/components/brand-name";
-import { trackRecapSurface } from "@/lib/track-recap";
-import { DriftDots } from "@/lib/dots";
 import { MarkField } from "@/components/mark-field";
+import { DriftDots } from "@/lib/dots";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Anchor, ArrowRight, Check, ChevronRight, Clock, Cloud, Copy, Flame, Package, ShieldCheck, Sparkles, Users, X, Zap } from "@/components/own-icons";
 import Link from "next/link";
@@ -12,6 +10,7 @@ import { capture } from "@/lib/analytics";
 import type { Collection, IconEntry } from "@/lib/icons";
 import { COLLECTIONS_META } from "@/lib/collections-meta";
 import { IconRowsVisual } from "@/components/home-icon-rows";
+import { withGridAd } from "@/components/ads/grid-ad";
 import { FlagsHeroVisual } from "@/components/flags/flags-hero-visual";
 import { DEV_FLOAT_SLUGS, HERO_ROW_ICON_LIMIT, type HeroVisualIcon, type HomeHeroData } from "@/lib/home-hero-data";
 import { getIconsBySlugMap, loadIconsManifest } from "@/lib/icons-manifest";
@@ -43,6 +42,27 @@ const POPULAR_GCP_SLUGS = getPopularSlugs("gcp");
 const POPULAR_K8S_SLUGS = getPopularSlugs("k8s");
 const POPULAR_COMMUNITY_SLUGS = getPopularSlugs("community");
 const POPULAR_AUTH_BADGES_SLUGS = getPopularSlugs("auth-badges");
+
+// The first slide changes theme along one slanted seam, measured from the end edge so it stays clear of the copy.
+// Every layer shares its angle and eased stops, so tiles swap theme there instead of being greyed by a dark overlay.
+const MARK_SCENE_CLASS =
+  "hero-fade-in group/mark [--orb-w:min(19rem,30cqw)] [--seam:calc(min(max(28rem,38cqw),calc(100cqw-35.5rem))*0.95+2.9rem)] [--slant:288deg] [--to-end:to_right] rtl:[--slant:72deg] rtl:[--to-end:to_left]";
+const MARK_DARK_MASK = "[mask-image:linear-gradient(var(--slant),black_calc(var(--seam)-4.5rem),rgba(0,0,0,0.94)_calc(var(--seam)-2.7rem),rgba(0,0,0,0.79)_calc(var(--seam)-1.5rem),rgba(0,0,0,0.5)_var(--seam),rgba(0,0,0,0.21)_calc(var(--seam)+1.5rem),rgba(0,0,0,0.06)_calc(var(--seam)+2.7rem),transparent_calc(var(--seam)+4.5rem))]";
+const MARK_LIGHT_MASK = "[mask-image:linear-gradient(var(--slant),transparent_calc(var(--seam)-4.5rem),rgba(0,0,0,0.06)_calc(var(--seam)-2.7rem),rgba(0,0,0,0.21)_calc(var(--seam)-1.5rem),rgba(0,0,0,0.5)_var(--seam),rgba(0,0,0,0.79)_calc(var(--seam)+1.5rem),rgba(0,0,0,0.94)_calc(var(--seam)+2.7rem),black_calc(var(--seam)+4.5rem))]";
+const MARK_DARK_ROWS_MASK = "[mask-image:linear-gradient(var(--slant),transparent_calc(var(--orb-w)+1.5rem),rgba(0,0,0,0.3)_calc(var(--orb-w)+3rem),black_calc(var(--orb-w)+6rem),black_calc(var(--seam)-4.5rem),rgba(0,0,0,0.94)_calc(var(--seam)-2.7rem),rgba(0,0,0,0.79)_calc(var(--seam)-1.5rem),rgba(0,0,0,0.5)_var(--seam),rgba(0,0,0,0.21)_calc(var(--seam)+1.5rem),rgba(0,0,0,0.06)_calc(var(--seam)+2.7rem),transparent_calc(var(--seam)+4.5rem))]";
+// Only a trace of the rows stays behind the copy. The stops are in rem because the copy column is.
+const MARK_COPY_MASK = "[mask-image:linear-gradient(var(--to-end),rgba(0,0,0,0.05)_32rem,rgba(0,0,0,0.12)_35rem,rgba(0,0,0,0.75)_37.5rem,black_39.5rem)]";
+const MARK_DOTS_MASK = "[mask-image:linear-gradient(var(--slant),black_calc(var(--seam)-8rem),transparent_calc(var(--seam)-3rem))]";
+const MARK_ROWS_CLASS = "absolute -inset-x-10 -inset-y-12 h-auto w-auto xl:w-auto";
+const MARK_ORB_CLASS =
+  "dark pointer-events-none absolute -end-20 -bottom-24 size-52 overflow-hidden rounded-full bg-neutral-950 [mask-image:radial-gradient(closest-side,black_84%,transparent)] @4xl:inset-y-0 @4xl:end-0 @4xl:size-auto @4xl:w-(--orb-w) @4xl:overflow-visible @4xl:rounded-none @4xl:bg-transparent @4xl:[mask-image:none]";
+
+// Black logos without a dark version are inverted on the dark side, since a light plate would glare there.
+const markPlateClass = (slug: string, icon: HeroVisualIcon): string =>
+  logoPlateClass(slug) && !icon.variants.dark ? "dark:[&_img]:invert dark:[&_img]:hue-rotate-180" : "";
+
+// How long a slide stays before the next one.
+const SLIDE_MS = Number(process.env.NEXT_PUBLIC_HERO_SLIDE_MS) || 10_000;
 
 // Tile surface per collection, so each banner picks up its own brand colour.
 const ROW_TILE: Record<string, string> = {
@@ -82,27 +102,11 @@ interface Slide {
   ui?: boolean;
   /** Show the angled rows of flags on the right instead of scattered icons. */
   flags?: boolean;
-  /** The 2026 recap slide: the theSVG mark painted from brand-coloured dots that never stop moving. */
-  recap?: boolean;
+  /** The theSVG mark in brand-coloured dots on a dark stage, over angled rows of icons. */
+  mark?: boolean;
 }
 
 const ALL_SLIDES: Slide[] = [
-  {
-    id: "recap",
-    badge: "2026 recap",
-    badgeIcon: Sparkles,
-    title: "Your 2026 on theSVG.\nThen 2027 starts.",
-    description: "Watch every icon fall into place and 20 logos change in 90 seconds, then see what we build next: visual CSS, our own design system and AI readiness.",
-    cta: { label: "Watch the 90 second recap", href: "/recap/2026" },
-    ctaSecondary: { label: "See what is next", href: "/recap/2026#2027" },
-    // The recap card stays dark in both themes: the orb and the dots only glow on a dark stage.
-    gradient: "from-neutral-950 via-neutral-950 to-orange-950/50",
-    accent: "border-orange-500/20 bg-orange-500/10 text-orange-400",
-    blob: "bg-orange-500/10",
-    collection: "brands" as const,
-    floatSlugs: [] as string[],
-    recap: true as const,
-  },
   {
     id: "open",
     badge: "Open Source",
@@ -117,6 +121,7 @@ const ALL_SLIDES: Slide[] = [
     blob: "bg-orange-400/10 dark:bg-orange-500/5",
     collection: "brands" as const,
     floatSlugs: POPULAR_SLUGS,
+    mark: true as const,
   },
   {
     id: "ui",
@@ -340,7 +345,7 @@ interface HomeHeroProps {
   defaultCollection?: Collection;
   onCategorySelect: (category: string) => void;
   onCollectionSelect: (collection: string) => void;
-  /** Brand colours for the animated mark on the recap slide. */
+  /** Brand colours for the animated mark on the first slide. */
   markHexes?: string;
 }
 
@@ -384,6 +389,11 @@ function InstallBadge({
   );
 }
 
+/** One full row of the Continue rail on a wide screen. */
+const CONTINUE_MAX_ITEMS = 8;
+/** The rail stays hidden until it has this many, so it never renders as a mostly empty box. */
+const CONTINUE_MIN_ITEMS = Math.min(Number(process.env.NEXT_PUBLIC_CONTINUE_MIN_ITEMS) || CONTINUE_MAX_ITEMS, CONTINUE_MAX_ITEMS);
+
 export function HomeHero({
   data,
   count,
@@ -394,7 +404,6 @@ export function HomeHero({
   markHexes,
 }: HomeHeroProps) {
   const { t } = useT();
-  const router = useRouter();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   // Off screen or in a hidden tab the banner stops rotating (no re-render of the page below) and its animations pause.
@@ -416,48 +425,9 @@ export function HomeHero({
       document.removeEventListener("visibilitychange", apply);
     };
   }, []);
-  /** Click anywhere on the recap banner: a dark circle grows from the click and carries you into the recap. */
-  const recapRef = useRef<{ veil: HTMLDivElement | null; timers: number[]; pushed: boolean; opening: boolean }>({ veil: null, timers: [], pushed: false, opening: false });
-  // Before the route changes, unmounting cancels the pending transition. After it, the veil finishes fading on its own.
-  useEffect(() => {
-    const state = recapRef.current;
-    return () => {
-      if (state.pushed) return;
-      state.timers.forEach((id) => window.clearTimeout(id));
-      state.veil?.remove();
-    };
-  }, []);
-  const openRecap = (e: React.MouseEvent<HTMLDivElement>): void => {
-    if ((e.target as HTMLElement).closest("a,button,input,[role=tab]")) return;
-    const state = recapRef.current;
-    if (state.opening) return;
-    state.opening = true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      state.pushed = true;
-      router.push("/recap/2026");
-      return;
-    }
-    const veil = document.createElement("div");
-    veil.className = "recap-portal";
-    veil.style.setProperty("--x", `${e.clientX}px`);
-    veil.style.setProperty("--y", `${e.clientY}px`);
-    document.body.appendChild(veil);
-    state.veil = veil;
-    state.timers = [
-      window.setTimeout(() => {
-        state.pushed = true;
-        router.push("/recap/2026");
-      }, 650),
-      window.setTimeout(() => veil.classList.add("recap-portal-out"), 1300),
-      window.setTimeout(() => {
-        veil.remove();
-        state.veil = null;
-        state.opening = false;
-      }, 1900),
-    ];
-  };
   const [selectedIcon, setSelectedIcon] = useState<IconEntry | null>(null);
-  const [activeCollection, setActiveCollection] = useState<Collection>(defaultCollection ?? "brands");
+  // The route decides the collection, so every tab is its own page.
+  const activeCollection: Collection = defaultCollection ?? "brands";
 
   // Filter slides by active collection
   const collectionSlides = useMemo(
@@ -533,7 +503,7 @@ export function HomeHero({
       const entry = iconsBySlug.get(r.slug);
       if (entry) {
         result.push({ entry, ts: r.ts });
-        if (result.length >= 8) break;
+        if (result.length >= CONTINUE_MAX_ITEMS) break;
       }
     }
     return result;
@@ -572,25 +542,13 @@ export function HomeHero({
     ? collectionSlides[currentSlide % collectionSlides.length]
     : fallbackSlide;
   const BadgeIcon = slide.badgeIcon;
-  const recapShowing = Boolean(slide.recap);
-  useEffect(() => {
-    if (recapShowing) trackRecapSurface("home_slide", "viewed");
-  }, [recapShowing]);
-  /** One place for every click on the recap slide: the primary button, the "what is next" link, or the card itself. */
-  const trackRecapSlideClick = (e: React.MouseEvent<HTMLDivElement>): void => {
-    const el = e.target as HTMLElement;
-    if (el.closest("button,input,[role=tab]")) return;
-    const link = el.closest("a");
-    const target = link ? (link.getAttribute("href")?.includes("#2027") ? "whats_next" : "watch_button") : "card";
-    trackRecapSurface("home_slide", "clicked", target);
-  };
   const countText = count.toLocaleString();
   // English literals on each slide are the fallback when a key is missing.
   const slideText = (sl: Slide) => {
     const k = `home.slides.${sl.id}`;
     const title = sl.dynamicCount ? `${countText}+ ${sl.title}` : sl.title;
     return {
-      badge: sl.badge.startsWith("npm install") ? sl.badge : t(`${k}.badge`, { count, defaultValue: sl.badge === "Open Source" ? `${countText}+ icons` : sl.badge }),
+      badge: sl.badge.startsWith("npm install") ? sl.badge : t(`${k}.badge`, { count, defaultValue: sl.badge }),
       title: t(`${k}.title`, { count, defaultValue: title }),
       description: t(`${k}.description`, { defaultValue: sl.description }),
       cta: t(`${k}.cta`, { defaultValue: sl.cta.label }),
@@ -649,7 +607,7 @@ export function HomeHero({
   useEffect(() => {
     if (collectionSlides.length <= 1 || !heroVisible) return;
     const next = collectionSlides[(currentSlide + 1) % collectionSlides.length];
-    if (!next || next.flags || next.ui || next.recap) return;
+    if (!next || next.flags || next.ui || next.mark) return;
     for (const slug of next.floatSlugs.slice(0, 20)) {
       const entry = data.slideIcons[slug];
       if (entry) {
@@ -659,7 +617,7 @@ export function HomeHero({
     }
   }, [currentSlide, collectionSlides, heroVisible, data.slideIcons]);
 
-  const rowsMode = !slide.flags && !slide.ui && !slide.recap && !slide.adopters && rowIcons.length > 0;
+  const rowsMode = !slide.flags && !slide.ui && !slide.mark && !slide.adopters && rowIcons.length > 0;
 
   // Predefined positions for floating icons (scattered, not grid). Timings
   // are baked in as Tailwind arbitrary-value classes (not inline styles)
@@ -720,6 +678,13 @@ export function HomeHero({
 
   const scopeLabel = activeCollection === "brands" ? null : COLLECTIONS_META[activeCollection]?.heroLabel ?? null;
 
+  // The ad is one more card in whichever grid comes first.
+  const topGrid = effectiveOrder === "recent" && collectionRecentIcons.length > 0 ? "recent" : "popular";
+  const gridCells = (icons: IconEntry[], grid: "popular" | "recent") => {
+    const cells = icons.map((icon) => <IconCard key={icon.slug} icon={icon} onSelect={handleSelectIcon} />);
+    return grid === topGrid ? withGridAd(cells) : cells;
+  };
+
   const recentSection = collectionRecentIcons.length > 0 && (
     <section key="recent">
       <div className="mb-4 flex items-center gap-2">
@@ -735,10 +700,8 @@ export function HomeHero({
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
-        {collectionRecentIcons.map((icon) => (
-          <IconCard key={icon.slug} icon={icon} onSelect={handleSelectIcon} />
-        ))}
+      <div className="grid grid-flow-dense grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
+        {gridCells(collectionRecentIcons, "recent")}
       </div>
     </section>
   );
@@ -759,10 +722,8 @@ export function HomeHero({
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5 xl:grid-cols-6">
-        {popularIcons.map((icon) => (
-          <IconCard key={icon.slug} icon={icon} onSelect={handleSelectIcon} />
-        ))}
+      <div className="grid grid-flow-dense grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5 xl:grid-cols-6">
+        {gridCells(popularIcons, "popular")}
       </div>
     </section>
   );
@@ -781,11 +742,9 @@ export function HomeHero({
         <div
           ref={heroRef}
           data-offscreen={!heroVisible}
-          className={`hero-root @container relative isolate overflow-hidden rounded-3xl ${slide.recap ? "dark cursor-pointer text-foreground" : ""} border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
+          className={`hero-root @container relative isolate overflow-hidden rounded-3xl border border-border/40 bg-gradient-to-br ${slide.gradient} px-5 pb-11 pt-6 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.08),0_2px_8px_-2px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors duration-700 sm:px-10 sm:pb-14 sm:pt-11 dark:border-white/[0.08] dark:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.4),0_2px_8px_-2px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.05)]`}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          onClickCapture={slide.recap ? trackRecapSlideClick : undefined}
-          onClick={slide.recap ? openRecap : undefined}
         >
           {/* Top highlight edge */}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent dark:via-white/10" />
@@ -799,7 +758,7 @@ export function HomeHero({
           {/* Min-height reserves space so rotating slide titles/descriptions
               of different lengths don't trigger Cumulative Layout Shift.
               Sized to the longest expected slide content. */}
-          <div className="relative z-10 max-w-2xl min-h-[190px] sm:min-h-[200px] @5xl:max-w-[min(42rem,calc(100cqw-32rem))]">
+          <div className={cn("relative z-10 max-w-2xl min-h-[190px] sm:min-h-[200px] @5xl:max-w-[min(42rem,calc(100cqw-32rem))]", slide.mark && "@4xl:max-w-[35rem] @5xl:max-w-[35rem]")}>
             {/* Slide content with fade */}
             <div key={currentSlide} className="animate-fade-in">
               {slide.badge.startsWith("npm install") ? (
@@ -822,12 +781,7 @@ export function HomeHero({
                     href={withUtm(slide.cta.href, "home_hero")}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn(
-                      "group/cta inline-flex items-center gap-2 rounded-xl min-h-[40px] px-4 py-2 text-xs font-medium shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl sm:px-5 sm:py-2.5 sm:text-sm",
-                      slide.recap
-                        ? "recap-cta relative bg-orange-500 font-semibold text-neutral-950 shadow-orange-500/40 hover:bg-orange-400"
-                        : "bg-foreground text-background shadow-black/10 hover:opacity-90 dark:shadow-black/30",
-                    )}
+                    className="group/cta inline-flex items-center gap-2 rounded-xl min-h-[40px] px-4 py-2 text-xs font-medium shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl sm:px-5 sm:py-2.5 sm:text-sm bg-foreground text-background shadow-black/10 hover:opacity-90 dark:shadow-black/30"
                   >
                     {slideTx.cta}
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
@@ -890,10 +844,27 @@ export function HomeHero({
               entrance (opacity 0->1) whenever the slide's logo set changes,
               inner div holds the continuous float + resting dim opacity, so
               the two animations don't fight over the same CSS property. */}
-          {/* The recap orb and dots live outside the wide-only layer below, so a phone or a folded screen still gets them: a faded backdrop on a narrow card, the full orb from tablet up. */}
-          {slide.recap && <DriftDots className="pointer-events-none absolute inset-0 -z-0 opacity-80" />}
-          {slide.recap && markHexes && (
-            <MarkField key={`recap-${currentSlide}`} hexes={markHexes} tone="dark" className="hero-fade-in pointer-events-auto absolute -end-[14%] -bottom-[9%] h-[38%] w-[62%] opacity-60 @md:top-0 @md:end-0 @md:bottom-0 @md:h-auto @md:w-[46%] @md:opacity-60 @3xl:opacity-100" />
+          {slide.mark && markHexes && (
+            <div key={`mark-${currentSlide}`} className={MARK_SCENE_CLASS}>
+              {/* The dark side is part of the card: one short neutral fade, no edge of its own. */}
+              <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 hidden bg-neutral-950 @4xl:block", MARK_DARK_MASK)} />
+              <div className={cn("pointer-events-none absolute inset-0 hidden overflow-hidden @4xl:block", MARK_COPY_MASK)}>
+                <div className={cn("absolute inset-0", MARK_LIGHT_MASK)}>
+                  <IconRowsVisual wide icons={rowIcons} tilt="left" tileClass={ROW_TILE.brands} plateClass={markPlateClass} className={MARK_ROWS_CLASS} />
+                </div>
+              </div>
+              {/* Same rows in the dark theme, in step with the light ones. They pause together and are gone before the globe. */}
+              <div aria-hidden="true" inert className={cn("dark pointer-events-none absolute inset-0 hidden overflow-hidden group-has-[.flags-scene:hover]/mark:[&_.flags-row]:[animation-play-state:paused] @4xl:block", MARK_DARK_ROWS_MASK)}>
+                <IconRowsVisual wide icons={rowIcons} tilt="left" tileClass={ROW_TILE.brands} plateClass={markPlateClass} className={MARK_ROWS_CLASS} />
+              </div>
+              <DriftDots className={cn("pointer-events-none absolute inset-0 hidden opacity-70 @4xl:block", MARK_DOTS_MASK)} />
+              {/* A phone gets a corner of the globe, wider cards the whole of it at the end edge. */}
+              <div aria-hidden="true" className={MARK_ORB_CLASS}>
+                {/* Brand orange behind the globe only, so the fade edge stays neutral. */}
+                <div className="absolute inset-y-0 -inset-x-[20%] bg-[radial-gradient(closest-side,rgba(249,115,22,0.3),rgba(249,115,22,0.12)_55%,transparent)]" />
+                <MarkField hexes={markHexes} tone="dark" entrance="condense" className="pointer-events-auto absolute inset-x-0 inset-y-2" />
+              </div>
+            </div>
           )}
 
           <div className="pointer-events-none absolute inset-0 hidden @5xl:block">
@@ -917,7 +888,7 @@ export function HomeHero({
                 />
               </div>
             )}
-            {(rowsMode ? [] : floatingIcons).map((icon, i) => {
+            {(rowsMode || slide.mark ? [] : floatingIcons).map((icon, i) => {
               const pos = (slide.adopters ? PROOF_POSITIONS : FLOAT_POSITIONS)[i];
               const adopter = slide.adopters?.find((a) => a.slug === icon.slug);
               const tile = (
@@ -963,7 +934,7 @@ export function HomeHero({
           </div>
 
         {/* Thin glowing progress dots */}
-        <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
+        <div className="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border/40 bg-background/70 px-2.5 py-1.5 shadow-sm backdrop-blur-md">
           {collectionSlides.map((_, i) => (
             <button
               key={i}
@@ -981,7 +952,7 @@ export function HomeHero({
               />
               {/* Active glow fill */}
               {i === currentSlide && !isPaused && (
-                <div data-recap={Boolean(collectionSlides[i]?.recap)} onAnimationEnd={advanceSlide} className="animate-progress absolute inset-y-0 start-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:6000ms] data-[recap=true]:[animation-duration:60000ms] [animation-name:progress] [animation-timing-function:linear]" />
+                <div onAnimationEnd={advanceSlide} style={{ "--slide-ms": `${SLIDE_MS}ms` } as React.CSSProperties} className="animate-progress absolute inset-y-0 start-0 w-full origin-left rounded-full bg-foreground/70 shadow-[0_0_8px_rgba(255,255,255,0.4)] [animation-duration:var(--slide-ms)] [animation-name:progress] [animation-timing-function:linear]" />
               )}
             </button>
           ))}
@@ -1035,116 +1006,117 @@ export function HomeHero({
         </div>
       )}
 
-      {/* Continue — only renders for returning visitors */}
-      {recentViewedIcons.length > 0 && (
-        <section
-          className="relative rounded-2xl border border-border/50 bg-card/60 px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-5 dark:border-white/[0.07] dark:bg-white/[0.02]"
-          aria-labelledby="recents-rail-heading"
-        >
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-baseline gap-2.5">
-              <h2 id="recents-rail-heading" className="text-[15px] font-semibold tracking-tight text-foreground">
-                {t("home.continue")}
-              </h2>
-              <span className="hidden truncate text-[11px] text-muted-foreground sm:inline">
-                {t("home.whereYouLeftOff")}
-              </span>
-              <span className="rounded-full bg-foreground/[0.06] px-1.5 py-px font-mono text-[10px] tabular-nums text-muted-foreground dark:bg-white/[0.06]">
-                {recentViewedIcons.length}
-              </span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Link
-                href="/recents"
-                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              >
-                {t("home.viewAll")}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <button
-                type="button"
-                onClick={toggleContinueCollapsed}
-                aria-expanded={!continueCollapsed}
-                aria-controls="continue-rail"
-                className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground/50 transition-colors hover:bg-accent hover:text-foreground"
-                aria-label={continueCollapsed ? t("home.expandContinue") : t("home.collapseContinue")}
-                title={continueCollapsed ? t("home.expand") : t("home.collapse")}
-              >
-                <ChevronRight className={cn("h-3.5 w-3.5 transition-transform duration-200", !continueCollapsed && "rotate-90")} />
-              </button>
-              <button
-                type="button"
-                onClick={() => clearViewed()}
-                className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground/50 transition-colors hover:bg-destructive/10 hover:text-destructive"
-                aria-label={t("home.clearViewed")}
-                title={t("home.clearRecents")}
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-          <div
-            id="continue-rail"
-            className={cn(
-              "-mx-1 gap-2 overflow-x-auto px-1 pb-1 sm:grid sm:grid-cols-4 sm:gap-2.5 sm:overflow-visible md:grid-cols-6 lg:grid-cols-8",
-              continueCollapsed ? "hidden" : "flex"
-            )}
-          >
-            {recentViewedIcons.map(({ entry, ts }, idx) => (
-              <Link
-                key={entry.slug}
-                href={`/icon/${entry.slug}`}
-                onClick={() => {
-                  capture("recents_clicked", {
-                    kind: "viewed",
-                    slug: entry.slug,
-                    source: "home_rail",
-                  });
-                }}
+      <div className="empty:hidden">
+          {/* Continue, only for returning visitors */}
+          {recentViewedIcons.length >= CONTINUE_MIN_ITEMS && (
+            <section
+              className="relative rounded-2xl border border-border/50 bg-card/60 px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:px-5 dark:border-white/[0.07] dark:bg-white/[0.02]"
+              aria-labelledby="recents-rail-heading"
+            >
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-baseline gap-2.5">
+                  <h2 id="recents-rail-heading" className="text-[15px] font-semibold tracking-tight text-foreground">
+                    {t("home.continue")}
+                  </h2>
+                  <span className="hidden truncate text-[11px] text-muted-foreground sm:inline">
+                    {t("home.whereYouLeftOff")}
+                  </span>
+                  <span className="rounded-full bg-foreground/[0.06] px-1.5 py-px font-mono text-[10px] tabular-nums text-muted-foreground dark:bg-white/[0.06]">
+                    {recentViewedIcons.length}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Link
+                    href="/recents"
+                    className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  >
+                    {t("home.viewAll")}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={toggleContinueCollapsed}
+                    aria-expanded={!continueCollapsed}
+                    aria-controls="continue-rail"
+                    className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground/50 transition-colors hover:bg-accent hover:text-foreground"
+                    aria-label={continueCollapsed ? t("home.expandContinue") : t("home.collapseContinue")}
+                    title={continueCollapsed ? t("home.expand") : t("home.collapse")}
+                  >
+                    <ChevronRight className={cn("h-3.5 w-3.5 transition-transform duration-200", !continueCollapsed && "rotate-90")} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => clearViewed()}
+                    className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground/50 transition-colors hover:bg-destructive/10 hover:text-destructive"
+                    aria-label={t("home.clearViewed")}
+                    title={t("home.clearRecents")}
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+              <div
+                id="continue-rail"
                 className={cn(
-                  "group/recent flex min-w-[120px] shrink-0 items-center gap-2.5 rounded-xl border bg-background/60 p-2 transition-all hover:-translate-y-0.5 hover:shadow-md sm:w-auto sm:flex-col sm:items-center sm:gap-1.5 sm:p-2.5 dark:bg-white/[0.02]",
-                  idx === 0
-                    ? "border-orange-500/30 ring-1 ring-orange-500/15 hover:border-orange-500/50 dark:border-orange-500/30"
-                    : "border-border/50 hover:border-foreground/25 dark:border-white/[0.07] dark:hover:border-white/[0.18]",
+                  "-mx-1 gap-2 overflow-x-auto px-1 pb-1 sm:grid sm:grid-cols-4 sm:gap-2.5 sm:overflow-visible lg:grid-cols-8",
+                  continueCollapsed ? "hidden" : "flex"
                 )}
               >
-                <span
-                  className={cn(
-                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted/60 dark:bg-white/[0.04]",
-                    logoPlateClass(entry.slug),
-                  )}
-                >
-                  <img
-                    src={entry.variants.default}
-                    alt=""
+                {recentViewedIcons.map(({ entry, ts }, idx) => (
+                  <Link
+                    key={entry.slug}
+                    href={`/icon/${entry.slug}`}
+                    onClick={() => {
+                      capture("recents_clicked", {
+                        kind: "viewed",
+                        slug: entry.slug,
+                        source: "home_rail",
+                      });
+                    }}
                     className={cn(
-                      "h-6 w-6 object-contain transition-transform duration-200 group-hover/recent:scale-110",
-                      logoImgClass(entry.slug),
+                      "group/recent flex min-w-[120px] shrink-0 items-center sm:min-w-0 gap-2.5 rounded-xl border bg-background/60 p-2 transition-all hover:-translate-y-0.5 hover:shadow-md sm:w-auto sm:flex-col sm:items-center sm:gap-1.5 sm:p-2.5 dark:bg-white/[0.02]",
+                      idx === 0
+                        ? "border-orange-500/30 ring-1 ring-orange-500/15 hover:border-orange-500/50 dark:border-orange-500/30"
+                        : "border-border/50 hover:border-foreground/25 dark:border-white/[0.07] dark:hover:border-white/[0.18]",
                     )}
-                    loading="lazy"
-                  />
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:w-full sm:items-center sm:text-center">
-                  <span className="line-clamp-1 w-full text-[12px] font-medium text-foreground group-hover/recent:text-foreground sm:line-clamp-1 sm:text-[11px]">
-                    {entry.title}
-                  </span>
-                  <span className="text-[10px] text-muted-foreground/70 tabular-nums">
-                    {shortAgo(ts)}
-                  </span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+                  >
+                    <span
+                      className={cn(
+                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted/60 dark:bg-white/[0.04]",
+                        logoPlateClass(entry.slug),
+                      )}
+                    >
+                      <img
+                        src={entry.variants.default}
+                        alt=""
+                        className={cn(
+                          "h-6 w-6 object-contain transition-transform duration-200 group-hover/recent:scale-110",
+                          logoImgClass(entry.slug),
+                        )}
+                        loading="lazy"
+                      />
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:w-full sm:items-center sm:text-center">
+                      <span className="line-clamp-1 w-full text-[12px] font-medium text-foreground group-hover/recent:text-foreground sm:line-clamp-1 sm:text-[11px]">
+                        {entry.title}
+                      </span>
+                      <span className="text-[10px] text-muted-foreground/70 tabular-nums">
+                        {shortAgo(ts)}
+                      </span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+      </div>
 
       {/* Collection switcher: one scrolling row so no tab ever wraps alone, and the
           active tab is the strongest accent below the hero. */}
       {collections.length > 1 && (
         <div className="relative">
-          <div
+          <nav
             className="scrollbar-none flex snap-x items-center gap-0.5 overflow-x-auto rounded-2xl border border-border/50 bg-muted/30 p-1 pe-8 dark:border-white/[0.08] dark:bg-white/[0.03]"
-            role="tablist"
             aria-label={t("home.iconCollections")}
           >
             {collections.map((col) => {
@@ -1152,12 +1124,12 @@ export function HomeHero({
               const Icon = meta?.icon;
               const isActive = activeCollection === col.name;
               return (
-                <button
+                <Link
                   key={col.name}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveCollection(col.name)}
+                  href={col.name === "brands" ? "/" : `/collection/${col.name}`}
+                  scroll={false}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => capture("collection_switched", { collection: col.name })}
                   className={cn(
                     "inline-flex h-9 shrink-0 snap-start items-center gap-1.5 rounded-xl px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     isActive
@@ -1177,10 +1149,10 @@ export function HomeHero({
                   >
                     {col.count.toLocaleString()}
                   </span>
-                </button>
+                </Link>
               );
             })}
-          </div>
+          </nav>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 end-0 w-10 rounded-e-2xl bg-gradient-to-l from-background to-transparent rtl:bg-gradient-to-r"
@@ -1240,7 +1212,7 @@ export function HomeHero({
           <div className="h-px flex-1 bg-border/40 dark:bg-white/[0.04]" />
         </div>
         {collectionIcons ? (
-          <IconGrid icons={collectionIcons} />
+          <IconGrid icons={collectionIcons} ad={false} />
         ) : manifest === "error" && browseVisible ? (
           <p className="py-24 text-center text-sm text-muted-foreground">{t("home.failedToLoadRefresh")}</p>
         ) : (
