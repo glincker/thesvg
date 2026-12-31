@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: recap-views
@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   snapshot:
+    permissions:
+      contents: write
     name: Publish recap views
     runs-on: ubuntu-latest
     steps:

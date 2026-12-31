@@ -1,3 +1,4 @@
+import { themeArt } from "@/lib/theme-art";
 import Link from "next/link";
 import { DriftScene } from "@/components/drift-scene";
 import { cn } from "@/lib/utils";
@@ -56,9 +57,9 @@ export function IconRowsVisual({ icons, tilt, tileClass, plateClass, className, 
                         className={cn("pointer-events-auto grid place-items-center rounded-2xl border shadow-lg shadow-black/10 transition-transform duration-200 hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400", row.tile, tileClass, plateClass(icon.slug, icon))}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={icon.variants.light || icon.variants.default} alt="" loading="lazy" decoding="async" className={cn(row.img, "object-contain dark:hidden")} />
+                        <img src={themeArt(icon).light} alt="" loading="lazy" decoding="async" className={cn(row.img, "object-contain dark:hidden")} />
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={icon.variants.dark || icon.variants.default} alt="" loading="lazy" decoding="async" className={cn(row.img, "hidden object-contain dark:block")} />
+                        <img src={themeArt(icon).dark} alt="" loading="lazy" decoding="async" className={cn(row.img, "hidden object-contain dark:block")} />
                       </Link>
                       <span role="tooltip" className={cn("pointer-events-none absolute -top-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-black/85 px-2 py-1 text-[0.6875rem] font-medium text-white opacity-0 transition-opacity duration-150 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 motion-reduce:transition-none", tilt === "left" ? "rotate-[8deg]" : "-rotate-[8deg]")}>
                         {icon.title}

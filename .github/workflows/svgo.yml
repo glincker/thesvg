@@ -20,7 +20,7 @@ on:
       - "public/icons/**/*.svg"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: svgo-${{ github.event.pull_request.number || github.ref }}
@@ -28,6 +28,8 @@ concurrency:
 
 jobs:
   svgo:
+    permissions:
+      contents: write
     name: Optimize changed icon SVGs
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest

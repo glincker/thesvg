@@ -21,11 +21,13 @@ on:
     types: [opened, reopened, synchronize, labeled, ready_for_review]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   auto-merge:
+    permissions:
+      contents: write
+      pull-requests: write
     runs-on: ubuntu-latest
     if: >-
       !github.event.pull_request.draft &&

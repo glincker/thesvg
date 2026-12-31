@@ -18,8 +18,7 @@ on:
         default: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: release-window
@@ -27,6 +26,9 @@ concurrency:
 
 jobs:
   merge:
+    permissions:
+      contents: write
+      pull-requests: write
     name: Merge the Version PR
     runs-on: ubuntu-latest
     steps:
