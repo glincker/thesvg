@@ -78,13 +78,17 @@ export function CarbonAd({ variant = "side" }: Readonly<{ variant?: keyof typeof
           script.id = "_carbonads_js";
           script.async = true;
           script.src = src;
+          // A slow request from an earlier page must not clear a newer unit.
+          const forget = () => {
+            if (loaded?.holder === holder) loaded = null;
+          };
           script.onerror = () => {
-            loaded = null;
+            forget();
             setBlocked(true);
           };
           // Carbon draws nowhere if the page dropped the holder first, so do not keep that one.
           script.onload = () => {
-            if (!holder.isConnected) loaded = null;
+            if (!holder.isConnected) forget();
           };
           loaded = { key, holder };
           holder.appendChild(script);

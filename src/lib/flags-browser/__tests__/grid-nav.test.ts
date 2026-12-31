@@ -21,6 +21,17 @@ describe("verticalNeighbor", () => {
     expect([grid[0], grid[1]]).toContain(verticalNeighbor(grid, grid[3], -1));
   });
 
+  it("ignores a card lifted on hover", () => {
+    const lifted = [cell(0, 0), cell(100, 0)].map((tile, i) => {
+      const li = document.createElement("li");
+      vi.spyOn(li, "getBoundingClientRect").mockReturnValue({ left: i * 100, top: 0 } as DOMRect);
+      li.append(tile);
+      return tile;
+    });
+    vi.spyOn(lifted[0], "getBoundingClientRect").mockReturnValue({ left: 0, top: -2 } as DOMRect);
+    expect(verticalNeighbor(lifted, lifted[0], 1)).toBeNull();
+  });
+
   it("stays put past the last row", () => {
     expect(verticalNeighbor(grid, grid[2], 1)).toBeNull();
   });
