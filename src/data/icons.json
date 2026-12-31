@@ -85866,6 +85866,30 @@
     "collection": "brands"
   },
   {
+    "slug": "gill-corporation",
+    "title": "Gill Corporation",
+    "aliases": [
+      "The Gill Corporation",
+      "M.C. Gill",
+      "Gill"
+    ],
+    "hex": "E93C35",
+    "categories": [
+      "Aviation",
+      "Hardware"
+    ],
+    "variants": {
+      "default": "/icons/gill-corporation/default.svg",
+      "mono": "/icons/gill-corporation/mono.svg",
+      "wordmark": "/icons/gill-corporation/wordmark.svg",
+      "wordmarkLight": "/icons/gill-corporation/wordmark-light.svg"
+    },
+    "license": "Trademark",
+    "url": "https://www.thegillcorp.com",
+    "dateAdded": "2026-12-30",
+    "collection": "brands"
+  },
+  {
     "slug": "gimp",
     "title": "GIMP",
     "aliases": [
