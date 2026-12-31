@@ -58,6 +58,17 @@ export const variantArtworkTypes = {
   gitlab: { default: "symbol", mono: "symbol", wordmark: "combination" },
   google: { default: "symbol", mono: "symbol", wordmark: "wordmark" },
   hashicorp: { default: "symbol", mono: "symbol" },
+  instabox: {
+    default: "symbol",
+    mono: "symbol",
+    light: "symbol",
+    dark: "symbol",
+    wordmark: "wordmark",
+    wordmarkLight: "wordmark",
+    wordmarkDark: "wordmark",
+    lockup: "combination",
+    lockupDark: "combination",
+  },
   instagram: {
     default: "symbol",
     mono: "symbol",
