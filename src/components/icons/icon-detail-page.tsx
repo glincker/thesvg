@@ -46,6 +46,22 @@ import type { IconTone } from "@/lib/icon-tone";
 // The preview already invites interaction with hover:scale-105, so a click
 // must do something: copy the SVG markup with a visible confirmation. Kept as
 // a leaf so its transient state does not re-render the whole detail page.
+/** A related logo that stays visible in both themes: its own light and dark files, else a plate chosen by tone. */
+function RelatedArt({ icon }: { icon: IconEntry }) {
+  const lightSrc = icon.variants.light || icon.variants.default;
+  const darkSrc = icon.variants.dark || icon.variants.default;
+  const swap = lightSrc !== darkSrc;
+  return (
+    <div
+      className="icon-preview-bg relative flex h-12 w-12 items-center justify-center rounded-xl p-2.5 transition-transform group-hover:scale-105"
+      data-tone={swap ? "neutral" : ((iconTones as Record<string, IconTone>)[icon.slug] ?? "neutral")}
+    >
+      <img src={lightSrc} alt={icon.title} className={cn("h-full w-full object-contain", swap && "dark:hidden")} />
+      {swap && <img src={darkSrc} alt={icon.title} className="hidden h-full w-full object-contain dark:block" />}
+    </div>
+  );
+}
+
 function PreviewCopyButton({
   src,
   title,
@@ -330,13 +346,7 @@ export function IconDetailPage({
               prefetch={false}
               className="group flex min-w-0 flex-col items-center gap-1.5 rounded-xl px-1 py-2 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <div className="icon-preview-bg flex h-12 w-12 items-center justify-center rounded-xl p-2.5 transition-transform group-hover:scale-105">
-                <img
-                  src={rel.variants.default}
-                  alt={rel.title}
-                  className="h-full w-full object-contain"
-                />
-              </div>
+              <RelatedArt icon={rel} />
               <span className="line-clamp-2 w-full text-center text-[10px] font-medium leading-tight [overflow-wrap:anywhere] text-muted-foreground transition-colors group-hover:text-foreground">
                 {rel.title}
               </span>
