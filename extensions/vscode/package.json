@@ -78,6 +78,8 @@
     "qs": "^6.15.2",
     "tmp": "^0.2.7",
     "brace-expansion": "^1.1.21",
-    "markdown-it": "^14.2.0"
+    "markdown-it": "^14.2.0",
+    "minimatch@^10": "^11.0.8",
+    "glob@^13": "^15.0.14"
   }
 }
