@@ -162458,6 +162458,22 @@
     "collection": "brands"
   },
   {
+    "slug": "xanguard",
+    "title": "Xanguard",
+    "aliases": [],
+    "hex": "3B82F6",
+    "categories": [
+      "DevTool"
+    ],
+    "variants": {
+      "default": "/icons/xanguard/default.svg"
+    },
+    "license": "CC0-1.0",
+    "url": "https://xanguard.tech",
+    "collection": "brands",
+    "dateAdded": "2027-01-01"
+  },
+  {
     "slug": "xata",
     "title": "Xata",
     "aliases": [],
