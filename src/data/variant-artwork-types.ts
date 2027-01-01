@@ -103,6 +103,13 @@ export const variantArtworkTypes = {
     wordmarkDark: "wordmark",
   },
   paypal: { default: "symbol", mono: "symbol", wordmark: "combination" },
+  pdfmarkdown: {
+    default: "symbol",
+    light: "symbol",
+    dark: "symbol",
+    wordmarkLight: "combination",
+    wordmarkDark: "combination",
+  },
   pinterest: { default: "symbol", mono: "symbol" },
   reddit: {
     default: "symbol",
