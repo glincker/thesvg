@@ -125646,6 +125646,30 @@
     "collection": "brands"
   },
   {
+    "slug": "pdfmarkdown",
+    "title": "pdfmarkdown.app",
+    "aliases": [
+      "PDF Markdown",
+      "pdfmarkdown"
+    ],
+    "hex": "C36A4A",
+    "categories": [
+      "Productivity"
+    ],
+    "variants": {
+      "default": "/icons/pdfmarkdown/default.svg",
+      "light": "/icons/pdfmarkdown/light.svg",
+      "dark": "/icons/pdfmarkdown/dark.svg",
+      "wordmarkLight": "/icons/pdfmarkdown/wordmark-light.svg",
+      "wordmarkDark": "/icons/pdfmarkdown/wordmark-dark.svg"
+    },
+    "license": "Trademark",
+    "url": "https://pdfmarkdown.app",
+    "guidelines": "https://pdfmarkdown.app/brand",
+    "dateAdded": "2027-01-01",
+    "collection": "brands"
+  },
+  {
     "slug": "pdm",
     "title": "PDM",
     "aliases": [],
